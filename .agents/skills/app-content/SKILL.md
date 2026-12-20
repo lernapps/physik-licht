@@ -49,3 +49,26 @@ Fachwissen und die Lernlandkarte (lernapps/apps, `map/physik.yaml`). Keine Fremd
 2. Übungsart wählen und eine Komponente erweitern oder eine neue mit Rechenkern, Anzeige, Aufgabe und Test anlegen.
 3. Naiven Löser schreiben (`test/naiv/<kapitel>.ts` oder `naiv(task)`), danach die Aufgaben; `npx vp build`, `npx vp check --fix`, `npx --no -- lernapps check`.
 4. Laientest durch einen frischen Prüfer, Bericht in `.vibe/laientest.md`.
+
+## Rules learned from mistakes
+
+Aus dem Laientest des Vorbilds `physik-bewegung-kraft` und der ersten Runde hier:
+
+- Zahlen einer Aufgabe stehen in der Zeichnung, nie im Aufgabentext; die Rückmeldung nennt den Fehler und den Weg, nie das Ergebnis.
+- Optionen sind gleich lang und gleich gebaut; jede falsche Option ist eine echte Fehlvorstellung; die richtige steht an wechselnden Plätzen.
+- Der Übungsstrahl oder Ablauf erscheint erst nach „Prüfen“, läuft in Echtzeit und bleibt stehen; unter `prefers-reduced-motion` ein Standbild. Sonst probiert man nur, statt vorherzusagen.
+- Ablesen und Einsetzen allein sind Alltagswissen: Aufgaben prüfen, was nur die Seite lehrt (Regel, Fehler finden, Vorhersage mit Begründung).
+- Jede Aufgabenkomponente hat einen naiven Löser im Test; er muss auf mindestens 70 % der 67 Seeds falsch liegen.
+
+## Built
+
+Komponenten in `src/components/` (Rechenkern, Anzeige, Aufgabe, Test):
+
+- Kapitel 1: `Schatten.ts`, `SchattenZeichnung.ts`, `Schattenbox.vue` (art: blenden, sehen, schatten, streuung), `SchattenAufgabe` (art: fleck, ausrichten, weg, augen, punkte, aenderung, blickpunkte, nebel); Daten `src/data/licht-dinge.yaml`.
+- Kapitel 2: `Mond.ts`, `Mondbahn.vue`, `Mondscheibe.vue`, `Mondschatten.vue`, `MondAufgabe` (Phase, Stellung, Tage, Erdschatten, Finsternis); Daten `mond-phasen.yaml`, `mond-folge.yaml`.
+- Kapitel 3: `LichtSpiegel.ts`, `LichtBrechung.ts`, `LichtTotal.ts`, `LichtTypen.ts`, `LichtZeichnung.ts/.vue`, `Lichtbox.vue` (art: spiegel, glas, lichtleiter), `LichtAufgabe` (neun art-Werte); Daten `licht-uebergaenge.yaml`, `licht-grenzfaelle.yaml`, `licht-messreihen.yaml`.
+- Kapitel 4: `Linsen.ts`, `LinsenBild.ts`, `Linsenbox.vue` (art: linse, auge), `LinsenAufgabe` (acht art-Werte).
+- Kapitel 5: `Farbe.ts`, `Farbbox.vue` (art: kette, prisma), `FarbAufgabe` (art: anteil, koerper, kette, prisma, spektrumfilter, spektrumkoerper); Daten `farben-lichter.yaml`, `farben-filter.yaml`, `farben-koerper.yaml`.
+- Gemeinsam: `Licht.ts` (Strahlen, Spiegel, Brechung, Linse, Schatten, Zufall).
+
+Der Bericht je Kapitel steht in `.vibe/bericht-<kapitel>.md`, der Laientest in `.vibe/laientest.md`. Naive Löser der `generated`-Blöcke: `test/naiv/<kapitel>.ts`.

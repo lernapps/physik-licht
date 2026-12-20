@@ -1,22 +1,187 @@
 # yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
 title: Auge und Sehhilfen
-description: "Platzhalter."
+description: "Erklären, wie das Auge ein Bild erzeugt, wie es sich auf nah und fern einstellt und wie eine Brille Fehlsichtigkeit ausgleicht."
 competencies: [auge-und-sehhilfen]
 blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, wie das Auge ein Bild erzeugt und wie eine Brille Fehlsichtigkeit ausgleicht. Du kennst die Sammellinse von der [Seite davor](/linsen-auge/sammellinse-abbildung/).
+
+          Das Auge hat eine Linse und hinten die **Netzhaut**. Sie ist der Schirm des Auges. Der Abstand von der Linse zur Netzhaut ist die Augenlänge, hier 6 Kästchen. Scharf siehst du, wenn der **Bildpunkt** auf der Netzhaut liegt. Ein ferner Gegenstand schickt fast parallele Strahlen ins Auge. Stelle mit dem Regler die Brennweite der Augenlinse so ein, dass der Lichtfleck auf der Netzhaut scharf ist.
+      - type: vue-component
+        id: auge-scharf
+        component: Linsenbox
+        props:
+          name: Ein Auge mit Linse und Netzhaut. Von links kommen parallele Strahlen eines fernen Gegenstands.
+          art: auge
+          g: 0
+          f: 4
+          L: 6
+          stellbar: [fe]
+          zeigen: [f, strahlen, bildpunkt]
+        nojs: |
+          Das Auge ist 6 Kästchen lang. Parallele Strahlen eines fernen Gegenstands treffen die Augenlinse. Bei der Brennweite 4 Kästchen kreuzen sie sich vor der Netzhaut, der Lichtfleck ist unscharf. Bei 6 Kästchen treffen sie sich auf der Netzhaut: Das Bild ist scharf. Bei 8 Kästchen läge der Bildpunkt hinter der Netzhaut.
+  - type: section
+    id: erklaerung
+    title: Fehlsichtigkeit und Brille
+    blocks:
+      - type: text
+        text: |
+          Bei **Kurzsichtigkeit** liegt der Bildpunkt ferner Gegenstände vor der Netzhaut. Das Auge ist zu lang oder die Linse zu stark. Bei **Weitsichtigkeit** liegt er hinter der Netzhaut. Das Auge ist zu kurz oder die Linse zu schwach.
+
+          Eine Brille schiebt den Bildpunkt auf die Netzhaut. Probiere es aus: Wähle beim ersten Auge eine Brille und beim zweiten auch.
+      - type: vue-component
+        id: brille-kurzsichtig
+        component: Linsenbox
+        props:
+          name: Ein zu langes Auge, vor dem eine Brille gewählt werden kann.
+          art: auge
+          g: 0
+          f: 4
+          L: 6
+          brilleStaerke: 10.5
+          stellbar: [brille]
+          zeigen: [f, strahlen, bildpunkt]
+        nojs: |
+          Ein Auge, das für seine Länge von 6 Kästchen eine zu starke Linse hat (Brennweite 4 Kästchen). Ohne Brille liegt der Bildpunkt vor der Netzhaut. Mit einer Zerstreuungslinse läuft das Licht später zusammen und der Lichtfleck wird scharf. Mit einer Sammellinse wird er noch unschärfer.
+      - type: vue-component
+        id: brille-weitsichtig
+        component: Linsenbox
+        props:
+          name: Ein zu kurzes Auge, vor dem eine Brille gewählt werden kann.
+          art: auge
+          g: 0
+          f: 8
+          L: 6
+          brilleStaerke: 25.5
+          stellbar: [brille]
+          zeigen: [f, strahlen, bildpunkt]
+        nojs: |
+          Ein Auge, das für seine Länge von 6 Kästchen eine zu schwache Linse hat (Brennweite 8 Kästchen). Ohne Brille liegt der Bildpunkt hinter der Netzhaut. Mit einer Sammellinse läuft das Licht früher zusammen und der Lichtfleck wird scharf. Mit einer Zerstreuungslinse wird er unschärfer.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: Eine Zerstreuungslinse schiebt den Bildpunkt nach hinten, eine Sammellinse nach vorn.
+      - type: text
+        text: |
+          Nahe Gegenstände schicken auseinanderlaufende Strahlen ins Auge. Ihr Bildpunkt liegt weiter hinten. Darum macht das Auge seine Linse dicker, mit kleinerer Brennweite. Das heißt **Scharfstellen**. Rücke den Gegenstand mit dem Regler nah heran und stelle dann die Brennweite nach.
+      - type: vue-component
+        id: nah-scharfstellen
+        component: Linsenbox
+        props:
+          name: Ein Auge, das einen Pfeil in einstellbarer Entfernung ansieht, mit einstellbarer Augenlinse.
+          art: auge
+          g: 12
+          f: 6
+          L: 6
+          quelleY: 1.2
+          stellbar: [fe, gAuge]
+          zeigen: [f, strahlen, bildpunkt]
+        nojs: |
+          Das Auge ist 6 Kästchen lang. Ein Pfeil steht 12 Kästchen vor ihm. Mit der Brennweite 6 Kästchen läge der Bildpunkt hinter der Netzhaut, mit 4 Kästchen liegt er genau auf ihr: Das Bild ist scharf. Steht der Pfeil 6 Kästchen entfernt, braucht die Linse 3 Kästchen.
   - type: section
     id: uebung
     title: Übung
     blocks:
-      - type: text
-        text: Diese Seite wird noch gebaut.
+      - type: vue-component
+        id: bildpunkt-lage
+        component: LinsenAufgabe
+        props:
+          art: bildpunkt
+          frage: Wo liegt der Bildpunkt, wenn das Auge so bleibt, wie es gezeichnet ist?
+        examples:
+          accepted:
+            - { answer: vor, seed: 1 }
+            - { answer: hinter, seed: 2 }
+          rejected:
+            - { answer: auf, seed: 1 }
+            - { answer: vor, seed: 2 }
+      - type: vue-component
+        id: brille-waehlen
+        component: LinsenAufgabe
+        props:
+          art: brille
+          frage: Ferne Gegenstände sollen scharf werden. Welche Brille braucht dieses Auge?
+        examples:
+          accepted:
+            - { answer: zerstreu, seed: 1 }
+            - { answer: sammel, seed: 2 }
+          rejected:
+            - { answer: keine, seed: 1 }
+            - { answer: keine, seed: 2 }
       - type: single-choice
-        id: platzhalter
-        text: Ist diese Seite fertig?
+        id: jans-brille
+        text: "Jan sieht Fernes unscharf, der Bildpunkt liegt bei ihm vor der Netzhaut. Er sagt: Ich brauche eine Sammellinse, denn sie bringt die Strahlen früher zusammen. Was ist falsch?"
         options:
-          - text: Nein
-            correct: true
-            info: Sie wird gerade gebaut.
-          - text: Ja
+          - text: Bei Jan liegt der Bildpunkt hinter der Netzhaut, nicht davor.
             correct: false
-            info: Sie ist noch ein Platzhalter.
-        explanation: Die Seite ist ein Platzhalter.
+            info: Jans Bildpunkt liegt vor der Netzhaut, so steht es in der Aufgabe. Hinter ihr liegt er bei Weitsichtigkeit.
+          - text: Er braucht die Strahlen später zusammen, das tut eine Zerstreuungslinse.
+            correct: true
+            info: Seine Strahlen treffen sich schon vor der Netzhaut. Die Zerstreuungslinse schiebt den Bildpunkt nach hinten.
+          - text: Eine Sammellinse bringt die Strahlen nicht früher, sondern später zusammen.
+            correct: false
+            info: Eine Sammellinse lenkt die Strahlen zur Achse hin und bringt sie früher zusammen. Das stimmt, hilft Jan aber nicht.
+          - text: Jan braucht keine Brille, er muss die Augenlinse dünner machen.
+            correct: false
+            info: Das Auge kann die Linse nur in einem Bereich ändern. Bei Jan reicht das für ferne Gegenstände nicht.
+        explanation: Jan braucht den Bildpunkt weiter hinten. Das schafft eine Zerstreuungslinse. Die Sammellinse würde den Bildpunkt noch weiter nach vorn schieben.
+        links:
+          - title: Kurzsichtigkeit (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Kurzsichtigkeit"
+      - type: vue-component
+        id: linse-nachstellen
+        component: LinsenAufgabe
+        props:
+          art: nah
+          frage: Das Auge sieht den Pfeil scharf, wenn sein Bild auf der Netzhaut liegt. Stelle die Brennweite der Augenlinse dafür ein. Mit den Knöpfen kannst du zwei Hilfsstrahlen zeigen.
+        examples:
+          accepted:
+            - { answer: 3, seed: 1 }
+            - { answer: 2, seed: 2 }
+          rejected:
+            - { answer: 5, seed: 1 }
+            - { answer: 4, seed: 2 }
+      - type: single-choice
+        id: buch-und-berg
+        text: Du liest ein Buch und schaust dann aus dem Fenster auf einen fernen Berg. Was macht deine Augenlinse, und warum?
+        options:
+          - text: Sie wird dicker, denn Ferne ist schwerer zu sehen als das Buch.
+            correct: false
+            info: Dicker wird sie beim Nahsehen. Wie schwer etwas zu sehen ist, ändert die Linse nicht.
+          - text: Sie bleibt, wie sie ist, denn das Auge ist für alle Entfernungen gebaut.
+            correct: false
+            info: Das Auge muss nachstellen. Sonst läge der Bildpunkt eines Dings bei anderer Entfernung nicht auf der Netzhaut.
+          - text: Sie wird dünner, sonst läge der Bildpunkt hinter der Netzhaut.
+            correct: false
+            info: Beim Blick in die Ferne wandert der Bildpunkt nach vorn, nicht nach hinten. Die dicke Linse brächte ihn vor die Netzhaut.
+          - text: Sie wird dünner, sonst läge der Bildpunkt vor der Netzhaut.
+            correct: true
+            info: Die dicke Linse vom Lesen bricht zu stark. Für fernes Licht liefe es zu früh zusammen.
+        explanation: Beim Lesen ist die Linse dick, mit kleiner Brennweite. Für ferne Dinge braucht sie die größere Brennweite einer dünnen Linse, sonst liegt der Bildpunkt vor der Netzhaut.
+        links:
+          - title: Akkommodation (Auge) (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Akkommodation_(Auge)"
+      - type: generated
+        id: baum-netzhaut
+        given:
+          G: { oneOf: [1.5, 1.8, 2, 3, 4, 6] }
+          g: { oneOf: [12, 16, 18, 30, 36, 48] }
+        where:
+          - "decimals(G * 24 / g) <= 2"
+        task:
+          text: "Ein Baum ist {{G}} m hoch und steht {{g}} m vor dir. Dein Auge ist 24 mm lang. Wie hoch ist das Bild des Baums auf der Netzhaut? Der Mittelpunktstrahl hilft dir."
+        answer: { value: "G * 24 / g", compare: { number: { format: decimal, decimals: 2, unit: "mm" } } }
+        mistakes:
+          - value: "G * g / 24"
+            message: Du hast die Längen vertauscht. Die Bildgröße verhält sich zur Gegenstandsgröße wie die Augenlänge zur Entfernung des Baums.
+          - value: "G"
+            message: Das Bild auf der Netzhaut ist nicht so groß wie der Baum. Vergleiche die Augenlänge mit der Entfernung des Baums.
+        hint: Die Bildweite ist die Augenlänge, die Gegenstandsweite ist die Entfernung des Baums. Beide in gleicher Einheit, die Höhe des Baums in m.
+        steps:
+          - '$B = G \cdot \frac{b}{g} = {{G}}\ \text{m} \cdot \frac{24\ \text{mm}}{{{g}}\ \text{m}} = {{answer}}\ \text{mm}$.'

@@ -1,22 +1,180 @@
 # yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
 title: Sonnen- und Mondfinsternis
-description: "Platzhalter."
+description: "Sonnenfinsternis und Mondfinsternis erklären: die Stellung von Sonne, Mond und Erde, die geneigte Mondbahn und wo man die Finsternis sieht."
 competencies: [finsternisse]
 blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du Sonnenfinsternis und Mondfinsternis erklären.
+
+          Du kennst Neumond und Vollmond ([Mondphasen](/sonne-erde-mond/mondphasen/)). Bei Neumond steht der Mond zwischen Sonne und Erde. Trotzdem gibt es nicht jeden Monat eine Sonnenfinsternis. Oben siehst du die drei von oben, unten von der Seite. Wähle Neumond und schiebe den Regler „Monate später“ Schritt für Schritt weiter. Achte auf den Mond in der Seitenansicht und auf den Satz darunter. Wiederhole das mit Vollmond.
+      - type: vue-component
+        id: finsternis-ausprobieren
+        component: Mondbahn
+        props:
+          name: Sonne, Mond und Erde von oben und von der Seite. Der Mond steht bei Neumond oder Vollmond. In der Seitenansicht liegt der Mond je nach Monat über, unter oder in der Linie von Sonne und Erde.
+          ansicht: finsternis
+          winkel: 0
+          monate: 0
+          stellbar: [stellung, monate]
+          zeigen: [ergebnis]
+        nojs: |
+          Die Mondbahn ist etwa 5° gegen die Erdbahnebene geneigt. Bei Neumond oder Vollmond stehen Sonne, Mond und Erde von oben in einer Reihe, aber von der Seite liegt der Mond meist über oder unter der Linie von Sonne und Erde.
+          Im Monat 0 liegt der Mond bei Neumond genau in der Linie: Sonnenfinsternis. Danach liegt er bei Neumond 1 bis 5 Monate später zu hoch oder zu tief. Nach 6 und nach 12 Monaten liegt er bei Neumond wieder in der Linie. Bei Vollmond gibt es eine Mondfinsternis nach 0, 5 und 11 Monaten.
+  - type: section
+    id: erklaerung
+    title: Warum es Finsternisse gibt
+    blocks:
+      - type: text
+        text: |
+          Bei einer **Sonnenfinsternis** steht der Mond bei Neumond zwischen Sonne und Erde. Sein Schatten fällt auf die Erde. Bei einer **Mondfinsternis** steht die Erde bei Vollmond zwischen Sonne und Mond. Der Mond läuft durch den Schatten der Erde.
+
+          Dazu müssen die drei auch in der Höhe in einer Linie stehen. Die Mondbahn ist etwa **5°** gegen die Bahn der Erde um die Sonne geneigt. Darum liegt der Mond meist darüber oder darunter, und sein Schatten geht an der Erde vorbei. Nur dort, wo die Mondbahn die Erdbahnebene kreuzt, liegt er in der Linie. Das passiert nur in zwei Zeiten im Jahr, im Abstand von etwa einem halben Jahr.
+      - type: definition
+        term: Finsternis
+        explanation: Ein Himmelskörper liegt im Schatten eines anderen. Sonne, Mond und Erde stehen dabei in einer Linie, von oben und von der Seite.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Sonnenfinsternis nur bei **Neumond**, Mondfinsternis nur bei **Vollmond**. Aber nicht bei jedem: Der Mond muss auch in der Höhe in der Linie liegen.
+  - type: section
+    id: ort
+    title: Wo man die Finsternis sieht
+    blocks:
+      - type: text
+        text: |
+          Der Mondschatten hat zwei Teile. Im **Kernschatten** verdeckt der Mond die Sonne ganz. Er ist sehr klein und wandert als schmaler Streifen über die Erde. Im größeren **Halbschatten** verdeckt der Mond nur einen Teil der Sonne. Verschiebe „Du“ und lies unter dem Bild ab, was du siehst.
+      - type: vue-component
+        id: sonnenort-ausprobieren
+        component: Mondschatten
+        props:
+          name: Die Erdscheibe von der Sonne aus gesehen. Ein kleiner Kernschatten liegt in der Mitte eines größeren Halbschattens.
+          ansicht: sonne
+          schattenX: 14
+          schattenY: -10
+          stellbar: true
+          duX: 40
+          duY: 20
+          ergebnis: true
+        nojs: |
+          Die Erde von der Sonne aus gesehen. In einem kleinen Bereich liegt der Kernschatten des Monds. Dort ist die Sonne ganz verdeckt. Um ihn liegt der Halbschatten, etwa halb so breit wie die Erde. Dort ist die Sonne nur zum Teil verdeckt. Überall sonst auf der Tagseite sieht man keine Finsternis.
+      - type: text
+        text: |
+          Eine Mondfinsternis sieht man dagegen von der ganzen Nachtseite der Erde, auf der der Mond über dem Horizont steht. Bewege „Du“ um die Erde.
+      - type: vue-component
+        id: mondort-ausprobieren
+        component: Mondschatten
+        props:
+          name: Die Erde von oben. Rechts hinter der Erde liegt der Mond im Erdschatten. Die Nachtseite der Erde ist schraffiert.
+          ansicht: mond
+          stellbar: true
+          duX: 0
+          ergebnis: true
+        nojs: |
+          Die Erde von oben, links die Sonne. Rechts hinter der Erde liegt der Mond im Erdschatten. Von jedem Ort der Nachtseite aus steht der Mond über dem Horizont, dort sieht man die Mondfinsternis. Von der Tagseite aus steht er unter dem Horizont.
   - type: section
     id: uebung
     title: Übung
     blocks:
-      - type: text
-        text: Diese Seite wird noch gebaut.
+      - type: vue-component
+        id: finsternis-erkennen
+        component: MondAufgabe
+        props:
+          art: finsternis
+          frage: Sonne, Mond und Erde stehen von oben in einer Reihe. Welche Aussage passt zur Seitenansicht?
+        examples:
+          accepted:
+            - { answer: tief, seed: 1 }
+            - { answer: tief, seed: 2 }
+          rejected:
+            - { answer: sonne, seed: 1 }
+            - { answer: hoch, seed: 2 }
       - type: single-choice
-        id: platzhalter
-        text: Ist diese Seite fertig?
+        id: jeder-neumond
+        text: "Mia sagt: „Bei jedem Neumond gibt es eine Sonnenfinsternis.“ Was stimmt?"
         options:
-          - text: Nein
+          - text: Meist liegt der Mond zu hoch oder zu tief, der Schatten geht vorbei.
             correct: true
-            info: Sie wird gerade gebaut.
-          - text: Ja
+            info: Die Mondbahn ist geneigt. Der Mond liegt nur selten genau in der Linie von Sonne und Erde.
+          - text: Mia hat recht, denn bei Neumond steht der Mond immer vor der Sonne.
             correct: false
-            info: Sie ist noch ein Platzhalter.
-        explanation: Die Seite ist ein Platzhalter.
+            info: Von oben steht er in der Linie. Prüfe, wie es von der Seite aussieht.
+          - text: Mia hat recht, aber meist verdecken Wolken die ganze Finsternis.
+            correct: false
+            info: Wolken verdecken eine Finsternis nur an einzelnen Orten. Es gibt sie in den meisten Monaten gar nicht.
+          - text: Mia irrt, denn der Erdschatten verdeckt bei Neumond den ganzen Mond.
+            correct: false
+            info: Der Erdschatten spielt bei Neumond keine Rolle. Er trifft den Mond bei Vollmond.
+        explanation: Die Mondbahn ist etwa 5° geneigt. Nur wenn der Neumond in der Nähe einer Kreuzung mit der Erdbahnebene liegt, gibt es eine Sonnenfinsternis.
+        links:
+          - title: Sonnenfinsternis (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Sonnenfinsternis"
+      - type: vue-component
+        id: sonnenort-finden
+        component: MondAufgabe
+        props:
+          art: sonnenort
+          frage: Bei einer Sonnenfinsternis liegt der Schatten des Monds auf der Erde.
+        examples:
+          accepted:
+            - { answer: D, seed: 1 }
+            - { answer: A, seed: 2 }
+          rejected:
+            - { answer: A, seed: 1 }
+            - { answer: B, seed: 2 }
+      - type: multiple-choice
+        id: mondfinsternis-aussagen
+        text: Welche Aussagen über eine Mondfinsternis stimmen?
+        options:
+          - text: Man sieht sie überall, wo der Mond über dem Horizont steht.
+            correct: true
+            info: Der Mond steht im Erdschatten. Wer ihn sehen kann, sieht ihn verfinstert.
+          - text: Es gibt sie nur bei Vollmond, wenn die Erde dazwischen steht.
+            correct: true
+            info: Nur bei Vollmond liegt der Mond hinter der Erde und kann in ihren Schatten laufen.
+          - text: Man sieht sie nur in einem schmalen Streifen der Erdoberfläche.
+            correct: false
+            info: Das gilt für die Sonnenfinsternis. Die Mondfinsternis ist von der ganzen Nachtseite aus sichtbar.
+          - text: Es gibt sie auch bei Neumond, wenn der Mond im Dunkeln steht.
+            correct: false
+            info: Bei Neumond steht der Mond zwischen Sonne und Erde. Der Erdschatten liegt auf der anderen Seite.
+        explanation: Mondfinsternis nur bei Vollmond, sichtbar von der ganzen Nachtseite der Erde.
+      - type: vue-component
+        id: mondort-zaehlen
+        component: MondAufgabe
+        props:
+          art: mondort
+          frage: Bei einer Mondfinsternis liegt der Mond im Schatten der Erde.
+        examples:
+          accepted:
+            - { answer: 3, seed: 1 }
+            - { answer: 2, seed: 2 }
+          rejected:
+            - { answer: 4, seed: 1 }
+            - { answer: 3, seed: 2 }
+      - type: single-choice
+        id: vollmond-ohne-finsternis
+        text: In einer Nacht ist Vollmond, aber der Mond bleibt hell. Was ist der Grund?
+        options:
+          - text: Der Mond zog über oder unter dem Erdschatten vorbei.
+            correct: true
+            info: Die Mondbahn ist geneigt. Der Erdschatten liegt in der Erdbahnebene, der Mond meist darüber oder darunter.
+          - text: Die Erde stand bei diesem Vollmond nicht zwischen beiden.
+            correct: false
+            info: Bei Vollmond liegt der Mond immer ungefähr hinter der Erde. Es kommt darauf an, ob er in der Höhe genau trifft.
+          - text: Der Erdschatten war zu klein, um bis zum Mond zu reichen.
+            correct: false
+            info: Der Erdschatten reicht weit über den Mond hinaus. Er ist größer als der Mond.
+          - text: Die Sonne war zu hell, ihr Licht lief um die Erde herum.
+            correct: false
+            info: Das Licht läuft geradlinig. Hinter der Erde liegt Schatten, wenn der Mond dorthin kommt.
+        explanation: Wäre die Mondbahn nicht geneigt, gäbe es bei jedem Vollmond eine Mondfinsternis. Weil sie geneigt ist, zieht der Mond meist darüber oder darunter vorbei.
+        links:
+          - title: Mondfinsternis (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Mondfinsternis"

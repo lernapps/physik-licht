@@ -1,0 +1,7 @@
+# Die sechs Filter der Farbbox: welche Anteile (1: wird durchgelassen, 0: nicht) ein Filter durchlässt.
+- { name: Rotfilter, text: "nur Rot", r: 1, g: 0, b: 0 }
+- { name: Grünfilter, text: "nur Grün", r: 0, g: 1, b: 0 }
+- { name: Blaufilter, text: "nur Blau", r: 0, g: 0, b: 1 }
+- { name: Gelbfilter, text: "Rot und Grün", r: 1, g: 1, b: 0 }
+- { name: Türkisfilter, text: "Grün und Blau", r: 0, g: 1, b: 1 }
+- { name: Magentafilter, text: "Rot und Blau", r: 1, g: 0, b: 1 }

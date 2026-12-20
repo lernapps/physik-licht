@@ -1,0 +1,17 @@
+# Strahlen im Stoff, die von innen auf die Grenze zur Luft treffen (Seite totalreflexion-lichtleiter).
+# `grenz` ist der Grenzwinkel gegen Luft, so gerundet, wie ihn die Seite nennt. Total zurückgeworfen wird ab einem größeren Winkel.
+- { stoff: Glas, grenz: 42, winkel: 43, antwort: totalreflektiert }
+- { stoff: Glas, grenz: 42, winkel: 44, antwort: totalreflektiert }
+- { stoff: Glas, grenz: 42, winkel: 40, antwort: tritt aus }
+- { stoff: Wasser, grenz: 49, winkel: 46, antwort: tritt aus }
+- { stoff: Wasser, grenz: 49, winkel: 47, antwort: tritt aus }
+- { stoff: Wasser, grenz: 49, winkel: 48, antwort: tritt aus }
+- { stoff: Wasser, grenz: 49, winkel: 52, antwort: totalreflektiert }
+- { stoff: Diamant, grenz: 24, winkel: 28, antwort: totalreflektiert }
+- { stoff: Diamant, grenz: 24, winkel: 32, antwort: totalreflektiert }
+- { stoff: Diamant, grenz: 24, winkel: 36, antwort: totalreflektiert }
+- { stoff: Diamant, grenz: 24, winkel: 40, antwort: totalreflektiert }
+- { stoff: Diamant, grenz: 24, winkel: 20, antwort: tritt aus }
+- { stoff: Glas, grenz: 42, winkel: 43, antwort: totalreflektiert }
+- { stoff: Wasser, grenz: 49, winkel: 47, antwort: tritt aus }
+- { stoff: Diamant, grenz: 24, winkel: 30, antwort: totalreflektiert }

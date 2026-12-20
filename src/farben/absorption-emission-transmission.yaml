@@ -1,22 +1,175 @@
 # yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
 title: Absorption, Emission, Transmission
-description: "Platzhalter."
+description: "Unterscheiden, ob Licht durch einen Gegenstand geht, verschluckt wird oder vom Gegenstand selbst kommt, und damit Farben erklären."
 competencies: [absorption-emission-transmission]
 blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du Absorption, Emission und Transmission unterscheiden und an Beispielen erklären. Du kennst schon das [Zurückwerfen von Licht](/strahlen/streuung/).
+
+          Hier teilen wir das Licht in drei **Anteile**: Rot (R), Grün (G) und Blau (B). Weißes Licht hat alle drei, gelbes Licht hat Rot und Grün. Unter jedem Strahl stehen drei Felder: Ein gefülltes Feld heißt, der Anteil ist da. Stelle den Körper auf „rot“. Wähle dann nacheinander weißes, grünes und rotes Licht. Wie sieht der Körper jeweils aus? Danach lass das Licht laufen. Es läuft hier langsam, damit du ihm folgen kannst.
+      - type: vue-component
+        id: kette-ausprobieren
+        component: Farbbox
+        props:
+          name: Eine Lampe leuchtet durch einen Filter auf einen Körper, das Auge sieht ihn an.
+          art: kette
+          lampe: RGB
+          filter: [RGB]
+          koerper: R
+          sicht: auge
+          stellbar: [lampe, filter, koerper]
+          verschluckt: true
+        nojs: |
+          Eine Lampe sendet Licht durch einen klaren Filter auf einen roten Körper. Das Licht hat drei Anteile: Rot (R), Grün (G) und Blau (B). Der Körper wirft nur Rot zurück und verschluckt Grün und Blau. Das Auge sieht deshalb rot.
+          Mit grünem Licht wirft der rote Körper nichts zurück: Das Auge sieht dunkel. Mit rotem Licht sieht es rot. Du kannst Lampe, Filter und Körper ändern.
+  - type: section
+    id: erklaerung
+    title: Drei Vorgänge
+    blocks:
+      - type: text
+        text: |
+          Jeder Anteil, der auf einen Gegenstand trifft, geht einen von drei Wegen: durch den Gegenstand hindurch, zurück oder in ihn hinein. Dazu kommt: Manche Gegenstände senden selbst Licht.
+      - type: definition
+        term: Transmission
+        explanation: Das Licht geht durch den Gegenstand hindurch. Ein Filter lässt nur manche Anteile durch.
+      - type: definition
+        term: Absorption
+        explanation: Der Gegenstand verschluckt das Licht. Es geht weder durch noch zurück. Der Gegenstand wird dabei warm.
+      - type: definition
+        term: Emission
+        explanation: Ein Gegenstand sendet selbst Licht aus, auch wenn keines auf ihn fällt. Beispiele sind eine Kerze, ein Bildschirm und ein Glühwürmchen.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Ein Filter färbt nicht. Er lässt nur Anteile durch, die schon da sind. Ein Körper wirft nur Anteile zurück, die im Licht stecken und die er zurückwirft. Alle anderen verschluckt er.
+      - type: note
+        title: Versuch mit Vorbehalt
+        blocks:
+          - type: text
+            text: |
+              Eine Fernbedienung sendet unsichtbare Strahlung aus (Emission). Richtest du eine Handykamera auf sie und drückst eine Taste, zeigen viele Kameras ein helles Licht. Nicht jede Kamera tut das: Manche haben einen Filter, der diese Strahlung verschluckt.
   - type: section
     id: uebung
     title: Übung
     blocks:
-      - type: text
-        text: Diese Seite wird noch gebaut.
+      - type: vue-component
+        id: vorgang-zuordnen
+        component: FarbAufgabe
+        props:
+          art: anteil
+          frage: Was geschieht am Gegenstand mit diesem Anteil des Lichts? Lies es an den Streifen ab.
+        examples:
+          accepted:
+            - { answer: Absorption, seed: 1 }
+            - { answer: Emission, seed: 2 }
+          rejected:
+            - { answer: Emission, seed: 1 }
+            - { answer: Zurückwerfen, seed: 2 }
       - type: single-choice
-        id: platzhalter
-        text: Ist diese Seite fertig?
+        id: filter-faerbt
+        text: "Mia sagt: „Ein Rotfilter färbt weißes Licht rot. Das rote Licht kommt aus dem Filter.“ Welche Erklärung ist richtig?"
         options:
-          - text: Nein
-            correct: true
-            info: Sie wird gerade gebaut.
-          - text: Ja
+          - text: Der Filter ist nur rot, wenn die Lampe hell genug ist.
             correct: false
-            info: Sie ist noch ein Platzhalter.
-        explanation: Die Seite ist ein Platzhalter.
+            info: Die Helligkeit ändert nichts daran, welche Anteile durchgehen.
+          - text: Der Filter verschluckt Rot, Grün und Blau gehen durch.
+            correct: false
+            info: Es ist umgekehrt. Ein Rotfilter lässt Rot durch und verschluckt Grün und Blau.
+          - text: Der Filter sendet kein Licht, er lässt nur Rot hindurch.
+            correct: true
+            info: Das Rot steckt schon im weißen Licht. Der Filter lässt es durch (Transmission) und verschluckt den Rest.
+          - text: Der Filter wirft das Rot zurück, das siehst du dann.
+            correct: false
+            info: Ein Filter lässt Anteile durch. Zurückgeworfen wird an einem Körper.
+        explanation: Ein Filter erzeugt kein Licht und färbt es nicht. Er lässt nur Rot durch, das im weißen Licht schon steckt, und verschluckt den Rest.
+        links:
+          - title: Absorption (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Absorption_(Physik)"
+      - type: vue-component
+        id: koerper-im-licht
+        component: FarbAufgabe
+        props:
+          art: koerper
+          frage: Welche Farbe sieht das Auge?
+        examples:
+          accepted:
+            - { answer: dunkel, seed: 1 }
+            - { answer: türkis, seed: 2 }
+          rejected:
+            - { answer: grün, seed: 1 }
+            - { answer: weiß, seed: 2 }
+      - type: generated
+        id: anteile-am-auge
+        given:
+          l: { pick: 1, from: { data: farben-lichter } }
+          f: { pick: 1, from: { data: farben-filter } }
+          k: { pick: 1, from: { data: farben-koerper } }
+        where:
+          - "k.r * (1 - l.r * f.r) + k.g * (1 - l.g * f.g) + k.b * (1 - l.b * f.b) >= 1"
+        task:
+          text: "Eine Lampe sendet {{l.text}}. Das Licht geht durch einen Filter, der {{f.text}} durchlässt. Danach trifft es einen Körper, der {{k.text}} zurückwirft. Wie viele der drei Anteile (R, G, B) kommen ins Auge?"
+        answer:
+          { value: "l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b", compare: { number: { format: integer } } }
+        mistakes:
+          - value: "l.r + l.g + l.b + f.r + f.g + f.b + k.r + k.g + k.b"
+            message: Du hast die Anteile von Lampe, Filter und Körper zusammengezählt. Ins Auge kommt nur, was überall durchkommt.
+        hint: Gehe die Anteile R, G und B einzeln durch. Ein Anteil kommt nur an, wenn Lampe, Filter und Körper ihn alle haben.
+        steps:
+          - Die Lampe sendet {{l.text}}, der Filter lässt {{f.text}} durch, der Körper wirft {{k.text}} zurück. Ins Auge kommt nur, was in allen dreien vorkommt. Das sind {{answer}} Anteile.
+      - type: vue-component
+        id: filterkette
+        component: FarbAufgabe
+        props:
+          art: kette
+          frage: Welche Farbe zeigt der weiße Schirm?
+        examples:
+          accepted:
+            - { answer: dunkel, seed: 1 }
+            - { answer: dunkel, seed: 3 }
+          rejected:
+            - { answer: blau, seed: 1 }
+            - { answer: rot, seed: 3 }
+      - type: single-choice
+        id: fernbedienung
+        text: Du richtest die Kamera deines Handys auf eine Fernbedienung und drückst eine Taste. Im Bild leuchtet nichts. Was folgt daraus?
+        options:
+          - text: Die Fernbedienung sendet nichts, denn im Bild leuchtet nichts.
+            correct: false
+            info: Die Fernbedienung kann senden (Emission), auch wenn das Handy es nicht zeigt.
+          - text: Die Fernbedienung sendet nur, wenn Licht auf sie fällt.
+            correct: false
+            info: Sie sendet selbst, ohne dass Licht auf sie fällt. Das ist Emission.
+          - text: Die Strahlung geht durch die Kamera hindurch ins Leere.
+            correct: false
+            info: Geht sie hindurch, würde die Kamera sie nicht erfassen. Das erklärt aber nicht, warum Kameras sie sonst zeigen.
+          - text: "Das sagt nichts: Die Kamera könnte die Strahlung verschlucken."
+            correct: true
+            info: Manche Kameras haben einen Filter, der die unsichtbare Strahlung verschluckt (Absorption). Der Versuch gelingt nicht mit jedem Handy.
+        explanation: Wenn ein Versuch nichts zeigt, kann das am Gerät liegen. Eine Kamera mit Filter verschluckt die Strahlung der Fernbedienung.
+        links:
+          - title: Infrarotstrahlung (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Infrarotstrahlung"
+      - type: single-choice
+        id: gelb-unter-blau
+        text: Ein Körper sieht im weißen Licht gelb aus. Du beleuchtest ihn nur mit blauem Licht. Was siehst du, und warum?
+        options:
+          - text: Grün, denn gelbe und blaue Farbe mischen sich zu Grün.
+            correct: false
+            info: Das gilt beim Mischen von Farben auf Papier. Hier trifft nur ein Anteil auf den Körper.
+          - text: Dunkel, denn er wirft nur Rot und Grün zurück.
+            correct: true
+            info: Gelb heißt, der Körper wirft Rot und Grün zurück. Blau ist nicht dabei, also verschluckt er es.
+          - text: Blau, denn der Körper nimmt die Farbe des Lichts an.
+            correct: false
+            info: Ein Körper färbt sich nicht um. Er wirft nur zurück, was er zurückwirft.
+          - text: Gelb, denn ein Körper behält immer seine Farbe bei.
+            correct: false
+            info: Gelb kann er nur zeigen, wenn Rot oder Grün im Licht stecken.
+        explanation: Der Körper kann nur Anteile zurückwerfen, die im Licht vorkommen. Blaues Licht hat nur Blau, und das verschluckt er.

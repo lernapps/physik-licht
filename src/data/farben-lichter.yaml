@@ -1,0 +1,8 @@
+# Die sieben Lichtarten der Farbbox: welche Anteile (1: da, 0: nicht da) das Licht hat.
+- { name: weißes Licht, text: "Rot, Grün und Blau", r: 1, g: 1, b: 1 }
+- { name: gelbes Licht, text: "Rot und Grün", r: 1, g: 1, b: 0 }
+- { name: türkises Licht, text: "Grün und Blau", r: 0, g: 1, b: 1 }
+- { name: magentafarbenes Licht, text: "Rot und Blau", r: 1, g: 0, b: 1 }
+- { name: rotes Licht, text: "nur Rot", r: 1, g: 0, b: 0 }
+- { name: grünes Licht, text: "nur Grün", r: 0, g: 1, b: 0 }
+- { name: blaues Licht, text: "nur Blau", r: 0, g: 0, b: 1 }

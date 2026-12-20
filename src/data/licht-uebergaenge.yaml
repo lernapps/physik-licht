@@ -1,0 +1,24 @@
+# Übergänge zwischen zwei Stoffen für die Aufgabe „Brechungswinkel größer oder kleiner?“ (Seite brechung).
+# `antwort` gilt für den Brechungswinkel im Vergleich zum Einfallswinkel; bei 0° geht der Strahl ungebrochen weiter.
+# Die Winkel liegen unter dem Grenzwinkel, es gibt keine Totalreflexion.
+- { von: Luft, nach: Wasser, einfall: 40, antwort: kleiner }
+- { von: Luft, nach: Glas, einfall: 30, antwort: kleiner }
+- { von: Luft, nach: Diamant, einfall: 50, antwort: kleiner }
+- { von: Wasser, nach: Glas, einfall: 50, antwort: kleiner }
+- { von: Wasser, nach: Diamant, einfall: 40, antwort: kleiner }
+- { von: Glas, nach: Diamant, einfall: 40, antwort: kleiner }
+- { von: Luft, nach: Wasser, einfall: 20, antwort: kleiner }
+- { von: Luft, nach: Glas, einfall: 50, antwort: kleiner }
+- { von: Wasser, nach: Glas, einfall: 30, antwort: kleiner }
+- { von: Wasser, nach: Luft, einfall: 30, antwort: größer }
+- { von: Glas, nach: Luft, einfall: 30, antwort: größer }
+- { von: Diamant, nach: Luft, einfall: 15, antwort: größer }
+- { von: Glas, nach: Wasser, einfall: 30, antwort: größer }
+- { von: Diamant, nach: Wasser, einfall: 20, antwort: größer }
+- { von: Diamant, nach: Glas, einfall: 20, antwort: größer }
+- { von: Wasser, nach: Luft, einfall: 20, antwort: größer }
+- { von: Glas, nach: Luft, einfall: 20, antwort: größer }
+- { von: Glas, nach: Wasser, einfall: 40, antwort: größer }
+- { von: Luft, nach: Glas, einfall: 0, antwort: gleich }
+- { von: Wasser, nach: Luft, einfall: 0, antwort: gleich }
+- { von: Glas, nach: Diamant, einfall: 0, antwort: gleich }

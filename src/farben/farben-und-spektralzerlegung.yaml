@@ -1,22 +1,134 @@
 # yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
 title: Farben und Spektralzerlegung
-description: "Platzhalter."
+description: "Erklären, wie ein Prisma weißes Licht in Farben zerlegt und warum ein Gegenstand farbig aussieht."
 competencies: [farben-und-spektralzerlegung]
 blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, wie weißes Licht in Spektralfarben zerlegt wird und warum Gegenstände farbig aussehen. Du kennst die [Brechung](/spiegel-brechung/brechung/) und die drei Anteile Rot (R), Grün (G) und Blau (B) von der [letzten Seite](/farben/absorption-emission-transmission/).
+
+          Ein **Prisma** ist ein Glaskörper mit dreieckigem Querschnitt. Die gestrichelte Linie zeigt, wo das Licht ohne Prisma ankäme. Drehe das Prisma: Spitze oben, Spitze unten. Stelle dann die Lampe auf rot. Im Bild sind die Unterschiede zwischen den Anteilen stark vergrößert.
+      - type: vue-component
+        id: prisma-ausprobieren
+        component: Farbbox
+        props:
+          name: Eine Lampe leuchtet waagerecht auf ein Prisma, danach auf einen Schirm.
+          art: prisma
+          lampe: RGB
+          filter: [RGB]
+          spitze: oben
+          sicht: schirm
+          stellbar: [spitze, filter, lampe]
+        nojs: |
+          Weißes Licht fällt waagerecht auf ein Prisma mit der Spitze nach oben. Das Prisma lenkt alle drei Anteile nach unten ab, weg von der gestrichelten Linie, die den Weg ohne Prisma zeigt. Rot wird am wenigsten abgelenkt und liegt oben auf dem Schirm, Grün liegt in der Mitte, Blau wird am stärksten abgelenkt und liegt unten.
+          Zeigt die Spitze nach unten, wird das Licht nach oben abgelenkt und die Reihenfolge ist umgekehrt: Rot liegt unten, Blau oben. Mit rotem Licht allein gibt es nur einen roten Strahl. Ein Filter vor dem Schirm hält Strahlen auf.
+  - type: section
+    id: erklaerung
+    title: Das Spektrum
+    blocks:
+      - type: text
+        text: |
+          Glas bricht die drei Anteile verschieden stark: Rot am wenigsten, Blau am meisten. Im Prisma laufen sie darum auseinander. Es entsteht ein Farbband.
+      - type: definition
+        term: Spektrum
+        explanation: Das Spektrum ist das Farbband, in das ein Prisma weißes Licht zerlegt. Es zeigt, welche Anteile im Licht stecken.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Das Prisma färbt das Licht nicht. Die Anteile stecken schon im weißen Licht. Blau wird am stärksten abgelenkt, Rot am schwächsten. Ob Rot oben oder unten liegt, hängt davon ab, wie das Prisma steht.
+      - type: text
+        text: |
+          Ein Filter vor dem Schirm lässt nur seine Anteile durch: An den anderen Stellen bleibt es dunkel. Eine Karte im Spektrum bleibt nur dort hell, wo sie Licht zurückwirft. Daran erkennst du ihre Farbe im weißen Licht.
   - type: section
     id: uebung
     title: Übung
     blocks:
-      - type: text
-        text: Diese Seite wird noch gebaut.
+      - type: vue-component
+        id: prisma-reihenfolge
+        component: FarbAufgabe
+        props:
+          art: prisma
+          frage: Wo liegen die Anteile auf dem Schirm? Lies es am Weg der Strahlen und an der gestrichelten Linie ab.
+        examples:
+          accepted:
+            - { answer: oben, seed: 1 }
+            - { answer: blau, seed: 2 }
+          rejected:
+            - { answer: Mitte, seed: 1 }
+            - { answer: grün, seed: 2 }
       - type: single-choice
-        id: platzhalter
-        text: Ist diese Seite fertig?
+        id: prisma-rotes-licht
+        text: Ben meint, das Prisma färbe weißes Licht ein. Du schickst nur rotes Licht durch das Prisma. Was zeigt der Schirm, und warum?
         options:
-          - text: Nein
-            correct: true
-            info: Sie wird gerade gebaut.
-          - text: Ja
+          - text: Ein Farbband, denn das Prisma färbt jedes Licht ein.
             correct: false
-            info: Sie ist noch ein Platzhalter.
-        explanation: Die Seite ist ein Platzhalter.
+            info: Das Prisma färbt nicht. Es lenkt jeden Anteil verschieden stark ab, es braucht also mehrere Anteile.
+          - text: Einen blauen Fleck, denn das Prisma macht Licht blau.
+            correct: false
+            info: Blau wird zwar am stärksten abgelenkt, aber nur, wenn Blau im Licht steckt.
+          - text: Einen roten Fleck, denn das Prisma lenkt es nur ab.
+            correct: true
+            info: Rotes Licht hat nur den Anteil Rot. Er wird abgelenkt, mehr geschieht nicht.
+          - text: Einen weißen Fleck, denn das Prisma mischt alle Farben.
+            correct: false
+            info: Ein Prisma zerlegt Licht in Anteile. Es mischt keine zusammen.
+        explanation: Ein Prisma lenkt Anteile ab, die schon da sind. Aus rotem Licht kann es keine anderen Farben machen.
+        links:
+          - title: Prisma (Optik) (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Prisma_(Optik)"
+      - type: vue-component
+        id: filter-im-spektrum
+        component: FarbAufgabe
+        props:
+          art: spektrumfilter
+          frage: An welcher Stelle des Schirms bleibt es dunkel? Lies am Filter ab, welcher Anteil fehlt.
+        examples:
+          accepted:
+            - { answer: oben, seed: 1 }
+            - { answer: oben, seed: 2 }
+          rejected:
+            - { answer: Mitte, seed: 1 }
+            - { answer: unten, seed: 2 }
+      - type: vue-component
+        id: karte-im-spektrum
+        component: FarbAufgabe
+        props:
+          art: spektrumkoerper
+          frage: Welche Farbe hat die Karte im weißen Licht? Ordne zuerst jeden Fleck einem Anteil zu.
+        examples:
+          accepted:
+            - { answer: gelb, seed: 1 }
+            - { answer: blau, seed: 2 }
+          rejected:
+            - { answer: blau, seed: 1 }
+            - { answer: rot, seed: 2 }
+  - type: section
+    id: rueckblick
+    title: Rückblick auf das Strahlenmodell
+    blocks:
+      - type: text
+        text: |
+          In diesem Explainer hast du Licht als Strahlen gezeichnet. Das ist ein **Modell**. Es erklärt Schatten, Spiegel, Linsen und Filter gut. Auch die drei Anteile sind ein Modell: Echtes Licht hat ein durchgehendes Farbband. Warum Blau stärker gebrochen wird als Rot, sagt das Strahlenmodell nicht. Dafür brauchst du die Wellenlänge. Sie lernst du im Explainer „Strahlung und Klima“ (lernapps/physik-strahlung-klima).
+      - type: single-choice
+        id: modell-grenze
+        text: Welche Frage beantwortet das Strahlenmodell nicht?
+        options:
+          - text: Warum wird Blau im Glas stärker gebrochen als Rot?
+            correct: true
+            info: Das Modell nimmt die Brechzahl je Anteil als gegeben hin. Den Grund liefert erst die Wellenlänge.
+          - text: Wo liegt der Schatten hinter einem Gegenstand?
+            correct: false
+            info: Das zeigen Strahlen, die am Gegenstand vorbeilaufen. Dafür reicht das Modell.
+          - text: Wie läuft der Strahl nach dem Spiegel weiter?
+            correct: false
+            info: Das sagt das Reflexionsgesetz, es gehört zum Strahlenmodell.
+          - text: Welchen Weg nimmt ein Strahl durch eine Linse?
+            correct: false
+            info: Das zeichnest du mit Hilfsstrahlen, also mit dem Strahlenmodell.
+        explanation: Das Strahlenmodell sagt, wie Licht läuft, aber nicht, warum Farben verschieden gebrochen werden.

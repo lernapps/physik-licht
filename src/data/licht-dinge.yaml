@@ -1,0 +1,100 @@
+- name: eine brennende Kerze im dunklen Raum
+  art: Lichtquelle
+  hell: true
+  grund: Die Flamme erzeugt das Licht selbst.
+- name: einen eingeschalteten Bildschirm
+  art: Lichtquelle
+  hell: true
+  grund: Der Bildschirm erzeugt sein Licht selbst.
+- name: die Sonne am Himmel
+  art: Lichtquelle
+  hell: true
+  grund: Die Sonne erzeugt ihr Licht selbst.
+- name: ein Glühwürmchen im Dunkeln
+  art: Lichtquelle
+  hell: false
+  grund: Das Glühwürmchen erzeugt sein Licht selbst, auch wenn es schwach ist.
+- name: eine glühende Herdplatte im dunklen Raum
+  art: Lichtquelle
+  hell: false
+  grund: Die heiße Platte sendet selbst Licht aus, auch wenn es nur schwach rot leuchtet.
+- name: glimmende Holzkohle im Grill bei Nacht
+  art: Lichtquelle
+  hell: false
+  grund: Die glühende Kohle sendet selbst Licht aus.
+- name: eine kleine Leuchtdiode am Ladegerät im dunklen Raum
+  art: Lichtquelle
+  hell: false
+  grund: Die Leuchtdiode erzeugt ihr Licht selbst.
+- name: den Mond am Nachthimmel
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Mond wirft das Licht der Sonne zurück.
+- name: einen Spiegel im Sonnenlicht
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Spiegel wirft das Licht der Sonne zurück. Er erzeugt keins.
+- name: den Reflektor am Fahrrad im Licht eines Autos
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Reflektor wirft das Licht der Scheinwerfer zurück. Er erzeugt keins.
+- name: den Planeten Venus am Abendhimmel
+  art: beleuchteter Körper
+  hell: true
+  grund: Die Venus wirft das Licht der Sonne zurück.
+- name: frisch gefallenen Schnee in der Sonne
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Schnee wirft das Licht der Sonne zurück.
+- name: einen Diamanten im Licht einer Lampe
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Diamant wirft das Licht der Lampe zurück. Er erzeugt keins.
+- name: ein weißes Blatt unter der Leselampe
+  art: beleuchteter Körper
+  hell: true
+  grund: Das Blatt wirft das Licht der Lampe zurück.
+- name: eine weiße Wolke am Mittag
+  art: beleuchteter Körper
+  hell: true
+  grund: Die Wolke wirft das Licht der Sonne zurück.
+- name: ein Verkehrsschild im Scheinwerferlicht
+  art: beleuchteter Körper
+  hell: true
+  grund: Das Schild wirft das Licht der Scheinwerfer zurück.
+- name: eine Anglerlampe mit glühendem Draht im Dunkeln
+  art: Lichtquelle
+  hell: false
+  grund: Der glühende Draht sendet selbst Licht aus.
+- name: ein rotes Rücklicht am Fahrrad, das leuchtet
+  art: Lichtquelle
+  hell: false
+  grund: Das Rücklicht erzeugt sein Licht selbst.
+- name: einen Stern in klarer Nacht
+  art: Lichtquelle
+  hell: false
+  grund: Ein Stern erzeugt sein Licht selbst. Er ist nur sehr weit weg.
+- name: den Planeten Mars am Nachthimmel
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Mars wirft das Licht der Sonne zurück.
+- name: eine weiße Hauswand in der Sonne
+  art: beleuchteter Körper
+  hell: true
+  grund: Die Wand wirft das Licht der Sonne zurück.
+- name: einen Glitzerstein im Licht einer Lampe
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Stein wirft das Licht der Lampe zurück.
+- name: einen Tautropfen im Morgenlicht
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Tropfen lenkt das Licht der Sonne um. Er erzeugt keins.
+- name: einen Fahrradhelm mit Leuchtstreifen im Scheinwerferlicht
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Streifen wirft das Licht der Scheinwerfer zurück.
+- name: das Gesicht eines Menschen im Kerzenlicht
+  art: beleuchteter Körper
+  hell: false
+  grund: Das Gesicht wirft das Licht der Kerze zurück. Es erzeugt keins.

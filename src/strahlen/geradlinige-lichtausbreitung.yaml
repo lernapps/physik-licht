@@ -1,22 +1,172 @@
 # yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
 title: Geradlinige Lichtausbreitung
-description: "Platzhalter."
+description: "Erklären, dass Licht geradeaus geht, und Lichtstrahlen zeichnen: mit Lampe, Blende und Schirm."
 competencies: [geradlinige-lichtausbreitung]
 blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, dass sich Licht geradeaus ausbreitet, und Lichtstrahlen zeichnen.
+
+          Eine kleine Lampe leuchtet auf eine **Blende**. Das ist eine Wand mit einem Loch. Das Licht, das durch das Loch geht, trifft den **Schirm** und macht dort einen hellen Fleck. Alle Maße stehen in cm. Stelle die Höhe der Lampe und die Höhe des Lochs ein. Schalte das Lineal an: Es zeigt die gerade Linie von der Lampe durch das Loch. Stelle die Lampe höher. Wohin wandert der Fleck?
+      - type: vue-component
+        id: blende-ausprobieren
+        component: Schattenbox
+        props:
+          name: Eine Lampe, eine Blende mit einem Loch und ein Schirm auf einer Bank, in der Seitenansicht. Unter der Zeichnung steht die Höhe des Flecks.
+          art: blenden
+          lampeX: 2
+          lampeY: 7
+          blendeX: 10
+          lochY: 5
+          schirmX: 26
+          stellbar: [lampe, loch, lineal]
+          zeigen: [strahl, namen]
+        nojs: |
+          Eine Lampe steht bei 2 cm in 7 cm Höhe. Die Blende steht bei 10 cm, ihr Loch liegt in 5 cm Höhe. Der Schirm steht bei 26 cm. Das Licht geht gerade von der Lampe durch das Loch und trifft den Schirm in 1 cm Höhe.
+          Stellst du die Lampe höher, wandert der Fleck am Schirm nach unten. Stellst du das Loch höher, wandert er nach oben.
+  - type: section
+    id: erklaerung
+    title: Licht geht geradeaus
+    blocks:
+      - type: text
+        text: |
+          Licht breitet sich **geradeaus** aus. Der Weg des Lichts heißt **Lichtstrahl**. Ein Strahl ist ein Bild: Wir zeichnen den Weg des Lichts als gerade Linie.
+
+          Die Blende hält fast alles Licht auf. Nur der Strahl, der genau durch das Loch geht, kommt zum Schirm. Hinter dem Loch geht er weiter in derselben Richtung. Er biegt nicht ab und kehrt nicht in die Höhe der Lampe zurück. Liegt das Loch unter der Lampe, geht der Strahl hinter dem Loch weiter nach unten.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Zeichne einen Lichtstrahl mit dem Lineal: Lege es an die Lampe und an das Loch. Die Linie geht auf beiden Seiten des Lochs gleich steil weiter. Für 1 cm Weg ändert sich die Höhe immer um gleich viel.
   - type: section
     id: uebung
     title: Übung
     blocks:
-      - type: text
-        text: Diese Seite wird noch gebaut.
+      - type: vue-component
+        id: fleck-marke
+        component: SchattenAufgabe
+        props:
+          art: fleck
+          frage: Das Licht geht von der Lampe durch das Loch der Blende. Auf welche Marke am Schirm trifft es?
+        examples:
+          accepted:
+            - { answer: A, seed: 1 }
+            - { answer: E, seed: 3 }
+          rejected:
+            - { answer: B, seed: 1 }
+            - { answer: A, seed: 3 }
       - type: single-choice
-        id: platzhalter
-        text: Ist diese Seite fertig?
+        id: lampe-hoeher
+        text: Das Loch bleibt, wo es ist. Du stellst die Lampe höher. Was geschieht mit dem Fleck, und warum?
         options:
-          - text: Nein
-            correct: true
-            info: Sie wird gerade gebaut.
-          - text: Ja
+          - text: Er wandert nach oben, weil das Licht dann höher losgeht.
             correct: false
-            info: Sie ist noch ein Platzhalter.
-        explanation: Die Seite ist ein Platzhalter.
+            info: Der Strahl ist die Gerade durch Lampe und Loch.
+          - text: Er bleibt, wo er ist, denn das Loch gibt die Höhe ganz vor.
+            correct: false
+            info: Das Loch ist nur ein Punkt der Geraden.
+          - text: Er wandert nach unten, weil die Gerade dann steiler fällt.
+            correct: true
+            info: Je höher die Lampe, desto steiler fällt der Strahl.
+          - text: Er wird nur heller, denn das Loch bleibt an seinem Platz.
+            correct: false
+            info: Die Richtung des Strahls ändert sich.
+        explanation: Steht die Lampe höher, fällt die Gerade steiler, und der Fleck liegt tiefer.
+        links:
+          - title: Lochkamera (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Lochkamera"
+      - type: vue-component
+        id: loecher-ausrichten
+        component: SchattenAufgabe
+        props:
+          art: ausrichten
+          frage: Das Licht soll durch alle drei Löcher gehen. Stelle das Loch der mittleren Blende ein.
+        examples:
+          accepted:
+            - { answer: 9, seed: 1 }
+            - { answer: 7, seed: 2 }
+          rejected:
+            - { answer: 8, seed: 1 }
+            - { answer: 6, seed: 2 }
+      - type: single-choice
+        id: toms-zeichnung
+        text: "Tom zeichnet den Weg des Lichts: Von der Lampe (9 cm hoch) geht ein Strahl zum Loch (6 cm hoch). Hinter dem Loch zeichnet er eine waagerechte Linie zum Schirm. Was ist falsch?"
+        options:
+          - text: Der Strahl müsste schon vor dem Loch waagerecht sein.
+            correct: false
+            info: Bis zum Loch ist es richtig gezeichnet.
+          - text: Die waagerechte Linie ist zu kurz, sie müsste zur Lampe.
+            correct: false
+            info: Hinter dem Loch geht das Licht weiter, nicht zurück.
+          - text: Der Strahl knickt am Loch ab, Licht geht aber geradeaus.
+            correct: true
+            info: Hinter dem Loch fällt der Strahl weiter ab.
+          - text: Es fehlt ein zweiter Strahl, ein Loch lässt zwei durch.
+            correct: false
+            info: Ein kleines Loch lässt nur einen Strahl durch.
+        explanation: Licht geht geradeaus. Am Loch gibt es keinen Knick.
+        links:
+          - title: Lichtstrahl (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Lichtstrahl"
+      - type: generated
+        id: fleck-hoehe
+        given:
+          L: { int: [3, 10] }
+          H: { int: [2, 11] }
+          a: { oneOf: [6, 8, 10, 12] }
+          b: { oneOf: [12, 16, 20, 24] }
+        where:
+          - "L != H"
+          - "(H - L) * (H - L) <= 4"
+          - "decimals((H - L) * b / a) == 0"
+          - "H + (H - L) * b / a >= 1"
+          - "H + (H - L) * b / a <= 12"
+        task:
+          text: "Eine kleine Lampe steht in {{L}} cm Höhe. {{a}} cm hinter ihr steht eine Blende, ihr Loch liegt in {{H}} cm Höhe. Der Schirm steht {{b}} cm hinter der Blende. In welcher Höhe trifft das Licht durch das Loch den Schirm?"
+        answer: { value: "H + (H - L) * b / a", compare: { number: { format: integer, unit: "cm" } } }
+        mistakes:
+          - value: "L"
+            message: "Das ist die Höhe der Lampe. Das Licht kehrt nicht dorthin zurück."
+          - value: "H"
+            message: "Das ist die Höhe des Lochs. Hinter dem Loch geht das Licht nicht waagerecht weiter."
+          - value: "H - (H - L) * b / a"
+            message: "Liegt das Loch unter der Lampe, geht das Licht weiter nach unten."
+        hint: "Um wie viel ändert sich die Höhe auf den {{a}} cm bis zum Loch? Hinter dem Loch ändert sie sich in jedem Zentimeter genauso."
+        steps:
+          - "Von der Lampe bis zum Loch ändert sich die Höhe um {{H}} − {{L}} cm auf {{a}} cm Weg."
+          - 'Auf {{b}} cm hinter dem Loch ändert sie sich um $\frac{({{H}} - {{L}}) \cdot {{b}}}{{{a}}}$ cm. Der Fleck liegt in {{answer}} cm Höhe.'
+      - type: generated
+        id: loch-drei
+        given:
+          y1: { int: [2, 8] }
+          y2: { int: [2, 10] }
+          x2: { oneOf: [20, 30, 40] }
+          x3: { oneOf: [40, 50, 60, 70] }
+        where:
+          - "(y2 - y1) * (y2 - y1) <= 9"
+          - "y2 != y1"
+          - "x3 > x2"
+          - "x3 - 10 != 2 * (x2 - 10)"
+          - "decimals(y1 + (y2 - y1) * (x3 - 10) / (x2 - 10)) == 0"
+          - "y1 + (y2 - y1) * (x3 - 10) / (x2 - 10) >= 1"
+          - "y1 + (y2 - y1) * (x3 - 10) / (x2 - 10) <= 12"
+        task:
+          text: "Drei Blenden stehen hintereinander bei 10 cm, {{x2}} cm und {{x3}} cm. Das Licht geht durch das Loch der ersten Blende (Höhe {{y1}} cm) und das Loch der zweiten (Höhe {{y2}} cm). In welcher Höhe muss das Loch der dritten Blende liegen, damit das Licht auch dort durchgeht?"
+        answer:
+          { value: "y1 + (y2 - y1) * (x3 - 10) / (x2 - 10)", compare: { number: { format: integer, unit: "cm" } } }
+        mistakes:
+          - value: "y2 + (y2 - y1)"
+            message: "Du hast die Höhenänderung noch einmal angesetzt. Blende 3 ist weiter weg, die Höhe ändert sich dort mehr."
+          - value: "y2"
+            message: "Das Licht geht nicht waagerecht weiter."
+          - value: "y1 + (y2 - y1) * (x3 - x2) / (x2 - 10)"
+            message: "Die Gerade beginnt schon beim ersten Loch."
+        hint: "Rechne aus, um wie viel sich die Höhe auf 10 cm ändert. Zähle die 10-cm-Stücke bis Blende 3."
+        steps:
+          - "Von Blende 1 bis Blende 2 sind es {{x2}} − 10 cm. Die Höhe ändert sich dabei um {{y2}} − {{y1}} cm."
+          - 'Bis Blende 3 sind es {{x3}} − 10 cm. Dort liegt das Loch in $\frac{({{y2}} - {{y1}}) \cdot ({{x3}} - 10)}{{{x2}} - 10} + {{y1}} = {{answer}}$ cm Höhe.'
