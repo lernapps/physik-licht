@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Farben
+summary: "Du erklärst, wie weißes Licht in Farben zerlegt wird und warum Gegenstände farbig aussehen."
+pages: [absorption-emission-transmission, farben-und-spektralzerlegung]

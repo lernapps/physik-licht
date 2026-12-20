@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Absorption, Emission, Transmission
+description: "Platzhalter."
+competencies: [absorption-emission-transmission]
+blocks:
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: text
+        text: Diese Seite wird noch gebaut.
+      - type: single-choice
+        id: platzhalter
+        text: Ist diese Seite fertig?
+        options:
+          - text: Nein
+            correct: true
+            info: Sie wird gerade gebaut.
+          - text: Ja
+            correct: false
+            info: Sie ist noch ein Platzhalter.
+        explanation: Die Seite ist ein Platzhalter.

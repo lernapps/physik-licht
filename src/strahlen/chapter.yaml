@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Licht breitet sich geradlinig aus
+summary: "Du erklärst, wie wir etwas sehen, warum es Schatten gibt und was Licht an rauen Flächen macht."
+pages: [geradlinige-lichtausbreitung, lichtquellen-und-sehen, schatten, streuung]

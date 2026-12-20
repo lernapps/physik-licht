@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+format: 2
+strand: physik/elektromagnetische-strahlung
+title: Licht und Sehen
+intro: |
+  Wie breitet sich Licht aus, und wie sehen wir damit? In der **Lichtbox** stellst du Lampen, Blenden, Spiegel, Glas und Linsen auf und sagst vorher, welchen Weg das Licht nimmt. Danach lässt du das Licht laufen und prüfst deine Vorhersage. So erklärst du Schatten, Mondphasen, Spiegelbilder, Linsen und Farben.
+languages: [de]
+chapters: [strahlen, sonne-erde-mond, spiegel-brechung, linsen-auge, farben]

@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Linsen und Auge
+summary: "Du konstruierst das Bild einer Sammellinse und erklärst Auge und Brille."
+pages: [sammellinse-abbildung, auge-und-sehhilfen]
