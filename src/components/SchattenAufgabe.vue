@@ -5,7 +5,7 @@
 // Antwort zeigt die Zeichnung die Lösung nicht.
 import { computed, ref, useId, watch } from "vue";
 import Schattenbox from "./Schattenbox.vue";
-import { check, generate } from "./SchattenAufgabe.ts";
+import { check, generate, params } from "./SchattenAufgabe.ts";
 import type { Answer } from "./SchattenAufgabe.ts";
 import type { BoxProps } from "./Schatten.ts";
 
@@ -26,6 +26,8 @@ const rein = (b: BoxProps): { name: string; art: BoxProps["art"] } =>
   Object.fromEntries(Object.entries(b).filter(([, w]) => w !== undefined)) as { name: string; art: BoxProps["art"] };
 
 const gruppe = useId();
+/** Die Angaben der Zeichnung als Text für Bildschirmleser: dieselben Werte, die Sehende ablesen. */
+const angaben = computed(() => String(params(task.value, props, "de")["angaben"] ?? ""));
 const task = computed(() => generate(props.seed, props));
 const wahl = ref<string | undefined>(undefined);
 const menge = ref<string[]>([]);
@@ -124,6 +126,7 @@ const mehrName = computed(() =>
   <div class="schatten-aufgabe">
     <p v-if="task.lage">{{ task.lage }}</p>
     <p>{{ frage }}</p>
+    <p class="nur-vorlesen">{{ angaben }}</p>
     <template v-if="task.eingabe === 'bilder'">
       <div v-for="(b, i) in task.boxen" :key="i" class="bild">
         <label class="wahlzeile">
@@ -178,6 +181,15 @@ const mehrName = computed(() =>
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .schatten-aufgabe {
   display: grid;
   gap: 0.75rem;
