@@ -47,3 +47,38 @@ Generated-Blöcke mit naivem Löser in `test/naiv/spiegel-brechung.ts` (Test bes
 - Links der Fragen (Wikipedia) habe ich nicht aufgerufen (Reflexion_(Physik), Brechung_(Physik), Totalreflexion, Diamant, Lichtwellenleiter).
 - `src/app.yaml` und `chapter.yaml` unverändert (Konduktor). Eine Seite mehr oder weniger ist nicht nötig.
 - Echtzeit bei der Anzeige `Lichtbox`: die Anzeige zeichnet den Strahl sofort (Standbild bei jedem Reglerschritt), nur die Aufgaben laufen in Echtzeit.
+
+## Laientest: Funde und Entscheidungen
+
+Stand nach der Überarbeitung (Abschnitt ersetzt Angaben oben, wo sie sich widersprechen: `spiegelkette` ist jetzt „zwei Spiegel“ mit Marken, `licht-faser`-Datei gibt es nicht). Tests 283 grün, `npx vp check` ohne Fund, Build ohne Warnung zu den drei Seiten (nur der Hinweis „Tutor über 64 kB“ bleibt, jetzt 76 kB und 83 kB), 360 px mit je 5 Seeds angesehen (kein Überlapp von Beschriftungen, Schrift ≥ 11 px).
+
+| Aufgabe | Fund | Entscheidung |
+|---|---|---|
+| reflexion u1 `tim-fehler` | mit Elimination und Alltag gelöst | behoben: „Es ist nichts falsch“ entfällt; neue Fehlvorstellung „vom Spiegel aus messen, nicht vom Lot“ (Billard-Wissen), alle Optionen 65 bis 68 Zeichen, richtige an Platz 2 |
+| u5 `lot-senkrecht` | richtige Option knapp die längste | behoben: richtige Option die kürzeste (60 gegen 62 bis 64), zwei Begründungen zu „zurück zur Lampe“, Platz 3 |
+| u2 `winkel-ablesen` | 3 von 5 über „Billard“, Wörter Lot, Einfalls-/Ausfallswinkel nicht erklärt, Rückmeldung verriet 90° minus | behoben: Begriffe in jedem Aufgabentext und auf der Seite erklärt; der Fall „zwischen den Strahlen“ gibt jetzt den Winkel zur Fläche (180° − 2·Winkel), naiver Löser nimmt 2·Zahl; Rückmeldungen nennen den Fehler, nicht die Rechnung |
+| u4 `spiegel-ziel` | 5 von 5 durch „Lot in die Mitte“ | teils behoben, teils bleibt: Ziel liegt jetzt zwischen den Marken (kein Vielfaches von 10°), Ring kleiner, Treffer innerhalb des Rings; die Mitte auf 5° gerundet verfehlt es in über 40 % der Seeds. Bleibt: „das Lot halbiert die Strahlen“ ist selbst die Regel der Seite, ein Laie findet sie auch ohne Seite, wenn er genau abliest |
+| u8 `drei-spiegel` | Billard-Wissen reicht | behoben: ersetzt durch `zwei-spiegel` (Art `spiegelkette`): der zweite Spiegel ist gegen die 45°-Lage gedreht, Marke wählen; Lösung 6 plus doppelte Drehung durch 10, naiver Löser nimmt die Drehung selbst (100 % falsch) |
+| u3, u6 (`spiegel-drehen-rechnen`, `drehung-zweimal`) | 0 von 5, Rückmeldung verriet die Verdopplung | kein Fund; Rückmeldung von „dreht sich weiter als der Spiegel“ auf neutrale Hinweise geändert, Merke nennt jetzt die Drehrichtung |
+| u7 `spiegel-marke` | 0 von 5, Richtung unklar, Wörter Marke/Skala | behoben: Aufgabentext erklärt Marken und gestrichelten Ring, Merke und Seite nennen die Richtung, Rückmeldung verrät sie nicht mehr |
+| Einstiegsfigur Reflexion | „Lot der Zeichnung“ unklar, Beschriftungen auf Spiegel und Strahl, keine Legende | behoben: Satz nennt die Skala (0 oben), „vorher“ an der alten Spiegellinie, Gradzahl der Drehung entfällt neben der Lot-Beschriftung, Lot im Einstieg erklärt |
+| brechung Einstiegsfigur | bei 0° „vom Lot weg gebrochen“; „Totalreflexion“ vor der Erklärung | behoben: bei 0° „trifft senkrecht und knickt nicht ab“, Figur und Text sagen „ganz zurückgeworfen“; Winkelbögen bei 0° entfallen, „Lot“ und Lampe überdecken sich nicht mehr |
+| u1 `weg-an-der-grenze`, u5 `weg-durch-block` | 0 von 5 (Weg „gerade“ gewählt) | kein Fund; bleibt: die Aufgabe ist der Baustein (Richtung des Knicks nach der Regel der Seite) |
+| u2 `brechungswinkel-vergleich` | nur bei 0° „gleich“; Grammatik; „Lies dazu noch einmal …“ | behoben: Datei mit 26 Übergängen (4 mit 0°), Lösungssatz je Eintrag (kein „gleich als“), je zwei Rückmeldungen für die beiden falschen Antworten, die auf die Regel zeigen |
+| u3 `messreihe-pruefen` | Lösung „In 1 Zeilen“, Rückmeldung „Richtung vertauscht“ passte nicht, „Außenseiter-Zeile“ = 1 | behoben: 12 Messreihen mit 0 bis 4 falschen Zeilen (naiver Löser „1“ liegt in 83 % falsch), Lösungssatz ohne Zahlwortfehler, Rückmeldung für jede falsche Zahl |
+| u4 `stab-im-wasser` | Alltagswissen | behoben: Vorhersage des Strahlwegs (vom Lot weg / zum Lot hin / gerade / zurückgeworfen), Anheben steht im Text; Optionen 66 bis 69 Zeichen, richtige nicht die längste, Platz 3 |
+| u6 `muenze-im-becher` | Alltagswissen, richtige Option die längste | behoben: gleiche Umstellung auf den Strahlweg, Optionen 60 bis 64 Zeichen, richtige 63, Platz 2 |
+| totalreflexion u5 `zwei-stoffe` | 5 von 5 durch „Diamant funkelt“, Winkel nicht ablesbar | behoben: Einfallswinkel steht an beiden Bildern; Folge der Lösungen 5 × „nur im stärker brechenden Stoff“, 8 × beide, 7 × keiner je 20 Seeds, Stoffpaare so gewählt, dass auch „ab 45°“ nicht reicht; naiver Löser „Diamant funkelt“ 75 % falsch |
+| u3 `licht-in-faser` | 3 von 5 durch „Faser behält Licht“, Nr. 5 anders | behoben: feste Mischung der Aufgaben (bleibt, tritt aus, Winkel), die ersten fünf Seeds gemischt, naiver Löser „bleibt immer“ 76 % falsch; Rückmeldung bei „bleibt/tritt aus“ verrät das Ergebnis nicht mehr |
+| u2 `total-ja-nein` | immer „tritt aus“ trifft 2 von 5 | behoben: 7 gegen 7 Antworten (mit gewichteten Fällen knapp unter dem Grenzwinkel), Rückmeldung je falscher Antwort statt „Lies dazu noch einmal …“ |
+| u4 `faser-hoechstwinkel` | nur drei verschiedene Aufgaben (Nr. 4 und 5 doppeln) | behoben: Grenzwinkel gezogen aus 24° bis 50° (27 Werte), Rückmeldung für den Fehler „Grenzwinkel als Achsenwinkel“ |
+| u6 `lena-45` | Alltag: zwei Optionen Unsinn | behoben: vier Optionen mit Grenzwert-Argumenten (65 bis 68 Zeichen), richtige kürzeste |
+| u7 `diamant-funkelt` | Alltag, richtige Option die längste | behoben: vier ähnlich lange Begründungen (67 bis 71), richtige 68, Platz 4 |
+| Faserfigur | Strahl „über die Wand hinaus“, Lot fehlt, „38°“ auf Wand und Strahl | behoben: Enden der Faser gezeichnet (hier tritt der Strahl aus, Seitentext sagt es), Lot an der ersten Wand mit Beschriftung, Winkelzahl auf der Seite der Achse ohne Strahl |
+| Wörter vor der Erklärung | Grenzwinkel, Totalreflexion, Achse, Kästchen, Stoff | behoben: Einstieg nennt „ganz zurückgeworfen (Totalreflexion)“, Achse und Lot im Text der Seite, Kästchen und Stoff erklärt |
+
+Zahl der Funde im Bericht für die drei Seiten: 14 Aufgaben mit einem Fund (davon 13 behoben, 1 `spiegel-ziel` teilweise: bleibt als Regelanwendung), dazu 7 Aufgaben ohne Fund und 6 Anzeigefehler (alle behoben).
+
+Geänderte Dateien: `src/components/LichtZeichnung.ts` (Zwei-Spiegel-Szene, Faserfigur, Legende „vorher“, Ring), `LichtSpiegel.ts`, `LichtTotal.ts`, `Lichtbox.vue`, `LichtAufgabe.test.ts`, `Lichtbox.test.ts`, die drei Seiten, `src/data/licht-uebergaenge.yaml`, `licht-messreihen.yaml`, `licht-grenzfaelle.yaml`, `test/naiv/spiegel-brechung.ts`.
+
+Nicht geprüft: kein neuer Laientest durch einen frischen Prüfer; die Tutor-Seiten liegen weiter über 64 kB; `weg-waehlen` und `glasblock` sind unverändert (Verteilung der richtigen Plätze nur an 8 Seeds angesehen); `brechung` hat laut `lernapps check` 449 Wörter (Hinweis, kein Fehler).

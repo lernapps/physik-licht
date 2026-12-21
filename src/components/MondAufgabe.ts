@@ -192,7 +192,7 @@ function tage(seed: number): Task {
     optionen,
     winkel: w0,
     scheibe: true,
-    etikett: `in ${n} Tagen`,
+    etikett: `Gesucht: in ${n} Tagen`,
     daten: { start: k0, schritte: s, tage: n, woche: String(Math.round(woche)) },
   });
 }
@@ -400,7 +400,7 @@ export function naiv(task: Task): Answer {
 const SCHEIBE_ERDSCHATTEN =
   "Du hast den Mond dorthin gestellt, wo der Erdschatten die Phase machen würde. Die Phasen kommen aber nicht vom Erdschatten: Die Sonne beleuchtet immer die Hälfte des Monds, die zu ihr zeigt. Prüfe, wie viel von dieser hellen Hälfte die Erde sieht.";
 const SPIEGEL =
-  "Zunehmend und abnehmend sind vertauscht. Der Mond läuft gegen den Uhrzeigersinn um die Erde. Prüfe, welche Seite der Scheibe hell ist, wenn der Mond von Neumond aus weiterläuft.";
+  "Bei dieser Antwort ist die Scheibe auf der falschen Seite hell. Der Mond läuft gegen den Uhrzeigersinn um die Erde. Prüfe, welche Seite zuerst hell wird, wenn er von Neumond aus weiterläuft.";
 
 export function reason(task: Task, answer: Answer, _props?: Props, _lang?: string): string | undefined {
   if (check(task, answer)) return undefined;

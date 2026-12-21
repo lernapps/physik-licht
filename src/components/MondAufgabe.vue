@@ -86,7 +86,7 @@ const bahnZeigen = computed(() =>
       :gewaehlt="gewaehlt ?? -1"
       @marke="klick"
       :abspielen="abspielen"
-      :scheiben-text="art === 'tage' ? 'Heute' : 'Dein Mond von der Erde aus'"
+      :scheiben-text="art === 'tage' ? 'Der Mond heute' : 'Dein Mond von der Erde aus'"
       :ohne-knopf="true"
     />
     <Mondbahn

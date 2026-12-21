@@ -102,7 +102,8 @@ function los(): void {
     }
   }, 16);
 }
-watch(() => props.abspielen, los);
+// nach den anderen Beobachtern, damit ein gleichzeitiges Umstellen (Prisma drehen) den Ablauf nicht abbricht
+watch(() => props.abspielen, los, { flush: "post" });
 watch([lampe, filter, koerper, spitze], () => {
   stoppen();
   ms.value = Infinity;
@@ -160,6 +161,7 @@ const py = (y: number): number => (ymax.value - y) * SC;
 const pfad = (pts: readonly { x: number; y: number }[]): string =>
   pts.map((q) => `${px(q.x).toFixed(1)},${py(q.y).toFixed(1)}`).join(" ");
 const plattenFilter = computed(() => filter.value[0]);
+const filterDurch = computed(() => plattenFilter.value ?? "");
 const pa = computed(() => prismaAnsicht(sz.value, lampe.value, plattenFilter.value, koerper.value, verdeckt.value));
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -280,6 +282,15 @@ const beschreibung = computed(() =>
         <pattern :id="`${uid}-F`" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="5" stroke="currentColor" stroke-width="1" />
         </pattern>
+        <pattern :id="`${uid}-R`" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="2" stroke-opacity="0.45" />
+        </pattern>
+        <pattern :id="`${uid}-G`" width="5" height="5" patternUnits="userSpaceOnUse">
+          <circle cx="2.5" cy="2.5" r="1.3" fill="currentColor" fill-opacity="0.5" />
+        </pattern>
+        <pattern :id="`${uid}-B`" width="5" height="5" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="2.5" x2="5" y2="2.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.45" />
+        </pattern>
       </defs>
       <!-- Linie ohne Prisma -->
       <line :x1="px(LAMPE_X)" :y1="py(sz.lampeY)" :x2="px(SCHIRM_X)" :y2="py(sz.lampeY)" class="gestrichelt strich" />
@@ -294,8 +305,8 @@ const beschreibung = computed(() =>
         v-for="s in pa.strahlen"
         :key="s.a"
         :points="pfad(teilweg(s.punkte, verdeckt ? 1 : p))"
-        :class="['strahl', { neutral: verdeckt }]"
-        :stroke-dasharray="verdeckt ? undefined : STRICH[s.a]"
+        class="strahl"
+        :stroke-dasharray="STRICH[s.a]"
         fill="none"
       />
       <!-- Filter -->
@@ -308,7 +319,26 @@ const beschreibung = computed(() =>
           class="koerper"
           :fill="`url(#${uid}-F)`"
         />
-        <text :x="px(FILTER_X)" :y="py(pa.plateMitte + 7) - 4" text-anchor="middle" class="klein">Filter</text>
+        <text :x="px(FILTER_X)" :y="py(pa.plateMitte + 7) - 4" text-anchor="middle" class="klein halo">Filter</text>
+        <!-- welche Anteile der Filter durchlässt: gefülltes Feld = geht durch -->
+        <g v-for="(a, k) in ANTEILE" :key="'ff' + a">
+          <rect
+            :x="px(FILTER_X) + (k - 1.5) * 18"
+            :y="py(pa.plateMitte - 7) + 4"
+            width="18"
+            height="15"
+            :fill="feld(filterDurch, a) ? `url(#${uid}-${a})` : 'none'"
+            :class="['feld', { da: feld(filterDurch, a) }]"
+          />
+          <text
+            :x="px(FILTER_X) + (k - 1) * 18"
+            :y="py(pa.plateMitte - 7) + 15"
+            text-anchor="middle"
+            :class="['buchstabe', { da: feld(filterDurch, a) }]"
+          >
+            {{ a }}
+          </text>
+        </g>
       </g>
       <!-- Schirm und Flecken -->
       <line :x1="px(SCHIRM_X)" :y1="py(pa.schirmOben)" :x2="px(SCHIRM_X)" :y2="py(pa.schirmUnten)" class="schirm" />
@@ -343,7 +373,7 @@ const beschreibung = computed(() =>
       </g>
     </svg>
 
-    <p class="legende">{{ legende(art, koerper !== undefined) }}</p>
+    <p class="legende">{{ legende(art, koerper !== undefined, art === "prisma" && plattenFilter !== undefined) }}</p>
     <div v-if="stellbar && stellbar.length > 0" class="regler">
       <label v-if="st('lampe')">
         <span>Lampe</span>
@@ -401,6 +431,7 @@ svg {
 .buchstabe.da {
   font-weight: 700;
 }
+.halo,
 .buchstabe {
   paint-order: stroke;
   stroke: var(--page-surface);
@@ -422,9 +453,6 @@ svg {
   stroke: currentColor;
   stroke-width: 2.4;
   fill: none;
-}
-.strahl.neutral {
-  stroke-width: 1.6;
 }
 .leer {
   stroke: var(--page-muted);

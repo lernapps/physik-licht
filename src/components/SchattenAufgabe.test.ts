@@ -15,6 +15,7 @@ import {
 } from "./SchattenAufgabe.ts";
 import type { Art } from "./SchattenAufgabe.ts";
 import { breiten, klasse, schattenSzene, siehtBall } from "./Schatten.ts";
+import { RAND_OBEN, SCHRIFT, textRect, zeichne } from "./SchattenZeichnung.ts";
 
 const ARTEN: Art[] = ["fleck", "ausrichten", "weg", "augen", "punkte", "aenderung", "blickpunkte", "nebel"];
 const seeds = Array.from({ length: 67 }, (_, i) => i + 1);
@@ -50,6 +51,31 @@ for (const art of ARTEN) {
       for (const answer of m) if (answer !== undefined) expect(check(task, answer)).toBe(false);
       expect(describe(task, props(art), "de").task).toContain("Frage?");
       expect(show(solution(task), task)).not.toBe("");
+    }
+  });
+
+  test(`${art}: kein Text deckt einen anderen Text oder einen Kreis zu, alles liegt in der Zeichnung`, () => {
+    expect(SCHRIFT).toBeGreaterThanOrEqual(13.5); // 13,5 bei viewBox 352 sind 11,3 px bei 360 px Seitenbreite
+    for (const seed of seeds) {
+      for (const box of generate(seed, props(art)).boxen) {
+        const z = zeichne(box, 1);
+        const texte = z.teile.flatMap((t) => (t.art === "text" ? [{ t, r: textRect(t) }] : []));
+        texte.forEach(({ t, r }, i) => {
+          const wo = `${art} ${seed}: „${t.text}“`;
+          expect(r.x0, wo).toBeGreaterThanOrEqual(-2.4);
+          expect(r.x1, wo).toBeLessThanOrEqual(32.8);
+          expect(r.y1, wo).toBeLessThanOrEqual(z.hoch + RAND_OBEN);
+          expect(r.y0, wo).toBeGreaterThanOrEqual(-z.boden);
+          for (const { t: u, r: q } of texte.slice(i + 1))
+            expect(r.x0 < q.x1 && q.x0 < r.x1 && r.y0 < q.y1 && q.y0 < r.y1, `${wo} und „${u.text}“`).toBe(false);
+          for (const k of z.teile)
+            if (k.art === "ellipse")
+              expect(
+                r.x0 < k.c.x + k.rx && k.c.x - k.rx < r.x1 && r.y0 < k.c.y + k.ry && k.c.y - k.ry < r.y1,
+                `${wo} und ein Kreis bei ${k.c.x}|${k.c.y}`,
+              ).toBe(false);
+        });
+      }
     }
   });
 
@@ -196,4 +222,53 @@ test("nebel: in klarer Luft sieht man nur Marken auf einer Fläche, im Nebel auc
     if (task.fall.startsWith("klar")) expect(n).toBe(1);
     else expect(n).toBeGreaterThanOrEqual(2);
   }
+});
+
+test("fleck: die Marken liegen mindestens 2 cm auseinander", () => {
+  for (const seed of seeds) {
+    const marken = String(generate(seed, props("fleck")).daten["marken"])
+      .split(",")
+      .map(Number);
+    for (let i = 1; i < marken.length; i++)
+      expect((marken[i] as number) - (marken[i - 1] as number)).toBeGreaterThanOrEqual(2);
+  }
+});
+
+test("weg: die Aufgabe sagt auf dem Bildschirm, was man sieht, und die Rückmeldung nennt die Quelle des Bildes", () => {
+  for (const seed of seeds) {
+    const task = generate(seed, props("weg"));
+    expect(task.lage).toMatch(/Du siehst|siehst/);
+    const quelle = String(task.daten["quelle"]);
+    const codes = String(task.daten["codes"]).split(",");
+    const qa = codes.indexOf("QDA") + 1;
+    if (task.richtig === String(qa)) continue;
+    // wer bei „Quelle selbst gesehen“ das Bild mit dem Umweg über das Ding wählt, bekommt den Namen der Quelle zu lesen
+    if (task.fall === "quelle" && codes[Number(task.richtig) - 1] === "QA" && String(qa) !== task.richtig)
+      expect(reason(task, String(qa), props("weg"))).toContain(quelle);
+  }
+});
+
+test("aenderung: der Satz über der Zeichnung sagt, was sich ändert, und die Rückmeldung streicht keine Option weg", () => {
+  for (const seed of seeds) {
+    const task = generate(seed, props("aenderung"));
+    expect(task.lage).toMatch(/Du (schiebst|hebst|senkst)/);
+    expect(reason(task, wrong(task), props("aenderung"))).not.toMatch(/nicht beide|nicht zugleich/);
+  }
+});
+
+test("nebel: keine Marke deckt eine andere zu", () => {
+  for (const seed of seeds) {
+    const box = generate(seed, props("nebel")).boxen[0]!;
+    const xs = box.punkteX ?? [];
+    const ys = box.punkteY ?? [];
+    for (let i = 0; i < xs.length; i++)
+      for (let j = i + 1; j < xs.length; j++)
+        expect(
+          Math.hypot((xs[i] as number) - (xs[j] as number), (ys[i] as number) - (ys[j] as number)),
+        ).toBeGreaterThan(2);
+  }
+});
+
+test("ausrichten: der Regler startet bei 6 cm, das ist nie die Lösung", () => {
+  for (const seed of seeds) expect(generate(seed, props("ausrichten")).richtig).not.toBe(6);
 });

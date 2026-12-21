@@ -127,7 +127,7 @@ test("prisma: Spitze oben und unten kommen vor, die Lösung folgt aus der Rechnu
   expect(spitzen).toEqual(new Set(["oben", "unten"]));
   for (const seed of seeds) {
     const t = generate(seed, props("prisma"));
-    const sz = prismaSzene(t.szene.spitze);
+    const sz = prismaSzene(t.spitzeNach ?? t.szene.spitze);
     if (t.optionen.some((o) => o.wert === "Mitte")) expect(["oben", "unten"]).toContain(t.richtig);
     else expect(["rot", "grün", "blau"]).toContain(t.richtig);
     if (t.richtig === "oben" || t.richtig === "unten") expect(Object.values(sz.stelle)).toContain(t.richtig);
@@ -140,7 +140,53 @@ test("spektrumfilter: der Filter lässt zwei Anteile durch, eine Stelle bleibt d
     const f = t.szene.filter[0]!;
     expect(f).toHaveLength(2);
     const fehlt = "RGB".replace(new RegExp(`[${f}]`, "g"), "");
-    expect(prismaSzene(t.szene.spitze).stelle[fehlt as "R"]).toBe(t.richtig);
+    expect(prismaSzene(t.spitzeNach ?? t.szene.spitze).stelle[fehlt as "R"]).toBe(t.richtig);
+  }
+});
+
+test("prisma und Filter: die meisten Aufgaben fragen nach dem gedrehten Prisma, die Zeichnung zeigt es erst nach „Prüfen“", () => {
+  for (const art of ["prisma", "spektrumfilter"] as Art[]) {
+    const gedreht = seeds.map((s) => generate(s, props(art))).filter((t) => t.spitzeNach !== undefined);
+    expect(gedreht.length / seeds.length).toBeGreaterThan(0.6);
+    for (const t of gedreht) {
+      expect(t.spitzeNach).not.toBe(t.szene.spitze);
+      expect(t.zusatz).toContain(`nach ${t.spitzeNach}`);
+    }
+  }
+});
+
+test("Nummern ohne Wiederholung und mit wechselnden Antworten: die ersten Aufgaben jeder Art", () => {
+  for (const art of ARTEN) {
+    const erste = seeds.slice(0, 12).map((s) => generate(s, props(art)));
+    const schluessel = erste.map((t) => JSON.stringify([t.szene, t.zusatz]));
+    if (art === "koerper" || art === "kette") expect(new Set(schluessel).size).toBe(erste.length);
+    // keine Art gibt in den ersten fünf Aufgaben immer dieselbe Antwort
+    expect(new Set(erste.slice(0, 5).map((t) => t.richtig)).size).toBeGreaterThanOrEqual(2);
+    // und das Wort „dunkel“ ist nur manchmal die Lösung, wenn es eine Option ist
+    const mitDunkel = seeds
+      .map((s) => generate(s, props(art)))
+      .filter((t) => t.optionen.some((o) => o.wert === "dunkel"));
+    if (mitDunkel.length > 0 && (art === "koerper" || art === "kette"))
+      expect(mitDunkel.filter((t) => t.richtig === "dunkel").length / mitDunkel.length).toBeLessThan(0.6);
+  }
+});
+
+test("Malkasten: Gelb und Blau ergeben „Grün“ nur als falsche Option, und die Rückmeldung nennt den Fehler", () => {
+  for (const art of ["koerper", "kette"] as Art[]) {
+    const mal = seeds
+      .map((s) => generate(s, props(art)))
+      .filter((t) =>
+        art === "koerper"
+          ? t.daten["lampe"] === "B" && t.daten["koerper"] === "RG"
+          : String(t.daten["filter"]).split("+").includes("RG") && String(t.daten["filter"]).split("+").includes("B"),
+      );
+    expect(mal.length).toBeGreaterThan(1);
+    for (const t of mal) {
+      expect(t.optionen.some((o) => o.wert === "grün")).toBe(true);
+      expect(t.richtig).toBe("dunkel");
+      expect(check(t, "grün")).toBe(false);
+      expect(reason(t, "grün", props(art))).toContain("Malfarben");
+    }
   }
 });
 

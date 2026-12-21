@@ -22,10 +22,13 @@ const emit = defineEmits<{ answer: [Answer | undefined] }>();
 const gruppe = `linsen-${useId()}`;
 const task = computed(() => generate(props.seed, props));
 const antwort = ref<Answer | undefined>(undefined);
-// eine neue Aufgabe beginnt ohne Antwort
+// eine neue Aufgabe beginnt ohne Antwort; auch der Explainer vergisst die Antwort der vorigen Aufgabe
 watch(
   () => props.seed,
-  () => (antwort.value = undefined),
+  () => {
+    antwort.value = undefined;
+    emit("answer", undefined);
+  },
 );
 const anzeige = computed(() =>
   props.checked ? anzeigeNach(task.value, antwort.value) : anzeigeVor(task.value, antwort.value),

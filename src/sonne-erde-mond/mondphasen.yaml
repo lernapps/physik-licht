@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du die Mondphasen mit der Stellung von Sonne, Erde und Mond erklären.
 
-          Der Mond leuchtet nicht selbst. Er wirft Sonnenlicht zurück ([Lichtquellen und Sehen](/strahlen/lichtquellen-und-sehen/)). Darum ist immer die Hälfte des Monds hell, die zur Sonne zeigt. Hier siehst du Sonne, Erde und Mond von oben. Stelle den Mond mit dem Regler auf die Marken. Schau jedes Mal auf die Scheibe: So sieht die Erde den Mond. Finde die Stellung für Neumond, für Vollmond und für den halben Mond.
+          Der Mond leuchtet nicht selbst. Er wirft Sonnenlicht zurück ([Lichtquellen und Sehen](/strahlen/lichtquellen-und-sehen/)). Darum ist immer die Hälfte des Monds hell, die zur Sonne zeigt. Hier siehst du Sonne, Erde und Mond von oben. Der Mond läuft auf seiner **Bahn** um die Erde. Acht **Marken** teilen die Bahn in gleiche Stücke. Stelle den Mond mit dem Regler auf die Marken. Schau jedes Mal auf die Scheibe: So sieht die Erde den Mond. Hell ist weiß, dunkel ist schraffiert. Links und rechts ist so, wie du den Mond in Deutschland am Himmel siehst. Finde die Stellung für Neumond (die Erde sieht nichts Helles), für Vollmond und für den halben Mond.
       - type: vue-component
         id: bahn-ausprobieren
         component: Mondbahn
@@ -46,6 +46,9 @@ blocks:
           - ["abnehmender Dreiviertelmond", "fast voll, links hell", "18,4"]
           - ["abnehmender Halbmond", "halb, links hell", "22,1"]
           - ["abnehmende Sichel", "schmal, links hell", "25,8"]
+      - type: text
+        text: |
+          Bei einem **Dreiviertelmond** sind etwa drei Viertel der Scheibe hell. Nach 29,5 Tagen steht der Mond wieder an derselben Stelle und zeigt dieselbe Phase.
       - type: note
         title: Merke
         blocks:
@@ -55,7 +58,7 @@ blocks:
 
               In Deutschland ist der **zunehmende** Mond rechts hell, der **abnehmende** links.
 
-              „Viertel“ heißt: Der Mond hat ein Viertel der Bahn geschafft. Du siehst dann einen halben Mond.
+              Ein halber Mond heißt auch „Viertelmond“: Er hat dann ein **Viertel der Bahn** geschafft. Beim Dreiviertelmond sind drei Viertel der Scheibe hell.
 
               Der Erdschatten macht die Phasen **nicht**. Er trifft den Mond nur bei einer Mondfinsternis ([Finsternisse](/sonne-erde-mond/finsternisse/)).
   - type: section
@@ -67,7 +70,7 @@ blocks:
         component: MondAufgabe
         props:
           art: marke
-          frage: Die Erde sieht den Mond so, wie das Bild zeigt. Auf welche Marke der Bahn gehört der Mond?
+          frage: Die Erde sieht den Mond so, wie das Bild zeigt (weiß ist hell, schraffiert ist dunkel). Auf welche Marke der Bahn gehört der Mond?
         examples:
           accepted:
             - { answer: 6, seed: 1 }
@@ -80,7 +83,7 @@ blocks:
         component: MondAufgabe
         props:
           art: scheibe
-          frage: Der Mond steht an der gezeigten Stelle der Bahn. Welche Scheibe sieht die Erde?
+          frage: Der Mond steht an der gezeigten Marke der Bahn. Welche Scheibe sieht die Erde (weiß ist hell, schraffiert ist dunkel)?
         examples:
           accepted:
             - { answer: "90", seed: 1 }
@@ -90,21 +93,21 @@ blocks:
             - { answer: "45", seed: 2 }
       - type: single-choice
         id: phasen-erdschatten
-        text: "Ben erklärt: „Beim Halbmond liegt eine Hälfte des Monds im Schatten der Erde.“ Was stimmt?"
+        text: "Ben sieht einen halben Mond und fragt: „Warum ist die andere Hälfte dunkel?“ Was antwortest du?"
         options:
-          - text: Die dunkle Hälfte zeigt von der Sonne weg und ist unbeleuchtet.
-            correct: true
-            info: Die Sonne beleuchtet nur die Hälfte, die zu ihr zeigt.
-          - text: Der Erdschatten fällt dann auf den Mond und verdeckt eine Hälfte.
+          - text: Der Erdschatten fällt schräg auf den Mond und deckt sie ab.
             correct: false
             info: Der Erdschatten trifft den Mond nur bei einer Mondfinsternis.
-          - text: Der Mond leuchtet selbst, aber nur auf der Seite zur Erde hin hell.
+          - text: Der Mond dreht sich, darum ist jetzt eine Seite im Dunkeln.
             correct: false
-            info: Der Mond leuchtet nicht selbst. Er wirft Sonnenlicht zurück.
-          - text: Wolken in der Lufthülle der Erde verdecken eine Hälfte des Monds.
+            info: Die Sonne beleuchtet die zu ihr zeigende Hälfte, egal wie der Mond sich dreht.
+          - text: Sie zeigt von der Sonne weg, darum bekommt sie kein Licht.
+            correct: true
+            info: Nur die Hälfte, die zur Sonne zeigt, bekommt Licht.
+          - text: Die Seite, die von der Erde wegzeigt, bleibt immer dunkel.
             correct: false
-            info: Wolken verdecken nie genau eine Hälfte.
-        explanation: Die Phase hängt davon ab, wie viel der hellen Hälfte die Erde sieht.
+            info: Beim Neumond ist sie hell. Entscheidend ist die Sonne, nicht die Erde.
+        explanation: Die Sonne beleuchtet immer die Hälfte, die zu ihr zeigt.
         links:
           - title: Mondphase (Wikipedia)
             url: "https://de.wikipedia.org/wiki/Mondphase"
@@ -114,18 +117,18 @@ blocks:
           e: { pick: 1, from: { data: mond-phasen } }
           z: { oneOf: [1, 2] }
         task:
-          text: "Heute zeigt der Mond die Phase „{{e.von}}“. Nach wie vielen Tagen zeigt er zum {{z}}. Mal die Phase „{{e.bis}}“? Runde auf eine Stelle nach dem Komma."
+          text: "Heute zeigt der Mond die Phase „{{e.von}}“. Nach wie vielen Tagen zeigt er zum {{z}}. Mal die Phase „{{e.bis}}“? Runde auf eine Stelle nach dem Komma. Bis 0,2 Tage Abweichung zählen als richtig."
         answer:
           {
             value: "round(29.5 * (e.schritte / 8 + z - 1), 1)",
-            compare: { number: { decimals: 1, tolerance: 0.05, unit: Tage } },
+            compare: { number: { decimals: 1, tolerance: 0.2, unit: Tage } },
           }
         mistakes:
           - value: "28 * (e.schritte / 8 + z - 1)"
-            message: Du hast mit 28 Tagen für einen Umlauf gerechnet. Der Mond braucht länger.
+            message: Du hast mit 28 Tagen für einen Umlauf gerechnet. Er dauert länger.
           - value: "7 * e.schritte + 29.5 * (z - 1)"
             message: Du hast eine Woche je Marke gerechnet. Rechne die Tage je Marke aus.
-        hint: Rechne die Tage je Marke aus und zähle die Marken. Beim zweiten Mal kommt ein Umlauf dazu.
+        hint: Rechne die Tage je Marke aus. Beim zweiten Mal kommt ein Umlauf dazu.
         steps:
           - "Eine Marke dauert $\\frac{29{,}5}{8}\\ \\text{Tage}$. Bis „{{e.bis}}“ sind es {{e.schritte}} Marken. Beim {{z}}. Mal kommen {{z}} − 1 ganze Umläufe zu je 29,5 Tagen dazu."
           - "Das sind {{answer}} Tage."
@@ -133,25 +136,25 @@ blocks:
         id: halbmond-links
         text: In Deutschland siehst du einen halben Mond. Seine linke Hälfte ist hell. Was weißt du über ihn?
         options:
-          - text: Er nimmt ab und hat drei Viertel seiner Bahn geschafft.
-            correct: true
-            info: Links hell heißt abnehmend, und der Halbmond steht bei drei Vierteln der Bahn.
           - text: Er nimmt zu und hat ein Viertel seiner Bahn geschafft.
             correct: false
-            info: Das gilt für den halben Mond, der rechts hell ist.
+            info: Das passt nicht zum Bild. Suche die Phasen mit heller linker Seite.
+          - text: Er nimmt ab und hat drei Viertel seiner Bahn geschafft.
+            correct: true
+            info: Links hell heißt abnehmend, dazu passen drei Viertel der Bahn.
           - text: Er nimmt ab und hat ein Viertel seiner Bahn geschafft.
             correct: false
-            info: Abnehmend ist der Mond erst nach Vollmond, also nach der halben Bahn.
+            info: Die Angaben passen nicht zusammen. Suche, wann der Mond abnimmt.
           - text: Er nimmt zu und hat drei Viertel seiner Bahn geschafft.
             correct: false
-            info: Zunehmend ist der Mond nur auf der ersten Hälfte der Bahn.
-        explanation: Links hell heißt abnehmend, der halbe Mond steht bei drei Vierteln der Bahn.
+            info: Die Angaben passen nicht zusammen. Suche, wann der Mond zunimmt.
+        explanation: Links hell heißt abnehmend, dazu passen drei Viertel der Bahn.
       - type: vue-component
         id: mond-nach-tagen
         component: MondAufgabe
         props:
           art: tage
-          frage: Heute zeigt der Mond die Scheibe wie im Bild. Welche Scheibe sieht die Erde nach der Zahl der Tage in der Zeichnung?
+          frage: Das Bild zeigt den Mond heute. Welche Scheibe sieht die Erde nach den Tagen, die im Bild unten stehen?
         examples:
           accepted:
             - { answer: "90", seed: 1 }
@@ -179,10 +182,12 @@ blocks:
               - abnehmende Sichel
         mistakes:
           - value: "e.woche"
-            message: Du hast eine Marke je Woche gezählt. Eine Marke dauert nicht sieben Tage.
-        hint: Wie viele Tage dauert eine Marke? Zähle ab der Phase von heute.
+            message: Du hast eine Marke je Woche gezählt. Eine Marke dauert kürzer.
+          - value: "e.vier"
+            message: Du hast mit vier Wochen für einen Umlauf gerechnet. Er dauert länger.
+        hint: Ziehe ganze Umläufe ab, teile den Rest durch die Tage je Marke und zähle.
         steps:
-          - "Teile {{e.tage}} durch 3,7 und runde: So viele Marken läuft der Mond weiter."
+          - "Ziehe von {{e.tage}} ganze Umläufe zu 29,5 Tagen ab. Teile den Rest durch 3,7: So viele Marken läuft der Mond weiter."
           - "Von „{{e.start}}“ aus gezählt liegt dort die Phase „{{answer}}“."
       - type: single-choice
         id: sichel-weiter

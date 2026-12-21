@@ -99,6 +99,8 @@ const box = computed<BoxProps>(() => {
     return loest.value ? { ...mit, ...task.value.danach, loch2Y: hoehe.value } : mit;
   }
   if (loest.value) return { ...b, ...task.value.danach };
+  // Vorhersage: gestrichelt steht, wohin Lampen oder Schirm rücken, was dann geschieht, zeigt erst „Prüfen“
+  if (props.art === "aenderung") return { ...b, ...task.value.danach, zeigen: [...(b.zeigen ?? []), "wohin"] };
   if (props.art === "fleck" && props.checked && wahl.value !== undefined) {
     const marken = b.marken ?? [];
     return { ...b, zeigen: ["eigener"], tipp: marken[wahl.value.charCodeAt(0) - 65] };
@@ -116,6 +118,7 @@ const mehrName = computed(() =>
 
 <template>
   <div class="schatten-aufgabe">
+    <p v-if="task.lage">{{ task.lage }}</p>
     <p>{{ frage }}</p>
     <template v-if="task.eingabe === 'bilder'">
       <div v-for="(b, i) in task.boxen" :key="i" class="bild">

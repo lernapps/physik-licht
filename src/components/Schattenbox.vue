@@ -3,7 +3,7 @@
 // was Lernende stellen, steht in `stellbar`. Die Rechnung steht in Schatten.ts und Licht.ts, dieselbe, mit der die
 // Aufgabenkomponente prüft. Läufe nach „Prüfen“ gehen in Echtzeit (2 s sind 2 s) und bleiben dann stehen.
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
-import { lineal, zeichne } from "./SchattenZeichnung.ts";
+import { RAND_OBEN, lineal, zeichne } from "./SchattenZeichnung.ts";
 import {
   blendenSzene,
   breiten,
@@ -168,7 +168,7 @@ const z = computed(() => zeichne(eff.value, t.value));
 const S = 10;
 const OX = 24;
 const W = 352;
-const OY = computed(() => 14 + z.value.hoch * S);
+const OY = computed(() => RAND_OBEN * S + z.value.hoch * S);
 const H = computed(() => OY.value + z.value.boden * S);
 const X = (x: number) => OX + x * S;
 const Y = (y: number) => OY.value - y * S;
@@ -197,8 +197,12 @@ const satz = computed(() => {
   }
   if (props.art === "sehen" && props.bild === "einstieg") return siehtText(lichtAn.value, ballDa.value);
   if (props.art === "schatten" && props.stellbar && props.stellbar.length > 0) {
-    const b = breiten(schattenSzeneBei(eff.value, 0));
-    return `Am Schirm: Kernschatten ${zahl(b.kern, 1)} cm, Halbschatten zusammen ${zahl(b.halb, 1)} cm.`;
+    const sz = schattenSzeneBei(eff.value, 0);
+    const b = breiten(sz);
+    // mit einer Lampe gibt es nur einen Schatten; die Wörter Kern- und Halbschatten kommen erst mit der zweiten Lampe
+    return sz.lampen.length === 1
+      ? `Der Schatten am Schirm ist ${zahl(b.kern, 1)} cm hoch.`
+      : `Am Schirm: Kernschatten ${zahl(b.kern, 1)} cm, Halbschatten zusammen ${zahl(b.halb, 1)} cm.`;
   }
   return "";
 });
@@ -212,7 +216,10 @@ const satz = computed(() => {
           <line x1="0" y1="0" x2="0" y2="4" stroke="currentColor" stroke-width="1.4" />
         </pattern>
       </defs>
-      <line v-if="lin" :x1="X(lin.a.x)" :y1="Y(lin.a.y)" :x2="X(lin.b.x)" :y2="Y(lin.b.y)" class="l l-hilfs lineal" />
+      <template v-if="lin">
+        <line :x1="X(lin.a.x)" :y1="Y(lin.a.y)" :x2="X(lin.b.x)" :y2="Y(lin.b.y)" class="l lineal-band" />
+        <line :x1="X(lin.a.x)" :y1="Y(lin.a.y)" :x2="X(lin.b.x)" :y2="Y(lin.b.y)" class="l l-hilfs lineal" />
+      </template>
       <clipPath :id="cid"><rect :x="0" :y="Y(z.hoch)" :width="W" :height="z.hoch * S" /></clipPath>
       <template v-for="(teil, i) in z.teile" :key="i">
         <line
@@ -242,7 +249,9 @@ const satz = computed(() => {
         <text v-else :x="X(teil.p.x)" :y="Y(teil.p.y)" :text-anchor="teil.anker" class="t">{{ teil.text }}</text>
       </template>
     </svg>
-    <p v-if="satz" class="satz" aria-live="polite">{{ satz }}</p>
+    <p v-if="satz" class="satz" :class="art === 'sehen' ? 'drei' : art === 'blenden' ? '' : 'zwei'" aria-live="polite">
+      {{ satz }}
+    </p>
     <div class="regler">
       <label v-if="st('lampe')">
         <span
@@ -266,7 +275,7 @@ const satz = computed(() => {
         <span
           >Abstand Lampen – Gegenstand: <b>{{ zahl(abstand) }}</b> cm</span
         >
-        <input v-model.number="abstand" type="range" min="4" max="9" step="1" />
+        <input v-model.number="abstand" type="range" min="4" max="8" step="1" />
       </label>
       <label v-if="st('lichtAn')" class="schalter">
         <input v-model="lichtAn" type="checkbox" />
@@ -274,7 +283,7 @@ const satz = computed(() => {
       </label>
       <label v-if="st('ballDa')" class="schalter">
         <input v-model="ballDa" type="checkbox" />
-        <span>Ball auf der Bank</span>
+        <span>Ball auf dem Tisch</span>
       </label>
       <label v-if="st('rau')" class="schalter">
         <input v-model="rau" type="checkbox" />
@@ -346,12 +355,22 @@ svg {
 .p-leer {
   fill: var(--page-surface);
 }
+.f-strich {
+  fill: none;
+  stroke-dasharray: 3 3;
+}
+.lineal-band {
+  stroke-width: 9;
+  stroke-linecap: butt;
+  opacity: 0.16;
+}
 .f-voll,
 .p-voll {
   fill: currentColor;
 }
 .t {
-  font-size: 12px;
+  /* SCHRIFT in SchattenZeichnung.ts: 13,5 in einer viewBox von 352 sind bei 360 px Seitenbreite 11,3 px */
+  font-size: 13.5px;
   fill: currentColor;
   paint-order: stroke;
   stroke: var(--page-surface);
@@ -360,6 +379,14 @@ svg {
 }
 .satz {
   margin: 0;
+  /* Platz für den längsten Satz: wird ein Satz kürzer, springt nichts darunter */
+  min-height: 1.5em;
+}
+.satz.zwei {
+  min-height: 3em;
+}
+.satz.drei {
+  min-height: 4.5em;
 }
 .regler {
   display: grid;

@@ -11,42 +11,44 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, wie Licht an rauen Flächen und an Teilchen gestreut wird. Du weißt schon, wie wir etwas sehen ([Lichtquellen und Sehen](/strahlen/lichtquellen-und-sehen/)).
 
-          Eine Lampe leuchtet mit einem schmalen Strahl auf eine Fläche. Vier Beobachter A bis D stehen an verschiedenen Orten. Unter der Zeichnung steht, wer den Lichtfleck sieht. Schalte zwischen glatter und rauer Fläche um.
+          Eine Lampe leuchtet mit einem schmalen Strahl auf eine Fläche. Fünf Beobachter A bis E stehen an verschiedenen Orten. Unter der Zeichnung steht, wer den Lichtfleck sieht. Schalte zwischen glatter und rauer Fläche um.
       - type: vue-component
         id: flaeche-ausprobieren
         component: Schattenbox
         props:
-          name: Eine Lampe wirft einen schmalen Lichtstrahl auf eine Fläche. Vier Beobachter A bis D stehen an verschiedenen Orten. Eine glatte Fläche wirft den Strahl in eine Richtung zurück, eine raue in viele Richtungen.
+          name: Eine Lampe wirft einen schmalen Lichtstrahl auf eine Fläche. Fünf Beobachter A bis E stehen an verschiedenen Orten. Eine glatte Fläche wirft den Strahl in eine Richtung zurück, eine raue in viele Richtungen.
           art: streuung
           bild: flaeche
           lampeX: 6
           lampeY: 8
           ballX: 14
-          punkteX: [22, 25, 10, 17]
-          punkteY: [8, 4.5, 9, 10]
+          punkteX: [22, 25, 10, 17, 29]
+          punkteY: [8, 4.5, 9, 10, 6]
           stellbar: [rau]
+          zeigen: [faecher]
         nojs: |
-          Eine Lampe bei 6 cm in 8 cm Höhe schickt einen schmalen Strahl auf einen Punkt bei 14 cm auf einer Fläche. An der glatten Fläche geht der Strahl in genau eine Richtung nach rechts oben weiter. Nur Beobachter A steht auf diesem Weg und sieht den Fleck. Die Beobachter B, C und D sehen ihn nicht.
-          An der rauen Fläche geht Licht in viele Richtungen. Alle vier Beobachter sehen den Fleck.
+          Eine Lampe bei 6 cm in 8 cm Höhe schickt einen schmalen Strahl auf einen Punkt bei 14 cm auf einer Fläche. An der glatten Fläche geht der Strahl in genau eine Richtung nach rechts oben weiter. Nur Beobachter A steht auf diesem Weg und sieht den Fleck. Die Beobachter B, C, D und E sehen ihn nicht.
+          An der rauen Fläche geht Licht in viele Richtungen. Alle fünf Beobachter sehen den Fleck.
       - type: text
         text: |
-          Jetzt leuchtet die Lampe als Lichtbündel durch einen Raum bis zur Wand. Du schaust von der Seite auf die Zeichnung. Die Marken A bis D zeigen Orte. Schalte den Nebel ein und aus. Wo siehst du das Licht?
+          Jetzt leuchtet die Lampe als Lichtbündel durch einen Raum bis zur Wand. Du schaust von der Seite auf die Zeichnung. Die Marken A bis E zeigen Orte. Schalte den Nebel ein und aus. Wo siehst du das Licht?
       - type: vue-component
         id: nebel-ausprobieren
         component: Schattenbox
         props:
-          name: Eine Lampe schickt ein Lichtbündel zur Wand. Vier Marken A bis D liegen im Bündel, an der Wand und neben dem Bündel. Im Nebel sind winzige Tröpfchen gezeichnet.
+          name: Eine Lampe schickt ein Lichtbündel zur Wand. Fünf Marken A bis E liegen im Bündel, an der Wand und neben dem Bündel. Im Nebel sind winzige Tröpfchen gezeichnet.
           art: streuung
           bild: nebel
           lampeX: 3
           lampeY: 5
           schirmX: 26
-          punkteX: [8, 16, 26, 12]
-          punkteY: [5, 5, 5, 9]
+          punkteX: [8, 16, 26, 12, 21]
+          punkteY: [5, 5, 5, 9, 2]
           stellbar: [nebel]
+          zeigen: [tropfen]
         nojs: |
-          Eine Lampe bei 3 cm schickt ein Lichtbündel in 5 cm Höhe zur Wand bei 26 cm. Marke A liegt bei 8 cm und Marke B bei 16 cm im Bündel, Marke C liegt an der Wand, Marke D neben dem Bündel.
-          In klarer Luft siehst du von der Seite nur die Marke C an der Wand leuchten. Im Nebel siehst du auch die Marken A und B im Bündel leuchten, weil die Tröpfchen das Licht zur Seite werfen. Marke D bleibt dunkel, denn dort ist kein Licht.
+          Eine Lampe bei 3 cm schickt ein Lichtbündel in 5 cm Höhe zur Wand bei 26 cm. Marke A liegt bei 8 cm und Marke B bei 16 cm im Bündel, Marke C liegt an der Wand, die Marken D und E neben dem Bündel.
+          In klarer Luft siehst du von der Seite nur die Marke C an der Wand leuchten. Im Nebel siehst du auch die Marken A und B im Bündel leuchten, weil die Tröpfchen das Licht zur Seite werfen. Die Marken D und E bleiben dunkel, denn dort ist kein Licht.
   - type: section
     id: erklaerung
     title: Licht wird zerstreut
@@ -56,6 +58,8 @@ blocks:
           Eine glatte Fläche, zum Beispiel ein Spiegel, wirft einen Lichtstrahl in eine einzige Richtung zurück. Eine raue Fläche, zum Beispiel Papier, hat viele winzige Flächen, die in verschiedene Richtungen zeigen. Sie wirft das Licht in viele Richtungen zurück. Das heißt **Streuung**. Darum siehst du ein Blatt Papier von jeder Seite.
 
           Auch Teilchen in der Luft streuen Licht: Staub, Rauch und Nebeltröpfchen. Von der Seite siehst du ein Lichtbündel nur dort, wo es solche Teilchen trifft. In ganz klarer Luft geht das Licht an dir vorbei, du siehst das Bündel nicht. Du siehst es dort leuchten, wo es etwas trifft. Und dort, wo kein Licht hinkommt, leuchtet auch nichts.
+
+          Auch Wasser kann eine raue Fläche glatter machen: Es füllt die winzigen Unebenheiten auf. Dann wirft die Fläche das Licht in eine Richtung zurück.
       - type: definition
         term: Streuung
         explanation: Bei der Streuung wird Licht von Teilchen oder einer rauen Fläche in viele Richtungen zurückgeworfen.
@@ -86,21 +90,21 @@ blocks:
             - { answer: A, seed: 3 }
       - type: single-choice
         id: papier-alle-seiten
-        text: Eine Lampe leuchtet auf ein Blatt Papier. Du siehst das Blatt von jeder Seite des Tisches aus. Warum?
+        text: An einer Wand hängen ein Spiegel und ein weißes Blatt Papier nebeneinander. Ein Scheinwerfer leuchtet schräg darauf. Du stehst weit seitlich, nicht in der Richtung, in die der Spiegel das Licht wirft. Was siehst du?
         options:
-          - text: Das Papier erzeugt Licht und sendet es in alle Richtungen.
+          - text: Beide sind gleich hell, denn beide werfen das Licht zurück.
             correct: false
-            info: Papier ist keine Lichtquelle. Ohne Lampe wäre es dunkel.
-          - text: Mein Auge sendet Licht zum Papier und holt es wieder.
+            info: Beide werfen Licht zurück, aber nicht in dieselben Richtungen.
+          - text: Der Spiegel ist heller, denn er wirft viel mehr Licht zurück.
             correct: false
-            info: Das Auge sendet nichts aus. Es nimmt nur Licht auf, das von außen kommt.
-          - text: Das Papier streut das Licht in viele Richtungen zurück.
+            info: Der Spiegel wirft das Licht gebündelt in eine Richtung. Bei dir kommt davon nichts an.
+          - text: Das Papier ist hell, der Spiegel dunkel, er wirft nicht zu dir.
             correct: true
-            info: Die raue Oberfläche besteht aus vielen winzigen Flächen, die in verschiedene Richtungen zeigen.
-          - text: Das Papier wirft Licht in eine Richtung, ich drehe mich.
+            info: Das Papier streut das Licht auch zu dir. Der Spiegel wirft es nur in eine Richtung, an dir vorbei.
+          - text: Das Papier ist dunkel, denn es streut alles Licht von dir weg.
             correct: false
-            info: Dann sähest du das Blatt nur aus dieser einen Richtung hell. Das ist bei einem Spiegel so, nicht bei Papier.
-        explanation: Raue Flächen streuen Licht. Darum wirken die meisten Gegenstände von allen Seiten gleich hell, nur ein Spiegel nicht.
+            info: Streuen heißt, dass Licht in viele Richtungen geht, auch zu dir.
+        explanation: Raue Flächen streuen Licht, darum sind sie von vielen Seiten hell. Ein Spiegel wirft es nur in eine Richtung.
         links:
           - title: Streuung (Wikipedia)
             url: "https://de.wikipedia.org/wiki/Streuung_(Physik)"
@@ -112,7 +116,7 @@ blocks:
           frage: Du schaust von der Seite auf die Zeichnung. Welche Marken siehst du leuchten?
         examples:
           accepted:
-            - { answer: B, seed: 1 }
+            - { answer: E, seed: 1 }
             - { answer: "C,B,A", seed: 2 }
           rejected:
             - { answer: A, seed: 1 }
@@ -123,14 +127,14 @@ blocks:
         options:
           - text: Das Wasser schluckt das Licht der Scheinwerfer fast ganz.
             correct: false
-            info: Wasser schluckt wenig Licht. Es wirft das Licht nur anders zurück.
-          - text: Das Wasser macht die Straße glatter, das Licht geht weg.
+            info: Wasser schluckt kaum Licht. Frage dich, in welche Richtungen das Licht danach geht.
+          - text: Das Wasser macht die Straße glatt, das Licht geht anders weg.
             correct: true
-            info: Die glatte Fläche wirft das Licht in eine Richtung zurück, meist nach vorn weg vom Fahrer.
-          - text: Das Wasser macht die Straße rauer, sie streut zu viel.
+            info: Die glatte Fläche wirft das Licht in eine Richtung zurück, meist nach vorn und weg vom Fahrer.
+          - text: Das Wasser macht die Straße rauer, sie streut zu viel Licht.
             correct: false
-            info: Wasser füllt die Rauheit auf und macht die Fläche glatter, nicht rauer.
-          - text: Das Wasser gibt selbst weniger Licht als trockener Asphalt.
+            info: Wasser füllt die Unebenheiten auf und macht die Fläche glatter, nicht rauer.
+          - text: Das Wasser gibt selbst weniger Licht ab als trockener Asphalt.
             correct: false
             info: Weder Wasser noch Asphalt erzeugen Licht. Beide werfen Scheinwerferlicht zurück.
         explanation: Trockener Asphalt ist rau und streut Licht auch zum Fahrer zurück. Auf nasser Straße geht das meiste Licht in eine andere Richtung.
@@ -141,18 +145,18 @@ blocks:
         id: strahl-staub
         text: Du leuchtest in einem klaren Zimmer mit einer Taschenlampe quer durch den Raum. Von der Seite siehst du den Strahl nicht. Dann klopft jemand ein Kissen aus. Was ändert sich?
         options:
-          - text: Der Strahl wird stärker, weil der Staub Licht verstärkt.
+          - text: Du siehst ihn jetzt, weil der Staub selbst Licht erzeugt.
             correct: false
-            info: Staub erzeugt kein Licht und macht den Strahl nicht stärker. Er lenkt nur einen Teil davon zur Seite.
-          - text: Der Strahl bleibt unsichtbar, denn Staub streut kein Licht.
+            info: Staub erzeugt kein Licht. Er wirft nur zurück, was ihn trifft.
+          - text: Du siehst ihn jetzt nicht, weil der Staub das Licht schluckt.
             correct: false
-            info: Teilchen wie Staub streuen Licht. Darum sieht man Lichtbündel in staubiger Luft.
-          - text: Du siehst ihn jetzt, weil dein Auge ihn besser findet.
-            correct: false
-            info: Das Auge sendet nichts aus. Es sieht nur, was Licht in es hinein schickt.
+            info: Staub schluckt wenig Licht. Er wirft einen Teil davon in alle Richtungen.
           - text: Du siehst ihn jetzt, weil der Staub Licht zur Seite wirft.
             correct: true
             info: Der Strahl ist auch vorher da, aber nur Teilchen, die er trifft, werfen Licht in dein Auge.
+          - text: Du siehst ihn jetzt nicht, denn Staub lenkt Licht von dir weg.
+            correct: false
+            info: Staub streut in viele Richtungen, auch in dein Auge. Darum wird das Bündel sichtbar.
         explanation: Staub streut das Licht in alle Richtungen, auch in dein Auge. Ohne Teilchen geht das Licht an deinem Auge vorbei.
       - type: matching
         id: streuung-zuordnen

@@ -65,12 +65,38 @@ const beschreibung = computed(() => {
   const orte = orteDa.value.map((o) => o.name).join(", ");
   return `${props.name}${orte ? `. Markierte Orte: ${orte}` : ""}.`;
 });
-const buchstabe = (o: { x: number; y: number }) => {
-  // der Buchstabe steht vom Rand der Erde nach außen (mond) oder neben dem Ort (sonne)
-  if (props.ansicht === "sonne") return { x: EX.value + o.x + 8, y: EY.value + o.y - 7 };
-  const l = Math.hypot(o.x, o.y) || 1;
-  return { x: EX.value + o.x + (o.x / l) * 13, y: EY.value + o.y + (o.y / l) * 13 + 4 };
-};
+// Der Buchstabe steht vom Rand der Erde nach außen (mond) oder in einer der acht Richtungen neben dem Ort (sonne): in der
+// Richtung, in der er am weitesten von den anderen Orten und Buchstaben liegt. So gehört er immer zum nächsten Punkt.
+const RICHTUNGEN = [0, 45, 90, 135, 180, 225, 270, 315].map((g) => [
+  Math.cos((g * Math.PI) / 180),
+  Math.sin((g * Math.PI) / 180),
+]) as [number, number][];
+const buchstaben = computed(() => {
+  const orte = orteDa.value;
+  if (props.ansicht === "mond")
+    return orte.map((o) => {
+      const l = Math.hypot(o.x, o.y) || 1;
+      return { x: EX.value + o.x + (o.x / l) * 13, y: EY.value + o.y + (o.y / l) * 13 + 5 };
+    });
+  const gesetzt: { x: number; y: number }[] = [];
+  return orte.map((o, i) => {
+    let beste = { x: o.x + 13, y: o.y }; // Mitte des Buchstabens, relativ zur Mitte der Erde
+    let weit = -1;
+    for (const [dx, dy] of RICHTUNGEN) {
+      const c = { x: o.x + 13 * dx, y: o.y + 13 * dy };
+      let d = Math.min(...orte.filter((_, j) => j !== i).map((q) => Math.hypot(q.x - c.x, q.y - c.y)), 99);
+      for (const g of gesetzt) d = Math.min(d, Math.hypot(g.x - c.x, g.y - c.y) * 1.3);
+      // im Bild bleiben
+      d = Math.min(d, (EY.value + c.y - 14) * 3 + 20, (190 - 14 - EY.value - c.y) * 3 + 20);
+      if (d > weit) {
+        weit = d;
+        beste = c;
+      }
+    }
+    gesetzt.push(beste);
+    return { x: EX.value + beste.x, y: EY.value + beste.y + 5 };
+  });
+});
 const strahlen = computed(() => (props.ansicht === "mond" ? [70, 100, 130] : []));
 </script>
 
@@ -118,16 +144,9 @@ const strahlen = computed(() => (props.ansicht === "mond" ? [70, 100, 130] : [])
         <text :x="MOND_X" :y="EY - 22" text-anchor="middle" class="klein">Mond</text>
       </template>
 
-      <g v-for="o in orteDa" :key="o.name">
+      <g v-for="(o, i) in orteDa" :key="o.name">
         <circle :cx="EX + o.x" :cy="EY + o.y" r="3.5" class="ort" />
-        <text
-          :x="buchstabe(o).x"
-          :y="buchstabe(o).y"
-          :text-anchor="ansicht === 'mond' ? 'middle' : 'start'"
-          class="ortname"
-        >
-          {{ o.name }}
-        </text>
+        <text :x="buchstaben[i]?.x" :y="buchstaben[i]?.y" text-anchor="middle" class="ortname">{{ o.name }}</text>
       </g>
       <g v-if="stellbar">
         <circle :cx="EX + duPunkt.x" :cy="EY + duPunkt.y" r="6" class="du" />

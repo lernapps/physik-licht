@@ -79,11 +79,23 @@ for (const art of ARTEN) {
 test("spiegel-drehen: der Strahl des Lernenden bestimmt die Prüfung, auch knapp daneben und knapp getroffen", () => {
   const task = generate(3, props("spiegel-drehen"));
   const lot = solution(task) as number;
-  expect(check(task, lot + 2)).toBe(true);
-  expect(check(task, lot - 2)).toBe(true);
-  expect(check(task, lot + 5)).toBe(false);
+  expect(check(task, lot)).toBe(true);
+  expect([lot - 1, lot + 1].some((l) => check(task, l))).toBe(true);
+  expect(check(task, lot + 4)).toBe(false);
+  expect(check(task, lot - 4)).toBe(false);
   expect(naiv(task)).toBe(task.daten["ziel"]);
   expect(reason(task, naiv(task), props("spiegel-drehen"))).toContain("Lot auf den Ring");
+});
+
+test("spiegel-drehen: das Ziel liegt zwischen den Marken, die Mitte nach Augenmaß (auf 5° gerundet) trifft meistens nicht", () => {
+  let daneben = 0;
+  for (const seed of seeds) {
+    const task = generate(seed, props("spiegel-drehen"));
+    expect(Number(task.daten["ziel"]) % 10).not.toBe(0);
+    const mitte = (Number(task.daten["ziel"]) + Number(task.daten["lampe"])) / 2;
+    if (!check(task, Math.round(mitte / 5) * 5)) daneben++;
+  }
+  expect(daneben / seeds.length).toBeGreaterThanOrEqual(0.4);
 });
 
 test("spiegel-dreht: der Strahl dreht sich doppelt so weit wie der Spiegel", () => {
@@ -167,7 +179,31 @@ test("stoffvergleich: alle vier Antworten kommen als Lösung vor", () => {
   expect(l).toEqual(new Set(["a", "b", "beide", "keiner"]));
 });
 
-test("spiegelkette: nach drei 45°-Spiegeln läuft der Strahl immer quer zur alten Richtung, nach oben und nach unten kommen vor", () => {
-  const l = new Set(seeds.map((s) => generate(s, props("spiegelkette")).richtig));
-  expect(l).toEqual(new Set(["oben", "unten"]));
+test("spiegelkette: die Marke ist 6 plus die doppelte Drehung des zweiten Spiegels durch 10, und der Strahl liegt im Bild", () => {
+  for (const seed of seeds) {
+    const task = generate(seed, props("spiegelkette"));
+    expect(task.richtig).toBe(6 + (2 * Number(task.daten["drehung"])) / 10);
+    expect(Number(task.richtig)).toBeGreaterThanOrEqual(1);
+    expect(Number(task.richtig)).toBeLessThanOrEqual(11);
+  }
+  const l = new Set(seeds.map((s) => generate(s, props("spiegelkette")).fall));
+  expect(l.size).toBe(4);
+});
+
+test("lichtleiter: die ersten fünf Aufgaben haben nicht alle dieselbe Antwort, und beide Antworten kommen oft vor", () => {
+  const erste = [1, 2, 3, 4, 5].map((s) => generate(s, props("lichtleiter")));
+  expect(new Set(erste.map((t) => t.eingabe)).size).toBeGreaterThan(1);
+  expect(new Set(erste.filter((t) => t.eingabe === "wahl").map((t) => t.richtig)).size).toBe(2);
+  const wahl = seeds.map((s) => generate(s, props("lichtleiter"))).filter((t) => t.eingabe === "wahl");
+  const bleibt = wahl.filter((t) => t.richtig === "bleibt").length;
+  expect(bleibt / wahl.length).toBeGreaterThan(0.3);
+  expect(bleibt / wahl.length).toBeLessThan(0.7);
+});
+
+test("stoffvergleich: der Winkel hat Vorrang vor dem Stoff, nur jede vierte Lösung ist „nur im stärker brechenden Stoff“", () => {
+  const aufgaben = seeds.map((s) => generate(s, props("stoffvergleich")));
+  const nur = aufgaben.filter((t) => check(t, naiv(t))).length;
+  expect(nur / seeds.length).toBeLessThanOrEqual(0.3);
+  expect(aufgaben.filter((t) => t.richtig === "beide").length).toBeGreaterThan(15);
+  expect(aufgaben.filter((t) => t.richtig === "keiner").length).toBeGreaterThan(15);
 });

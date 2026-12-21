@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du das Reflexionsgesetz anwenden und den Weg des Lichts an einem Spiegel zeichnen. Du weißt schon, dass Licht [geradeaus läuft](/strahlen/geradlinige-lichtausbreitung/).
 
-          Eine Lampe leuchtet auf einen kleinen Spiegel. Die gestrichelte Linie heißt **Lot**: Sie steht senkrecht auf dem Spiegel. Drehe den Spiegel mit dem Regler. Schau auf die beiden Winkel am Lot und auf die Marken der Skala. Dreh den Spiegel einmal um 10°: Wie weit wandert der Strahl?
+          Eine Lampe leuchtet auf einen kleinen Spiegel. Die gestrichelte Linie durch den Spiegel heißt **Lot**: Sie steht im Auftreffpunkt senkrecht auf dem Spiegel. Die Skala hat bei 0 oben ihre Mitte. Drehe den Spiegel mit dem Regler. Sobald du ihn drehst, zeigt eine zweite gestrichelte Linie mit dem Wort „vorher“ den Spiegel von vorher. Schau auf die beiden Winkel am Lot. Dreh den Spiegel einmal um 10°: Wie weit wandert der Strahl?
       - type: vue-component
         id: spiegel-ausprobieren
         component: Lichtbox
@@ -24,17 +24,17 @@ blocks:
           vergleich: true
           stellbar: [spiegel]
         nojs: |
-          Eine Lampe steht 30° links vom Lot der Zeichnung und leuchtet auf einen kleinen Spiegel. Steht das Lot gerade, trifft der Strahl unter 30° zum Lot auf und wird unter 30° zum Lot zurückgeworfen, auf der anderen Seite. Dreht man den Spiegel um 10°, dreht sich das Lot um 10°. Der Einfallswinkel wird 40° oder 20° und der zurückgeworfene Strahl wandert um 20°.
+          Eine Lampe steht 30° links von der Senkrechten über dem Spiegel (auf der Skala ist 0 oben) und leuchtet auf einen kleinen Spiegel. Steht das Lot gerade, trifft der Strahl unter 30° zum Lot auf und wird unter 30° zum Lot zurückgeworfen, auf der anderen Seite. Dreht man den Spiegel um 10°, dreht sich das Lot um 10°. Der Einfallswinkel wird 40° oder 20° und der zurückgeworfene Strahl wandert um 20°.
   - type: section
     id: erklaerung
     title: Das Reflexionsgesetz
     blocks:
       - type: text
         text: |
-          Ein glatter Spiegel wirft das Licht zurück. Das heißt **Reflexion**. Der Strahl vor dem Spiegel ist der **einfallende** Strahl, der Strahl danach der **zurückgeworfene** Strahl. Beide Winkel misst du zum Lot, nicht zur Spiegelfläche.
+          Ein glatter Spiegel wirft das Licht zurück. Das heißt **Reflexion**. Der Strahl vor dem Spiegel ist der **einfallende** Strahl, der Strahl danach der **zurückgeworfene** Strahl. Das Lot steht senkrecht auf dem Spiegel. Der **Einfallswinkel** ist der Winkel zwischen einfallendem Strahl und Lot. Der **Ausfallswinkel** ist der Winkel zwischen Lot und zurückgeworfenem Strahl. Beide Winkel misst du zum Lot, nicht zur Spiegelfläche.
       - type: definition
         term: Reflexionsgesetz
-        explanation: Der Einfallswinkel ist gleich dem Ausfallswinkel. Einfallender Strahl, Lot und zurückgeworfener Strahl liegen auf demselben Brett.
+        explanation: Der Einfallswinkel ist gleich dem Ausfallswinkel. Einfallender Strahl, Lot und zurückgeworfener Strahl liegen in einer Ebene, wie auf einem Brett. In der Zeichnung liegen alle drei auf dem Papier.
       - type: formula
         formula: '\alpha_{\text{ein}} = \alpha_{\text{aus}}'
       - type: text
@@ -45,7 +45,7 @@ blocks:
         blocks:
           - type: text
             text: |
-              Winkel zählen vom Lot. Dreht sich der Spiegel um 10°, dreht sich der zurückgeworfene Strahl um 20°.
+              Winkel zählen vom Lot. Dreht sich der Spiegel um 10°, dreht sich der zurückgeworfene Strahl um 20°, in dieselbe Richtung wie der Spiegel.
   - type: section
     id: uebung
     title: Übung
@@ -54,18 +54,18 @@ blocks:
         id: tim-fehler
         text: "Tim zeichnet einen Strahl, der unter 30° auf die Spiegelfläche trifft. Er schreibt: Einfallswinkel 30°, Ausfallswinkel 30°. Was ist falsch?"
         options:
-          - text: Die Winkel zählen vom Lot, nicht von der Spiegelfläche.
-            correct: true
-            info: Die 30° liegen zwischen Strahl und Spiegelfläche. Das Lot steht senkrecht auf der Fläche.
-          - text: Der Ausfallswinkel müsste doppelt so groß wie der andere sein.
+          - text: Der Ausfallswinkel müsste doppelt so groß wie der Einfallswinkel sein.
             correct: false
             info: Einfalls- und Ausfallswinkel sind gleich groß. Doppelt so groß ist erst der Winkel zwischen den beiden Strahlen.
-          - text: Der Ausfallswinkel ist immer kleiner als der Einfallswinkel.
+          - text: Die Winkel müssen vom Lot aus gemessen werden, nicht vom Spiegel.
+            correct: true
+            info: Die 30° liegen zwischen Strahl und Spiegelfläche. Das Lot steht senkrecht auf der Fläche.
+          - text: Die Winkel müssen vom Spiegel aus gemessen werden, nicht vom Lot.
+            correct: false
+            info: Es ist umgekehrt. Einfalls- und Ausfallswinkel zählen immer vom Lot, das senkrecht auf dem Spiegel steht.
+          - text: Der Ausfallswinkel ist immer etwas kleiner als der Einfallswinkel.
             correct: false
             info: Beide Winkel sind beim glatten Spiegel gleich groß.
-          - text: Es ist nichts falsch, denn beide Winkel sind gleich groß.
-            correct: false
-            info: Die Winkel sind gleich groß, aber Tim hat sie von der Spiegelfläche aus gemessen.
         explanation: Einfalls- und Ausfallswinkel zählen immer zum Lot. Aus dem Winkel zur Spiegelfläche folgt der Winkel zum Lot.
         links:
           - title: Reflexion (Physik) (Wikipedia)
@@ -108,8 +108,8 @@ blocks:
           art: spiegel-drehen
         examples:
           accepted:
-            - { answer: -10, seed: 1 }
             - { answer: -9, seed: 1 }
+            - { answer: -10, seed: 1 }
             - { answer: -5, seed: 2 }
           rejected:
             - { answer: 0, seed: 1 }
@@ -118,18 +118,18 @@ blocks:
         id: lot-senkrecht
         text: Ein Strahl trifft genau senkrecht auf einen Spiegel, also entlang des Lots. Wohin läuft der zurückgeworfene Strahl, und warum?
         options:
-          - text: Zurück zur Lampe, denn beide Winkel zum Lot sind 0°.
-            correct: true
-            info: Der Einfallswinkel ist 0°, also ist auch der Ausfallswinkel 0°. Der Strahl läuft auf dem Lot zurück.
-          - text: Zur Seite, denn der Strahl muss am Spiegel entlangstreifen.
+          - text: Zur Seite, denn senkrechte Strahlen werden am Spiegel abgelenkt.
             correct: false
             info: Zur Seite geht ein Strahl nur, wenn er schräg zum Lot auftrifft. Hier ist der Winkel zum Lot 0°.
-          - text: Durch den Spiegel hindurch, denn er trifft das Lot dort.
+          - text: Durch den Spiegel hindurch, denn er trifft dort das Lot genau.
             correct: false
             info: Das Lot ist nur eine Hilfslinie. Der Spiegel wirft das Licht zurück.
-          - text: Zurück zur Lampe, denn der Spiegel hält jeden Strahl auf.
+          - text: Zurück zur Lampe, denn Einfalls- und Ausfallswinkel sind 0°.
+            correct: true
+            info: Der Einfallswinkel ist 0°, also ist auch der Ausfallswinkel 0°. Der Strahl läuft auf dem Lot zurück.
+          - text: Zurück zur Lampe, denn der Spiegel dreht jeden Strahl einmal um.
             correct: false
-            info: Der Weg stimmt, die Begründung nicht. Jeder Strahl folgt dem Reflexionsgesetz.
+            info: Der Weg stimmt, die Begründung nicht. Der Spiegel dreht nicht jeden Strahl um, jeder Strahl folgt dem Reflexionsgesetz.
         explanation: Bei senkrechtem Einfall sind Einfalls- und Ausfallswinkel 0°. Der Strahl läuft auf demselben Weg zurück.
       - type: generated
         id: drehung-zweimal
@@ -162,14 +162,14 @@ blocks:
             - { answer: 7, seed: 1 }
             - { answer: 9, seed: 2 }
       - type: vue-component
-        id: drei-spiegel
+        id: zwei-spiegel
         component: LichtAufgabe
         props:
           art: spiegelkette
         examples:
           accepted:
-            - { answer: unten, seed: 1 }
-            - { answer: oben, seed: 4 }
+            - { answer: 2, seed: 1 }
+            - { answer: 3, seed: 2 }
           rejected:
-            - { answer: rechts, seed: 1 }
-            - { answer: oben, seed: 1 }
+            - { answer: 3, seed: 1 }
+            - { answer: 4, seed: 2 }

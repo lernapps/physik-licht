@@ -12,6 +12,7 @@ import {
   anteileText,
   farbname,
   kette,
+  malkastenGruen,
   norm,
   ohne,
   prismaSzene,
@@ -56,6 +57,8 @@ export interface Task {
   naivWert: Answer;
   daten: Record<string, string | number>;
   fall: string;
+  /** Nach „Prüfen“ zeigt die Zeichnung diese Lage des Prismas (die Aufgabe fragt nach der gedrehten Lage). */
+  spitzeNach?: Spitze;
 }
 
 const gross = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
@@ -69,6 +72,32 @@ function farbwahl(next: () => number, richtig: string, fehler: string[]): { wert
     if (!liste.includes(farbname(l))) liste.push(farbname(l));
   }
   return farbOptionen(mische(next, liste.slice(0, 4)));
+}
+
+const gemischt = new Map<string, readonly unknown[]>();
+/**
+ * Die Aufgabe zu einer Nummer aus Fallklassen: `folge` nennt für jede Nummer die Klasse (im Kreis). Jede Klasse hat ihre
+ * Fälle in fester Mischung und gibt sie der Reihe nach her, darum wiederholt sich keine Aufgabe, bevor alle Fälle der
+ * Klasse dran waren, und die Antworten der ersten Nummern sind nicht alle gleich.
+ */
+function ziehe<T>(seed: number, folge: string, faelle: Record<string, readonly T[]>, salz: string): [string, T] {
+  const i = Math.max(0, seed - 1);
+  const pos = i % folge.length;
+  const klasse = folge[pos] as string;
+  const proRunde = folge.split("").filter((c) => c === klasse).length;
+  const davor = folge
+    .slice(0, pos)
+    .split("")
+    .filter((c) => c === klasse).length;
+  const n = Math.floor(i / folge.length) * proRunde + davor;
+  const key = `${salz}-${klasse}`;
+  let liste = gemischt.get(key) as T[] | undefined;
+  if (liste === undefined) {
+    const start = key.split("").reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
+    liste = mische(zufall(start), faelle[klasse] as readonly T[]);
+    gemischt.set(key, liste);
+  }
+  return [klasse, liste[n % liste.length] as T];
 }
 
 const STELLEN: Stelle[] = ["oben", "Mitte", "unten"];
@@ -87,20 +116,31 @@ const szene = (teil: Partial<Szene> & Pick<Szene, "art" | "name">): Szene => ({
 // ---------------------------------------------------------------------------------------------------------------
 // Körper im farbigen Licht
 
-const PAARE_KOERPER = LICHTER.flatMap((l) => KOERPER.map((k) => [l, k] as const));
+const PAARE_KOERPER = LICHTER.flatMap((l) => KOERPER.filter((k) => k !== "").map((k) => [l, k] as const));
+/** Gelber Körper im blauen Licht: Im Malkasten ergibt Gelb mit Blau Grün, hier wird nichts zurückgeworfen. */
+const MALKASTEN_PAAR = ["B", "RG"] as const;
+const istMalkasten = (l: string, k: string): boolean => l === MALKASTEN_PAAR[0] && k === MALKASTEN_PAAR[1];
+const KOERPER_FAELLE: Record<string, readonly (readonly [string, string])[]> = {
+  // der Körper wird ganz beleuchtet: seine Farbe bleibt
+  G: PAARE_KOERPER.filter(([l, k]) => schnitt(l, k) === norm(k)),
+  // nichts kommt zurück
+  D: PAARE_KOERPER.filter(([l, k]) => schnitt(l, k) === "" && !istMalkasten(l, k)),
+  // ein Teil kommt zurück, die Farbe ändert sich
+  T: PAARE_KOERPER.filter(([l, k]) => schnitt(l, k) !== "" && schnitt(l, k) !== norm(k)),
+  M: [MALKASTEN_PAAR],
+};
+// T teils, D dunkel, G gleiche Farbe, M Malkasten-Falle; in 25 Aufgaben 16 T, 5 D, 4 G, 1 M
+const KOERPER_FOLGE = "TDTGTMTDTTGTDTTGTDTTTDTTG";
 
 function koerper(seed: number): Task {
   const next = zufall(seed);
-  const gleich = next() < 0.12;
-  const sieht = (l: string, k: string) => schnitt(l, k);
-  let pool = PAARE_KOERPER.filter(([l, k]) => k !== "" && (norm(k) === sieht(l, k)) === gleich);
-  if (!gleich) {
-    const dunkel = next() < 0.25;
-    pool = pool.filter(([l, k]) => (sieht(l, k) === "") === dunkel);
-  }
-  const [l, k] = wahl(next, pool);
-  const richtig = farbname(sieht(l, k));
+  const [klasse, [l, k]] = ziehe(seed, KOERPER_FOLGE, KOERPER_FAELLE, "koerper");
+  const richtig = farbname(schnitt(l, k));
   const naiv = farbname(k);
+  const fehler =
+    klasse === "M"
+      ? ["grün", naiv, farbname(l), farbname(vereine(l, k))]
+      : [naiv, farbname(l), next() < 0.5 ? "dunkel" : farbname(vereine(l, k)), farbname(vereine(l, k))];
   return {
     art: "koerper",
     szene: szene({
@@ -110,53 +150,74 @@ function koerper(seed: number): Task {
       koerper: k,
     }),
     zusatz: "",
-    optionen: farbwahl(next, richtig, [naiv, farbname(l), farbname(vereine(l, k))]),
+    optionen: farbwahl(next, richtig, fehler),
     richtig,
     naivWert: naiv,
     daten: { lampe: l, koerper: k },
-    fall: gleich ? "gleich" : sieht(l, k) === "" ? "dunkel" : "teil",
+    fall: klasse === "G" ? "gleich" : klasse === "T" ? "teil" : "dunkel",
   };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
 // Filterkette
 
+type KettenFall = readonly [string, readonly string[]];
+const ketten = (lampen: readonly string[], laengen: readonly number[]): KettenFall[] => {
+  const folgen = (n: number): string[][] =>
+    n === 0 ? [[]] : folgen(n - 1).flatMap((f) => FILTER.map((x) => [...f, x]));
+  return lampen.flatMap((l) => laengen.flatMap((n) => folgen(n).map((f) => [l, f] as const)));
+};
+const ende = ([l, f]: KettenFall): string => kette({ lampe: l, filter: [...f], sicht: "schirm" }).ende;
+const letzterFilter = ([, f]: KettenFall): string => norm(f[f.length - 1] as string);
+/** Abwechselnd je ein Fall aus mehreren Listen, damit weißes Licht und zwei Filter überwiegen. */
+const weben = <T>(listen: readonly (readonly T[])[], muster: readonly number[]): T[] => {
+  const pos = listen.map(() => 0);
+  const aus: T[] = [];
+  const gesamt = listen.reduce((n, x) => n + x.length, 0);
+  for (let i = 0; aus.length < gesamt; i++) {
+    const w = muster[i % muster.length] as number;
+    if (pos[w]! < (listen[w] as readonly T[]).length) aus.push((listen[w] as readonly T[])[pos[w]!++] as T);
+    else if (pos.every((q, j) => q >= (listen[j] as readonly T[]).length)) break;
+  }
+  return aus;
+};
+const ALLE_KETTEN = weben([ketten([WEISS], [2]), ketten([WEISS], [3]), ketten(["RG", "GB", "RB"], [2])], [0, 0, 1, 2]);
+const KETTEN_FAELLE: Record<string, readonly KettenFall[]> = {
+  M: ALLE_KETTEN.filter((c) => malkastenGruen(c[1])),
+  D: ALLE_KETTEN.filter((c) => ende(c) === "" && !malkastenGruen(c[1])),
+  T: ALLE_KETTEN.filter((c) => ende(c) !== "" && ende(c) !== letzterFilter(c)),
+  G: ALLE_KETTEN.filter((c) => ende(c) !== "" && ende(c) === letzterFilter(c)),
+};
+// 20 Aufgaben: 10 T, 5 D, 2 M (beide dunkel), 3 G
+const KETTEN_FOLGE = "TDTMGTDTTGDTMTGDTTTD";
+
 function filterkette(seed: number): Task {
   const next = zufall(seed);
-  const wunsch = next() < 0.55 ? "licht" : "dunkel";
-  const gleich = next() < 0.1;
-  let wahlFilter: string[] = [];
-  let lampe: string = WEISS;
-  let ergebnis = "";
-  for (let i = 0; i < 80; i++) {
-    lampe = next() < 0.7 ? WEISS : wahl(next, ["RG", "GB", "RB"]);
-    const n = next() < 0.75 ? 2 : 3;
-    wahlFilter = Array.from({ length: n }, () => wahl(next, FILTER));
-    ergebnis = kette({ lampe, filter: wahlFilter, sicht: "schirm" }).ende;
-    const letzter = norm(wahlFilter[n - 1] as string);
-    if ((ergebnis === "") !== (wunsch === "dunkel")) continue;
-    if ((ergebnis === letzter) !== gleich) continue;
-    break;
-  }
-  const richtig = farbname(ergebnis);
-  const letzter = farbname(wahlFilter[wahlFilter.length - 1] as string);
-  const erster = farbname(wahlFilter[0] as string);
-  const mischung = farbname(wahlFilter.reduce((a, f) => vereine(a, f), ""));
+  const [klasse, fall] = ziehe(seed, KETTEN_FOLGE, KETTEN_FAELLE, "kette");
+  const [lampe, filter] = fall;
+  const richtig = farbname(ende(fall));
+  const letzter = farbname(letzterFilter(fall));
+  const erster = farbname(filter[0] as string);
+  const mischung = farbname(filter.reduce((a, f) => vereine(a, f), ""));
+  const fehler =
+    klasse === "M"
+      ? ["grün", letzter, mischung, erster]
+      : [letzter, mischung, next() < 0.6 ? "dunkel" : erster, erster];
   return {
     art: "kette",
     szene: szene({
       art: "kette",
       name: "Eine Lampe leuchtet durch mehrere Filter auf einen weißen Schirm.",
       lampe,
-      filter: wahlFilter,
+      filter: [...filter],
       sicht: "schirm",
     }),
     zusatz: "",
-    optionen: farbwahl(next, richtig, [letzter, mischung, erster]),
+    optionen: farbwahl(next, richtig, fehler),
     richtig,
     naivWert: letzter,
-    daten: { lampe, filter: wahlFilter.join("+") },
-    fall: ergebnis === "" ? "dunkel" : "licht",
+    daten: { lampe, filter: filter.join("+") },
+    fall: ende(fall) === "" ? "dunkel" : "licht",
   };
 }
 
@@ -165,8 +226,8 @@ function filterkette(seed: number): Task {
 
 const VORGAENGE = ["Transmission", "Absorption", "Emission", "Zurückwerfen"] as const;
 type Vorgang = (typeof VORGAENGE)[number];
-// 20 Aufgaben im Wechsel: 9 verschluckt, 6 selbst gesendet, 3 durchgelassen, 2 zurückgeworfen
-const ANTEIL_FOLGE = "AEATAEAZAEATAEAZAEAT";
+// 20 Aufgaben im Wechsel: 7 verschluckt, 6 selbst gesendet, 4 durchgelassen, 3 zurückgeworfen
+const ANTEIL_FOLGE = "TAEZAEATZEAEATEZAEAT";
 const Z_OHNE_RGB = KOERPER.filter((k) => k !== "RGB");
 
 function vorgangVon(a: Anteil, ein: string, durch: string, zurueck: string, sendet: string): Vorgang {
@@ -244,27 +305,45 @@ function anteil(seed: number): Task {
 // ---------------------------------------------------------------------------------------------------------------
 // Prisma: Reihenfolge der Farben am Schirm
 
+/** L: die gezeigte Lage ist die gefragte; D: das Prisma wird gedreht, gefragt ist die Lage danach. 3 von 10 sind L. */
+const PRISMA_FOLGE = "DLDDLDDLDD";
+const andere = (s: Spitze): Spitze => (s === "oben" ? "unten" : "oben");
+const dreh = (spitze: Spitze): string => `Das Prisma wird gedreht: Die Spitze zeigt dann nach ${spitze}. `;
+
+/** Die gezeigte und die gefragte Lage des Prismas. Beim Drehen ist die gezeigte meist „oben“, die gefragte „unten“. */
+function lagen(next: () => number, form: string, unten: number): { vorher: Spitze; nachher: Spitze } {
+  if (form === "L") {
+    const s: Spitze = next() < unten ? "unten" : "oben";
+    return { vorher: s, nachher: s };
+  }
+  const vorher: Spitze = next() < unten ? "oben" : "unten";
+  return { vorher, nachher: andere(vorher) };
+}
+
 function prisma(seed: number): Task {
   const next = zufall(seed);
-  const spitze: Spitze = next() < 0.8 ? "unten" : "oben";
-  const sz = prismaSzene(spitze);
+  const form = PRISMA_FOLGE[(seed - 1) % PRISMA_FOLGE.length] as string;
+  const { vorher, nachher } = lagen(next, form, 0.85);
+  const sz = prismaSzene(nachher);
   const wo = next() < 0.5 ? "oben" : "unten";
-  const nachFarbe = seed % 2 === 0;
+  const nachFarbe = next() < 0.5;
+  const vorspann = form === "D" ? dreh(nachher) : "";
   const basis = {
     art: "prisma" as const,
     szene: szene({
       art: "prisma",
       name: "Weißes Licht fällt waagerecht auf ein Prisma und danach auf einen Schirm.",
-      spitze,
+      spitze: vorher,
       sicht: "schirm",
     }),
-    daten: { spitze },
-    fall: spitze === "oben" ? "standard" : "gedreht",
+    daten: { spitze: vorher, nachher, form },
+    fall: nachher === "oben" ? "standard" : "gedreht",
+    ...(form === "D" && { spitzeNach: nachher }),
   };
   if (nachFarbe) {
     return {
       ...basis,
-      zusatz: `Gefragt ist der ${wo === "oben" ? "obere" : "untere"} Rand des Farbbands.`,
+      zusatz: `${vorspann}Welcher Anteil liegt am ${wo === "oben" ? "oberen" : "unteren"} Rand des Farbbands?`,
       optionen: farbOptionen(mische(next, ["rot", "grün", "blau"])),
       richtig: farbname(sz.anteilAn[wo]),
       naivWert: farbname(REGENBOGEN[wo]),
@@ -273,7 +352,7 @@ function prisma(seed: number): Task {
   const a: Anteil = next() < 0.5 ? "R" : "B";
   return {
     ...basis,
-    zusatz: `Gefragt ist der ${anteilAdj(a)} (${a}).`,
+    zusatz: `${vorspann}Wo liegt der ${anteilAdj(a)} (${a}) auf dem Schirm?`,
     optionen: stellenOptionen(),
     richtig: sz.stelle[a],
     naivWert: a === "R" ? "oben" : "unten",
@@ -283,12 +362,15 @@ function prisma(seed: number): Task {
 // ---------------------------------------------------------------------------------------------------------------
 // Filter vor dem Schirm im Spektrum
 
+const FILTER_FOLGE = "DLDDLDDLDD";
+
 function spektrumfilter(seed: number): Task {
   const next = zufall(seed);
-  const spitze: Spitze = next() < 0.85 ? "unten" : "oben";
-  const sz = prismaSzene(spitze);
+  const form = FILTER_FOLGE[(seed - 1) % FILTER_FOLGE.length] as string;
+  const { vorher, nachher } = lagen(next, form, 0.9);
+  const sz = prismaSzene(nachher);
   const r = next();
-  const filter = r < 0.4 ? "RG" : r < 0.85 ? "GB" : "RB";
+  const filter = r < 0.45 ? "RG" : r < 0.9 ? "GB" : "RB";
   const fehlt = ohne(WEISS, filter) as Anteil;
   const stelle = sz.stelle[fehlt];
   const naiv = (Object.keys(REGENBOGEN) as Stelle[]).find((s) => REGENBOGEN[s] === fehlt) as Stelle;
@@ -298,15 +380,16 @@ function spektrumfilter(seed: number): Task {
       art: "prisma",
       name: "Weißes Licht fällt auf ein Prisma, dann durch einen Filter auf einen Schirm.",
       filter: [filter],
-      spitze,
+      spitze: vorher,
       sicht: "schirm",
     }),
-    zusatz: "",
+    zusatz: `${form === "D" ? dreh(nachher) : ""}An welcher Stelle des Schirms bleibt es dunkel?`,
     optionen: stellenOptionen(),
     richtig: stelle,
     naivWert: naiv,
-    daten: { spitze, filter },
-    fall: spitze === "oben" ? "standard" : "gedreht",
+    daten: { spitze: vorher, nachher, form, filter },
+    fall: nachher === "oben" ? "standard" : "gedreht",
+    ...(form === "D" && { spitzeNach: nachher }),
   };
 }
 
@@ -380,12 +463,16 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
     case "koerper":
       if (falsch)
         return "Das ist die Farbe des Körpers im weißen Licht. Hier ist das Licht nicht weiß. Der Körper kann nur zurückwerfen, was im Licht der Lampe steckt. Vergleiche die Felder von Lampe und Körper.";
+      if (answer === "grün" && istMalkasten(String(d["lampe"]), String(d["koerper"])))
+        return "Gelb und Blau ergeben Grün: So mischt man Malfarben. Hier geht es um Licht. Welche Anteile sendet die Lampe, und welche davon wirft der Körper zurück?";
       if (answer === farbname(String(d["lampe"])))
         return "Das ist die Farbe der Lampe. Der Körper wirft aber nur die Anteile zurück, die in seinem Streifen gefüllt sind. Vergleiche die Felder.";
       if (answer === farbname(vereine(String(d["lampe"]), String(d["koerper"]))))
         return "Du hast die Anteile von Lampe und Körper zusammengelegt. Zurück kommt nur, was in beiden Streifen vorkommt.";
       return "Prüfe Feld für Feld: Welche Anteile sendet die Lampe, und welche davon wirft der Körper zurück?";
     case "kette":
+      if (answer === "grün" && malkastenGruen(String(d["filter"]).split("+")))
+        return "Gelb und Blau ergeben Grün: So mischt man Malfarben. Ein Filter mischt nichts, er nimmt nur Anteile weg. Streiche der Reihe nach, was jeder Filter nicht durchlässt.";
       if (falsch)
         return "Das ist die Farbe des letzten Filters. Ein Filter färbt das Licht nicht: Er lässt nur durch, was bei ihm ankommt. Folge dem Licht von Filter zu Filter und streiche, was ein Filter nicht durchlässt.";
       if (
@@ -408,12 +495,18 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
       return "Absorption heißt: der Anteil kommt an und wird weder durchgelassen noch zurückgeworfen. Prüfe zuerst, ob die Lampe ihn sendet, dann alle Zeilen des Gegenstands.";
     case "prisma":
       if (falsch)
-        return "So steht es oft im Regenbogen. Hier zählt aber, wie das Prisma steht. Schau, wohin das Prisma die Strahlen ablenkt und welcher Strahl der gestrichelten Linie am nächsten bleibt.";
-      return "Vergleiche, wie weit jeder Strahl von der gestrichelten Linie abweicht. Rot wird am wenigsten abgelenkt, Blau am meisten.";
+        return d["form"] === "D"
+          ? "Das gilt für das Prisma, wie es gezeichnet ist, nur wenn die Spitze oben bleibt. Nach dem Drehen liegt die Basis auf der anderen Seite. Zu ihr hin lenkt das Prisma das Licht ab, am wenigsten den roten Anteil."
+          : "So liegen die Farben im Regenbogen. Beim Prisma zählt die Ablenkung: Verfolge die Strahlen vom Prisma zum Schirm und prüfe, welcher Strahl der gestrichelten Linie am nächsten bleibt.";
+      return d["form"] === "D"
+        ? "Das Prisma lenkt zur Basis hin ab. Wo liegt die Basis nach dem Drehen, und welcher Anteil bleibt der gestrichelten Linie am nächsten?"
+        : "Vergleiche, wie weit jeder Strahl von der gestrichelten Linie abweicht. Rot weicht am wenigsten ab.";
     case "spektrumfilter":
       if (falsch)
-        return "Du hast die Reihenfolge wie im Regenbogen genommen. Hier zählt, wie das Prisma steht: Ordne zuerst die Strahlen den Anteilen zu und prüfe dann, welchen Anteil der Filter nicht durchlässt.";
-      return "Ordne zuerst die drei Strahlen den Anteilen zu: Rot wird am wenigsten abgelenkt, Blau am meisten. Lies dann am Filter ab, welcher Anteil fehlt.";
+        return d["form"] === "D"
+          ? "Das gilt nur, wenn die Spitze oben steht. Nach dem Drehen liegt die Basis auf der anderen Seite. Ordne zuerst die Stellen den Anteilen zu und lies dann an den Feldern des Filters ab, welcher Anteil fehlt."
+          : "Du hast die Reihenfolge wie im Regenbogen genommen. Ordne zuerst die Strahlen den Anteilen zu und lies dann an den Feldern des Filters ab, welcher Anteil fehlt.";
+      return "Lies an den Feldern des Filters ab, welcher Anteil nicht durchgeht. An welcher Stelle liegt dieser Anteil, wenn das Prisma so steht?";
     default:
       if (falsch)
         return "Du hast die Flecken wie im Regenbogen den Anteilen zugeordnet. Hier zählt, wie das Prisma steht. Ordne zuerst jeden Fleck einem Anteil zu: Rot wird am wenigsten abgelenkt, Blau am meisten.";
@@ -427,6 +520,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
 // Texte ohne JavaScript und für den Tutor
 
 const mit = (l: string): string => (l === "" ? "kein Licht" : `${anteileText(l)} (${farbname(l)})`);
+const nur = (l: string): string => (l === "" ? "nichts" : anteileText(l));
 
 const angaben = (task: Task): string => {
   const d = task.daten;
@@ -436,15 +530,15 @@ const angaben = (task: Task): string => {
     case "kette": {
       const fs = String(d["filter"]).split("+");
       return `Die Lampe sendet ${mit(String(d["lampe"]))}. Das Licht geht nacheinander durch ${fs.length} Filter. ${fs
-        .map((f, i) => `Filter ${i + 1} lässt ${mit(f)} durch.`)
+        .map((f, i) => `Filter ${i + 1} lässt ${nur(f)} durch.`)
         .join(" ")} Danach trifft es einen weißen Schirm.`;
     }
     case "anteil":
-      return `Die Lampe sendet ${mit(String(d["lampe"]))}. Der Gegenstand lässt ${mit(String(d["durch"]))} durch, wirft ${mit(String(d["zurueck"]))} zurück und sendet selbst ${mit(String(d["sendet"]))}. ${task.zusatz}`;
+      return `Die Lampe sendet ${nur(String(d["lampe"]))}. Der Gegenstand lässt ${nur(String(d["durch"]))} durch, wirft ${nur(String(d["zurueck"]))} zurück und sendet selbst ${nur(String(d["sendet"]))}. ${task.zusatz}`;
     case "prisma":
       return `Weißes Licht fällt waagerecht auf ein Prisma, dessen Spitze nach ${d["spitze"]} zeigt. Das Prisma lenkt die drei Anteile zur Basis hin ab, unterschiedlich stark. Auf dem Schirm liegen drei Flecken ${d["spitze"] === "oben" ? "unter" : "über"} der Linie, auf der das Licht ohne Prisma ankäme. ${task.zusatz}`;
     case "spektrumfilter":
-      return `Weißes Licht fällt waagerecht auf ein Prisma, dessen Spitze nach ${d["spitze"]} zeigt. Zwischen Prisma und Schirm steht ein Filter, der ${mit(String(d["filter"]))} durchlässt. Der Schirm hat drei Stellen: oben, Mitte, unten.`;
+      return `Weißes Licht fällt waagerecht auf ein Prisma, dessen Spitze nach ${d["spitze"]} zeigt. Zwischen Prisma und Schirm steht ein Filter, der ${mit(String(d["filter"]))} durchlässt. Der Schirm hat drei Stellen: oben, Mitte, unten. ${task.zusatz}`;
     default: {
       const sz = prismaSzene(d["spitze"] as Spitze);
       const wort: Record<Stelle, string> = { oben: "der obere", Mitte: "der mittlere", unten: "der untere" };
@@ -475,25 +569,26 @@ export function mistakes(task: Task, _props?: Props): (Answer | undefined)[] {
 
 const ABOUT: Record<Art, { task: string; mistake: string }> = {
   anteil: {
-    task: "Eine Lampe beleuchtet einen Gegenstand. Streifen mit drei Feldern (R, G, B) zeigen, was die Lampe sendet und was der Gegenstand durchlässt, zurückwirft und selbst sendet. Das Kind ordnet einem genannten Anteil den Vorgang zu: Transmission, Absorption, Emission oder Zurückwerfen.",
+    task: "Streifen zeigen, was die Lampe sendet und was ein Gegenstand durchlässt, zurückwirft und selbst sendet. Das Kind ordnet einem Anteil den Vorgang zu (Transmission, Absorption, Emission, Zurückwerfen).",
     mistake:
       "„Licht geht durch oder wird zurückgeworfen, verschluckt wird nichts, Gegenstände senden nicht“: es wählt Transmission für alles Durchsichtige und Zurückwerfen für alles andere.",
   },
   koerper: {
-    task: "Eine Lampe mit farbigem Licht beleuchtet einen Körper, der bestimmte Anteile zurückwirft. Das Kind wählt die Farbe, die das Auge sieht.",
+    task: "Farbiges Licht beleuchtet einen Körper. Das Kind wählt die Farbe, die das Auge sieht.",
     mistake:
-      "Der Körper hat seine Farbe immer, auch im farbigen Licht: es wählt die Farbe des Körpers im weißen Licht.",
+      "Der Körper hat seine Farbe immer: es wählt die Farbe des Körpers im weißen Licht. Oder es mischt wie im Malkasten (Gelb und Blau ergeben Grün).",
   },
   kette: {
-    task: "Weißes oder farbiges Licht geht durch zwei oder drei Filter auf einen weißen Schirm. Das Kind wählt die Farbe auf dem Schirm.",
-    mistake: "„Filter färben das Licht“: es wählt die Farbe des letzten Filters, ohne die Filter davor zu beachten.",
+    task: "Licht geht durch zwei oder drei Filter auf einen weißen Schirm. Das Kind wählt die Farbe auf dem Schirm.",
+    mistake:
+      "„Filter färben das Licht“: es wählt die Farbe des letzten Filters. Oder es mischt wie im Malkasten (Gelb und Blau ergeben Grün).",
   },
   prisma: {
-    task: "Weißes Licht fällt auf ein Prisma, dessen Spitze nach oben oder unten zeigt. Das Kind nennt die Farbe am oberen oder unteren Rand des Farbbands oder die Stelle von Rot oder Blau.",
+    task: "Weißes Licht fällt auf ein Prisma; Strichmuster unterscheiden die Strahlen. Das Kind nennt die Stelle von Rot oder Blau oder die Farbe am Rand des Farbbands, meist für das gedrehte Prisma.",
     mistake: "Es nimmt die Reihenfolge des Regenbogens („Rot oben“) und beachtet nicht, wie das Prisma steht.",
   },
   spektrumfilter: {
-    task: "Weißes Licht geht durch ein Prisma und dann durch einen Filter, der zwei Anteile durchlässt. Das Kind nennt die Stelle des Schirms, an der es dunkel bleibt.",
+    task: "Weißes Licht geht durch ein Prisma und einen Filter (Felder zeigen, was er durchlässt). Das Kind nennt die Stelle des Schirms, die dunkel bleibt, meist für das gedrehte Prisma.",
     mistake: "Es nimmt die Reihenfolge des Regenbogens („Rot oben“) und beachtet nicht, wie das Prisma steht.",
   },
   spektrumkoerper: {

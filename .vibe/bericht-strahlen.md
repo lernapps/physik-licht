@@ -52,3 +52,39 @@ Fachlich: Das Wellenmodell kommt nicht vor; „Strahl“ ist als Bild benannt. D
 - Die Zeichnungen haben Text für Bildschirmleser (`name`) und `describe`, aber keinen Test mit einem Bildschirmleser.
 - Nicht geprüft: Safari und Firefox (nur Chromium), Dunkelmodus (nur CSS-Variablen der App), Tastaturbedienung der Auswahl nur per Augenschein, nicht im Browser durchgespielt.
 - Die Seiten sind nicht in einem Kapitel-Laientest gegengelesen; die Wikipedia-Links sind nicht geöffnet.
+
+## Laientest: Funde und Entscheidungen
+
+Stand nach der Überarbeitung: `npx vp build` ohne Zeile für meine Seiten (nur der Hinweis „weniger als 67 verschiedene Aufgaben“: `quelle-oder-beleuchtet` 27, `fleck-marke` 47); `npx vp test run` 299 Tests grün (neu: kein Text deckt Text oder Kreis zu, 67 Seeds je Art; Marken ≥ 2 cm; Satz über der Zeichnung; Rückmeldung nennt Quelle); `lernapps check` ohne Fund in `src/strahlen`. Bei 360 px mit Playwright: Schrift im SVG 11,4 px (viewBox-Schrift 13,5 statt 12), Seite scrollt nicht (scrollWidth 360), je 25 Seeds der acht Komponenten und alle Regler- und Schalterstellungen der Einstiegsfiguren ohne überlappende Texte (DOM-Prüfung der Textrahmen), Zeichnungen angesehen. Das Auswahlfeld des Tutors und die Zielgrößen unter 44 px (Gemeinsam-Zeile) gehören zur App-Vorlage, nicht zu diesen Seiten: nicht angefasst.
+
+| Aufgabe | Fund | Entscheidung |
+|---|---|---|
+| alle Figuren | Schrift 10,1 px | behoben: 13,5 in viewBox 352 (11,4 px bei 360 px) |
+| Einstieg Blenden | „Lampe“ oben abgeschnitten, auf Strahlen, Lineal durch „Blende“ | behoben: oberer Rand 24 px, Namen suchen den freien Platz (`setze` in SchattenZeichnung.ts, prüft Texte, Kreise, Linien); Lineal als breites Band zusätzlich zur Punktlinie, sichtbar auch über dem Strahl |
+| Einstieg Sehen | Kästchen springt 28 px | behoben: feste Mindesthöhe des Satzes; „Bank“ heißt „Tisch“; Satz zu den dünnen Pfeilen im Einstieg |
+| Sehen Übung 1 (`weg`) | „das Gesehene“ unklar | behoben: der Satz „Du siehst …“ steht über den Bildern, Frage „durch den du das siehst“; Beschriftungen unter der Bodenlinie |
+| Sehen Übung 1 | Rückmeldung nennt „Lampe“ bei Kerze/Apfel | behoben: nennt die Quelle der Aufgabe |
+| Sehen Übung 2 (Lichtquelle oder beleuchtet) | Wörter verraten die Antwort | behoben: 27 neue Dinge mit Grenzfällen (Mond, Spiegel, Reflektor, Katzenauge, Venus, Mars; Glühwürmchen, Glut, Stern, Blitz, Polarlicht), Namen ohne „leuchtet“, „eingeschaltet“, „im Licht von“; naiver Löser „hell = Lichtquelle“ liegt auf > 70 % falsch |
+| Sehen Übung 4 (`augen`) | Regel steht im Aufgabentext | behoben: Text raus; doppelt so viele Aufgaben mit Pappe zwischen Lampe und Ball (2 von 5) |
+| Sehen Übung 3, 5, 6 | im ersten Versuch richtig | bleibt: prüft die Grundregel „Sehen = Licht ins Auge“, die Alltagswissen schon kennt; Optionen sind Fehlvorstellungen, richtige Option nicht die längste, Rückmeldung nennt den Fehler. Die Seite ist hier Bestätigung, nicht Neues |
+| Geradlinig Übung 1 (`fleck-marke`) | 3 von 5 mit Augenmaß; Marken eng | teils behoben: Marken mindestens 2 cm auseinander, Seed-Raum größer; bleibt: Strahl verlängern ist der Baustein selbst, Fehlvorstellungen (Höhe der Lampe, waagerecht, Abstand vergessen) bleiben als Optionen; naiver Löser 100 % falsch |
+| Geradlinig Übung 2 | wörtlich gleich der Einstiegsfrage | behoben: Vorhersage mit Begründung („Schirm weiter weg“, vier Begründungen, zwei mit richtiger Richtung und falschem Grund) |
+| Geradlinig Übung 3 (Blenden-Regler) | Startwert = Lösung bei Nr. 15 | behoben: Auswahl der Aufgaben ohne Fall, in dem der Regler auf der Lösung startet (Regler beginnt immer bei 6, Lösung ≠ 6 geprüft; Lampe, Mitte der Löcher fallen als Antwort weg); bleibt: Strahl durch drei Löcher legen ist der Baustein |
+| Geradlinig Übung 4 (Tom) | nur eine Option sagt „Licht geht geradeaus“ | behoben: Tom setzt den Fleck mit Zahlen falsch (5 statt 3 cm), vier Optionen mit Zahl und Begründung |
+| Geradlinig Übung 5, 6 (`fleck-hoehe`, `loch-drei`) | gleiche Steigung weiterzählen | teils behoben: ungleiche Abstände (Verhältnis nie ganz, z. B. 1,5; 2,5), Antwort mit einer Nachkommastelle, die Regel „doppelter Weg, doppelte Änderung“ steht im Merksatz; bleibt: Dreisatz ist hier der Baustein (Regel 3 der Überarbeitung), naiver Löser 100 % falsch |
+| Geradlinig Einstieg | „Schirm“ nicht erklärt | behoben: „eine Wand zum Auffangen“ |
+| Schatten Übung 1 (`punkte`) | Marken B/C/A rücken zusammen; „Lineal“ ohne Lineal | behoben: Punkte mindestens 2 cm auseinander, Text sagt „Halte ein Lineal an den Bildschirm“; bleibt: Gerade von Lampe zu Punkt ist der Baustein |
+| Schatten Übung 2 (Hand) | richtig ohne Seite | behoben: zwei Faktoren (Abstand zum Tisch und Abstand der Leuchten), vier Kombinationen |
+| Schatten Übung 3 (`aenderung`) | Aufgabe sagt nicht, was sich ändert; Rückmeldung streicht Optionen | behoben: Satz „Du schiebst …“ über der Zeichnung, gestrichelt der Ort danach (Lampe oder Schirm), Rückmeldung ohne „nicht beide“; Lampen-Abstände höchstens 8 cm |
+| Schatten Übung 4 (Max) | richtig ohne Seite | behoben: vier gleich lange Aussagen, zwei „Ja“ mit Fehlvorstellung, ein „Nein“ falsch („nie Kernschatten“) |
+| Schatten Übung 5 (`schattengroesse`) | Regel steht nicht auf der Seite | behoben: Merksatz mit dem Verhältnis der Abstände |
+| Schatten Einstieg | Kernschatten/Halbschatten vor der Erklärung; Legende fehlt | behoben: beide Wörter im Text vor der zweiten Figur erklärt, Namen an den Streifen in der Figur; bei einer Lampe „Schatten“ und „Der Schatten ist … cm hoch“; Lampe 2 und Zahlen überlagern sich nicht mehr |
+| Streuung Übung 1 (`blickpunkte`) | Augen decken „raue Fläche“, „Lampe“; im ersten Versuch richtig | behoben: Flächenname unter der Fläche, Buchstaben suchen freien Platz; die zurückgeworfenen Strahlen der rauen Fläche und der Rest des glatten Strahls erscheinen erst nach richtiger Antwort; bleibt: Strahl verlängern (glatt) ist der Baustein |
+| Streuung Übung 2 | doppelt zum Einstieg, Wort „Streuung“ verrät | behoben: Spiegel und Papier an der Wand, du stehst seitlich; vier Aussagen |
+| Streuung Übung 3 (`nebel`) | Marke B fehlt (Kreise übereinander); Wörter in den Tröpfchen; im ersten Versuch richtig | behoben: Marken mindestens 2,2 cm auseinander, Tröpfchen weichen den Wörtern aus; in der Aufgabe sind alle Tröpfchen gleich (nur im Einstieg füllen sich die beleuchteten); bleibt: Marken im Bündel prüfen ist der Baustein |
+| Streuung Übung 4 (nasse Straße) | steht nicht auf der Seite; Rückmeldung verrät Richtung | behoben: Satz zu Wasser in der Erklärung, Rückmeldung fragt nur nach den Richtungen |
+| Streuung Übung 5 (Kissen) | nur eine Option nennt einen Mechanismus | behoben: vier Mechanismen (Staub leuchtet, schluckt, wirft zur Seite, lenkt weg) |
+| Streuung Übung 6 (Zuordnung) | durch Ausschließen lösbar | bleibt: Zuordnung ist der Baustein, jede Fläche eine eigene Rolle |
+| Streuung Einstieg | „A bis D“, Übung hat A bis E | behoben: beide Figuren mit fünf Beobachtern und Marken A bis E, nojs angepasst |
+
+Nicht geprüft: Safari/Firefox, Bildschirmleser, Bedienung per Tastatur; kein neuer Laientest durch frische Prüfer.

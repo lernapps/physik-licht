@@ -38,7 +38,7 @@ export interface Ellipse {
   c: V;
   rx: number;
   ry: number;
-  fuellung: "leer" | "voll";
+  fuellung: "leer" | "voll" | "strich";
 }
 export interface Pfad {
   art: "pfad";
@@ -58,6 +58,109 @@ export interface Zeichnung {
   hoch: number;
   boden: number;
 }
+
+/** Schriftgröße im SVG (viewBox-Breite 352): bei 360 px Seitenbreite sind das 11,3 px. */
+export const SCHRIFT = 13.5;
+const FS = SCHRIFT / 10;
+/** Mittlere Breite eines Zeichens in cm (Schrift ohne Serifen). */
+const ZEICHEN = 0.58 * FS;
+/** Oben und unten ragt die Zeichnung um diesen Rand (cm) über die Maße hinaus. */
+export const RAND_OBEN = 2.4;
+export interface Rechteck {
+  x0: number;
+  x1: number;
+  y0: number;
+  y1: number;
+}
+/** Das Rechteck, das ein Text in der Zeichnung einnimmt (cm). */
+export function textRect(t: Text): Rechteck {
+  const w = t.text.length * ZEICHEN;
+  const x0 = t.anker === "start" ? t.p.x : t.anker === "end" ? t.p.x - w : t.p.x - w / 2;
+  return { x0, x1: x0 + w, y0: t.p.y - 0.15 * FS, y1: t.p.y + 0.78 * FS };
+}
+const schneidet = (a: Rechteck, b: Rechteck, rand = 0.05): boolean =>
+  a.x0 < b.x1 + rand && b.x0 < a.x1 + rand && a.y0 < b.y1 + rand && b.y0 < a.y1 + rand;
+/** Ob die Strecke `a`–`b` das Rechteck trifft (Liang-Barsky). */
+function streckeTrifft(a: V, b: V, r: Rechteck): boolean {
+  let t0 = 0;
+  let t1 = 1;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const grenzen: [number, number][] = [
+    [-dx, a.x - r.x0],
+    [dx, r.x1 - a.x],
+    [-dy, a.y - r.y0],
+    [dy, r.y1 - a.y],
+  ];
+  for (const [p, q] of grenzen) {
+    if (p === 0) {
+      if (q < 0) return false;
+    } else {
+      const u = q / p;
+      if (p < 0) {
+        if (u > t1) return false;
+        if (u > t0) t0 = u;
+      } else {
+        if (u < t0) return false;
+        if (u < t1) t1 = u;
+      }
+    }
+  }
+  return t0 <= t1;
+}
+const STOERT = new Set<Stil>(["strahl", "strich", "wand", "duenn", "hilfs", "bank"]);
+/** Wie sehr ein Text an dieser Stelle stört: andere Texte und Kreise zählen schwer, Linien leicht. */
+function stoerung(teile: readonly Teil[], r: Rechteck, hoch: number, boden: number): number {
+  let n = 0;
+  if (r.x0 < -2.4 || r.x1 > 32.8 || r.y1 > hoch + RAND_OBEN || r.y0 < -boden) n += 50;
+  for (const t of teile) {
+    if (t.art === "text") {
+      if (schneidet(r, textRect(t), 0.3)) n += 10;
+    } else if (t.art === "ellipse") {
+      if (schneidet(r, { x0: t.c.x - t.rx, x1: t.c.x + t.rx, y0: t.c.y - t.ry, y1: t.c.y + t.ry }, 0.02)) n += 10;
+    } else if (t.art === "linie" && STOERT.has(t.stil) && streckeTrifft(t.a, t.b, r)) {
+      n += t.stil === "duenn" ? 1 : 2;
+    }
+  }
+  return n;
+}
+type Kand = [V, Text["anker"]];
+/** Setzt den Text an die Stelle der Liste, an der er am wenigsten stört; `optional`: ohne freie Stelle weglassen. */
+function setze(
+  teile: Teil[],
+  hoch: number,
+  boden: number,
+  t: string,
+  kand: Kand[],
+  optional = false,
+  gegen: readonly Teil[] = teile,
+): void {
+  let beste: Kand | undefined;
+  let kosten = Infinity;
+  for (const k of kand) {
+    const c = stoerung(gegen, textRect({ art: "text", p: k[0], text: t, anker: k[1] }), hoch, boden);
+    if (c < kosten) {
+      kosten = c;
+      beste = k;
+    }
+    if (c === 0) break;
+  }
+  if (beste && !(optional && kosten >= 10)) teile.push({ art: "text", p: beste[0], text: t, anker: beste[1] });
+}
+/** Orte für den Namen einer Lampe: darüber, darunter, rechts, links. */
+const lampenOrte = (c: V): Kand[] => [
+  [v(c.x, c.y + 1.9), "middle"],
+  [v(c.x, c.y - 2.9), "middle"],
+  [mitte(v(c.x + 2.3, c.y)), "start"],
+  [mitte(v(c.x - 2.3, c.y)), "end"],
+];
+/** Orte für den Buchstaben eines Auges oder einer Marke: rechts, darüber, darunter, links. */
+const augenOrte = (c: V): Kand[] => [
+  [mitte(v(c.x + 2.1, c.y)), "start"],
+  [v(c.x, c.y + 1.9), "middle"],
+  [v(c.x, c.y - 2.7), "middle"],
+  [mitte(v(c.x - 2.1, c.y)), "end"],
+];
 
 const linie = (a: V, b: V, stil: Stil): Linie => ({ art: "linie", a, b, stil });
 const text = (p: V, t: string, anker: Text["anker"] = "middle"): Text => ({ art: "text", p, text: t, anker });
@@ -95,10 +198,9 @@ function lampe(teile: Teil[], c: V, an: boolean): void {
     teile.push(linie(plus(c, mal(r, 1.0)), plus(c, mal(r, 1.6)), "duenn"));
   }
 }
-function auge(teile: Teil[], c: V, buch?: string, rechts = false): void {
+function auge(teile: Teil[], c: V): void {
   teile.push({ art: "ellipse", c, rx: 1.3, ry: 0.85, fuellung: "leer" });
   teile.push(kreis(c, 0.4, "voll"));
-  if (buch) teile.push(rechts ? text(mitte(v(c.x + 2.1, c.y)), buch, "start") : text(v(c.x, c.y + 1.9), buch));
 }
 
 /** Gitter in cm mit Zahlen an der linken Seite und Skala der Bank. */
@@ -142,30 +244,36 @@ function blenden(p: BoxProps, t: number): Zeichnung {
   marken(teile, s.schirmX, p.marken ?? [], 1);
   s.blenden.forEach((b, i) => {
     for (const e of blendenWand(b)) if (e.art === "wand") teile.push(linie(e.a, e.b, "wand"));
-    if (zeigt(p, "namen")) teile.push(text(v(b.x, HOCH + 0.15), s.blenden.length > 1 ? `Blende ${i + 1}` : "Blende"));
-    else if (s.blenden.length > 1) teile.push(text(v(b.x, HOCH + 0.15), String(i + 1)));
+    if (zeigt(p, "namen")) teile.push(text(v(b.x, HOCH + 0.4), s.blenden.length > 1 ? `Blende ${i + 1}` : "Blende"));
+    else if (s.blenden.length > 1) teile.push(text(v(b.x, HOCH + 0.4), String(i + 1)));
   });
   lampe(teile, s.lampe, true);
-  if (zeigt(p, "namen")) teile.push(text(v(s.lampe.x, s.lampe.y + 1.9), "Lampe"));
   const b0 = s.blenden[0] as { x: number; loch: number };
-  if (zeigt(p, "strahl")) {
-    // ein Lichtfächer: was die Blende trifft, bleibt hängen; nur der Strahl durchs Loch läuft weiter
+  // das Licht: ein Fächer, was die Blende trifft, bleibt hängen; nur der Strahl durchs Loch läuft weiter
+  const licht = (u: number): Teil[] => {
+    const aus: Teil[] = [];
     for (const y of [1, 3, 5, 7, 9, 11]) {
       if (Math.abs(y - b0.loch) < 1) continue;
-      const w = strahlZu(s, v(b0.x, y));
-      strahl(teile, w.punkte, t, "duenn");
+      strahl(aus, strahlZu(s, v(b0.x, y)).punkte, u, "duenn");
     }
     const w = lichtweg(s);
-    strahl(teile, w.punkte, t, "strahl", true);
+    strahl(aus, w.punkte, u, "strahl", true);
     const ende = w.punkte[w.punkte.length - 1] as V;
-    if (w.ende === "schirm" && t >= 0.999) {
-      teile.push(kreis(ende, 0.5, "voll"));
-      if (zeigt(p, "namen")) teile.push(text(mitte(v(s.schirmX + 1, ende.y)), "Fleck", "start"));
-    }
-  }
+    if (w.ende === "schirm" && u >= 0.999) aus.push(kreis(ende, 0.5, "voll"));
+    return aus;
+  };
+  const w = lichtweg(s);
+  const ende = w.punkte[w.punkte.length - 1] as V;
+  if (zeigt(p, "strahl")) teile.push(...licht(t));
   if (zeigt(p, "eigener") && p.tipp !== undefined) {
     // der Weg, den die Lernenden angenommen haben: von der Lampe zum Loch und von dort zur gewählten Marke
     strahl(teile, [s.lampe, v(b0.x, b0.loch), v(s.schirmX, p.tipp)], t, "strich", true);
+  }
+  if (zeigt(p, "namen")) {
+    // die Namen suchen sich einen freien Platz, auch wenn das Licht erst später erscheint
+    setze(teile, HOCH, 3, "Lampe", lampenOrte(s.lampe), false, [...teile, ...licht(1)]);
+    if (zeigt(p, "strahl") && w.ende === "schirm" && t >= 0.999)
+      teile.push(text(mitte(v(s.schirmX + 1, ende.y)), "Fleck", "start"));
   }
   return { teile, hoch: HOCH, boden: 3 };
 }
@@ -192,18 +300,25 @@ function schatten(p: BoxProps, t: number): Zeichnung {
     punkte: [v(s.gx - 0.3, s.von), v(s.gx + 0.3, s.von), v(s.gx + 0.3, s.bis), v(s.gx - 0.3, s.bis)],
     fuellung: "voll",
   });
-  s.lampen.forEach((l, i) => {
-    lampe(teile, l, true);
-    if (zeigt(p, "namen"))
-      teile.push(
-        s.lampen.length > 1 ? text(v(l.x + 1.1, l.y + 0.9), String(i + 1), "start") : text(v(l.x, l.y + 1.9), "Lampe"),
-      );
-  });
+  s.lampen.forEach((l) => lampe(teile, l, true));
   if (zeigt(p, "grenzen")) {
     s.lampen.forEach((l, i) => {
       const [lo, hi] = intervall(l, s);
       for (const y of [lo, hi]) teile.push(linie(l, v(s.sx, y), i === 0 ? "strahl" : "strich"));
     });
+  }
+  if (zeigt(p, "wohin") && t < 0.001) {
+    // gestrichelt: wohin die Lampen oder der Schirm gleich rücken (ohne zu zeigen, was dann geschieht)
+    s.lampen.forEach((l, i) => {
+      const ziel = v(p.nachLampeX || l.x, i === 1 && p.nachLampe2Y ? p.nachLampe2Y : l.y);
+      if (Math.abs(ziel.x - l.x) + Math.abs(ziel.y - l.y) < 0.01) return;
+      teile.push(linie(l, ziel, "hilfs"));
+      teile.push({ art: "ellipse", c: ziel, rx: 0.7, ry: 0.7, fuellung: "strich" });
+    });
+    if (p.nachSchirmX) {
+      teile.push(linie(v(p.nachSchirmX, 0), v(p.nachSchirmX, HOCH - 0.2), "strich"));
+      teile.push(linie(v(s.sx, 0.8), v(p.nachSchirmX, 0.8), "hilfs"));
+    }
   }
   if (zeigt(p, "bereiche")) {
     const b = bereiche(s);
@@ -221,7 +336,28 @@ function schatten(p: BoxProps, t: number): Zeichnung {
       });
   }
   marken(teile, s.sx + 1.1, p.marken ?? [], 1);
-  if (zeigt(p, "namen")) teile.push(text(v(s.sx + 1.6, 12.2), "Schirm", "start"));
+  if (zeigt(p, "namen")) {
+    const P = (name: string, kand: Kand[], optional = false) => setze(teile, HOCH, 3, name, kand, optional);
+    s.lampen.forEach((l, i) =>
+      s.lampen.length > 1
+        ? P(String(i + 1), [
+            [v(l.x + 1.2, l.y + 0.9), "start"],
+            [v(l.x + 1.2, l.y - 1.9), "start"],
+            [v(l.x - 1.4, l.y + 0.9), "end"],
+          ])
+        : P("Lampe", lampenOrte(l)),
+    );
+    P("Schirm", [
+      [v(s.sx, HOCH + 0.5), "middle"],
+      [v(s.sx + 1.6, 12.2), "start"],
+    ]);
+    if (zeigt(p, "bereiche")) {
+      const b = bereiche(s);
+      const mittig = (a: number, c: number): Kand[] => [[mitte(v(s.sx + 1.6, (a + c) / 2)), "start"]];
+      if (b.kern) P(s.lampen.length > 1 ? "Kernschatten" : "Schatten", mittig(b.kern[0], b.kern[1]));
+      for (const [a, c] of b.halb) P("Halbschatten", mittig(a, c), true);
+    }
+  }
   return { teile, hoch: HOCH, boden: 3 };
 }
 
@@ -241,7 +377,7 @@ function sehenEinstieg(p: BoxProps): Zeichnung {
   teile.push(text(v(eye.x, eye.y - 2.2), "Auge"));
   if (ballDa) {
     teile.push(kreis(ball, BALL));
-    teile.push(text(v(ball.x + 2.0, 0.4), "Ball", "start"));
+    teile.push(text(v(ball.x, -1.7), "Ball"));
   }
   if (an) {
     zug(teile, [plus(lamp, v(0.9, 0)), minus(eye, v(1.5, 0))], "strahl", true);
@@ -276,10 +412,10 @@ function sehenWeg(p: BoxProps): Zeichnung {
   teile.push(text(v(q.x, q.y - 3.0), p.quelle ?? "Lampe"));
   if (p.spiegel) {
     teile.push(linie(v(d.x - 2.2, d.y), v(d.x + 2.2, d.y), "wand"));
-    teile.push(text(v(d.x + 2.6, 0.4), p.ding ?? "Spiegel", "start"));
+    teile.push(text(v(d.x, -1.7), p.ding ?? "Spiegel"));
   } else {
     teile.push(kreis(d, BALL));
-    teile.push(text(v(d.x + 2.0, 0.4), p.ding ?? "Ball", "start"));
+    teile.push(text(v(d.x, -1.7), p.ding ?? "Ball"));
   }
   auge(teile, a);
   teile.push(text(v(a.x, a.y - 2.2), "Auge"));
@@ -298,29 +434,26 @@ function sehenWeg(p: BoxProps): Zeichnung {
   else if (code === "DA") zug(teile, ab(rand(d, a), a, 0, ar), "strahl", true);
   else if (code === "QD") zug(teile, ab(q, rand(d, q), qr, 0), "strahl", true);
   else zug(teile, ab(a, q, ar, qr), "strahl", true);
-  return { teile, hoch: 6, boden: 0.5 };
+  return { teile, hoch: 6, boden: 2.4 };
 }
 
 function sehenAugen(p: BoxProps, t: number): Zeichnung {
   const s = augenSzene(p);
   const teile: Teil[] = [linie(v(0, 0), v(31, 0), "bank")];
   lampe(teile, s.lampe, true);
-  teile.push(text(v(s.lampe.x, s.lampe.y + 1.9), "Lampe"));
   teile.push(kreis(s.ball, BALL));
-  teile.push(text(v(s.ball.x, s.ball.y + 2.2), "Ball"));
-  s.pappen.forEach((q, i) => {
-    teile.push(linie(q.a, q.b, "wand"));
-    teile.push(text(v(q.a.x, q.b.y + 0.9), p.pappe2X ? `Pappe ${i + 1}` : "Pappe"));
-  });
-  s.augen.forEach((e, i) => auge(teile, e, buchstabe(i), true));
-  if (zeigt(p, "strahl")) {
+  s.pappen.forEach((q) => teile.push(linie(q.a, q.b, "wand")));
+  s.augen.forEach((e) => auge(teile, e));
+  // das Licht: nur nach „Prüfen“ zu sehen, die Namen weichen ihm trotzdem schon vorher aus
+  const licht = (u: number): Teil[] => {
+    const aus: Teil[] = [];
     if (ballHell(s)) {
       const r0 = ballRand(s.ball, s.lampe);
-      strahl(teile, [plus(s.lampe, mal(einheit(minus(r0, s.lampe)), 0.9)), r0], t, "strahl", true);
+      strahl(aus, [plus(s.lampe, mal(einheit(minus(r0, s.lampe)), 0.9)), r0], u, "strahl", true);
       s.augen.forEach((e, i) => {
         if (!siehtBall(s, i)) return;
         const r1 = ballRand(s.ball, e);
-        strahl(teile, [r1, minus(e, mal(einheit(minus(e, r1)), 1.5))], t, "strahl", true);
+        strahl(aus, [r1, minus(e, mal(einheit(minus(e, r1)), 1.5))], u, "strahl", true);
       });
     } else {
       // das Licht der Lampe endet an der Pappe
@@ -332,20 +465,35 @@ function sehenAugen(p: BoxProps, t: number): Zeichnung {
           s.pappen.map((x) => ({ art: "wand" as const, a: x.a, b: x.b })),
           30,
         );
-        strahl(
-          teile,
-          [
-            plus(s.lampe, mal(einheit(w.punkte[1] ? minus(w.punkte[1], s.lampe) : richtung), 0.9)),
-            ...w.punkte.slice(1),
-          ],
-          t,
-          "strahl",
-          true,
-        );
+        const punkte = [
+          plus(s.lampe, mal(einheit(w.punkte[1] ? minus(w.punkte[1], s.lampe) : richtung), 0.9)),
+          ...w.punkte.slice(1),
+        ];
+        strahl(aus, punkte, u, "strahl", true);
         break;
       }
     }
-  }
+    return aus;
+  };
+  if (zeigt(p, "strahl")) teile.push(...licht(t));
+  const extra = licht(1);
+  const P = (name: string, kand: Kand[]) => setze(teile, 13, 1.2, name, kand, false, [...teile, ...extra]);
+  P("Lampe", lampenOrte(s.lampe));
+  P("Ball", [
+    [v(s.ball.x, s.ball.y + 2.2), "middle"],
+    [v(s.ball.x, s.ball.y - 2.6), "middle"],
+  ]);
+  s.pappen.forEach((q, i) => {
+    const name = p.pappe2X ? `Pappe ${i + 1}` : "Pappe";
+    P(name, [
+      [v(q.a.x, q.b.y + 0.9), "middle"],
+      [v(q.a.x, q.a.y - 1.9), "middle"],
+      [mitte(v(q.a.x + 0.8, (q.a.y + q.b.y) / 2)), "start"],
+      [mitte(v(q.a.x - 0.8, (q.a.y + q.b.y) / 2)), "end"],
+    ]);
+  });
+  // die Buchstaben der Augen, nachdem alles andere seinen Platz hat
+  s.augen.forEach((e, i) => P(buchstabe(i), augenOrte(e)));
   return { teile, hoch: 13, boden: 1.2 };
 }
 
@@ -361,26 +509,32 @@ function flaeche(p: BoxProps): Zeichnung {
     for (let x = 6; x <= 26; x += 0.8) punkte.push(v(x, Math.round(x / 0.8) % 2 === 0 ? 0 : 0.4));
     zug(teile, punkte, "wand");
   } else teile.push(linie(v(6, 0), v(26, 0), "wand"));
-  teile.push(text(v(28.5, 0.9), s.rau ? "raue Fläche" : "glatte Fläche", "end"));
+  teile.push(text(v(16, -1.7), s.rau ? "raue Fläche" : "glatte Fläche"));
   lampe(teile, s.lampe, true);
-  teile.push(text(v(s.lampe.x, s.lampe.y + 1.9), "Lampe"));
   zug(teile, [plus(s.lampe, mal(einheit(minus(s.fleck, s.lampe)), 0.9)), s.fleck], "strahl", true);
+  const alle = zeigt(p, "faecher");
   if (s.rau) {
-    for (let w = 15; w <= 165; w += 15) {
-      const r = (w * Math.PI) / 180;
-      zug(teile, [s.fleck, plus(s.fleck, mal(v(Math.cos(r), Math.sin(r)), 5.5))], "duenn", true);
-    }
+    // der Fächer der zurückgeworfenen Strahlen zeigt schon, wer den Fleck sieht: nur im Einstieg oder nach „Prüfen“
+    if (alle)
+      for (let w = 15; w <= 165; w += 15) {
+        const r = (w * Math.PI) / 180;
+        zug(teile, [s.fleck, plus(s.fleck, mal(v(Math.cos(r), Math.sin(r)), 5.5))], "duenn", true);
+      }
   } else {
     const d = spiegelRichtung(s);
+    // an der glatten Fläche geht ein Strahl in eine Richtung: erst ein Stück, nach „Prüfen“ ganz
     zug(
       teile,
-      [s.fleck, plus(s.fleck, mal(d, 20))].map((q, i) => (i ? clipp(q, s.fleck) : q)),
+      [s.fleck, plus(s.fleck, mal(d, alle ? 20 : 4.5))].map((q, i) => (i ? clipp(q, s.fleck) : q)),
       "strahl",
       true,
     );
   }
-  s.augen.forEach((e, i) => auge(teile, e, buchstabe(i)));
-  return { teile, hoch: 12, boden: 0.5 };
+  s.augen.forEach((e) => auge(teile, e));
+  const P = (name: string, kand: Kand[]) => setze(teile, 12, 2.4, name, kand);
+  P("Lampe", lampenOrte(s.lampe));
+  s.augen.forEach((e, i) => P(buchstabe(i), [augenOrte(e)[1] as Kand, augenOrte(e)[2] as Kand, ...augenOrte(e)]));
+  return { teile, hoch: 12, boden: 2.4 };
 }
 /** Der Strahl endet am Rand der Zeichnung (x bis 31, y bis 11). */
 function clipp(q: V, von: V): V {
@@ -395,34 +549,44 @@ function nebel(p: BoxProps): Zeichnung {
   const ende = buendelEnde(s);
   const teile: Teil[] = [linie(v(0, 0), v(31, 0), "bank")];
   teile.push(linie(v(s.wandX, 0), v(s.wandX, 12), "wand"));
-  teile.push(text(v(s.wandX - 0.6, 11.2), "Wand", "end"));
-  if (s.pappeX > 0) {
-    teile.push(linie(v(s.pappeX, s.y - 2.6), v(s.pappeX, s.y + 2.6), "wand"));
-    teile.push(text(v(s.pappeX, s.y + 5.0), "Pappe"));
-  }
+  if (s.pappeX > 0) teile.push(linie(v(s.pappeX, s.y - 2.6), v(s.pappeX, s.y + 2.6), "wand"));
   lampe(teile, s.lampe, true);
-  teile.push(text(v(s.lampe.x, s.lampe.y - 2.4), "Lampe"));
   for (const y of [s.y - BUENDEL, s.y + BUENDEL]) zug(teile, [v(s.lampe.x + 0.9, y), v(ende, y)], "strahl", false);
-  // Tröpfchen: überall im Nebel, hell gefüllt nur dort, wo Licht hinkommt
+  s.marken.forEach((m) => teile.push(kreis(m, 0.42, "leer")));
+  // die Namen und Buchstaben suchen sich zuerst einen freien Platz, die Tröpfchen weichen ihnen aus
+  const P = (name: string, kand: Kand[]) => setze(teile, 12, 0.5, name, kand);
+  P("Wand", [
+    [v(s.wandX - 0.6, 11.2), "end"],
+    [v(s.wandX - 0.6, 9.9), "end"],
+  ]);
+  if (s.pappeX > 0)
+    P("Pappe", [
+      [v(s.pappeX, s.y + 3.8), "middle"],
+      [v(s.pappeX, s.y - 4.9), "middle"],
+    ]);
+  P("Lampe", lampenOrte(s.lampe));
+  s.marken.forEach((m, i) =>
+    P(buchstabe(i), [
+      [v(m.x, m.y + 1.9), "middle"],
+      [v(m.x, m.y - 2.7), "middle"],
+      [mitte(v(m.x - 1.4, m.y)), "end"],
+      [mitte(v(m.x + 1.4, m.y)), "start"],
+    ]),
+  );
+  // Tröpfchen: überall im Nebel; im Einstieg füllt sich, wo Licht hinkommt
   if (s.nebel) {
+    const sperren = teile.filter((t): t is Text => t.art === "text").map(textRect);
     const z = zufall(11);
     for (let i = 0; i < 90; i++) {
       const x = 5 + z() * 21;
       const y = 0.8 + z() * 9.6;
-      if (s.marken.some((m) => Math.hypot(m.x - x, m.y - y) < 0.9)) continue;
-      const im = Math.abs(y - s.y) < BUENDEL - 0.2 && x < ende - 0.3;
-      teile.push(kreis(v(x, y), im ? 0.16 : 0.12, im ? "voll" : "leer"));
+      const kasten = { x0: x - 0.3, x1: x + 0.3, y0: y - 0.3, y1: y + 0.3 };
+      if (s.marken.some((m) => Math.hypot(m.x - x, m.y - y) < 1.0) || sperren.some((r) => schneidet(r, kasten, 0.2)))
+        continue;
+      const im = zeigt(p, "tropfen") && Math.abs(y - s.y) < BUENDEL - 0.2 && x < ende - 0.3;
+      teile.push(kreis(v(x, y), im ? 0.16 : 0.13, im ? "voll" : "leer"));
     }
   }
-  s.marken.forEach((m, i) => {
-    teile.push(kreis(m, 0.42, "leer"));
-    const amEnde = Math.abs(m.x - ende) < 1e-9;
-    teile.push(
-      amEnde
-        ? text(v(m.x - 0.8, m.y + 1.2), buchstabe(i), "end")
-        : text(v(m.x, m.y < s.y - 1.5 ? m.y - 1.8 : m.y + 2.6), buchstabe(i)),
-    );
-  });
   return { teile, hoch: 12, boden: 0.5 };
 }
 

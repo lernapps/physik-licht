@@ -26,6 +26,8 @@ const boxProps = computed(() => {
   const { koerper, koerperName, koerperDurch, sendet, ...rest } = task.value.szene;
   return {
     ...rest,
+    // fragt die Aufgabe nach dem gedrehten Prisma, zeigt die Zeichnung es erst nach „Prüfen“ so
+    ...(props.checked && task.value.spitzeNach !== undefined && { spitze: task.value.spitzeNach }),
     ...(koerper !== undefined && { koerper }),
     ...(koerperName !== undefined && { koerperName }),
     ...(koerperDurch !== undefined && { koerperDurch }),

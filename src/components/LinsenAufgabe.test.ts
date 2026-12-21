@@ -125,7 +125,7 @@ test("bild: jeder Fall kommt vor; die Lösung folgt aus g gegen f und 2f", () =>
   expect(lösungen).toEqual(new Set(["kl-kopf", "gr-kopf", "gl-kopf", "kein"]));
 });
 
-test("abdecken: Linse halb abgedeckt heißt ganz und dunkler, Gegenstand abgedeckt heißt Teil fehlt", () => {
+test("abdecken: Linse halb abgedeckt heißt ganz und dunkler, Gegenstand abgedeckt heißt Teil fehlt, beides zusammen beides", () => {
   const seen = new Set<string>();
   for (const seed of seeds) {
     const t = generate(seed, props("abdecken"));
@@ -138,24 +138,68 @@ test("abdecken: Linse halb abgedeckt heißt ganz und dunkler, Gegenstand abgedec
       deckGegenstand: t.vorher.deckGegenstand ?? "keine",
     })!;
     expect(s.scharf).toBe(true);
-    if (t.richtig === "dunkel") expect(s.hell).toBe(0.5);
-    else expect(s.hell).toBe(1);
+    expect(s.hell).toBe(t.vorher.deckLinse === "keine" ? 1 : 0.5);
+    expect(String(t.richtig).endsWith("dunkel")).toBe(t.vorher.deckLinse !== "keine");
+    expect(t.optionen).toHaveLength(4);
+    expect(t.optionen.some((o) => o.wert === t.richtig)).toBe(true);
   }
-  expect(seen).toEqual(new Set(["dunkel", "spitze", "fuss"]));
+  expect(seen).toEqual(new Set(["dunkel", "spitze", "fuss", "spitze-dunkel", "fuss-dunkel"]));
+  // die ersten fünf Aufgaben haben nicht alle dieselbe Lösung
+  expect(new Set(seeds.slice(0, 5).map((s) => generate(s, props("abdecken")).richtig)).size).toBeGreaterThanOrEqual(3);
 });
 
-test("naeher: näher heran heißt Schirm weg und Bild größer, wie die Bildweite rechnet", () => {
+test("naeher: der Schirm steht nach der Regel der Tabelle, die Zone des Gegenstands entscheidet", () => {
+  const seen = new Set<string>();
   for (const seed of seeds) {
     const t = generate(seed, props("naeher"));
     const { g1, g2, f, b1, b2 } = t.daten as Record<string, number>;
     expect(abbildung(g1!, f!).b).toBeCloseTo(b1!, 9);
     expect(abbildung(g2!, f!).b).toBeCloseTo(b2!, 9);
     expect(Math.abs(b1! - b2!)).toBeGreaterThanOrEqual(1);
-    const naeherDran = g2! < g1!;
-    expect(t.richtig).toBe(naeherDran ? "weg-gross" : "hin-klein");
-    expect(b2! > b1!).toBe(naeherDran);
+    // Bildweite zwischen F und 2F bei Gegenstand hinter 2F, hinter 2F bei Gegenstand zwischen F und 2F
+    expect(t.richtig).toBe(g2! === 2 * f! ? "zweif" : g2! > 2 * f! ? "zw" : "hinter");
+    expect(b2! > 2 * f!).toBe(t.richtig === "hinter");
     expect(t.nachher.schirmAlt).toBe(b1);
+    expect(t.nachher.g).toBe(g2);
+    seen.add(t.richtig as string);
   }
+  expect(seen).toEqual(new Set(["zw", "zweif", "hinter"]));
+});
+
+test("Regler: der Startwert ist nie die Lösung, die Lösung liegt im Bereich des Reglers", () => {
+  for (const seed of seeds) {
+    const s = generate(seed, props("schirm"));
+    expect(check(s, s.vorher.schirm!)).toBe(false);
+    expect(s.richtig as number).toBeGreaterThanOrEqual(1);
+    expect(s.richtig as number).toBeLessThanOrEqual(9);
+    // „so weit hinten wie der Gegenstand vorn“ lässt sich am Regler einstellen
+    expect(s.vorher.g).toBeLessThanOrEqual(9);
+    const n = generate(seed, props("nah"));
+    expect(check(n, n.vorher.f)).toBe(false);
+    expect(n.richtig as number).toBeGreaterThanOrEqual(1.5);
+    expect(n.richtig as number).toBeLessThanOrEqual(9);
+  }
+});
+
+test("brille: die Rückmeldung nennt die richtige Brille nicht und passt zum Fall ohne Brille", () => {
+  const lagen = new Set<string>();
+  for (const seed of seeds) {
+    const t = generate(seed, props("brille"));
+    lagen.add(String(t.daten["lage"]));
+    for (const o of t.optionen) {
+      if (o.wert === t.richtig) continue;
+      const grund = reason(t, o.wert, props("brille"))!;
+      expect(grund).not.toMatch(/vertauscht/);
+      if (t.daten["lage"] === "auf") expect(grund).not.toMatch(/Sammellinse|Zerstreuungslinse|keine Brille/);
+    }
+  }
+  expect(lagen).toEqual(new Set(["vor", "hinter", "auf"]));
+});
+
+test("strahl: die ersten Aufgaben zeigen verschiedene Strahlen, die Brennpunktstrahl-Regel kommt oft vor", () => {
+  const einfall = seeds.map((s) => generate(s, props("strahl")).daten["einfall"]);
+  expect(new Set(einfall.slice(0, 5)).size).toBeGreaterThanOrEqual(3);
+  expect(einfall.filter((e) => e === "brenn").length / seeds.length).toBeGreaterThanOrEqual(0.6);
 });
 
 test("bildpunkt: die Antwort ist die Lage nach der Rechnung der Anzeige, alle drei kommen vor", () => {

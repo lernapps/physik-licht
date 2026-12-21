@@ -456,7 +456,14 @@ export function beschreibeBox(
 }
 
 /** Der Satz unter der Zeichnung, der die Zeichen erklärt. */
-export const legende = (art: "kette" | "prisma", mitKarte: boolean): string =>
+export const legende = (art: "kette" | "prisma", mitKarte: boolean, mitFilter = false): string =>
   art === "kette"
     ? "Die Felder R, G und B stehen für Rot, Grün und Blau. Ein gefülltes Feld heißt: Der Anteil ist da."
-    : `Strahlen: Rot durchgezogen (R), Grün gestrichelt (G), Blau gepunktet (B). Ein gefüllter Kreis heißt: ${mitKarte ? "Der Fleck auf der Karte ist hell." : "Licht kommt an."}`;
+    : `Strahlen: Rot durchgezogen (R), Grün gestrichelt (G), Blau gepunktet (B). Ein gefüllter Kreis heißt: ${mitKarte ? "Der Fleck auf der Karte ist hell." : "Licht kommt an."}${mitFilter ? " Am Filter zeigt ein gefülltes Feld: Dieser Anteil geht durch." : ""}`;
+
+/**
+ * Was aus dem Malkasten folgt, wenn man Filterfarben wie Malfarben mischt: Gelb und Blau ergeben Grün.
+ * Bei Licht ist das falsch (gelb lässt Rot und Grün durch, blau nur Blau: nichts kommt an). Dient als falsche Option.
+ */
+export const malkastenGruen = (filter: readonly string[]): boolean =>
+  filter.some((f) => norm(f) === "RG") && filter.some((f) => norm(f) === "B");

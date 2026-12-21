@@ -1,17 +1,115 @@
 # Strahlen im Stoff, die von innen auf die Grenze zur Luft treffen (Seite totalreflexion-lichtleiter).
 # `grenz` ist der Grenzwinkel gegen Luft, so gerundet, wie ihn die Seite nennt. Total zurückgeworfen wird ab einem größeren Winkel.
-- { stoff: Glas, grenz: 42, winkel: 43, antwort: totalreflektiert }
-- { stoff: Glas, grenz: 42, winkel: 44, antwort: totalreflektiert }
-- { stoff: Glas, grenz: 42, winkel: 40, antwort: tritt aus }
-- { stoff: Wasser, grenz: 49, winkel: 46, antwort: tritt aus }
-- { stoff: Wasser, grenz: 49, winkel: 47, antwort: tritt aus }
-- { stoff: Wasser, grenz: 49, winkel: 48, antwort: tritt aus }
-- { stoff: Wasser, grenz: 49, winkel: 52, antwort: totalreflektiert }
-- { stoff: Diamant, grenz: 24, winkel: 28, antwort: totalreflektiert }
-- { stoff: Diamant, grenz: 24, winkel: 32, antwort: totalreflektiert }
-- { stoff: Diamant, grenz: 24, winkel: 36, antwort: totalreflektiert }
-- { stoff: Diamant, grenz: 24, winkel: 40, antwort: totalreflektiert }
-- { stoff: Diamant, grenz: 24, winkel: 20, antwort: tritt aus }
-- { stoff: Glas, grenz: 42, winkel: 43, antwort: totalreflektiert }
-- { stoff: Wasser, grenz: 49, winkel: 47, antwort: tritt aus }
-- { stoff: Diamant, grenz: 24, winkel: 30, antwort: totalreflektiert }
+# `f` ist die falsche Antwort, `m` ihre Rückmeldung: sie nennt den Fehler und den Weg, nie das Ergebnis.
+- {
+    stoff: Glas,
+    grenz: 42,
+    winkel: 43,
+    antwort: totalreflektiert,
+    f: tritt aus,
+    m: "Der Strahl tritt nur aus, solange sein Winkel kleiner als der Grenzwinkel ist. Vergleiche den Winkel mit dem Grenzwinkel.",
+  }
+- {
+    stoff: Glas,
+    grenz: 42,
+    winkel: 44,
+    antwort: totalreflektiert,
+    f: tritt aus,
+    m: "Der Strahl tritt nur aus, solange sein Winkel kleiner als der Grenzwinkel ist. Vergleiche den Winkel mit dem Grenzwinkel.",
+  }
+- {
+    stoff: Glas,
+    grenz: 42,
+    winkel: 40,
+    antwort: tritt aus,
+    f: totalreflektiert,
+    m: "Nicht jeder große Winkel führt zur Totalreflexion. Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs, nicht mit einem festen Wert.",
+  }
+- {
+    stoff: Wasser,
+    grenz: 49,
+    winkel: 46,
+    antwort: tritt aus,
+    f: totalreflektiert,
+    m: "Nicht jeder große Winkel führt zur Totalreflexion. Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs, nicht mit einem festen Wert.",
+  }
+- {
+    stoff: Wasser,
+    grenz: 49,
+    winkel: 47,
+    antwort: tritt aus,
+    f: totalreflektiert,
+    m: "Nicht jeder große Winkel führt zur Totalreflexion. Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs, nicht mit einem festen Wert.",
+  }
+- {
+    stoff: Wasser,
+    grenz: 49,
+    winkel: 47,
+    antwort: tritt aus,
+    f: totalreflektiert,
+    m: "Nicht jeder große Winkel führt zur Totalreflexion. Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs, nicht mit einem festen Wert.",
+  }
+- {
+    stoff: Wasser,
+    grenz: 49,
+    winkel: 48,
+    antwort: tritt aus,
+    f: totalreflektiert,
+    m: "Nicht jeder große Winkel führt zur Totalreflexion. Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs, nicht mit einem festen Wert.",
+  }
+- {
+    stoff: Wasser,
+    grenz: 49,
+    winkel: 48,
+    antwort: tritt aus,
+    f: totalreflektiert,
+    m: "Nicht jeder große Winkel führt zur Totalreflexion. Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs, nicht mit einem festen Wert.",
+  }
+- {
+    stoff: Wasser,
+    grenz: 49,
+    winkel: 52,
+    antwort: totalreflektiert,
+    f: tritt aus,
+    m: "Der Strahl tritt nur aus, solange sein Winkel kleiner als der Grenzwinkel ist. Vergleiche den Winkel mit dem Grenzwinkel.",
+  }
+- {
+    stoff: Diamant,
+    grenz: 24,
+    winkel: 28,
+    antwort: totalreflektiert,
+    f: tritt aus,
+    m: "Der Strahl tritt nur aus, solange sein Winkel kleiner als der Grenzwinkel ist. Vergleiche den Winkel mit dem Grenzwinkel.",
+  }
+- {
+    stoff: Diamant,
+    grenz: 24,
+    winkel: 32,
+    antwort: totalreflektiert,
+    f: tritt aus,
+    m: "Der Strahl tritt nur aus, solange sein Winkel kleiner als der Grenzwinkel ist. Vergleiche den Winkel mit dem Grenzwinkel.",
+  }
+- {
+    stoff: Diamant,
+    grenz: 24,
+    winkel: 36,
+    antwort: totalreflektiert,
+    f: tritt aus,
+    m: "Der Strahl tritt nur aus, solange sein Winkel kleiner als der Grenzwinkel ist. Vergleiche den Winkel mit dem Grenzwinkel.",
+  }
+- {
+    stoff: Diamant,
+    grenz: 24,
+    winkel: 40,
+    antwort: totalreflektiert,
+    f: tritt aus,
+    m: "Der Strahl tritt nur aus, solange sein Winkel kleiner als der Grenzwinkel ist. Vergleiche den Winkel mit dem Grenzwinkel.",
+  }
+- {
+    stoff: Diamant,
+    grenz: 24,
+    winkel: 20,
+    antwort: tritt aus,
+    f: totalreflektiert,
+    m: "Nicht jeder große Winkel führt zur Totalreflexion. Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs, nicht mit einem festen Wert.",
+  }

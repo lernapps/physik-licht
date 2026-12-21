@@ -9,7 +9,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Nach dieser Seite kannst du erklären, wann Licht totalreflektiert wird und wie ein Lichtleiter funktioniert. Du kennst schon die [Brechung](/spiegel-brechung/brechung/) und das [Reflexionsgesetz](/spiegel-brechung/reflexion/).
+          Nach dieser Seite kannst du erklären, wann Licht ganz zurückgeworfen wird (Totalreflexion) und wie ein Lichtleiter funktioniert. Du kennst schon die [Brechung](/spiegel-brechung/brechung/) und das [Reflexionsgesetz](/spiegel-brechung/reflexion/).
 
           Ein Strahl läuft im Glas auf die Grenze zur Luft zu. Mach den Einfallswinkel langsam größer. Achte darauf, wann der Strahl die Luft nicht mehr erreicht. Probiere es auch mit Wasser und Diamant.
       - type: vue-component
@@ -43,7 +43,7 @@ blocks:
           - ["Diamant", "24°"]
       - type: text
         text: |
-          Ein **Lichtleiter** ist eine dünne Faser aus Glas. Ein Strahl, der flach zur Faser läuft, trifft die Wand unter einem großen Winkel zum Lot. Er wird total zurückgeworfen und läuft Zick-Zack bis zum Ende, auch um Kurven. Der Winkel zum Lot an der Wand ist 90° minus der Winkel zur Achse der Faser. Der „Strahl“ ist dabei ein Bild für den Weg des Lichts.
+          Ein **Lichtleiter** ist eine dünne Faser aus Glas. Die gestrichelte Linie in der Mitte ist die **Achse** der Faser. Das Lot an der Wand steht senkrecht auf der Wand. Ein Strahl, der flach zur Achse läuft, trifft die Wand unter einem großen Winkel zum Lot. Er wird total zurückgeworfen und läuft im Zickzack bis zum Ende, auch um Kurven. Am Ende tritt er aus. Der Winkel zum Lot ist 90° minus der Winkel zur Achse. Der „Strahl“ ist dabei ein Bild für den Weg des Lichts.
       - type: vue-component
         id: leiter-ausprobieren
         component: Lichtbox
@@ -54,7 +54,7 @@ blocks:
           achse: 30
           stellbar: [einfall, stoff]
         nojs: |
-          Ein Strahl läuft in eine Glasfaser, unter 30° zur Achse der Faser. An der Wand ist der Winkel zum Lot 60°. Er ist größer als der Grenzwinkel von 42°, darum wird der Strahl zurückgeworfen und bleibt in der Faser. Bei 56° zur Achse ist der Winkel zum Lot nur 34°, und der Strahl tritt aus der Faser aus.
+          Ein Strahl läuft in eine Glasfaser, unter 30° zur Achse der Faser. An der Wand ist der Winkel zum Lot 60° (das Lot steht senkrecht auf der Wand). Er ist größer als der Grenzwinkel von 42°, darum wird der Strahl zurückgeworfen und bleibt in der Faser. Bei 56° zur Achse ist der Winkel zum Lot nur 34°, und der Strahl tritt aus der Faser aus.
   - type: section
     id: uebung
     title: Übung
@@ -78,6 +78,9 @@ blocks:
         task:
           text: "Ein Strahl im {{e.stoff}} trifft unter {{e.winkel}}° zum Lot von innen auf die Grenze zur Luft. Was geschieht?"
         answer: { value: "e.antwort", compare: { choice: [totalreflektiert, tritt aus] } }
+        mistakes:
+          - value: "e.f"
+            message: "{{e.m}}"
         hint: Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs in der Tabelle.
         steps:
           - "Der Grenzwinkel von {{e.stoff}} ist {{e.grenz}}°. Bei {{e.winkel}}° gilt: {{answer}}."
@@ -88,26 +91,29 @@ blocks:
           art: lichtleiter
         examples:
           accepted:
-            - { answer: 60, seed: 3 }
-            - { answer: 61, seed: 3 }
-            - { answer: bleibt, seed: 1 }
-          rejected:
-            - { answer: 30, seed: 3 }
+            - { answer: 40, seed: 2 }
+            - { answer: 41, seed: 2 }
+            - { answer: bleibt, seed: 3 }
             - { answer: austritt, seed: 1 }
+          rejected:
+            - { answer: 30, seed: 2 }
+            - { answer: austritt, seed: 3 }
+            - { answer: bleibt, seed: 1 }
       - type: generated
         id: faser-hoechstwinkel
         given:
-          e: { pick: 1, from: { data: licht-grenzfaelle } }
+          g: { int: [24, 50] }
+        where: ["g != 45"]
         task:
-          text: "Eine Faser besteht aus {{e.stoff}}, der Grenzwinkel gegen Luft ist {{e.grenz}}°. Wie groß darf der Winkel zwischen Strahl und Achse der Faser höchstens sein, damit der Strahl in der Faser bleibt?"
-        answer: { value: "90 - e.grenz", compare: { number: { format: integer, unit: "°" } } }
+          text: "Eine Faser besteht aus einem Stoff, dessen Grenzwinkel gegen Luft {{g}}° ist. Wie groß darf der Winkel zwischen Strahl und Achse der Faser höchstens sein, damit der Strahl in der Faser bleibt?"
+        answer: { value: "90 - g", compare: { number: { format: integer, unit: "°" } } }
         mistakes:
-          - value: "e.grenz"
+          - value: "g"
             message: Du hast den Grenzwinkel gleich als Winkel zur Achse genommen. Der Grenzwinkel gehört zum Lot, die Achse liegt parallel zur Wand.
         hint: Zeichne das Lot an der Wand ein. Es steht senkrecht auf der Wand, die Achse läuft parallel zur Wand.
         steps:
           - Zum Lot gehört der Winkel 90° minus Winkel zur Achse. Er muss mindestens so groß wie der Grenzwinkel sein.
-          - "Also ist der Winkel zur Achse höchstens 90° minus {{e.grenz}}°, das sind {{answer}}°."
+          - "Also ist der Winkel zur Achse höchstens 90° minus {{g}}°, das sind {{answer}}°."
       - type: vue-component
         id: zwei-stoffe
         component: LichtAufgabe
@@ -115,8 +121,8 @@ blocks:
           art: stoffvergleich
         examples:
           accepted:
-            - { answer: b, seed: 1 }
-            - { answer: a, seed: 2 }
+            - { answer: beide, seed: 1 }
+            - { answer: keiner, seed: 2 }
           rejected:
             - { answer: keiner, seed: 1 }
             - { answer: beide, seed: 2 }
@@ -124,18 +130,18 @@ blocks:
         id: lena-45
         text: "Ein Strahl im Wasser trifft unter 47° zum Lot auf die Luft. Lena sagt: Ab 45° wird immer alles zurückgeworfen, also Totalreflexion. Was stimmt?"
         options:
-          - text: Er tritt aus, denn der Grenzwinkel von Wasser ist größer.
-            correct: true
-            info: Der Grenzwinkel von Wasser gegen Luft ist 49°. Bei 47° tritt noch Licht aus, und der Strahl knickt vom Lot weg.
-          - text: Er wird total zurückgeworfen, denn 47° ist größer als 45°.
+          - text: Er wird total zurückgeworfen, denn 47° sind größer als der Wert 45°.
             correct: false
             info: 45° ist kein allgemeiner Grenzwinkel. Jeder Stoff hat seinen eigenen, bei Wasser sind es 49°.
-          - text: Er wird total zurückgeworfen, denn Wasser ist durchsichtig.
+          - text: Er tritt aus, denn Totalreflexion gibt es nur bei Glas und Diamant.
             correct: false
-            info: Durchsichtig sind auch Glas und Diamant. Ob es Totalreflexion gibt, hängt vom Winkel und vom Grenzwinkel des Stoffs ab.
-          - text: Er tritt aus, denn Totalreflexion gibt es nur im Glas.
+            info: Totalreflexion gibt es in jedem Stoff, der stärker bricht als der Stoff dahinter, also auch in Wasser.
+          - text: Er tritt aus, denn der Grenzwinkel von Wasser ist größer als 47°.
+            correct: true
+            info: Der Grenzwinkel von Wasser gegen Luft ist 49°. Bei 47° tritt noch Licht aus, und der Strahl knickt vom Lot weg.
+          - text: Er wird total zurückgeworfen, denn Wasser hat ab 47° Totalreflexion.
             correct: false
-            info: Totalreflexion gibt es in jedem Stoff, der stärker bricht als der Stoff dahinter, also auch in Wasser und Diamant.
+            info: Bei Wasser beginnt die Totalreflexion erst bei 49°. Den Grenzwinkel liest du in der Tabelle ab.
         explanation: Totalreflexion gibt es erst über dem Grenzwinkel des Stoffs, bei Wasser über 49°.
         links:
           - title: Totalreflexion (Wikipedia)
@@ -144,18 +150,18 @@ blocks:
         id: diamant-funkelt
         text: Warum funkelt ein geschliffener Diamant mehr als ein gleich geschliffenes Stück Glas?
         options:
-          - text: Sein Grenzwinkel ist klein, darum wird viel Licht im Stein zurückgeworfen.
-            correct: true
-            info: Beim Diamant genügen schon kleine Winkel für Totalreflexion. Das Licht läuft oft im Stein hin und her und tritt an wenigen Stellen aus.
-          - text: Sein Grenzwinkel ist groß, darum tritt fast alles Licht gleich aus.
-            correct: false
-            info: Der Grenzwinkel von Diamant ist mit 24° kleiner als der von Glas mit 42°, nicht größer.
-          - text: Er leuchtet selbst, darum sieht man ihn auch im Dunkeln.
+          - text: Er sendet selbst Licht aus, darum glänzt er im Dunkeln mehr als Glas.
             correct: false
             info: Ein Diamant ist keine Lichtquelle. Er wirft nur Licht zurück, das auf ihn fällt.
-          - text: Er hat keine Grenze zur Luft, darum geht kein Licht verloren.
+          - text: Er ist härter als Glas, darum wirft seine Oberfläche mehr Licht zurück.
             correct: false
-            info: Jeder Stein hat eine Oberfläche. Dort entscheidet der Winkel, ob das Licht austritt oder zurückgeworfen wird.
+            info: Wie hart ein Stein ist, ändert den Weg des Lichts im Stein nicht. Wichtig ist, wie stark er das Licht bricht.
+          - text: Sein Grenzwinkel ist groß, darum tritt das Licht gleich wieder aus.
+            correct: false
+            info: Der Grenzwinkel von Diamant ist mit 24° kleiner als der von Glas mit 42°, nicht größer.
+          - text: Sein Grenzwinkel ist klein, darum wirft der Stein viel Licht zurück.
+            correct: true
+            info: Beim Diamant genügen schon kleine Winkel für Totalreflexion. Das Licht läuft oft im Stein hin und her und tritt an wenigen Stellen aus.
         explanation: Diamant bricht das Licht sehr stark und hat darum einen kleinen Grenzwinkel. Im geschliffenen Stein wird das Licht oft total zurückgeworfen und tritt gebündelt aus.
         links:
           - title: Diamant (Wikipedia)

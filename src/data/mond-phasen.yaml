@@ -1,8 +1,5 @@
 # Von einer Phase zur nächsten Phase in `schritte` Marken (eine Marke = 45° der Bahn)
 - von: Neumond
-  bis: zunehmende Sichel
-  schritte: 1
-- von: Neumond
   bis: zunehmender Halbmond
   schritte: 2
 - von: Neumond
@@ -20,9 +17,6 @@
 - von: Neumond
   bis: abnehmende Sichel
   schritte: 7
-- von: zunehmende Sichel
-  bis: zunehmender Halbmond
-  schritte: 1
 - von: zunehmende Sichel
   bis: zunehmender Dreiviertelmond
   schritte: 2
@@ -42,9 +36,6 @@
   bis: Neumond
   schritte: 7
 - von: zunehmender Halbmond
-  bis: zunehmender Dreiviertelmond
-  schritte: 1
-- von: zunehmender Halbmond
   bis: Vollmond
   schritte: 2
 - von: zunehmender Halbmond
@@ -62,9 +53,6 @@
 - von: zunehmender Halbmond
   bis: zunehmende Sichel
   schritte: 7
-- von: zunehmender Dreiviertelmond
-  bis: Vollmond
-  schritte: 1
 - von: zunehmender Dreiviertelmond
   bis: abnehmender Dreiviertelmond
   schritte: 2
@@ -84,9 +72,6 @@
   bis: zunehmender Halbmond
   schritte: 7
 - von: Vollmond
-  bis: abnehmender Dreiviertelmond
-  schritte: 1
-- von: Vollmond
   bis: abnehmender Halbmond
   schritte: 2
 - von: Vollmond
@@ -104,9 +89,6 @@
 - von: Vollmond
   bis: zunehmender Dreiviertelmond
   schritte: 7
-- von: abnehmender Dreiviertelmond
-  bis: abnehmender Halbmond
-  schritte: 1
 - von: abnehmender Dreiviertelmond
   bis: abnehmende Sichel
   schritte: 2
@@ -126,9 +108,6 @@
   bis: Vollmond
   schritte: 7
 - von: abnehmender Halbmond
-  bis: abnehmende Sichel
-  schritte: 1
-- von: abnehmender Halbmond
   bis: Neumond
   schritte: 2
 - von: abnehmender Halbmond
@@ -146,9 +125,6 @@
 - von: abnehmender Halbmond
   bis: abnehmender Dreiviertelmond
   schritte: 7
-- von: abnehmende Sichel
-  bis: Neumond
-  schritte: 1
 - von: abnehmende Sichel
   bis: zunehmende Sichel
   schritte: 2

@@ -264,21 +264,22 @@ const beschreibung = computed(() =>
       <path :d="schleife" class="bahn flach" />
       <circle :cx="CX" :cy="SY" r="15" :fill="`url(#sch2${id})`" class="kugel" />
       <path :d="`M${CX} ${SY - 15}A15 15 0 0 0 ${CX} ${SY + 15}Z`" class="hellflaeche" />
-      <text :x="CX" :y="SY + 33" text-anchor="middle" class="klein">Erde</text>
+      <text :x="CX" :y="SY + 50" text-anchor="middle" class="klein">Erde</text>
       <g :transform="`translate(${lage.x} ${lage.y})`">
         <circle r="9" :fill="`url(#sch2${id})`" class="kugel" />
         <path d="M0 -9A9 9 0 0 0 0 9Z" class="hellflaeche" />
       </g>
     </svg>
     <p v-if="ansicht === 'finsternis'" class="klein-text">
-      Seitenansicht: Die gestrichelte Linie ist die Erdbahnebene. Zwischen den gepunkteten Linien liegt der Mond „in der
-      Linie“. Die Höhe ist fünfmal so groß gezeichnet wie in Wirklichkeit.
+      Unten die Seitenansicht. Die gestrichelte Linie ist die Erdbahnebene: die flache Fläche, in der die Erde um die
+      Sonne läuft. Zwischen den gepunkteten Linien liegt der Mond „in der Linie“. Nach oben und unten ist alles fünfmal
+      so weit gezeichnet wie in Wirklichkeit, sonst sähe man den Unterschied kaum.
     </p>
 
     <p v-if="zg('angaben') && ansicht === 'phasen'" class="angabe">
       {{ phase }} · {{ prozent }} % der Scheibe hell · {{ tageSeit(wn).toFixed(1).replace(".", ",") }} Tage nach Neumond
     </p>
-    <p v-if="zg('ergebnis') && ansicht === 'finsternis'" class="angabe">{{ ergebnisText }}</p>
+    <p v-if="zg('ergebnis') && ansicht === 'finsternis'" class="angabe ergebnis">{{ ergebnisText }}</p>
 
     <div class="regler">
       <label v-if="st('winkel')" class="breit">
@@ -408,6 +409,10 @@ const beschreibung = computed(() =>
 }
 .angabe {
   margin: 0;
+}
+/* Platz für drei Zeilen: Der Rahmen springt nicht, wenn der Satz kürzer oder länger wird. */
+.ergebnis {
+  min-height: 5.4em;
 }
 .regler {
   display: grid;

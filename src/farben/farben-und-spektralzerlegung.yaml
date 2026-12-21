@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, wie weißes Licht in Spektralfarben zerlegt wird und warum Gegenstände farbig aussehen. Du kennst die [Brechung](/spiegel-brechung/brechung/) und die drei Anteile Rot (R), Grün (G) und Blau (B) von der [letzten Seite](/farben/absorption-emission-transmission/).
 
-          Ein **Prisma** ist ein Glaskörper mit dreieckigem Querschnitt. Die gestrichelte Linie zeigt, wo das Licht ohne Prisma ankäme. Drehe das Prisma: Spitze oben, Spitze unten. Stelle dann die Lampe auf rot. Im Bild sind die Unterschiede zwischen den Anteilen stark vergrößert.
+          Ein **Prisma** ist ein Glaskörper mit dreieckigem Querschnitt. Die gestrichelte Linie zeigt, wo das Licht ohne Prisma ankäme. Drehe das Prisma: Spitze oben, Spitze unten. Im Regenbogen liegt Rot oben. Gilt das auch hier? Stelle dann die Lampe auf rot. Im Bild sind die Unterschiede zwischen den Anteilen stark vergrößert.
       - type: vue-component
         id: prisma-ausprobieren
         component: Farbbox
@@ -32,7 +32,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Glas bricht die drei Anteile verschieden stark: Rot am wenigsten, Blau am meisten. Im Prisma laufen sie darum auseinander. Es entsteht ein Farbband.
+          Glas bricht die drei Anteile verschieden stark: Rot am wenigsten, Blau am meisten. Ein Prisma lenkt das Licht zu seiner dicken Seite hin ab, der Basis. Steht die Spitze unten, liegt die Basis oben. Im Prisma laufen die Anteile darum auseinander. Es entsteht ein Farbband.
       - type: definition
         term: Spektrum
         explanation: Das Spektrum ist das Farbband, in das ein Prisma weißes Licht zerlegt. Es zeigt, welche Anteile im Licht stecken.
@@ -41,7 +41,7 @@ blocks:
         blocks:
           - type: text
             text: |
-              Das Prisma färbt das Licht nicht. Die Anteile stecken schon im weißen Licht. Blau wird am stärksten abgelenkt, Rot am schwächsten. Ob Rot oben oder unten liegt, hängt davon ab, wie das Prisma steht.
+              Das Prisma färbt das Licht nicht. Die Anteile stecken schon im weißen Licht. Blau wird am stärksten abgelenkt, Rot am schwächsten. Nicht die Lage auf dem Schirm zählt, sondern die Ablenkung: Rot liegt immer der gestrichelten Linie am nächsten. Im Regenbogen liegt Rot oben, beim Prisma nur mit der Spitze oben.
       - type: text
         text: |
           Ein Filter vor dem Schirm lässt nur seine Anteile durch: An den anderen Stellen bleibt es dunkel. Eine Karte im Spektrum bleibt nur dort hell, wo sie Licht zurückwirft. Daran erkennst du ihre Farbe im weißen Licht.
@@ -54,7 +54,7 @@ blocks:
         component: FarbAufgabe
         props:
           art: prisma
-          frage: Wo liegen die Anteile auf dem Schirm? Lies es am Weg der Strahlen und an der gestrichelten Linie ab.
+          frage: Ein Prisma lenkt weißes Licht ab. Die Zeichnung zeigt drei Strahlen auf dem Weg zum Schirm.
         examples:
           accepted:
             - { answer: oben, seed: 1 }
@@ -82,12 +82,29 @@ blocks:
         links:
           - title: Prisma (Optik) (Wikipedia)
             url: "https://de.wikipedia.org/wiki/Prisma_(Optik)"
+      - type: single-choice
+        id: regenbogen-prisma
+        text: Im Regenbogen liegt Rot oben. Du stellst ein Prisma mit der Spitze nach unten in weißes Licht. Wo liegt Rot auf dem Schirm, und warum?
+        options:
+          - text: Unten, denn Rot wird am wenigsten zur Basis abgelenkt.
+            correct: true
+            info: Bei Spitze unten liegt die Basis oben. Alle Anteile gehen nach oben, Rot am wenigsten. Es liegt am weitesten unten.
+          - text: Oben, denn Rot liegt immer oben, so wie im Regenbogen.
+            correct: false
+            info: Im Regenbogen liegt Rot oben. Das ist keine Regel für das Prisma. Beim Prisma entscheidet, wohin es ablenkt.
+          - text: Oben, denn Rot wird am stärksten zur Basis abgelenkt.
+            correct: false
+            info: Rot wird am wenigsten abgelenkt. Blau wird am stärksten abgelenkt.
+          - text: Unten, denn Rot wird am stärksten zur Basis abgelenkt.
+            correct: false
+            info: Wer am stärksten zur Basis abgelenkt wird, liegt am weitesten oben. Das ist Blau, nicht Rot.
+        explanation: Das Prisma lenkt zur Basis hin ab, am wenigsten den roten Anteil. Steht die Spitze unten, liegt Rot darum unten.
       - type: vue-component
         id: filter-im-spektrum
         component: FarbAufgabe
         props:
           art: spektrumfilter
-          frage: An welcher Stelle des Schirms bleibt es dunkel? Lies am Filter ab, welcher Anteil fehlt.
+          frage: Weißes Licht geht durch ein Prisma und dann durch einen Filter. Die Felder am Filter zeigen, welche Anteile er durchlässt.
         examples:
           accepted:
             - { answer: oben, seed: 1 }
@@ -95,12 +112,29 @@ blocks:
           rejected:
             - { answer: Mitte, seed: 1 }
             - { answer: unten, seed: 2 }
+      - type: single-choice
+        id: karte-fehler
+        text: "Jonas stellt ein Prisma mit der Spitze nach unten auf. Auf der Karte ist nur der obere Fleck hell. Er sagt: „Oben liegt Rot, also ist die Karte rot.“ Wo steckt sein Fehler?"
+        options:
+          - text: Er hat übersehen, dass die Karte das Licht selbst sendet.
+            correct: false
+            info: Die Karte sendet nichts. Sie wirft nur Anteile zurück, die auf sie fallen.
+          - text: "Ein heller Fleck heißt: Die Karte verschluckt den Anteil."
+            correct: false
+            info: Es ist umgekehrt. Ein heller Fleck heißt, die Karte wirft den Anteil zurück.
+          - text: Er hätte alle Flecken zusammen als Weiß ablesen müssen.
+            correct: false
+            info: Nur die hellen Flecken zählen. Die Karte sieht so aus wie das, was sie zurückwirft.
+          - text: Er hat die Lage von Rot aus dem Regenbogen übernommen.
+            correct: true
+            info: Bei Spitze unten liegt oben nicht Rot, sondern der Anteil, der am stärksten abgelenkt wird.
+        explanation: Welcher Anteil wo liegt, folgt aus der Ablenkung und nicht aus dem Regenbogen. Bei Spitze unten liegt oben der blaue Anteil, die Karte ist dann blau.
       - type: vue-component
         id: karte-im-spektrum
         component: FarbAufgabe
         props:
           art: spektrumkoerper
-          frage: Welche Farbe hat die Karte im weißen Licht? Ordne zuerst jeden Fleck einem Anteil zu.
+          frage: Das Farbband fällt auf eine Karte. Welche Farbe hat die Karte im weißen Licht?
         examples:
           accepted:
             - { answer: gelb, seed: 1 }
@@ -119,16 +153,16 @@ blocks:
         id: modell-grenze
         text: Welche Frage beantwortet das Strahlenmodell nicht?
         options:
+          - text: Welche Farbe hat ein roter Körper im grünen Licht?
+            correct: false
+            info: Der rote Körper wirft nur Rot zurück. Das folgt aus den Anteilen, dafür reicht das Modell.
           - text: Warum wird Blau im Glas stärker gebrochen als Rot?
             correct: true
             info: Das Modell nimmt die Brechzahl je Anteil als gegeben hin. Den Grund liefert erst die Wellenlänge.
+          - text: Welche Farbe zeigt der Schirm hinter zwei Filtern?
+            correct: false
+            info: Das zeigt, was durch beide Filter geht. Dafür reicht das Modell.
           - text: Wo liegt der Schatten hinter einem Gegenstand?
             correct: false
             info: Das zeigen Strahlen, die am Gegenstand vorbeilaufen. Dafür reicht das Modell.
-          - text: Wie läuft der Strahl nach dem Spiegel weiter?
-            correct: false
-            info: Das sagt das Reflexionsgesetz, es gehört zum Strahlenmodell.
-          - text: Welchen Weg nimmt ein Strahl durch eine Linse?
-            correct: false
-            info: Das zeichnest du mit Hilfsstrahlen, also mit dem Strahlenmodell.
         explanation: Das Strahlenmodell sagt, wie Licht läuft, aber nicht, warum Farben verschieden gebrochen werden.

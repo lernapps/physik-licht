@@ -66,6 +66,8 @@ const LINSEN: readonly (readonly [number, number])[] = (() => {
     }
   return liste;
 })();
+/** Für den Schirm: g höchstens 9, damit auch die Antwort „so weit hinten wie der Gegenstand vorn“ am Regler (1 bis 9) einstellbar ist. */
+const LINSEN_SCHIRM = LINSEN.filter(([, g]) => g <= 9);
 /** g = 2f: Bild so groß wie der Gegenstand. */
 const ZWEIF: readonly (readonly [number, number])[] = [
   [2, 4],
@@ -106,7 +108,7 @@ const bildweiteVon = (f: number, g: number): number => abbildung(g, f).b;
 
 function schirm(seed: number): Task {
   const next = rng(seed);
-  const [f, g] = seed % 10 === 0 ? wahl(next, ZWEIF) : wahl(next, LINSEN);
+  const [f, g] = seed % 10 === 0 ? wahl(next, ZWEIF) : wahl(next, LINSEN_SCHIRM);
   const b = bildweiteVon(f, g);
   const a: Anzeige = {
     art: "linse",
@@ -142,7 +144,8 @@ const BILD_OPTIONEN: { wert: string; text: string }[] = [
   ),
   { wert: "kein", text: "gar kein Bild auf dem Schirm" },
 ];
-const BILD_FAELLE = ["klein", "gross", "vor", "klein", "gross", "klein", "gross", "vor", "klein", "gleich"] as const;
+// Die Hälfte der Aufgaben liegt zwischen F und 2F: dort liegt die Lupe-Erfahrung („größer, richtig herum“) falsch
+const BILD_FAELLE = ["gross", "klein", "gross", "gleich", "vor", "gross", "gleich", "gross", "klein", "gross"] as const;
 
 function bild(seed: number): Task {
   const next = rng(seed);
@@ -151,11 +154,9 @@ function bild(seed: number): Task {
   const [f, g] = wahl(next, liste);
   const richtig = { klein: "kl-kopf", gross: "gr-kopf", vor: "kein", gleich: "gl-kopf" }[fall];
   const falsche = BILD_OPTIONEN.filter((o) => o.wert !== richtig);
-  // mindestens eine Option „richtig herum“ (Fehlvorstellung: das Bild steht aufrecht)
-  const aufrecht = wahl(
-    next,
-    falsche.filter((o) => o.wert.endsWith("-auf")),
-  );
+  // Die Option „richtig herum“ gehört immer dazu (Fehlvorstellung: das Bild steht aufrecht, wie bei der Lupe)
+  const aufWert = { klein: "kl-auf", gross: "gr-auf", vor: "gr-auf", gleich: "gl-auf" }[fall];
+  const aufrecht = falsche.find((o) => o.wert === aufWert)!;
   const rest = mische(
     next,
     falsche.filter((o) => o !== aufrecht),
@@ -176,7 +177,19 @@ function bild(seed: number): Task {
   };
 }
 
-const EINFALL = ["parallel", "brenn", "parallel", "brenn", "mitte", "parallel", "brenn", "mitte"] as const;
+// Zwei Regeln kennt man von der Lupe (Parallelstrahl durch einen Punkt, Mitte ohne Knick); die dritte nur von dieser Seite
+const EINFALL = [
+  "brenn",
+  "parallel",
+  "brenn",
+  "brenn",
+  "mitte",
+  "brenn",
+  "brenn",
+  "parallel",
+  "brenn",
+  "brenn",
+] as const;
 const STRAHL_OPTIONEN = [
   { wert: "parallel", text: "parallel zur Achse weiter" },
   { wert: "brennpunkt", text: "weiter durch den rechten F" },
@@ -208,17 +221,43 @@ const DECK_OPTIONEN = [
   { wert: "hell", text: "ganz, und gleich hell" },
   { wert: "spitze", text: "Spitze weg, gleich hell" },
   { wert: "fuss", text: "Fuß weg, gleich hell" },
+  { wert: "spitze-dunkel", text: "Spitze weg, und dunkler" },
+  { wert: "fuss-dunkel", text: "Fuß weg, und dunkler" },
 ];
+// halbe Linse: ganz und dunkler; halber Gegenstand: Teil fehlt; beide zusammen: Teil fehlt und dunkler
+const DECK_FAELLE = [
+  "linse",
+  "beides",
+  "gegenstand",
+  "linse",
+  "beides",
+  "linse",
+  "beides",
+  "gegenstand",
+  "linse",
+  "linse",
+] as const;
 
 function abdecken(seed: number): Task {
   const next = rng(seed);
   const [f, g] = wahl(next, LINSEN);
   const oben = next() < 0.5;
-  const amGegenstand = seed % 5 === 0;
-  const deckLinse: Deck = amGegenstand ? "keine" : oben ? "oben" : "unten";
+  const fall = DECK_FAELLE[(seed - 1) % DECK_FAELLE.length] as (typeof DECK_FAELLE)[number];
+  const deckLinse: Deck = fall === "gegenstand" ? "keine" : next() < 0.5 ? "oben" : "unten";
   // Gegenstand oben abdecken: die Spitze fehlt im Bild; unten abdecken: der Fuß
-  const deckGegenstand: Deck = amGegenstand ? (oben ? "oben" : "unten") : "keine";
-  const richtig = amGegenstand ? (oben ? "spitze" : "fuss") : "dunkel";
+  const deckGegenstand: Deck = fall === "linse" ? "keine" : oben ? "oben" : "unten";
+  const richtig = fall === "linse" ? "dunkel" : (oben ? "spitze" : "fuss") + (fall === "beides" ? "-dunkel" : "");
+  const alltag = naivAbdecken(deckLinse, deckGegenstand);
+  const rest = mische(
+    next,
+    DECK_OPTIONEN.filter((o) => o.wert !== richtig && o.wert !== alltag),
+  );
+  const optionen = mische(
+    next,
+    [richtig, ...(alltag !== richtig ? [alltag] : []), ...rest.map((o) => o.wert)]
+      .slice(0, 4)
+      .map((w) => DECK_OPTIONEN.find((o) => o.wert === w)!),
+  );
   const b = bildweiteVon(f, g);
   const a: Anzeige = {
     art: "linse",
@@ -233,35 +272,68 @@ function abdecken(seed: number): Task {
   return {
     art: "abdecken",
     eingabe: "wahl",
-    optionen: mische(next, DECK_OPTIONEN),
+    optionen,
     richtig,
     vorher: a,
     nachher: { ...a, zeigen: ["zweif", "bild", "strahlen"] },
     einheit: "",
     daten: { g, f, deckLinse, deckGegenstand },
-    fall: amGegenstand ? "gegenstand" : "linse",
+    fall,
   };
 }
 
-/** [f, g fern, g nah]: beide Bildweiten aus LINSEN, die Gegenstandsweiten mindestens 1,5 Kästchen auseinander. */
-const NAEHER_PAARE: readonly (readonly [number, number, number])[] = LINSEN.flatMap(([f, g1]) =>
-  LINSEN.filter(([f2, g2]) => f2 === f && g1 - g2 >= 1.5 && Math.abs(abbildung(g2, f).b - abbildung(g1, f).b) >= 1).map(
-    ([, g2]) => [f, g1, g2] as const,
-  ),
-);
+/** Alltagsregel: der abgedeckte Teil fehlt im Bild, gleich hell (bei der Linse ohne Umkehr, beim Gegenstand mit). */
+function naivAbdecken(deckLinse: Deck, deckGegenstand: Deck): string {
+  if (deckGegenstand !== "keine") return deckGegenstand === "oben" ? "spitze" : "fuss";
+  return deckLinse === "oben" ? "spitze" : "fuss";
+}
+
+/** Die Gegenstandsweiten, mit denen Schirm und Linse in die Zeichnung passen (Bildweite 2 bis 9): je Brennweite. */
+const GEGENSTANDSWEITEN: Record<number, number[]> = {};
+for (const [f, g] of [...LINSEN, ...ZWEIF]) (GEGENSTANDSWEITEN[f] ??= []).push(g);
+
+type Zone = "aussen" | "innen" | "zweif";
+const zoneVon = (g: number, f: number): Zone => (g === 2 * f ? "zweif" : g > 2 * f ? "aussen" : "innen");
+/** [f, g vorher, g nachher] für jede Zone der neuen Gegenstandsweite und beide Richtungen. */
+const NAEHER_PAARE: readonly (readonly [number, number, number, Zone, "ran" | "weg"])[] = Object.entries(
+  GEGENSTANDSWEITEN,
+).flatMap(([fs, gs]) => {
+  const f = Number(fs);
+  return gs.flatMap((g1) =>
+    gs
+      .filter((g2) => Math.abs(g1 - g2) >= 1 && Math.abs(abbildung(g2, f).b - abbildung(g1, f).b) >= 1)
+      .map((g2) => [f, g1, g2, zoneVon(g2, f), g2 < g1 ? "ran" : "weg"] as const),
+  );
+});
+// Beamer-Erfahrung: näher heran heißt Schirm weiter weg. Sie führt hier nur zu den Fällen „ran/innen“ und „weg/aussen“ richtig.
+const NAEHER_FAELLE = [
+  ["ran", "aussen"],
+  ["weg", "zweif"],
+  ["ran", "zweif"],
+  ["ran", "aussen"],
+  ["weg", "innen"],
+  ["ran", "aussen"],
+  ["weg", "zweif"],
+  ["ran", "innen"],
+  ["ran", "aussen"],
+  ["weg", "aussen"],
+] as const;
 const NAEHER_OPTIONEN = [
-  { wert: "weg-gross", text: "Schirm rückt von der Linse weg, Bild größer" },
-  { wert: "hin-gross", text: "Schirm rückt zur Linse hin, Bild größer" },
-  { wert: "weg-klein", text: "Schirm rückt von der Linse weg, Bild kleiner" },
-  { wert: "hin-klein", text: "Schirm rückt zur Linse hin, Bild kleiner" },
+  { wert: "zw", text: "zwischen F und 2F" },
+  { wert: "zweif", text: "auf dem Punkt 2F" },
+  { wert: "hinter", text: "weiter hinten als 2F" },
+  { wert: "bleibt", text: "bleibt, wo er ist" },
 ];
+/** Wo der Schirm steht, wenn der Gegenstand in `zone` liegt. */
+const NAEHER_RICHTIG: Record<Zone, string> = { aussen: "zw", zweif: "zweif", innen: "hinter" };
 
 function naeher(seed: number): Task {
   const next = rng(seed);
-  const [f, ferner, naeherG] = wahl(next, NAEHER_PAARE);
-  const rueckt = seed % 3 === 0 ? "weg" : "ran";
-  const g1 = rueckt === "ran" ? ferner : naeherG;
-  const g2 = rueckt === "ran" ? naeherG : ferner;
+  const [rueckt, zone] = NAEHER_FAELLE[(seed - 1) % NAEHER_FAELLE.length] as (typeof NAEHER_FAELLE)[number];
+  const [f, g1, g2] = wahl(
+    next,
+    NAEHER_PAARE.filter((p) => p[3] === zone && p[4] === rueckt),
+  );
   const b1 = bildweiteVon(f, g1);
   const b2 = bildweiteVon(f, g2);
   const a: Anzeige = { art: "linse", g: g1, f, schirm: b1, geist: g2, zeigen: ["zweif", "bild"] };
@@ -269,13 +341,12 @@ function naeher(seed: number): Task {
     art: "naeher",
     eingabe: "wahl",
     optionen: mische(next, NAEHER_OPTIONEN),
-    // näher heran: Bild größer, Schirm weg; weiter weg: Bild kleiner, Schirm hin
-    richtig: rueckt === "ran" ? "weg-gross" : "hin-klein",
+    richtig: NAEHER_RICHTIG[zone],
     vorher: a,
     nachher: { ...a, g: g2, schirm: b2, geist: g1, schirmAlt: b1, zeigen: ["zweif", "bild", "strahlen"], erst: true },
     einheit: "",
     daten: { g1, g2, f, b1, b2, rueckt },
-    fall: rueckt,
+    fall: `${rueckt}-${zone}`,
   };
 }
 
@@ -301,9 +372,11 @@ for (const L of [5, 6, 7])
     }
 
 const AUGEN_LAGEN = ["vor", "hinter", "vor", "hinter", "auf"] as const;
-const augenFall = (seed: number, nurFern: boolean): AugenFall => {
+// Brille: „Brille ist eine Sammellinse“ stimmt nur bei Weitsichtigkeit, darum nur 2 von 10 Aufgaben
+const BRILLE_LAGEN = ["vor", "auf", "vor", "hinter", "vor", "auf", "vor", "hinter", "vor", "auf"] as const;
+const augenFall = (seed: number, nurFern: boolean, lagen: readonly AugenFall["lage"][] = AUGEN_LAGEN): AugenFall => {
   const next = rng(seed);
-  const lage = AUGEN_LAGEN[(seed - 1) % AUGEN_LAGEN.length] as AugenFall["lage"];
+  const lage = lagen[(seed - 1) % lagen.length] as AugenFall["lage"];
   const liste = AUGEN_FAELLE.filter((c) => c.lage === lage && (!nurFern || c.g === 0));
   return wahl(next, liste);
 };
@@ -354,7 +427,7 @@ export function brilleZu(task: Task, answer: Answer | undefined): number {
 }
 
 function brille(seed: number): Task {
-  const c = augenFall(seed, true);
+  const c = augenFall(seed, true, BRILLE_LAGEN);
   const a = augenAnzeige(c);
   return {
     art: "brille",
@@ -478,22 +551,20 @@ export function naiv(task: Task): Answer {
   switch (task.art) {
     case "schirm":
       return Number(d["g"]);
-    case "bild":
-      return "gr-auf";
+    case "bild": {
+      const [g, f] = [Number(d["g"]), Number(d["f"])];
+      return g > 2 * f ? "kl-kopf" : g < f ? "kein" : "gr-auf";
+    }
     case "strahl":
-      return "gerade";
+      return d["einfall"] === "parallel" ? "brennpunkt" : "gerade";
     case "abdecken":
-      return task.fall === "linse"
-        ? task.daten["deckLinse"] === "oben"
-          ? "spitze"
-          : "fuss"
-        : (task.richtig as string);
+      return naivAbdecken(d["deckLinse"] as Deck, d["deckGegenstand"] as Deck);
     case "naeher":
-      return d["rueckt"] === "ran" ? "hin-gross" : "weg-klein";
+      return d["rueckt"] === "ran" ? "hinter" : "zw";
     case "bildpunkt":
       return "auf";
     case "brille":
-      return d["lage"] === "hinter" ? "zerstreu" : "sammel";
+      return "sammel";
     default:
       return Number(d["L"]);
   }
@@ -512,48 +583,32 @@ export const lageDerAnzeige = (a: Anzeige, brille = 0): "vor" | "auf" | "hinter"
 export function reason(task: Task, answer: Answer, _props?: Props, _lang?: string): string | undefined {
   if (check(task, answer)) return undefined;
   const d = task.daten;
-  const falsch = answer === naiv(task);
   switch (task.art) {
     case "schirm":
-      if (falsch)
-        return "Du hast den Schirm so weit hinter die Linse gestellt, wie der Gegenstand davor steht. Das stimmt nur bei einem besonderen Abstand. Setze den Parallelstrahl hinter der Linse durch den rechten Brennpunkt fort und suche, wo er den Mittelpunktstrahl kreuzt.";
       if (typeof answer === "number" && Math.abs(answer - Number(d["f"])) <= 0.25)
         return "In den Brennpunkt laufen nur Strahlen, die parallel zur Achse kommen. Dieser Gegenstand ist nicht weit weg. Suche, wo sich Parallel- und Mittelpunktstrahl hinter der Linse kreuzen.";
-      return "Dort kreuzen sich die beiden Strahlen nicht. Setze den Parallelstrahl hinter der Linse durch den rechten Brennpunkt fort und suche den Kreuzungspunkt mit dem Mittelpunktstrahl.";
+      return "Prüfe, ob sich Parallel- und Mittelpunktstrahl hinter der Linse wirklich an dieser Stelle kreuzen. Setze dazu den Parallelstrahl hinter der Linse fort: durch welchen Punkt der Achse läuft er?";
     case "bild":
       if (typeof answer === "string" && answer.endsWith("-auf"))
-        return "Eine Sammellinse stellt das Bild eines Gegenstands auf den Kopf: Der Parallelstrahl von der Spitze geht hinter der Linse nach unten, der Mittelpunktstrahl auch.";
-      if (answer === "kein")
-        return "Prüfe, wo der Gegenstand im Vergleich zum Brennpunkt F steht. Nur wenn die Strahlen hinter der Linse zusammenlaufen, entsteht ein Bild auf dem Schirm.";
-      return "Prüfe, wo der Gegenstand im Vergleich zu F und zu 2F steht. Der Abstand zu diesen Punkten entscheidet über Größe und Lage.";
+        return "Setze den Parallel- und den Mittelpunktstrahl von der Spitze hinter der Linse fort. Liegt ihr Kreuzungspunkt über oder unter der Achse?";
+      return "Prüfe, wo der Gegenstand im Vergleich zu F und zu 2F steht. Die Tabelle auf dieser Seite sagt, was Größe und Lage des Bildes davon abhängt.";
     case "strahl":
-      if (answer === "gerade")
-        return "Nur der Strahl durch die Mitte der Linse geht ohne Knick weiter. Ein Strahl, der anderswo auf die Linse trifft, wird zur Achse hin geknickt.";
-      if (answer === "zweif")
-        return "Die Hilfsstrahlen laufen durch die Brennpunkte F, nicht durch 2F. Überlege, welcher Brennpunkt zu diesem Strahl gehört.";
-      return "Prüfe, wie der einfallende Strahl liegt: parallel zur Achse, durch die Mitte oder durch den linken Brennpunkt. Jede Art hat ihren festen Weg hinter der Linse.";
+      return "Sieh dir an, wie der Strahl auf die Linse trifft, und lies in der Liste der Hilfsstrahlen nach, welcher Weg zu dieser Art gehört.";
     case "abdecken":
-      if (falsch)
-        return task.fall === "linse"
-          ? "Du hast gedacht, die abgedeckte Hälfte der Linse nimmt die Hälfte des Bildes weg. Von jedem Punkt des Gegenstands gehen viele Strahlen zur Linse. Überlege, was passiert, wenn ein Teil davon fehlt."
-          : "Du hast die falsche Seite gewählt. Die Linse dreht das Bild um: Die Spitze des Gegenstands ist die Spitze des Bildes, aber sie liegt unten.";
-      if (answer === "hell")
-        return "Wenn ein Teil der Linse zugedeckt ist, kommt weniger Licht am Schirm an. Das Bild bleibt nicht gleich hell.";
-      return "Frage dich, ob der abgedeckte Teil zur Linse oder zum Gegenstand gehört, und welche Strahlen dann fehlen.";
+      return d["deckGegenstand"] === "keine"
+        ? "Denke an einen einzelnen Punkt des Gegenstands: Von ihm gehen viele Strahlen zur Linse. Was ändert sich am Bild dieses Punkts, wenn ein Teil der Linse fehlt?"
+        : "Prüfe getrennt: Was fehlt im Bild, weil ein Teil des Gegenstands abgedeckt ist? Und was ändert sich, weil ein Teil der Linse abgedeckt ist? Denke daran, dass die Linse das Bild umdreht.";
     case "naeher":
-      return "Der Schirm bleibt nicht, wo er war. Prüfe, wie sich der Kreuzungspunkt von Parallel- und Mittelpunktstrahl ändert, wenn die Spitze des Gegenstands näher oder weiter weg liegt.";
+      return "Der Schirm wird neu eingestellt. Lies in der Zeichnung ab, wo der Gegenstand jetzt im Vergleich zu F und 2F steht, und suche in der Tabelle, wo dann der Schirm steht.";
     case "bildpunkt":
-      if (answer === "auf")
-        return "Das Auge ist nicht immer scharf eingestellt. Prüfe, wo sich die Strahlen hinter der Augenlinse treffen, und vergleiche das mit der Netzhaut.";
-      return "Prüfe, wo sich die Strahlen hinter der Augenlinse treffen. Bei fernen Gegenständen ist das der Brennpunkt F, bei nahen weiter hinten.";
+      return "Prüfe, wo sich die Strahlen hinter der Augenlinse treffen, und vergleiche das mit der Netzhaut. Bei einem fernen Gegenstand ist das der Brennpunkt F.";
     case "brille":
-      if (falsch)
-        return "Du hast die Brille vertauscht. Eine Sammellinse bringt die Strahlen früher zusammen, eine Zerstreuungslinse später. Prüfe, ob der Bildpunkt vor oder hinter der Netzhaut liegt.";
-      return "Prüfe zuerst, wo der Bildpunkt liegt. Dann überlege, ob die Brille die Strahlen früher oder später zusammenführen muss.";
+      if (d["lage"] === "auf")
+        return "Prüfe zuerst, wo der Bildpunkt ohne Brille liegt, und ob er überhaupt verschoben werden muss.";
+      if (answer === "keine") return "Prüfe zuerst, wo der Bildpunkt ohne Brille liegt: Passt er zur Netzhaut?";
+      return "Prüfe zuerst, wo der Bildpunkt ohne Brille liegt und wohin er rücken muss. Eine Sammellinse bringt die Strahlen früher zusammen, eine Zerstreuungslinse später.";
     default:
-      if (falsch)
-        return "Du hast die Augenlinse so gelassen, wie sie für ferne Gegenstände ist. Ein naher Gegenstand schickt die Strahlen weiter auseinander; die Linse muss sie stärker bündeln.";
-      return "Das Bild der Spitze muss auf der Netzhaut liegen. Der Mittelpunktstrahl zeigt, wo. Der Parallelstrahl muss dort hin, und sein Weg hinter der Linse schneidet die Achse im Brennpunkt.";
+      return "Das Bild der Spitze muss auf der Netzhaut liegen. Der Mittelpunktstrahl zeigt, wo. Der Parallelstrahl muss dorthin, und sein Weg hinter der Linse schneidet die Achse im Brennpunkt.";
   }
 }
 
@@ -567,9 +622,9 @@ const lang = (task: Task): string => {
     case "strahl":
       return `${gf}; der Strahl kommt als ${{ parallel: "Parallelstrahl", brenn: "Brennpunktstrahl", mitte: "Mittelpunktstrahl" }[String(d["einfall"]) as "parallel"]}.`;
     case "abdecken":
-      return `${gf}; abgedeckt: ${d["deckLinse"] !== "keine" ? `Linse ${String(d["deckLinse"])}` : `Gegenstand ${String(d["deckGegenstand"])}`}.`;
+      return `${gf}; abgedeckt: ${[d["deckLinse"] !== "keine" ? `Linse ${String(d["deckLinse"])}` : "", d["deckGegenstand"] !== "keine" ? `Gegenstand ${String(d["deckGegenstand"])}` : ""].filter(Boolean).join(" und ")}.`;
     case "naeher":
-      return `g von ${zahl(Number(d["g1"]))} auf ${zahl(Number(d["g2"]))}, f = ${zahl(Number(d["f"]))} Kästchen.`;
+      return `g von ${zahl(Number(d["g1"]))} auf ${zahl(Number(d["g2"]))}, f = ${zahl(Number(d["f"]))} Kästchen; F und 2F stehen an der Skala.`;
     case "bildpunkt":
     case "brille":
       return `Augenlänge ${zahl(Number(d["L"]))}, f = ${zahl(Number(d["fe"]))}, ${Number(d["g"]) > 0 ? `g = ${zahl(Number(d["g"]))}` : "Gegenstand fern"}.`;
@@ -607,19 +662,19 @@ const ABOUT: Record<Art, { task: string; mistake: string }> = {
   },
   bild: {
     task: "Das Kind wählt Größe und Lage des Bildes oder „kein Bild“.",
-    mistake: "Das Bild steht aufrecht (Lupe oder Spiegel als Vorbild).",
+    mistake: "Das Bild steht aufrecht, wenn der Gegenstand zwischen F und 2F steht (Lupe als Vorbild).",
   },
   strahl: {
     task: "Das Kind wählt den Weg eines Strahls hinter der Linse.",
-    mistake: "Die Linse lenkt einen Strahl nicht ab: gerade weiter.",
+    mistake: "Nur der Parallelstrahl knickt (Lupe); jeder andere Strahl geht gerade weiter.",
   },
   abdecken: {
-    task: "Das Kind wählt das Bild bei halb abgedeckter Linse oder halb abgedecktem Gegenstand.",
-    mistake: "Halbe Linse gibt halbes Bild: der abgedeckte Teil fehlt im Bild.",
+    task: "Das Kind wählt das Bild bei halb abgedeckter Linse, halb abgedecktem Gegenstand oder beidem.",
+    mistake: "Halbe Linse gibt halbes Bild: der abgedeckte Teil fehlt im Bild, ohne dass es dunkler wird.",
   },
   naeher: {
-    task: "Das Kind wählt, wohin der Schirm rückt und wie sich die Bildgröße ändert.",
-    mistake: "Der Schirm rückt in dieselbe Richtung wie der Gegenstand.",
+    task: "Das Kind sagt, wo der Schirm steht, wenn der Gegenstand an die gestrichelte Stelle rückt: zwischen F und 2F, auf 2F oder dahinter.",
+    mistake: "Beamer-Erfahrung: näher heran heißt Schirm weiter weg, ohne F und 2F zu prüfen.",
   },
   bildpunkt: {
     task: "Das Kind wählt, ob der Bildpunkt vor, auf oder hinter der Netzhaut liegt.",
@@ -627,7 +682,7 @@ const ABOUT: Record<Art, { task: string; mistake: string }> = {
   },
   brille: {
     task: "Das Kind wählt die Brille: Sammellinse, Zerstreuungslinse oder keine.",
-    mistake: "Sammel- und Zerstreuungslinse vertauscht.",
+    mistake: "Jede Brille ist eine Sammellinse (wie die Lupe).",
   },
   nah: {
     task: "Das Kind stellt die Brennweite der Augenlinse so, dass das Bild auf der Netzhaut liegt.",

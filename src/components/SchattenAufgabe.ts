@@ -39,6 +39,8 @@ export interface Task {
   /** wahl: eine Marke oder ein Bild; mehrfach: mehrere Augen oder Marken; regler: eine Höhe; drei: drei Punkte einordnen. */
   eingabe: "wahl" | "mehrfach" | "regler" | "drei" | "bilder";
   optionen: { wert: string; text: string }[];
+  /** Ein Satz über der Zeichnung: was geschieht oder was du siehst (leer: keiner). */
+  lage: string;
   /** Was nach richtiger Antwort an der Zeichnung dazukommt. */
   danach: Partial<BoxProps>;
   /** Die Zahlen der Aufgabe für den Tutor und die Rückmeldung. */
@@ -75,20 +77,23 @@ const normal = (a: Answer): Answer =>
 function fleck(seed: number): Task {
   const next = rng(seed, 1);
   return suche(next, (n) => {
-    const lx = wahl(n, [2, 3, 4]);
-    const a = wahl(n, [6, 8, 12]);
+    const lx = wahl(n, [2, 3, 4, 5]);
+    const a = wahl(n, [4, 6, 8, 12]);
     const k = 24 / a;
     const ly = ganz(n, 3, 10);
-    const d = wahl(n, [-2, -1, 1, 2]);
+    const d = wahl(n, [-3, -2, -1, 1, 2, 3]);
     const hy = ly + d;
     const ziel = rund(fleckGerade(v(lx, ly), lx + a, hy, lx + 24));
     if (ziel < 1 || ziel > 12 || !Number.isInteger(ziel)) return undefined;
     // falsche Marken sind echte Fehlvorstellungen: gleiche Höhe wie die Lampe, Höhe des Lochs, nicht umgekehrt, Abstand vergessen
+    // die Marken liegen mindestens 2 cm auseinander: der Strahl entscheidet, nicht ein Schätzen zwischen Nachbarn
     const kandidaten = einzigartig([ly, hy, ly - d * k, ly + 2 * d, ly + d * (k + 1), ly + d * (k - 1)]).filter(
       (h) => h >= 1 && h <= 12 && h !== ziel,
     );
-    if (kandidaten.length < 4) return undefined;
-    const marken = [ziel, ...kandidaten.slice(0, 4)].sort((x, y) => x - y);
+    const gewaehlt: number[] = [ziel];
+    for (const h of kandidaten) if (gewaehlt.every((g) => Math.abs(g - h) >= 2)) gewaehlt.push(h);
+    if (gewaehlt.length < 5 || !gewaehlt.includes(ly)) return undefined;
+    const marken = gewaehlt.slice(0, 5).sort((x, y) => x - y);
     const box: BoxProps = {
       name: "Eine Lampe, eine Blende mit einem Loch und ein Schirm mit fünf Marken",
       art: "blenden",
@@ -106,6 +111,7 @@ function fleck(seed: number): Task {
       eingabe: "wahl",
       optionen: marken.map((_, i) => ({ wert: buchstabe(i), text: `Marke ${buchstabe(i)}` })),
       danach: { zeigen: ["strahl"] },
+      lage: "",
       daten: { lampeX: lx, lampe: ly, blendeX: lx + a, loch: hy, schirmX: lx + 24, ziel, marken: marken.join(",") },
       fall: "fleck",
     };
@@ -141,6 +147,8 @@ function ausrichtListe(): Ausricht[] {
             const ys = y1 + (dy * (28 - x1)) / (x3 - x1);
             if (!Number.isInteger(y2) || !Number.isInteger(yl)) continue;
             if (y2 < 1 || y2 > 12 || yl < 1 || yl > 12 || ys < 1 || ys > 12) continue;
+            // der Regler startet bei 6 cm: der Startwert ist nie die Lösung
+            if (y2 === 6) continue;
             // die Mitte der beiden Löcher und die Höhe der Lampe sind falsche Antworten
             if (Math.abs(y2 - (y1 + y3) / 2) < 1 || Math.abs(y2 - yl) < 1) continue;
             liste.push({ x1, x2, x3, y1, y2, y3, yl });
@@ -171,6 +179,7 @@ function ausrichten(seed: number): Task {
     eingabe: "regler",
     optionen: [],
     danach: { zeigen: ["strahl"], loch2Y: l.y2 },
+    lage: "",
     daten: { lampe: l.yl, x1: l.x1, y1: l.y1, x2: l.x2, x3: l.x3, y3: l.y3, ziel: l.y2 },
     fall: "ausrichten",
   };
@@ -256,7 +265,8 @@ function weg(seed: number): Task {
     eingabe: "bilder",
     optionen: codes.map((_, i) => ({ wert: String(i + 1), text: `Bild ${i + 1}` })),
     danach: {},
-    daten: { fall: (seed - 1) % WEGE.length, codes: codes.join(","), text: f.text },
+    lage: f.text,
+    daten: { fall: (seed - 1) % WEGE.length, codes: codes.join(","), text: f.text, quelle: f.quelle },
     fall: f.sieht,
   };
 }
@@ -274,7 +284,7 @@ const CODE_TEXT: Record<WegCode, string> = {
 
 function augen(seed: number): Task {
   const next = rng(seed, 4);
-  const dunkel = seed % 5 === 0;
+  const dunkel = seed % 5 === 0 || seed % 5 === 3;
   return suche(next, (n) => {
     const ly = ganz(n, 5, 11);
     const by = ganz(n, 3, 6);
@@ -327,6 +337,7 @@ function augen(seed: number): Task {
         { wert: "keine", text: "kein Auge" },
       ],
       danach: { zeigen: ["strahl"], sehen },
+      lage: "",
       daten: { lampe: ly, ball: by, pappeX: dunkel ? 8 : px, augen: ys.join(","), dunkel: dunkel ? 1 : 0 },
       fall: dunkel ? "dunkel" : "frei",
     };
@@ -353,7 +364,10 @@ function punkte(seed: number): Task {
     const rand = s.lampen.flatMap((l) => intervall(l, s));
     const gut = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((y) => rand.every((r) => Math.abs(y - r) >= 0.35));
     if (gut.length < 3) return undefined;
-    const drei = mische(n, gut).slice(0, 3);
+    // die Punkte liegen mindestens 2 cm auseinander: ihre Buchstaben und Linien rücken nicht zusammen
+    const drei: number[] = [];
+    for (const y of mische(n, gut)) if (drei.every((q) => Math.abs(q - y) >= 2) && drei.length < 3) drei.push(y);
+    if (drei.length < 3) return undefined;
     const ks = drei.map((y) => kurz(klasse(s, y)));
     if (new Set(ks).size < 2) return undefined;
     const box: BoxProps = {
@@ -375,6 +389,7 @@ function punkte(seed: number): Task {
       eingabe: "drei",
       optionen: KLASSEN.map((k) => ({ wert: k, text: KLASSE_TEXT[k] as string })),
       danach: { zeigen: ["grenzen", "bereiche"] },
+      lage: "",
       daten: {
         l1,
         l2: l1 + delta,
@@ -422,7 +437,7 @@ function aenderung(seed: number): Task {
   const fall = AENDERUNGEN[(seed - 1) % AENDERUNGEN.length] as (typeof AENDERUNGEN)[number];
   return suche(next, (n) => {
     const gx = wahl(n, [10, 12]);
-    const a = wahl(n, [6, 8, 9]);
+    const a = wahl(n, [6, 7, 8]);
     const lx = gx - a;
     const delta = wahl(n, [5, 6]);
     const h = wahl(n, [2, 3]);
@@ -473,6 +488,7 @@ function aenderung(seed: number): Task {
       eingabe: "wahl",
       optionen: AEND_OPTIONEN,
       danach: nach,
+      lage: `${AEND_TEXT[fall]} Gestrichelt ist der Ort danach.`,
       daten: {
         fall,
         lampenAbstand: a,
@@ -550,7 +566,8 @@ function blickpunkte(seed: number): Task {
         ...reihe.map((_, i) => ({ wert: buchstabe(i), text: `Beobachter ${buchstabe(i)}` })),
         { wert: "keine", text: "keiner" },
       ],
-      danach: {},
+      danach: { zeigen: ["faecher"] },
+      lage: "",
       daten: {
         rau: rau ? 1 : 0,
         lampeX: lx,
@@ -603,6 +620,8 @@ function nebelAufgabe(seed: number): Task {
     if (mitPappe) marken.push({ x: wahl(n, [px + 3, px + 5, px + 7]), y: y + wahl(n, [-0.5, 0, 0.5]) });
     else marken.push({ x: luft[2] as number, y: y + wahl(n, [-0.5, 0, 0.5]) });
     if (marken.some((m) => m.x === undefined)) return undefined;
+    // keine Marke deckt eine andere zu
+    if (marken.some((m, i) => marken.some((q, j) => j > i && Math.hypot(m.x - q.x, m.y - q.y) < 2.2))) return undefined;
     const reihe = mische(n, marken);
     const box: BoxProps = {
       name: `Eine Lampe wirft ein Lichtbündel auf eine Wand${mitPappe ? ", eine Pappe steht im Weg" : ""}, ${nebel ? "die Luft ist voller Nebel" : "die Luft ist klar"}. Fünf Marken A bis E`,
@@ -628,6 +647,7 @@ function nebelAufgabe(seed: number): Task {
         { wert: "keine", text: "keine Marke" },
       ],
       danach: {},
+      lage: "",
       daten: { y, pappeX: px, nebel: nebel ? 1 : 0, punkte: reihe.map((p) => `${p.x}/${p.y}`).join(";") },
       fall,
     } satisfies Task;
@@ -737,19 +757,19 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
       const marken = String(d["marken"]).split(",").map(Number);
       const hoehe = marken[typeof answer === "string" ? answer.charCodeAt(0) - 65 : 0];
       if (falsch)
-        return "Du hast die Höhe der Lampe genommen. Das Licht geht durch das Loch und weiter geradeaus. Es kehrt nicht in die Höhe der Lampe zurück. Lege ein Lineal an die Lampe und das Loch.";
+        return "Du hast die Höhe der Lampe genommen. Das Licht geht durch das Loch und weiter geradeaus. Es kehrt nicht in die Höhe der Lampe zurück. Halte ein Lineal an den Bildschirm: an die Lampe und das Loch.";
       if (hoehe === Number(d["loch"]))
         return "Hinter dem Loch geht das Licht nicht waagerecht weiter. Es behält die Richtung, die es von der Lampe zum Loch hat.";
       if (hoehe !== undefined && (hoehe - Number(d["loch"])) * (Number(d["loch"]) - Number(d["lampe"])) < 0)
         return "Die Richtung stimmt nicht: Liegt das Loch unter der Lampe, geht das Licht dahinter weiter nach unten. Es geht nicht wieder nach oben.";
-      return "Lege ein Lineal an die Lampe und das Loch. Achte darauf, wie weit der Schirm hinter der Blende steht: Je weiter, desto weiter geht das Licht in seine Richtung.";
+      return "Halte ein Lineal an den Bildschirm: an die Lampe und das Loch. Achte darauf, wie weit der Schirm hinter der Blende steht: Je weiter, desto weiter geht das Licht in seine Richtung.";
     }
     case "ausrichten":
       if (falsch)
         return "Du hast die Mitte zwischen Loch 1 und Loch 3 genommen. Das passt nur, wenn Blende 2 genau in der Mitte zwischen den beiden steht.";
       if (answer === Number(d["lampe"]))
-        return "Das ist die Höhe der Lampe. Das Licht geht aber schräg von der Lampe durch Loch 1. Lege ein Lineal an.";
-      return "Lege ein Lineal an die Lampe und an Loch 1. Das Licht geht an dem Lineal entlang. Geht es durch Loch 3? Dann zeigt das Lineal, wo das Loch der mittleren Blende liegen muss.";
+        return "Das ist die Höhe der Lampe. Das Licht geht aber schräg von der Lampe durch Loch 1. Halte ein Lineal an den Bildschirm.";
+      return "Halte ein Lineal an den Bildschirm: an die Lampe und an Loch 1. Das Licht geht an dem Lineal entlang. Geht es durch Loch 3? Dann zeigt das Lineal, wo das Loch der mittleren Blende liegen muss.";
     case "weg": {
       const codes = String(d["codes"]).split(",");
       const code = codes[Number(answer) - 1];
@@ -759,23 +779,21 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
         return "In diesem Bild leuchtet der Gegenstand selbst. Er ist aber keine Lichtquelle. Woher bekommt er das Licht, das er ins Auge schickt?";
       if (code === "QD")
         return "In diesem Bild endet das Licht am Gegenstand. Du siehst den Gegenstand aber nur, wenn Licht von ihm in dein Auge kommt.";
-      return "Die Lampe sendet selbst Licht. Das Licht muss nicht erst einen anderen Gegenstand treffen, um in dein Auge zu kommen.";
+      return `Hier siehst du die Lichtquelle selbst (${d["quelle"]}). Ihr Licht muss nicht erst einen anderen Gegenstand treffen, um in dein Auge zu kommen.`;
     }
     case "augen":
       if (falsch)
         return "Nicht jeder sieht den Ball. Das Licht geht geradlinig: von der Lampe zum Ball und vom Ball zum Auge. Prüfe für jedes Auge beide Wege. Steht etwas im Weg?";
-      return "Prüfe für jedes Auge zwei Wege mit dem Lineal: von der Lampe zum Ball und vom Ball zum Auge. Der Ball ist nur zu sehen, wenn beide Wege frei sind.";
+      return "Prüfe für jedes Auge zwei Wege mit einem Lineal am Bildschirm: von der Lampe zum Ball und vom Ball zum Auge. Der Ball ist nur zu sehen, wenn beide Wege frei sind.";
     case "punkte":
       if (falsch)
-        return "Dunkel ist es nicht überall direkt hinter dem Gegenstand gleich. Prüfe für jeden Punkt: Wie viele der beiden Lampen erreichen ihn? Lege das Lineal von jeder Lampe an den Punkt. Berührt es den Gegenstand?";
-      return "Prüfe für jeden Punkt einzeln, wie viele Lampen ihn erreichen: beide (hell), eine (Halbschatten) oder keine (Kernschatten). Lege das Lineal von jeder Lampe an den Punkt.";
+        return "Dunkel ist es nicht überall direkt hinter dem Gegenstand gleich. Prüfe für jeden Punkt: Wie viele der beiden Lampen erreichen ihn? Halte ein Lineal an den Bildschirm: von jeder Lampe zum Punkt. Berührt die Linie den Gegenstand?";
+      return "Prüfe für jeden Punkt einzeln, wie viele Lampen ihn erreichen: beide (hell), eine (Halbschatten) oder keine (Kernschatten). Halte ein Lineal an den Bildschirm: von jeder Lampe zum Punkt.";
     case "aenderung":
-      if (falsch)
-        return "Es werden nicht beide zugleich größer oder kleiner. Überlege: Wo erreicht nur eine der beiden Lampen den Schirm? Dort ist Halbschatten. Wo erreicht keine ihn? Dort ist Kernschatten. Was passiert damit?";
-      return "Zeichne in Gedanken die Strahlen beider Lampen am Rand des Gegenstands vorbei. Zwischen ihren Rändern erreicht den Schirm nur eine Lampe. Wie ändert sich der Streifen?";
+      return "Prüfe Kernschatten und Halbschatten getrennt. Kernschatten: der Streifen, den keine Lampe erreicht. Halbschatten: die Streifen, die nur eine Lampe erreicht. Zeichne die Strahlen beider Lampen am Rand des Gegenstands vorbei, vorher und nachher: Was geschieht mit jedem Streifen?";
     case "blickpunkte":
       if (falsch && Number(d["rau"]))
-        return "Eine raue Fläche wirft das Licht auch zurück, aber in viele Richtungen. Wo sieht man dann den Lichtfleck?";
+        return "Frage dich, wie eine raue Fläche das Licht zurückwirft: in eine Richtung oder in mehrere? Von welchen Orten kann dann Licht vom Fleck in ein Auge kommen?";
       if (falsch)
         return "Eine glatte Fläche wirft das Licht nur in eine Richtung zurück. Du siehst den Fleck nur, wenn das zurückgeworfene Licht dein Auge erreicht. Folge dem gezeichneten Strahl.";
       return Number(d["rau"])

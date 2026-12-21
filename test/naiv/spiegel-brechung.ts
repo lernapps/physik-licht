@@ -10,11 +10,11 @@ const naiv: Record<string, Naiv> = {
   "drehung-zweimal": (w) => Number(w["a"]) - Number(w["c"]),
   // „Licht geht gerade durch“: der Winkel bleibt gleich
   "brechungswinkel-vergleich": () => "gleich",
-  // „Das Licht wird immer in dieselbe Richtung gebrochen“: die Zeilen mit falscher Richtung sind die mit der anderen
-  "messreihe-pruefen": (w) => 4 - Number(satz(w)["falsch"]),
+  // „Eine Zeile fällt immer aus dem Rahmen“: die Außenseiter-Zeile ist die eine falsche (die Zahl ist 1)
+  "messreihe-pruefen": () => 1,
   // „Ab 45° wird alles zurückgeworfen“, für jeden Stoff
   "total-ja-nein": (w) => (Number(satz(w)["winkel"]) > 45 ? "totalreflektiert" : "tritt aus"),
   // „Der Grenzwinkel gilt für den Winkel zur Achse“
-  "faser-hoechstwinkel": (w) => Number(satz(w)["grenz"]),
+  "faser-hoechstwinkel": (w) => Number(w["g"]),
 };
 export default naiv;

@@ -4,7 +4,7 @@
 archetype: explainer
 phase: code
 prePushFailures: 0
-failedChecks: { app-content-guide: 15, checks-pass: 15 }
+failedChecks: { app-content-guide: 15, checks-pass: 19 }
 ---
 
 # Plan: physik-licht, first version

@@ -215,6 +215,10 @@ export function spiegelRechnung(lot: number, lampe: number): SpiegelRechnung {
   };
 }
 
+/** Radius des Rings und wie nah der Strahl an seiner Mitte vorbeigehen darf (innerhalb des Rings), in Bildpunkten. */
+const ZIEL_RADIUS = 6;
+const ZIEL_TREFFER = 5;
+
 /** Ob der zurückgeworfene Strahl das Ziel (Ring auf der Skala) trifft. */
 export function trifftZiel(lot: number, lampe: number, ziel: number): boolean {
   const r = spiegelRechnung(lot, lampe);
@@ -222,7 +226,7 @@ export function trifftZiel(lot: number, lampe: number, ziel: number): boolean {
   const c = mal(lotRichtung(ziel), SP.ziel / Z);
   const t = c.x * r.richtung.x + c.y * r.richtung.y;
   const abstand = laenge(minus(c, mal(r.richtung, t)));
-  return t > 0 && abstand <= 8 / Z;
+  return t > 0 && abstand <= ZIEL_TREFFER / Z;
 }
 
 export interface SpiegelParam {
@@ -284,14 +288,21 @@ export function spiegelBild(p: SpiegelParam): Zeichnung {
   // früherer Spiegel und früherer Strahl
   if (p.alt !== undefined) {
     teile.push(spiegelLinie(p.alt, "alt"));
+    // die Legende der gestrichelten Linie: am äußeren Ende des früheren Spiegels
+    const alt = spiegelRechnung(p.alt, p.lampe).elemente[0] as Extract<Element, { art: "spiegel" }>;
+    const ende = ab(alt.b.x >= 0 ? alt.b : alt.a);
+    teile.push(wort(ende.x + (ende.x >= o.x ? 6 : -6), ende.y + 14, "vorher", ende.x >= o.x ? "start" : "end"));
     const ra = spiegelRechnung(p.alt, p.lampe);
     if (ra.trifft) teile.push(strecke(o, ab(ra.punkte[1] as V), "alt"));
     const a1 = p.alt + 90;
     const a2 = p.lot + 90;
     if (a1 !== a2) {
       teile.push({ t: "pfad", d: bogen(o, 40, a1, a2), stil: "duenn" });
-      const q = aufKreis(o, 54, (a1 + a2) / 2);
-      teile.push(wort(q.x, q.y + 4, `${zahl(Math.abs(p.lot - p.alt), 0)}°`));
+      // mit der Lot-Beschriftung steht die Drehung schon da (der frühere Spiegel stand bei 0°)
+      if (!p.lotZahl) {
+        const q = aufKreis(o, 54, (a1 + a2) / 2);
+        teile.push(wort(q.x, q.y + 4, `${zahl(Math.abs(p.lot - p.alt), 0)}°`));
+      }
     }
   }
   // Spiegel mit Schraffur auf der Rückseite
@@ -323,7 +334,10 @@ export function spiegelBild(p: SpiegelParam): Zeichnung {
   if (p.ziel !== undefined) {
     const q = aufKreis(o, SP.ziel, p.ziel);
     const t = aufKreis(o, SP.ziel - 20, p.ziel);
-    teile.push({ t: "kreis", x: f(q.x), y: f(q.y), r: 8, stil: "ziel" }, wort(t.x, t.y + 4, "Ziel", "middle", true));
+    teile.push(
+      { t: "kreis", x: f(q.x), y: f(q.y), r: ZIEL_RADIUS, stil: "ziel" },
+      wort(t.x, t.y + 4, "Ziel", "middle", true),
+    );
   }
   // zurückgeworfener Strahl
   const aus = p.aus ?? "ganz";
@@ -408,7 +422,7 @@ function grenzeRahmen(oben: Stoff, unten: Stoff, geo: Geo = GR, dy = 0): Teil[] 
     teile.push({ t: "rechteck", x: 0, y: mitteY, b: BREITE, h: geo.hoehe - geo.mitte.y, stil: stoffStil(unten) });
   teile.push(strecke(v(0, mitteY), v(BREITE, mitteY), "flaeche"));
   teile.push(strecke(v(160, mitteY - geo.lot), v(160, mitteY + geo.lot), "lot"));
-  teile.push(wort(165, mitteY + geo.lot - 4, "Lot", "start"));
+  teile.push(wort(173, mitteY + geo.lot - 4, "Lot", "start"));
   teile.push(
     wort(6, dy + 16, STOFFNAME[oben], "start", true),
     wort(6, dy + geo.hoehe - 8, STOFFNAME[unten], "start", true),
@@ -440,7 +454,7 @@ function grenzeTeile(p: GrenzeParam, geo: Geo, dy: number): Teil[] {
     const weg = aus === "ganz" ? r.punkte.slice(1) : lageBei(r.punkte.slice(1), aus);
     teile.push({ t: "pfad", d: polylinie(weg.map(ab)), stil: "strahl" });
   }
-  if (p.winkel) {
+  if (p.winkel && p.einfall !== 0) {
     const a0 = p.von === "oben" ? -p.einfall : 180 + p.einfall;
     teile.push(...winkelzeichen(o, 30, p.von === "oben" ? 0 : 180, a0, `${Math.round(p.einfall)}°`));
     if (aus !== "nein") {
@@ -452,7 +466,7 @@ function grenzeTeile(p: GrenzeParam, geo: Geo, dy: number): Teil[] {
     }
   }
   if (r.total && aus !== "nein")
-    teile.push(wort(314, o.y + (p.von === "unten" ? geo.lot - 20 : -geo.lot + 20), "Totalreflexion", "end", true));
+    teile.push(wort(314, o.y + (p.von === "unten" ? geo.lot - 20 : -geo.lot + 20), "ganz zurückgeworfen", "end", true));
   return teile;
 }
 export const grenzeBild = (p: GrenzeParam): Zeichnung => ({ hoehe: GR.hoehe, teile: grenzeTeile(p, GR, 0) });
@@ -462,8 +476,8 @@ export function vergleichBild(stoffe: [Stoff, Stoff], einfall: number, aus: "gan
   return {
     hoehe: 2 * GK.hoehe + 4,
     teile: [
-      ...grenzeTeile({ oben: "luft", unten: a, von: "unten", einfall, aus }, GK, 0),
-      ...grenzeTeile({ oben: "luft", unten: b, von: "unten", einfall, aus }, GK, GK.hoehe + 4),
+      ...grenzeTeile({ oben: "luft", unten: a, von: "unten", einfall, aus, winkel: true }, GK, 0),
+      ...grenzeTeile({ oben: "luft", unten: b, von: "unten", einfall, aus, winkel: true }, GK, GK.hoehe + 4),
     ],
   };
 }
@@ -709,74 +723,111 @@ export function blockBild(p: BlockBildParam): Zeichnung {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Spiegelkette: drei Spiegel in 45°, der Strahl läuft von Spiegel zu Spiegel
+// Zwei Spiegel: der erste steht in 45°, der zweite ist gegen seine 45°-Lage gedreht; auf welche Marke trifft der Strahl?
 
-export const KE = { hoehe: 200, lampeX: 1.2 } as const;
+export const KE = { hoehe: 240, lampeX: 1.2, x1: 4, mitteY: 6, radius: 110 } as const;
+/** Die Marken auf dem Bogen: 11 Marken, 10° auseinander, von −50° (Marke 1) bis +50° (Marke 11) gegen die Waagerechte. */
+export const KETTE_MARKEN = 11;
+export const ketteMarkenWinkel = (n: number): number => (n - 6) * 10;
 export interface KetteParam {
-  /** Höhe der Lampe von unten in Rasterzeichen, und Ort des ersten Spiegels (x). */
-  y0: number;
-  x1: number;
-  /** Lage der drei Spiegel: 0 ist „/“, 1 ist „\“. */
-  lage: [number, number, number];
-  /** Abstand von Spiegel zu Spiegel in Rasterzeichen. */
-  abstand: [number, number];
+  /** Ob der erste Spiegel den Strahl nach oben lenkt (sonst nach unten). */
+  aufwaerts: boolean;
+  /** Drehung des zweiten Spiegels gegen seine 45°-Lage in Grad, gegen den Uhrzeigersinn positiv. */
+  drehung: number;
+  /** Abstand der beiden Spiegel in Rasterzeichen. */
+  abstand: number;
 }
-export type Himmelsrichtung = "rechts" | "links" | "oben" | "unten";
 export interface KetteRechnung {
   spiegel: { a: V; b: V; mitte: V }[];
+  /** Der zweite Spiegel in seiner 45°-Lage (gestrichelt gezeichnet). */
+  vorher: { a: V; b: V };
   lampe: V;
-  /** Lampe, drei Spiegel, Ende am Rand (Rasterzeichen). */
+  /** Lampe, erster Spiegel, zweiter Spiegel, Marke (Rasterzeichen). */
   punkte: V[];
-  /** Ob der Strahl genau die drei Spiegel in der Reihenfolge trifft und im Brett bleibt. */
+  /** Ob der Strahl genau beide Spiegel in der Reihenfolge trifft und auf einer der Marken endet. */
   gueltig: boolean;
-  richtung: Himmelsrichtung;
+  /** Die Marke, auf die der Strahl trifft. */
+  marke: number;
 }
-const achsenRichtung = (d: V): Himmelsrichtung =>
-  Math.abs(d.x) > Math.abs(d.y) ? (d.x > 0 ? "rechts" : "links") : d.y > 0 ? "oben" : "unten";
+const spiegelStueck = (m: V, winkel: number, halb = 1.1): { a: V; b: V } => {
+  const k = v(Math.cos(rad(winkel)), Math.sin(rad(winkel)));
+  return { a: minus(m, mal(k, halb)), b: plus(m, mal(k, halb)) };
+};
 export function ketteRechnung(p: KetteParam): KetteRechnung {
-  const lampe = v(KE.lampeX, p.y0);
-  const mitten: V[] = [v(p.x1, p.y0)];
-  let d = v(1, 0);
-  const spiegelAn = (m: V, lage: number): Extract<Element, { art: "spiegel" }> => {
-    const k = lage === 0 ? v(Math.SQRT1_2, Math.SQRT1_2) : v(Math.SQRT1_2, -Math.SQRT1_2);
-    return { art: "spiegel", a: minus(m, mal(k, 0.8)), b: plus(m, mal(k, 0.8)) };
-  };
-  // Richtung nach jedem Spiegel: die Spiegelung an einer 45°-Fläche vertauscht die Anteile
-  for (let i = 0; i < 3; i++) {
-    d = p.lage[i] === 0 ? v(d.y, d.x) : v(-d.y, -d.x);
-    if (i < 2) mitten.push(plus(mitten[i] as V, mal(d, p.abstand[i] as number)));
-  }
-  const elemente = mitten.map((m, i) => spiegelAn(m, p.lage[i] as number));
+  const m2 = v(KE.x1, KE.mitteY);
+  const m1 = v(KE.x1, p.aufwaerts ? KE.mitteY - p.abstand : KE.mitteY + p.abstand);
+  const lampe = v(KE.lampeX, m1.y);
+  const basis = p.aufwaerts ? 45 : -45;
+  const s1 = spiegelStueck(m1, basis);
+  const s2 = spiegelStueck(m2, basis + p.drehung);
+  const elemente: Element[] = [
+    { art: "spiegel", a: s1.a, b: s1.b },
+    { art: "spiegel", a: s2.a, b: s2.b },
+  ];
   const weg = verfolge(lampe, v(1, 0), elemente, 30);
-  const reihenfolge = weg.beruehrt.map((b) => b.element).join(",") === "0,1,2";
-  const innen = mitten.every((m) => m.x >= 2.5 && m.x <= 13.5 && m.y >= 1.5 && m.y <= 8.5);
-  const ende = weg.punkte[weg.punkte.length - 1] as V;
-  const letzte = weg.punkte[weg.punkte.length - 2] as V;
+  const reihenfolge = weg.beruehrt.map((b) => b.element).join(",") === "0,1";
+  const letzte = weg.punkte[weg.punkte.length - 1] as V;
+  const hinter = weg.punkte[weg.punkte.length - 2] as V;
+  const r = einheit(minus(letzte, hinter));
+  const winkel = grad(Math.atan2(r.y, r.x));
+  const marke = Math.round(winkel / 10) + 6;
   return {
-    spiegel: elemente.map((e, i) => ({ a: e.a, b: e.b, mitte: mitten[i] as V })),
+    spiegel: [
+      { ...s1, mitte: m1 },
+      { ...s2, mitte: m2 },
+    ],
+    vorher: spiegelStueck(m2, basis, 1.7),
     lampe,
-    punkte: amRand(weg.punkte, BREITE / Z, KE.hoehe / Z),
-    gueltig: reihenfolge && innen && weg.punkte.length === 5,
-    richtung: achsenRichtung(minus(ende, letzte)),
+    punkte: [lampe, m1, m2, plus(m2, mal(r, KE.radius / Z))],
+    gueltig: reihenfolge && weg.punkte.length === 4 && marke >= 1 && marke <= KETTE_MARKEN,
+    marke,
   };
 }
 export interface KetteBildParam extends KetteParam {
-  /** Der Strahl nach dem ersten Spiegel: nicht, ganz oder nach so vielen Millisekunden. */
+  /** Der Strahl nach dem zweiten Spiegel: nicht, ganz oder nach so vielen Millisekunden. */
   aus?: "ganz" | "nein" | number;
+  /** Die gewählte Marke. */
+  gewaehlt?: number | undefined;
 }
 export function ketteBild(p: KetteBildParam): Zeichnung {
   const ab = bildpunkt(v(0, KE.hoehe));
   const r = ketteRechnung(p);
   const teile: Teil[] = [gitter(KE.hoehe)];
+  const mitte = ab(r.spiegel[1]?.mitte as V);
+  // die Marken auf dem Bogen um den zweiten Spiegel
+  teile.push({
+    t: "pfad",
+    d: bogen(mitte, KE.radius, 90 - ketteMarkenWinkel(1) + 5, 90 - ketteMarkenWinkel(KETTE_MARKEN) - 5),
+    stil: "skala",
+  });
+  for (let n = 1; n <= KETTE_MARKEN; n++) {
+    const w = 90 - ketteMarkenWinkel(n);
+    const q = aufKreis(mitte, KE.radius + 14, w);
+    teile.push(strecke(aufKreis(mitte, KE.radius - 6, w), aufKreis(mitte, KE.radius + 2, w), "skala"));
+    teile.push(wort(q.x, q.y + 4, String(n)));
+  }
+  // der zweite Spiegel in seiner 45°-Lage, gestrichelt, und sein Strahl auf die Marke 6
+  teile.push(strecke(ab(r.vorher.a), ab(r.vorher.b), "alt"));
+  teile.push(strecke(mitte, aufKreis(mitte, KE.radius, 90), "alt"));
+  const a1 = p.aufwaerts ? 45 : -45;
+  const w1 = 90 - a1;
+  const w2 = 90 - (a1 + p.drehung);
+  teile.push(...winkelzeichen(mitte, 32, w1, w2, `${Math.abs(p.drehung)}°`));
   r.spiegel.forEach((m) => teile.push(strecke(ab(m.a), ab(m.b), "flaeche")));
   const lampeBild = ab(r.lampe);
   teile.push(strecke(lampeBild, ab(r.punkte[1] as V), "strahl"), ...lampeZeichen(lampeBild));
+  teile.push(strecke(ab(r.punkte[1] as V), ab(r.punkte[2] as V), "strahl"));
   const aus = p.aus ?? "nein";
   if (aus !== "nein") {
-    const rest = r.punkte.slice(1);
+    const rest = r.punkte.slice(2);
     const weg = aus === "ganz" ? rest : lageBei(rest, aus);
     teile.push({ t: "pfad", d: polylinie(weg.map(ab)), stil: "strahl" });
   }
+  if (p.gewaehlt !== undefined) {
+    const q = aufKreis(mitte, KE.radius, 90 - ketteMarkenWinkel(p.gewaehlt));
+    teile.push({ t: "kreis", x: f(q.x), y: f(q.y), r: 5, stil: "marke" });
+  }
+  teile.push(wort(6, KE.hoehe - 8, "gestrichelt: Spiegel 2 vorher", "start"));
   return { hoehe: KE.hoehe, teile };
 }
 
@@ -792,6 +843,8 @@ export interface LeiterParam {
   vorzeichen?: 1 | -1;
   aus?: "ganz" | "nein" | number;
   winkelZahlen?: boolean;
+  /** Das Lot an der ersten Wand, gestrichelt. */
+  lot?: boolean;
 }
 export interface LeiterRechnung {
   punkte: V[];
@@ -828,6 +881,9 @@ export function leiterBild(p: LeiterParam): Zeichnung {
   teile.push(
     strecke(v(x, LL.mitteY - Z), v(LL.x1 * Z, LL.mitteY - Z), "flaeche"),
     strecke(v(x, LL.mitteY + Z), v(LL.x1 * Z, LL.mitteY + Z), "flaeche"),
+    // die Enden der Faser: hier tritt das Licht aus
+    strecke(v(x, LL.mitteY - Z), v(x, LL.mitteY + Z), "duenn"),
+    strecke(v(LL.x1 * Z, LL.mitteY - Z), v(LL.x1 * Z, LL.mitteY + Z), "duenn"),
   );
   teile.push(strecke(v(x, LL.mitteY), v(LL.x1 * Z, LL.mitteY), "lot"));
   teile.push(wort(160, 16, `Faser aus ${STOFFNAME[p.stoff]}`, "middle", true));
@@ -842,11 +898,18 @@ export function leiterBild(p: LeiterParam): Zeichnung {
     const weg = aus === "ganz" ? stueck : lageBei(stueck, aus);
     teile.push({ t: "pfad", d: polylinie(weg.map(ab)), stil: "strahl" });
   }
+  if (p.lot) {
+    const q = ab(r.punkte[1] as V);
+    teile.push(strecke(v(q.x, q.y - 17), v(q.x, q.y + 17), "lot"));
+    const oben = q.y < LL.mitteY;
+    teile.push(wort(q.x + 5, oben ? q.y - 17 : q.y + 29, "Lot", "start"));
+  }
   if (p.winkelZahlen) {
+    // der Bogen am Anfang des Strahls; die Zahl steht auf der Seite der Achse, auf der der Strahl nicht läuft
     const s = p.vorzeichen ?? 1;
-    const a1 = s > 0 ? 90 : 90;
-    const a2 = 90 - s * p.achse;
-    teile.push(...winkelzeichen(ab(v(LL.x0, 0)), 42, a1, a2, `${p.achse}°`));
+    const m = ab(v(LL.x0, 0));
+    teile.push({ t: "pfad", d: bogen(m, 26, 90, 90 - s * p.achse), stil: "duenn" });
+    teile.push(wort(m.x + 34, m.y + s * 11 + 4, `${p.achse}°`, "start"));
   }
   return { hoehe: LL.hoehe, teile };
 }

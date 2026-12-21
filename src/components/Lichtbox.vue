@@ -78,14 +78,19 @@ const zeichnung = computed(() => {
       einfall: einfall.value,
       winkel: true,
     });
-  return leiterBild({ stoff: stoff.value, achse: achse.value, aus: "ganz", winkelZahlen: true });
+  return leiterBild({ stoff: stoff.value, achse: achse.value, aus: "ganz", winkelZahlen: true, lot: true });
 });
 
 const ergebnis = computed(() => {
   if (props.art === "spiegel") {
     const r = spiegelRechnung(lot.value, lampe);
     if (!r.trifft) return "Der Strahl trifft die Rückseite des Spiegels.";
-    return `Einfallswinkel ${r.einfall}°, Ausfallswinkel ${r.einfall}°. Der zurückgeworfene Strahl steht bei ${zahl(Math.abs(r.aus), 0)}° ${r.aus < 0 ? "links" : "rechts"} vom Lot der Zeichnung.`;
+    // die Skala: 0 ist oben (senkrecht über dem Spiegel), die Zahlen zählen nach links und rechts
+    const wo =
+      Math.abs(r.aus) <= 90
+        ? `zeigt auf die Skala bei ${zahl(Math.abs(r.aus), 0)}° ${r.aus < 0 ? "links" : "rechts"}`
+        : `läuft schräg nach unten ${r.aus < 0 ? "links" : "rechts"}, an der Skala vorbei`;
+    return `Einfallswinkel ${r.einfall}°, Ausfallswinkel ${r.einfall}°. Der zurückgeworfene Strahl ${wo}.`;
   }
   if (props.art === "glas" && props.block) {
     const r = blockRechnung({ stoff: stoff.value, dicke: 5, winkel: einfall.value, vorzeichen: -1, hoehe: 8 });
@@ -95,13 +100,16 @@ const ergebnis = computed(() => {
   }
   if (props.art === "glas") {
     const r = grenzeRechnung("luft", stoff.value, innen.value ? "unten" : "oben", einfall.value);
-    if (r.total) return `Totalreflexion: Der Strahl bleibt im ${STOFFNAME[stoff.value]} und wird zurückgeworfen.`;
+    if (r.total)
+      return `Der Strahl kommt nicht aus dem ${STOFFNAME[stoff.value]} heraus: Er wird ganz zurückgeworfen, wie an einem Spiegel.`;
     const brech = Math.round(r.brech ?? 0);
+    if (einfall.value === 0)
+      return "Einfallswinkel 0°, Brechungswinkel 0°. Der Strahl trifft senkrecht auf die Grenze und knickt nicht ab.";
     return `Einfallswinkel ${Math.round(einfall.value)}°, Brechungswinkel ${brech}°. Der Strahl wird ${brech < einfall.value ? "zum Lot hin" : "vom Lot weg"} gebrochen.`;
   }
   const r = leiterRechnung({ stoff: stoff.value, achse: achse.value });
   return r.bleibt
-    ? `Winkel zum Lot an der Wand: ${r.einfall}°. Der Strahl wird zurückgeworfen und bleibt in der Faser.`
+    ? `Winkel zum Lot an der Wand: ${r.einfall}°. Der Strahl wird ganz zurückgeworfen und bleibt in der Faser.`
     : `Winkel zum Lot an der Wand: ${r.einfall}°. Der Strahl tritt aus der Faser aus.`;
 });
 

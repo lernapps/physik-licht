@@ -1,9 +1,9 @@
 import type { Naiv } from "./typ.ts";
 
 const naiv: Record<string, Naiv> = {
-  // „Das Bild ist so groß wie der Gegenstand“: Bildhöhe gleich Gegenstandshöhe
-  bildhoehe: (w) => Number(w["G"]),
-  // „Das Bild auf der Netzhaut ist so hoch wie der Baum“: dieselbe Zahl, nur mm statt m
-  "baum-netzhaut": (w) => Number(w["G"]),
+  // Dreisatz mit dem Abstand von Pfeil und Schirm als Bildweite: Bildhöhe = Höhe · D / g
+  bildhoehe: (w) => (Number(w["G"]) * Number(w["D"])) / Number(w["g"]),
+  // Dreisatz mit der alten Entfernung: der Schritt auf den Baum zu bleibt unbeachtet
+  "baum-netzhaut": (w) => (Number(w["G"]) * 24) / Number(w["g"]),
 };
 export default naiv;

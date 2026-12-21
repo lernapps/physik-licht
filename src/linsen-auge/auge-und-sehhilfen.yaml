@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, wie das Auge ein Bild erzeugt und wie eine Brille Fehlsichtigkeit ausgleicht. Du kennst die Sammellinse von der [Seite davor](/linsen-auge/sammellinse-abbildung/).
 
-          Das Auge hat eine Linse und hinten die **Netzhaut**. Sie ist der Schirm des Auges. Der Abstand von der Linse zur Netzhaut ist die Augenlänge, hier 6 Kästchen. Scharf siehst du, wenn der **Bildpunkt** auf der Netzhaut liegt. Ein ferner Gegenstand schickt fast parallele Strahlen ins Auge. Stelle mit dem Regler die Brennweite der Augenlinse so ein, dass der Lichtfleck auf der Netzhaut scharf ist.
+          Das Auge hat eine Linse und hinten die **Netzhaut**. Sie ist der Schirm des Auges. Der Abstand von der Linse zur Netzhaut ist die Augenlänge, hier 6 Kästchen. Scharf siehst du, wenn der **Bildpunkt** auf der Netzhaut liegt. Das **F** ist der Brennpunkt der Augenlinse: Dort treffen sich parallele Strahlen. Ein ferner Gegenstand schickt fast parallele Strahlen ins Auge. Stelle mit dem Regler die Brennweite der Augenlinse so ein, dass der Lichtfleck auf der Netzhaut scharf ist.
       - type: vue-component
         id: auge-scharf
         component: Linsenbox
@@ -33,7 +33,7 @@ blocks:
         text: |
           Bei **Kurzsichtigkeit** liegt der Bildpunkt ferner Gegenstände vor der Netzhaut. Das Auge ist zu lang oder die Linse zu stark. Bei **Weitsichtigkeit** liegt er hinter der Netzhaut. Das Auge ist zu kurz oder die Linse zu schwach.
 
-          Eine Brille schiebt den Bildpunkt auf die Netzhaut. Probiere es aus: Wähle beim ersten Auge eine Brille und beim zweiten auch.
+          Eine Brille schiebt den Bildpunkt auf die Netzhaut. Es gibt zwei Arten Brillenglas. Die **Sammellinse** kennst du: Sie ist in der Mitte dick. Die **Zerstreuungslinse** ist in der Mitte dünn und lenkt das Licht auseinander. Probiere es aus: Wähle beim ersten Auge eine Brille und beim zweiten auch.
       - type: vue-component
         id: brille-kurzsichtig
         component: Linsenbox
@@ -110,26 +110,26 @@ blocks:
         examples:
           accepted:
             - { answer: zerstreu, seed: 1 }
-            - { answer: sammel, seed: 2 }
+            - { answer: keine, seed: 2 }
           rejected:
             - { answer: keine, seed: 1 }
-            - { answer: keine, seed: 2 }
+            - { answer: sammel, seed: 2 }
       - type: single-choice
         id: jans-brille
         text: "Jan sieht Fernes unscharf, der Bildpunkt liegt bei ihm vor der Netzhaut. Er sagt: Ich brauche eine Sammellinse, denn sie bringt die Strahlen früher zusammen. Was ist falsch?"
         options:
-          - text: Bei Jan liegt der Bildpunkt hinter der Netzhaut, nicht davor.
+          - text: Eine Sammellinse macht den Bildpunkt noch später, nicht früher.
             correct: false
-            info: Jans Bildpunkt liegt vor der Netzhaut, so steht es in der Aufgabe. Hinter ihr liegt er bei Weitsichtigkeit.
-          - text: Er braucht die Strahlen später zusammen, das tut eine Zerstreuungslinse.
+            info: Eine Sammellinse lenkt die Strahlen zur Achse hin. Prüfe, ob Jan die Strahlen früher oder später zusammenbringen muss.
+          - text: Die Strahlen müssen später zusammenlaufen, mit einer Zerstreuungslinse.
             correct: true
             info: Seine Strahlen treffen sich schon vor der Netzhaut. Die Zerstreuungslinse schiebt den Bildpunkt nach hinten.
-          - text: Eine Sammellinse bringt die Strahlen nicht früher, sondern später zusammen.
+          - text: Die Sammellinse stimmt, sie muss nur noch stärker sein, Jan.
             correct: false
-            info: Eine Sammellinse lenkt die Strahlen zur Achse hin und bringt sie früher zusammen. Das stimmt, hilft Jan aber nicht.
+            info: Eine stärkere Sammellinse lenkt die Strahlen noch stärker zur Achse hin. Prüfe, wohin das den Bildpunkt schiebt.
           - text: Jan braucht keine Brille, er muss die Augenlinse dünner machen.
             correct: false
-            info: Das Auge kann die Linse nur in einem Bereich ändern. Bei Jan reicht das für ferne Gegenstände nicht.
+            info: Das Auge kann seine Linse nur in einem Bereich ändern. Bei Jan reicht das für ferne Gegenstände nicht, sonst sähe er sie scharf.
         explanation: Jan braucht den Bildpunkt weiter hinten. Das schafft eine Zerstreuungslinse. Die Sammellinse würde den Bildpunkt noch weiter nach vorn schieben.
         links:
           - title: Kurzsichtigkeit (Wikipedia)
@@ -151,18 +151,18 @@ blocks:
         id: buch-und-berg
         text: Du liest ein Buch und schaust dann aus dem Fenster auf einen fernen Berg. Was macht deine Augenlinse, und warum?
         options:
-          - text: Sie wird dicker, denn Ferne ist schwerer zu sehen als das Buch.
-            correct: false
-            info: Dicker wird sie beim Nahsehen. Wie schwer etwas zu sehen ist, ändert die Linse nicht.
-          - text: Sie bleibt, wie sie ist, denn das Auge ist für alle Entfernungen gebaut.
-            correct: false
-            info: Das Auge muss nachstellen. Sonst läge der Bildpunkt eines Dings bei anderer Entfernung nicht auf der Netzhaut.
           - text: Sie wird dünner, sonst läge der Bildpunkt hinter der Netzhaut.
             correct: false
-            info: Beim Blick in die Ferne wandert der Bildpunkt nach vorn, nicht nach hinten. Die dicke Linse brächte ihn vor die Netzhaut.
+            info: Prüfe, was die dicke Linse vom Lesen mit den fast parallelen Strahlen des Bergs macht. Rücken sie früher oder später zusammen?
+          - text: Sie wird dicker, sonst läge der Bildpunkt hinter der Netzhaut.
+            correct: false
+            info: Dicker wird die Linse beim Nahsehen. Ein ferner Berg schickt andere Strahlen ins Auge als das Buch.
           - text: Sie wird dünner, sonst läge der Bildpunkt vor der Netzhaut.
             correct: true
             info: Die dicke Linse vom Lesen bricht zu stark. Für fernes Licht liefe es zu früh zusammen.
+          - text: Sie wird dicker, sonst läge der Bildpunkt vor der Netzhaut.
+            correct: false
+            info: Dicker wird die Linse beim Nahsehen. Prüfe, ob der Berg näher oder weiter weg ist als das Buch.
         explanation: Beim Lesen ist die Linse dick, mit kleiner Brennweite. Für ferne Dinge braucht sie die größere Brennweite einer dünnen Linse, sonst liegt der Bildpunkt vor der Netzhaut.
         links:
           - title: Akkommodation (Auge) (Wikipedia)
@@ -171,17 +171,22 @@ blocks:
         id: baum-netzhaut
         given:
           G: { oneOf: [1.5, 1.8, 2, 3, 4, 6] }
-          g: { oneOf: [12, 16, 18, 30, 36, 48] }
+          g: { oneOf: [24, 30, 36, 48] }
+          d: { oneOf: [6, 12, 18] }
         where:
-          - "decimals(G * 24 / g) <= 2"
+          - "g - d >= 12"
+          - "g - d != 24"
+          - "decimals(G * 24 / (g - d)) <= 2"
         task:
-          text: "Ein Baum ist {{G}} m hoch und steht {{g}} m vor dir. Dein Auge ist 24 mm lang. Wie hoch ist das Bild des Baums auf der Netzhaut? Der Mittelpunktstrahl hilft dir."
-        answer: { value: "G * 24 / g", compare: { number: { format: decimal, decimals: 2, unit: "mm" } } }
+          text: "Ein Baum ist {{G}} m hoch. Du stehst {{g}} m von ihm entfernt und gehst dann {{d}} m auf ihn zu. Dein Auge ist 24 mm lang. Wie hoch ist das Bild des Baums jetzt auf der Netzhaut?"
+        answer: { value: "G * 24 / (g - d)", compare: { number: { format: decimal, decimals: 2, unit: "mm" } } }
         mistakes:
-          - value: "G * g / 24"
+          - value: "G * 24 / g"
+            message: Das ist das Bild vom Anfang. Beim Näherkommen ändert sich die Entfernung des Baums, die Augenlänge bleibt.
+          - value: "G * (g - d) / 24"
             message: Du hast die Längen vertauscht. Die Bildgröße verhält sich zur Gegenstandsgröße wie die Augenlänge zur Entfernung des Baums.
           - value: "G"
             message: Das Bild auf der Netzhaut ist nicht so groß wie der Baum. Vergleiche die Augenlänge mit der Entfernung des Baums.
-        hint: Die Bildweite ist die Augenlänge, die Gegenstandsweite ist die Entfernung des Baums. Beide in gleicher Einheit, die Höhe des Baums in m.
+        hint: Die Netzhaut ist der Schirm des Auges, ihr Abstand zur Linse ist die Bildweite. Wie weit steht der Baum jetzt von dir?
         steps:
-          - '$B = G \cdot \frac{b}{g} = {{G}}\ \text{m} \cdot \frac{24\ \text{mm}}{{{g}}\ \text{m}} = {{answer}}\ \text{mm}$.'
+          - '$B = G \cdot \frac{b}{g}$ mit der Augenlänge $b = 24\ \text{mm}$ und der neuen Entfernung $g = {{g}}\ \text{m} - {{d}}\ \text{m}$. Das gibt {{answer}} mm.'

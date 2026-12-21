@@ -169,6 +169,8 @@ const lage = computed(() => lageBei(ms.value, gesamt.value));
 // Maß: ein Wert für beide Achsen
 const W = 320;
 const HM = 152;
+/** Platz unter den Zahlen für die Einheit der Skala. */
+const OFF = 16;
 const AY = 72;
 const xl = computed(() => (istAuge.value ? X_LINKS - 1 : X_LINKS));
 const k = computed(() => (W - 16) / (X_RECHTS - xl.value));
@@ -185,6 +187,21 @@ const ticks = computed(() =>
 const zahlen = computed(() => ticks.value.filter((t) => t % 2 === 0 && t !== 0 && t <= X_RECHTS));
 const raster = computed(() => Array.from({ length: 9 }, (_, i) => i - 4));
 const fertig = computed(() => lage.value.fertig);
+const NAMEN: Record<string, string> = {
+  parallel: "Parallelstrahl",
+  mitte: "Mittelpunktstrahl",
+  brenn: "Brennpunktstrahl",
+  rand: "Strahl durch den Rand der Linse",
+  einfall: "Strahl von der Spitze",
+  augeEin: "Strahl ins Auge",
+  frei: "Fortsetzung hinter der Netzhaut",
+};
+/** Welche Linienarten gerade gezeichnet sind: für die Legende unter der Figur. */
+const legende = computed(() =>
+  [...new Set(alleLinien.value.map((l) => l.stil))].map((stil) => ({ stil, name: NAMEN[stil] })),
+);
+/** „Schirm“ steht rechts neben dem Balken, am rechten Rand links davon. */
+const schirmRechts = computed(() => sx(sW.value) + 7 + 44 <= W - 2);
 /** Das Zeichen einer Linse: Doppelpfeil mit Spitzen nach außen (Sammellinse) oder nach innen (Zerstreuungslinse). */
 const symbol = (x: number, halb: number, sammel: boolean) => {
   const X = sx(x);
@@ -216,8 +233,9 @@ const spitzeDa = computed(() => linse.value.deckGegenstand !== "oben");
 const augeScharf = computed(() => (istAuge.value ? augenBild(auge.value) : null));
 const netzhaut = computed(() => props.L ?? 6);
 const linseBreite = computed(() => Math.min(1.9, 0.2 + 2.6 / fW.value) * k.value);
-const hoehe = computed(() => (props.art === "linse" ? SVG_H_LINSE : HM));
-const SVG_H_LINSE = HM + 26 + 92 + 8;
+const mitFeld = computed(() => !istAuge.value && zg("bild") && props.schirm !== undefined);
+const hoehe = computed(() => (mitFeld.value ? SVG_H_LINSE : HM + OFF));
+const SVG_H_LINSE = HM + OFF + 26 + 92 + 8;
 
 const beschreibung = computed(() => {
   const teile = [props.name];
@@ -313,21 +331,53 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
         <text v-for="t in zahlen" :key="'z' + t" :x="sx(t)" :y="HM - 6" text-anchor="middle" class="klein">
           {{ Math.abs(t) }}
         </text>
+        <text :x="W / 2" :y="HM + OFF - 6" text-anchor="middle" class="klein">Abstand von der Linse in Kästchen</text>
       </g>
 
       <g clip-path="url(#lb-flaeche)">
-        <!-- Brennpunkte -->
+        <!-- Schirm (unter den Brennpunkten, damit F lesbar bleibt) -->
+        <g v-if="schirm !== undefined">
+          <line :x1="sx(sW)" :y1="sy(HALB + 0.6)" :x2="sx(sW)" :y2="sy(-HALB - 0.6)" class="schirm" />
+          <text
+            :x="sx(sW) + (schirmRechts ? 7 : -7)"
+            :y="sy(HALB + 0.6) + 12"
+            :text-anchor="schirmRechts ? 'start' : 'end'"
+            class="klein halo"
+          >
+            Schirm
+          </text>
+        </g>
+        <line
+          v-if="schirmAlt !== undefined"
+          :x1="sx(schirmAlt)"
+          :y1="sy(HALB + 0.6)"
+          :x2="sx(schirmAlt)"
+          :y2="sy(-HALB - 0.6)"
+          class="schirm geist"
+        />
+
+        <!-- Brennpunkte: die Striche hier, die Buchstaben nach den Strahlen -->
         <g v-if="!istAuge || zg('f')">
-          <g v-for="s in [-1, 1]" :key="'f' + s">
-            <line :x1="sx(s * fW)" :y1="sy(0) - 6" :x2="sx(s * fW)" :y2="sy(0) + 6" class="strich dick" />
-            <text :x="sx(s * fW)" :y="sy(0) + 20" text-anchor="middle" class="klein halo">F</text>
-          </g>
+          <line
+            v-for="s in [-1, 1]"
+            :key="'f' + s"
+            :x1="sx(s * fW)"
+            :y1="sy(0) - 6"
+            :x2="sx(s * fW)"
+            :y2="sy(0) + 6"
+            class="strich dick"
+          />
         </g>
         <g v-if="zg('zweif') && !istAuge">
-          <g v-for="s in [-1, 1]" :key="'zf' + s">
-            <line :x1="sx(s * 2 * fW)" :y1="sy(0) - 6" :x2="sx(s * 2 * fW)" :y2="sy(0) + 6" class="strich dick" />
-            <text :x="sx(s * 2 * fW)" :y="sy(0) + 20" text-anchor="middle" class="klein halo">2F</text>
-          </g>
+          <line
+            v-for="s in [-1, 1]"
+            :key="'zf' + s"
+            :x1="sx(s * 2 * fW)"
+            :y1="sy(0) - 6"
+            :x2="sx(s * 2 * fW)"
+            :y2="sy(0) + 6"
+            class="strich dick"
+          />
         </g>
 
         <!-- Linse und Deckel -->
@@ -387,6 +437,7 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
         <text v-if="istAuge && !Number.isFinite(auge.g)" :x="sx(xl) + 4" :y="sy(2.2)" class="klein">
           ferner Gegenstand →
         </text>
+        <text v-else-if="istAuge" :x="sx(xl) + 4" :y="sy(2.2)" class="klein">naher Gegenstand</text>
 
         <!-- Strahlen -->
         <path v-for="(l, i) in sichtLinien" :key="'l' + i" :d="l.d" :class="['strahl', l.stil]" />
@@ -397,24 +448,37 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
           />
         </g>
 
-        <!-- Schirm -->
-        <g v-if="schirm !== undefined">
-          <line :x1="sx(sW)" :y1="sy(HALB + 0.6)" :x2="sx(sW)" :y2="sy(-HALB - 0.6)" class="schirm" />
-          <text :x="sx(sW)" :y="sy(HALB + 0.6) + 12" text-anchor="middle" class="klein halo">Schirm</text>
+        <!-- Beschriftung der Brennpunkte über den Strahlen -->
+        <g v-if="!istAuge || zg('f')">
+          <text
+            v-for="s in [-1, 1]"
+            :key="'ft' + s"
+            :x="sx(s * fW)"
+            :y="sy(0) + 20"
+            text-anchor="middle"
+            class="klein halo"
+          >
+            F
+          </text>
         </g>
-        <line
-          v-if="schirmAlt !== undefined"
-          :x1="sx(schirmAlt)"
-          :y1="sy(HALB + 0.6)"
-          :x2="sx(schirmAlt)"
-          :y2="sy(-HALB - 0.6)"
-          class="schirm geist"
-        />
+        <g v-if="zg('zweif') && !istAuge">
+          <text
+            v-for="s in [-1, 1]"
+            :key="'zft' + s"
+            :x="sx(s * 2 * fW)"
+            :y="sy(0) + 20"
+            text-anchor="middle"
+            class="klein halo"
+          >
+            2F
+          </text>
+        </g>
+
         <text v-if="istAuge" :x="sx(netzhaut)" :y="sy(3.6) + 12" text-anchor="middle" class="klein halo">Netzhaut</text>
         <text
           v-if="istAuge && auge.brille !== 0"
           :x="sx(BRILLE_X)"
-          :y="sy(-BRILLE_HALB) + 15"
+          :y="sy(BRILLE_HALB) - 5"
           text-anchor="middle"
           class="klein halo"
         >
@@ -435,13 +499,13 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
       </g>
 
       <!-- Der Schirm von vorn -->
-      <g v-if="!istAuge && zg('bild') && schirm !== undefined">
+      <g v-if="mitFeld" :transform="`translate(0 ${OFF})`">
         <text x="10" :y="HM + 20" class="klein">Gegenstand</text>
         <text x="170" :y="HM + 20" class="klein">Bild auf dem Schirm</text>
         <rect x="10" :y="HM + 26" width="140" height="92" class="kasten" />
         <rect x="170" :y="HM + 26" width="140" height="92" class="kasten" />
         <circle cx="80" :cy="BILD_Y" r="2" class="punkt-voll" />
-        <circle cx="240" :cy="BILD_Y" r="2" class="punkt-voll" />
+        <circle v-if="!(bildDa && !abb.real)" cx="240" :cy="BILD_Y" r="2" class="punkt-voll" />
         <path :d="`M80 ${BILD_Y} V${hoehePx(GEGENSTAND)} m-4 7 l4 -7 l4 7`" class="gegenstand" />
         <rect
           v-if="deckGegenstand === 'oben'"
@@ -488,6 +552,15 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
         </text>
       </g>
     </svg>
+
+    <ul v-if="legende.length" class="legende" aria-label="Legende der Strahlen">
+      <li v-for="e in legende" :key="e.stil">
+        <svg viewBox="0 0 30 8" width="30" height="8" aria-hidden="true">
+          <line x1="1" y1="4" x2="29" y2="4" :class="['strahl', e.stil]" />
+        </svg>
+        <span>{{ e.name }}</span>
+      </li>
+    </ul>
 
     <div v-if="regler.length || st('deck') || st('brille') || (hilfe ?? []).length" class="regler">
       <div v-for="r in regler" :key="r.key" class="reihe">
@@ -572,7 +645,30 @@ svg {
 .halo {
   paint-order: stroke;
   stroke: var(--page-surface);
-  stroke-width: 3px;
+  stroke-width: 4px;
+}
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+.legende li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.legende svg {
+  flex: none;
+  width: 30px;
+  height: 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--page-text);
 }
 .linse {
   fill: none;

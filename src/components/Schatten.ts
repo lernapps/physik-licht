@@ -14,7 +14,7 @@ export const BALL = 1.3;
 export const DAUER_MS = 2000;
 
 export type Stell = "lampe" | "loch" | "lampe2" | "abstand" | "lichtAn" | "ballDa" | "rau" | "nebel" | "lineal";
-export type Zeige = "namen" | "strahl" | "bereiche" | "grenzen" | "eigener";
+export type Zeige = "namen" | "strahl" | "bereiche" | "grenzen" | "eigener" | "wohin" | "faecher" | "tropfen";
 /** Wege des Lichts im Bild: Q Quelle, D Ding, A Auge; die Reihenfolge ist die Richtung der Pfeile. */
 export type WegCode = "QDA" | "QA" | "AD" | "DA" | "QD" | "AQ";
 

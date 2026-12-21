@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du Lichtquellen und beleuchtete Körper unterscheiden und erklären, wie wir etwas sehen. Du weißt schon, dass Licht geradeaus geht und wie man Lichtstrahlen zeichnet ([Geradlinige Lichtausbreitung](/strahlen/geradlinige-lichtausbreitung/)).
 
-          Im dunklen Raum stehen eine Lampe, ein Ball und ein Auge. Die Pfeile zeigen den Weg des Lichts. Schalte die Lampe aus. Nimm den Ball weg. Was sieht das Auge jeweils?
+          Im dunklen Raum stehen eine Lampe, ein Ball und ein Auge. Die dicken Pfeile zeigen den Weg des Lichts, die dünnen Pfeile zeigen: Der Ball wirft Licht in viele Richtungen zurück. Schalte die Lampe aus. Nimm den Ball weg. Was sieht das Auge jeweils?
       - type: vue-component
         id: sehen-ausprobieren
         component: Schattenbox
@@ -55,7 +55,7 @@ blocks:
         component: SchattenAufgabe
         props:
           art: weg
-          frage: Welches Bild zeigt den Weg des Lichts, mit dem du das Gesehene siehst?
+          frage: Welches Bild zeigt den Weg des Lichts, durch den du das siehst?
         examples:
           accepted:
             - { answer: "4", seed: 1 }
@@ -98,7 +98,7 @@ blocks:
         component: SchattenAufgabe
         props:
           art: augen
-          frage: Der Ball ist nur zu sehen, wenn Licht von der Lampe zum Ball und vom Ball zum Auge kommt. Welche Augen sehen den Ball?
+          frage: Welche Augen sehen den Ball?
         examples:
           accepted:
             - { answer: "D", seed: 1 }

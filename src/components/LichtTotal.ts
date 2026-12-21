@@ -75,7 +75,7 @@ const strahlen: ArtDef = {
     const w = (b: string): number => num(task, `w${BUCHSTABEN.indexOf(b)}`);
     const stoff = stoffVon(task);
     if (menge(answer).join(",") === menge(strahlen.naiv(task)).join(","))
-      return "Du hast für jeden Stoff denselben Winkel genommen. Jeder Stoff hat seinen eigenen Grenzwinkel, er steht auf der Seite.";
+      return "Deine Auswahl passt zu einer Grenze, die für alle Stoffe gleich ist. Prüfe auf der Seite, ob das stimmt, und vergleiche jeden Strahl mit dem Grenzwinkel seines Stoffs.";
     if (menge(answer).some((b) => !total(stoff, w(b))))
       return "Ein Strahl mit kleinem Winkel zum Lot trifft fast senkrecht auf die Grenze und tritt aus. Totalreflexion gibt es erst bei Winkeln über dem Grenzwinkel dieses Stoffs.";
     return "Dir fehlt mindestens ein Strahl. Vergleiche den Winkel jedes Strahls mit dem Grenzwinkel dieses Stoffs.";
@@ -118,18 +118,27 @@ const strahlen: ArtDef = {
 // ---------------------------------------------------------------------------------------------------------------
 // 2. Lichtleiter: bleibt der Strahl in der Faser?
 
-const LEITER_WINKEL: Record<"glas" | "wasser", number[]> = {
-  glas: [38, 40, 56, 58, 60],
-  wasser: [30, 34, 36, 38, 54, 56, 58],
+// Winkel zur Achse, bei denen der Strahl in der Faser bleibt oder austritt (Grenzwinkel Glas 42°, Wasser 49°; keiner knapp daneben)
+const LEITER_WINKEL: Record<"glas" | "wasser", { bleibt: number[]; austritt: number[] }> = {
+  glas: { bleibt: [25, 30, 35, 38, 40], austritt: [54, 56, 58, 60, 65] },
+  wasser: { bleibt: [25, 30, 34, 36, 38], austritt: [46, 50, 54, 56, 58] },
 };
+/** Die Reihenfolge der Aufgaben: Winkel zum Lot (Z), bleibt (B), tritt aus (A); gemischt, damit keine Antwort immer gleich ist. */
+const LEITER_FOLGE = "AZBAZAZBAZBZABZAZBAZ";
 
 const leiter: ArtDef = {
   erzeuge(seed) {
     const next = zufall(seed);
+    for (let i = 0; i < 4; i++) next(); // die ersten Zahlen kleiner Nummern liegen eng beieinander
     const stoff = wahl(next, ["glas", "glas", "wasser"] as ("glas" | "wasser")[]);
-    const achse = wahl(next, LEITER_WINKEL[stoff]);
+    const kind = LEITER_FOLGE[(seed - 1) % LEITER_FOLGE.length] as "A" | "Z" | "B";
+    const liste =
+      kind === "Z"
+        ? [...LEITER_WINKEL[stoff].bleibt, ...LEITER_WINKEL[stoff].austritt]
+        : LEITER_WINKEL[stoff][kind === "B" ? "bleibt" : "austritt"];
+    const achse = wahl(next, liste);
     const vorzeichen = wahl(next, [1, -1]);
-    const winkel = seed % 3 === 0;
+    const winkel = kind === "Z";
     const r = leiterRechnung({ stoff, achse, vorzeichen: vorzeichen as 1 | -1 });
     const optionen = mische(next, [
       { wert: "bleibt", text: "Er wird zurückgeworfen und bleibt in der Faser." },
@@ -155,17 +164,12 @@ const leiter: ArtDef = {
   grund(task, answer) {
     if (num(task, "winkel") === 1)
       return answer === num(task, "achse")
-        ? "Das ist der Winkel zur Achse der Faser. Der Einfallswinkel zählt vom Lot, und das steht senkrecht auf der Wand."
+        ? "Das ist der Winkel zur Achse der Faser, nicht der gesuchte Winkel. Gefragt ist der Winkel zum Lot. Zeichne an der Wand das Lot ein und überlege, wie die beiden Winkel zusammenhängen."
         : "Zeichne an der Wand das Lot ein. Es steht senkrecht auf der Wand, die Achse der Faser läuft parallel zur Wand. Wie groß ist der Winkel zwischen Strahl und Lot?";
-    return answer === "bleibt"
-      ? "Der Strahl trifft die Wand unter einem zu kleinen Winkel zum Lot. Vergleiche diesen Winkel, nicht den zur Achse, mit dem Grenzwinkel des Stoffs."
-      : "Hier ist der Winkel zum Lot an der Wand größer als der Grenzwinkel des Stoffs. Rechne den Winkel zum Lot aus dem Winkel zur Achse aus und vergleiche dann.";
+    return "Vergleiche den Winkel zum Lot an der Wand mit dem Grenzwinkel des Stoffs (Tabelle auf der Seite). Rechne ihn aus dem Winkel zur Achse aus, die Achse selbst ist nicht das Lot.";
   },
-  naiv(task) {
-    // Den Winkel zur Achse mit dem Grenzwinkel vergleichen, als wäre er der Winkel zum Lot
-    if (num(task, "winkel") === 1) return num(task, "achse");
-    return num(task, "achse") > GRENZ[stoffVon(task) as "glas"] ? "bleibt" : "austritt";
-  },
+  // „Eine Glasfaser behält das Licht“: der Strahl bleibt immer in der Faser; beim Winkel nimmt man den gezeichneten
+  naiv: (task) => (num(task, "winkel") === 1 ? num(task, "achse") : "bleibt"),
   falsch: (task) =>
     num(task, "winkel") === 1 ? Number(task.richtig) + 10 : task.richtig === "bleibt" ? "austritt" : "bleibt",
   bild(task, answer, ms) {
@@ -180,32 +184,44 @@ const leiter: ArtDef = {
     `Eine lange, dünne Faser aus ${STOFFNAME[stoffVon(task)]}, gestrichelt ihre Achse. Ein Strahl läuft von links in die Faser, der Winkel zur Achse steht daran. Der Strahl ist bis zur ersten Wand gezeichnet.`,
   about: {
     task: "Ein Strahl läuft unter einem Winkel zur Achse in eine Faser aus Glas oder Wasser. Das Kind gibt entweder den Winkel zum Lot an der Wand an oder wählt, ob der Strahl in der Faser bleibt oder austritt; danach läuft der Strahl in Echtzeit.",
-    mistake: "Der Winkel zur Achse der Faser wird wie ein Winkel zum Lot behandelt.",
+    mistake: "Eine Faser behält das Licht immer, und der Winkel zur Achse wird wie ein Winkel zum Lot behandelt.",
   },
 };
 
 // ---------------------------------------------------------------------------------------------------------------
 // 3. Derselbe Strahl in zwei Stoffen
 
-const PAARE: { stoffe: [Stoff, Stoff]; winkel: number[] }[] = [
-  { stoffe: ["glas", "diamant"], winkel: [30, 34, 36] },
-  { stoffe: ["diamant", "glas"], winkel: [30, 34, 36] },
-  { stoffe: ["wasser", "diamant"], winkel: [30, 36, 40, 44] },
-  { stoffe: ["diamant", "wasser"], winkel: [30, 36, 40, 44] },
-  { stoffe: ["wasser", "glas"], winkel: [44, 46] },
-  { stoffe: ["glas", "wasser"], winkel: [44, 46] },
-  // gleiches Verhalten: in beiden tritt der Strahl aus, oder in beiden wird er zurückgeworfen
-  { stoffe: ["glas", "diamant"], winkel: [12, 16, 20, 52, 56, 60] },
-  { stoffe: ["wasser", "diamant"], winkel: [12, 16, 20, 54, 58, 62] },
-];
-const VERGLEICH_FOLGE = [0, 1, 2, 3, 4, 5, 0, 2, 6, 1, 3, 5, 7, 4];
+// Fälle je Klasse: N = nur der Stoff mit der stärkeren Brechung wirft zurück, B = beide, K = keiner. Grenzwinkel: Wasser 49°,
+// Glas 42°, Diamant 24°. Die Winkel liegen so, dass weder „Diamant funkelt“ noch „ab 45°“ allein die Lösung gibt.
+const STAERKE: Record<Stoff, number> = { luft: 0, wasser: 1, glas: 2, diamant: 3 };
+const PAARE: Record<"N" | "B" | "K", { stoffe: [Stoff, Stoff]; winkel: number[] }[]> = {
+  N: [
+    { stoffe: ["wasser", "diamant"], winkel: [30, 36, 40, 44] },
+    { stoffe: ["glas", "diamant"], winkel: [30, 34, 36, 40] },
+    { stoffe: ["wasser", "glas"], winkel: [44, 46, 48] },
+  ],
+  B: [
+    { stoffe: ["glas", "diamant"], winkel: [43, 44, 46] },
+    { stoffe: ["wasser", "diamant"], winkel: [50, 54, 58] },
+    { stoffe: ["wasser", "glas"], winkel: [50, 54, 58] },
+  ],
+  K: [
+    { stoffe: ["glas", "diamant"], winkel: [12, 16, 20, 22] },
+    { stoffe: ["wasser", "diamant"], winkel: [12, 16, 20, 22] },
+    { stoffe: ["wasser", "glas"], winkel: [30, 34, 38, 40] },
+  ],
+};
+/** Die Reihenfolge der Klassen: 5 von 20 Aufgaben haben „nur im Stoff mit der stärkeren Brechung“ als Lösung. */
+const VERGLEICH_FOLGE = "BKNKBBNKBKNBKBNKBNKB";
 
 const vergleich: ArtDef = {
   erzeuge(seed) {
     const next = zufall(seed);
-    const p = PAARE[VERGLEICH_FOLGE[(seed - 1) % VERGLEICH_FOLGE.length] as number] as (typeof PAARE)[number];
+    for (let i = 0; i < 4; i++) next(); // die ersten Zahlen kleiner Nummern liegen eng beieinander
+    const klasse = VERGLEICH_FOLGE[(seed - 1) % VERGLEICH_FOLGE.length] as "N" | "B" | "K";
+    const p = wahl(next, PAARE[klasse]);
     const e = wahl(next, p.winkel);
-    const [a, b] = p.stoffe;
+    const [a, b] = next() < 0.5 ? p.stoffe : ([p.stoffe[1], p.stoffe[0]] as [Stoff, Stoff]);
     const ta = total(a, e);
     const tb = total(b, e);
     const richtig = ta && tb ? "beide" : ta ? "a" : tb ? "b" : "keiner";
@@ -217,7 +233,7 @@ const vergleich: ArtDef = {
     ]);
     return {
       art: "stoffvergleich",
-      frage: `Derselbe Strahl trifft im ${STOFFNAME[a]} (oben) und im ${STOFFNAME[b]} (unten) von innen auf die Grenze zur Luft. Wo wird er total zurückgeworfen?`,
+      frage: `Derselbe Strahl trifft im ${STOFFNAME[a]} (oben) und im ${STOFFNAME[b]} (unten) von innen auf die Grenze zur Luft. Der Winkel zum Lot steht an der Zeichnung. Wo wird der Strahl total zurückgeworfen?`,
       eingabe: "wahl",
       optionen,
       richtig,
@@ -229,10 +245,11 @@ const vergleich: ArtDef = {
   pruefe: (task, answer) => answer === task.richtig,
   grund(task, answer) {
     if (answer === vergleich.naiv(task))
-      return "Du hast für beide Stoffe dieselbe Grenze angenommen. Jeder Stoff hat einen eigenen Grenzwinkel. Der Strahl ist in beiden gleich, die Grenzwinkel sind es nicht.";
-    return "Vergleiche den Winkel des Strahls mit dem Grenzwinkel jedes Stoffs einzeln, jeweils auf der Seite. Totalreflexion gibt es nur, wenn der Winkel größer ist.";
+      return "Du hast nur auf den Stoff geschaut, der das Licht stärker bricht. Ob es zur Totalreflexion kommt, hängt auch vom Winkel ab. Lies ihn an der Zeichnung ab und vergleiche ihn mit dem Grenzwinkel jedes Stoffs.";
+    return "Vergleiche den Winkel des Strahls mit dem Grenzwinkel jedes Stoffs einzeln (Tabelle auf der Seite). Totalreflexion gibt es nur, wenn der Winkel größer ist als der Grenzwinkel.";
   },
-  naiv: (task) => (num(task, "e") > 45 ? "beide" : "keiner"),
+  // „Diamant funkelt“: nur der Stoff, der das Licht stärker bricht, wirft zurück
+  naiv: (task) => (STAERKE[stoffVon(task, "a")] > STAERKE[stoffVon(task, "b")] ? "a" : "b"),
   falsch: (task) => (task.richtig === "beide" ? "keiner" : "beide"),
   bild(task, answer, ms) {
     const richtig = ms !== undefined && answer === task.richtig;
@@ -240,10 +257,11 @@ const vergleich: ArtDef = {
   },
   angaben: (task) => `Der Strahl trifft unter ${num(task, "e")}° zum Lot auf die Grenze.`,
   beschreibung: (task) =>
-    `Zwei Bilder übereinander: oben ${STOFFNAME[stoffVon(task, "a")]}, unten ${STOFFNAME[stoffVon(task, "b")]}, jeweils mit der Grenze zur Luft. In beiden trifft ein Strahl unter demselben Winkel auf die Grenze.`,
+    `Zwei Bilder übereinander: oben ${STOFFNAME[stoffVon(task, "a")]}, unten ${STOFFNAME[stoffVon(task, "b")]}, jeweils mit der Grenze zur Luft. In beiden trifft ein Strahl unter demselben Winkel auf die Grenze, der Winkel zum Lot steht daran.`,
   about: {
-    task: "Derselbe Strahl trifft in zwei Stoffen (Glas, Wasser, Diamant) von innen auf die Grenze zur Luft. Das Kind wählt, wo er total zurückgeworfen wird; danach laufen beide Strahlen in Echtzeit.",
-    mistake: "Der Stoff ist egal: überall gilt dieselbe Grenze von 45°.",
+    task: "Derselbe Strahl trifft in zwei Stoffen (Glas, Wasser, Diamant) von innen auf die Grenze zur Luft; der Winkel zum Lot steht an der Zeichnung. Das Kind wählt, wo er total zurückgeworfen wird; danach laufen beide Strahlen in Echtzeit.",
+    mistake:
+      "Nur der Stoff, der das Licht stärker bricht („Diamant funkelt“), wirft den Strahl zurück, der andere nie.",
   },
 };
 

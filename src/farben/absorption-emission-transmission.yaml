@@ -48,7 +48,7 @@ blocks:
         blocks:
           - type: text
             text: |
-              Ein Filter färbt nicht. Er lässt nur Anteile durch, die schon da sind. Ein Körper wirft nur Anteile zurück, die im Licht stecken und die er zurückwirft. Alle anderen verschluckt er.
+              Ein Filter färbt nicht. Er lässt nur Anteile durch, die schon da sind. Ein Körper wirft nur Anteile zurück, die im Licht stecken und die er zurückwirft. Alle anderen verschluckt er. Licht mischt sich dabei nicht wie Farbe im Malkasten: Gelb und Blau ergeben hier nicht Grün.
       - type: note
         title: Versuch mit Vorbehalt
         blocks:
@@ -64,11 +64,11 @@ blocks:
         component: FarbAufgabe
         props:
           art: anteil
-          frage: Was geschieht am Gegenstand mit diesem Anteil des Lichts? Lies es an den Streifen ab.
+          frage: Was geschieht am Gegenstand mit diesem Anteil des Lichts? Die Streifen zeigen, was Lampe und Gegenstand tun.
         examples:
           accepted:
-            - { answer: Absorption, seed: 1 }
-            - { answer: Emission, seed: 2 }
+            - { answer: Transmission, seed: 1 }
+            - { answer: Absorption, seed: 2 }
           rejected:
             - { answer: Emission, seed: 1 }
             - { answer: Zurückwerfen, seed: 2 }
@@ -76,18 +76,18 @@ blocks:
         id: filter-faerbt
         text: "Mia sagt: „Ein Rotfilter färbt weißes Licht rot. Das rote Licht kommt aus dem Filter.“ Welche Erklärung ist richtig?"
         options:
-          - text: Der Filter ist nur rot, wenn die Lampe hell genug ist.
-            correct: false
-            info: Die Helligkeit ändert nichts daran, welche Anteile durchgehen.
           - text: Der Filter verschluckt Rot, Grün und Blau gehen durch.
             correct: false
             info: Es ist umgekehrt. Ein Rotfilter lässt Rot durch und verschluckt Grün und Blau.
-          - text: Der Filter sendet kein Licht, er lässt nur Rot hindurch.
+          - text: Der Filter lässt nur Rot durch und sendet kein Licht.
             correct: true
             info: Das Rot steckt schon im weißen Licht. Der Filter lässt es durch (Transmission) und verschluckt den Rest.
           - text: Der Filter wirft das Rot zurück, das siehst du dann.
             correct: false
             info: Ein Filter lässt Anteile durch. Zurückgeworfen wird an einem Körper.
+          - text: Der Filter ist nur rot, wenn die Lampe hell genug ist.
+            correct: false
+            info: Die Helligkeit ändert nichts daran, welche Anteile durchgehen.
         explanation: Ein Filter erzeugt kein Licht und färbt es nicht. Er lässt nur Rot durch, das im weißen Licht schon steckt, und verschluckt den Rest.
         links:
           - title: Absorption (Wikipedia)
@@ -100,8 +100,8 @@ blocks:
           frage: Welche Farbe sieht das Auge?
         examples:
           accepted:
-            - { answer: dunkel, seed: 1 }
-            - { answer: türkis, seed: 2 }
+            - { answer: gelb, seed: 1 }
+            - { answer: dunkel, seed: 2 }
           rejected:
             - { answer: grün, seed: 1 }
             - { answer: weiß, seed: 2 }
@@ -112,7 +112,7 @@ blocks:
           f: { pick: 1, from: { data: farben-filter } }
           k: { pick: 1, from: { data: farben-koerper } }
         where:
-          - "k.r * (1 - l.r * f.r) + k.g * (1 - l.g * f.g) + k.b * (1 - l.b * f.b) >= 1"
+          - "(l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b >= 1 and l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b < k.r + k.g + k.b) or (l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b == 0 and k.r + k.g + k.b >= 2 and f.r + f.g + f.b == 2)"
         task:
           text: "Eine Lampe sendet {{l.text}}. Das Licht geht durch einen Filter, der {{f.text}} durchlässt. Danach trifft es einen Körper, der {{k.text}} zurückwirft. Wie viele der drei Anteile (R, G, B) kommen ins Auge?"
         answer:
@@ -131,27 +131,44 @@ blocks:
           frage: Welche Farbe zeigt der weiße Schirm?
         examples:
           accepted:
-            - { answer: dunkel, seed: 1 }
-            - { answer: dunkel, seed: 3 }
+            - { answer: grün, seed: 1 }
+            - { answer: dunkel, seed: 2 }
           rejected:
             - { answer: blau, seed: 1 }
-            - { answer: rot, seed: 3 }
+            - { answer: rot, seed: 2 }
+      - type: single-choice
+        id: malkasten-filter
+        text: "Ben legt einen Gelbfilter und einen Blaufilter hintereinander. Er sagt: „Gelb und Blau mischen sich zu Grün, der Schirm wird grün.“ Was zeigt der Schirm wirklich?"
+        options:
+          - text: Weiß, denn jeder Anteil geht durch einen der Filter.
+            correct: false
+            info: Es zählt, was durch beide Filter geht, nicht durch einen.
+          - text: Grün, denn Filter mischen ihre Farben wie im Malkasten.
+            correct: false
+            info: So mischt man Malfarben. Ein Filter mischt nichts, er nimmt Anteile weg.
+          - text: Blau, denn der Filter ganz am Ende bestimmt die Farbe.
+            correct: false
+            info: Ein Filter färbt nicht. Er lässt nur durch, was bei ihm ankommt.
+          - text: Dunkel, denn Gelb lässt kein Blau, Blau kein Rot durch.
+            correct: true
+            info: Der Gelbfilter lässt Rot und Grün durch. Der Blaufilter lässt nur Blau durch, und Blau ist schon weg.
+        explanation: Zwei Filter hintereinander lassen nur durch, was beide durchlassen. Gelb und Blau haben keinen Anteil gemeinsam, darum bleibt es dunkel.
       - type: single-choice
         id: fernbedienung
         text: Du richtest die Kamera deines Handys auf eine Fernbedienung und drückst eine Taste. Im Bild leuchtet nichts. Was folgt daraus?
         options:
-          - text: Die Fernbedienung sendet nichts, denn im Bild leuchtet nichts.
+          - text: Die Fernbedienung sendet nichts, denn man sieht nichts.
             correct: false
             info: Die Fernbedienung kann senden (Emission), auch wenn das Handy es nicht zeigt.
           - text: Die Fernbedienung sendet nur, wenn Licht auf sie fällt.
             correct: false
             info: Sie sendet selbst, ohne dass Licht auf sie fällt. Das ist Emission.
-          - text: Die Strahlung geht durch die Kamera hindurch ins Leere.
-            correct: false
-            info: Geht sie hindurch, würde die Kamera sie nicht erfassen. Das erklärt aber nicht, warum Kameras sie sonst zeigen.
-          - text: "Das sagt nichts: Die Kamera könnte die Strahlung verschlucken."
+          - text: "Daraus folgt nichts: Die Kamera kann sie verschlucken."
             correct: true
             info: Manche Kameras haben einen Filter, der die unsichtbare Strahlung verschluckt (Absorption). Der Versuch gelingt nicht mit jedem Handy.
+          - text: Die Batterie ist leer, sonst leuchtete im Bild etwas.
+            correct: false
+            info: Das kann sein. Aus dem leeren Bild folgt es nicht, denn eine Kamera mit Filter zeigt die Strahlung auch bei voller Batterie nicht.
         explanation: Wenn ein Versuch nichts zeigt, kann das am Gerät liegen. Eine Kamera mit Filter verschluckt die Strahlung der Fernbedienung.
         links:
           - title: Infrarotstrahlung (Wikipedia)
@@ -160,16 +177,16 @@ blocks:
         id: gelb-unter-blau
         text: Ein Körper sieht im weißen Licht gelb aus. Du beleuchtest ihn nur mit blauem Licht. Was siehst du, und warum?
         options:
-          - text: Grün, denn gelbe und blaue Farbe mischen sich zu Grün.
-            correct: false
-            info: Das gilt beim Mischen von Farben auf Papier. Hier trifft nur ein Anteil auf den Körper.
           - text: Dunkel, denn er wirft nur Rot und Grün zurück.
             correct: true
             info: Gelb heißt, der Körper wirft Rot und Grün zurück. Blau ist nicht dabei, also verschluckt er es.
-          - text: Blau, denn der Körper nimmt die Farbe des Lichts an.
+          - text: Grün, denn Gelb und Blau mischen sich zu Grün.
+            correct: false
+            info: Das gilt beim Mischen von Farben auf Papier. Hier trifft nur ein Anteil auf den Körper.
+          - text: Blau, denn ein Körper nimmt die Lichtfarbe an.
             correct: false
             info: Ein Körper färbt sich nicht um. Er wirft nur zurück, was er zurückwirft.
-          - text: Gelb, denn ein Körper behält immer seine Farbe bei.
+          - text: Gelb, denn ein Körper behält immer seine Farbe.
             correct: false
             info: Gelb kann er nur zeigen, wenn Rot oder Grün im Licht stecken.
         explanation: Der Körper kann nur Anteile zurückwerfen, die im Licht vorkommen. Blaues Licht hat nur Blau, und das verschluckt er.
