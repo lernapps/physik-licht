@@ -153,6 +153,8 @@ Je Seite Voraussetzungen: unverändert (kein Recap).
 
 ## Code
 
+Musterseite: alter Link `?loch-drei=5&fleck-hoehe=999` und gespeicherter Stand mit `loch-drei` im Browser geprüft: keine Fehler, die Seite lädt, `fleck-hoehe` springt auf eine gültige Nummer.
+
 <!--
 - Build locally on the branch, on your own. After each task: `plan done`, then one commit with the work and this
   plan. The hooks check each commit; a failing check is fixed from its message, as skill `lernapps-cli` says.
@@ -171,7 +173,7 @@ Je Seite Voraussetzungen: unverändert (kein Recap).
 - [x] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
 - [x] Leitfaden zuerst: Linienarten-Legende, Tabelle je Komponente (Name, Bedienung, Begriffe, Beschriftung, Seite der Einführung), Muster Geschichte und Übungs-Umbau in .agents/skills/app-content/SKILL.md (ich selbst, kein Sub-Agent)
-- [ ] Musterseite strahlen/geradlinige-lichtausbreitung: Geschichte für Schattenbox und SchattenAufgabe, Bruchstelle in der Zeichnung, fleck-marke und loecher-ausrichten mit fernem Schirm/Blende und Pool ≥ 67, fleck-hoehe als Umkehraufgabe (ID bleibt), loch-drei raus, Schirm-Beschriftung, naive Löser, Test alter gespeicherter Stand (ich selbst)
+- [x] Musterseite strahlen/geradlinige-lichtausbreitung: Geschichte für Schattenbox und SchattenAufgabe, Bruchstelle in der Zeichnung, fleck-marke und loecher-ausrichten mit fernem Schirm/Blende und Pool ≥ 67, fleck-hoehe als Umkehraufgabe (ID bleibt), loch-drei raus, Schirm-Beschriftung, naive Löser, Test alter gespeicherter Stand (ich selbst)
 - [ ] strahlen/lichtquellen-und-sehen, schatten, streuung: quelle-oder-beleuchtet mit drei Dingen, schattengroesse mit zwei Lampen (Kernschatten), Pools weg und aenderung ≥ 67, Beschriftungen (Gegenstand, Schirm statt Wand/Pappe), Linienarten, „Abstand Lampe“ (ich selbst, nach der Musterseite)
 - [ ] sonne-erde-mond: Geschichte für Mondbahn, MondAufgabe, Mondschatten; Mond und Sonne beschriften, Prozent und ungenutzte Knöpfe einbinden oder entfernen, eine Unterschrift der Mondscheibe, Linienarten Seitenansicht, Pools marke und scheibe (Sub-Agent A möglich, eigener Worktree)
 - [ ] spiegel-brechung: Geschichte für Lichtbox und LichtAufgabe; Radiogruppen-Bug mit Test; faser-hoechstwinkel mit Grenzwinkel-Tabelle (ID bleibt); Lot im Glasblock und in der Faser-Aufgabe; Achse und Lot unterscheidbar; Faser nur aus Glas; Pools ausfall, spiegel-dreht, spiegelkette, lichtleiter (Sub-Agent B möglich)

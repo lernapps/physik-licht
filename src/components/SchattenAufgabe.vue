@@ -11,7 +11,7 @@ import type { BoxProps } from "./Schatten.ts";
 
 const props = defineProps<{
   /** Die Art der Aufgabe. */
-  art: "fleck" | "ausrichten" | "weg" | "augen" | "punkte" | "aenderung" | "blickpunkte" | "nebel";
+  art: "fleck" | "lampe" | "ausrichten" | "weg" | "augen" | "punkte" | "aenderung" | "blickpunkte" | "nebel";
   /** Die Frage über der Zeichnung. */
   frage: string;
   /** Die Nummer der Aufgabe, die der Explainer gibt. */
@@ -98,6 +98,10 @@ const box = computed<BoxProps>(() => {
     const mit = { ...b, loch2Y: hoehe.value };
     return loest.value ? { ...mit, ...task.value.danach, loch2Y: hoehe.value } : mit;
   }
+  if (props.art === "lampe") {
+    const mit = { ...b, lampeY: hoehe.value };
+    return loest.value ? { ...mit, ...task.value.danach, lampeY: hoehe.value } : mit;
+  }
   if (loest.value) return { ...b, ...task.value.danach };
   // Vorhersage: gestrichelt steht, wohin Lampen oder Schirm rücken, was dann geschieht, zeigt erst „Prüfen“
   if (props.art === "aenderung") return { ...b, ...task.value.danach, zeigen: [...(b.zeigen ?? []), "wohin"] };
@@ -150,7 +154,7 @@ const mehrName = computed(() =>
     </fieldset>
     <label v-else-if="task.eingabe === 'regler'" class="regler">
       <span
-        >Höhe des Lochs in Blende 2: <b>{{ hoehe }}</b> cm</span
+        >{{ art === "lampe" ? "Höhe der Lampe" : "Höhe des Lochs in Blende 2" }}: <b>{{ hoehe }}</b> cm</span
       >
       <input
         type="range"

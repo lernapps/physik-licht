@@ -3,7 +3,7 @@
 // was Lernende stellen, steht in `stellbar`. Die Rechnung steht in Schatten.ts und Licht.ts, dieselbe, mit der die
 // Aufgabenkomponente prüft. Läufe nach „Prüfen“ gehen in Echtzeit (2 s sind 2 s) und bleiben dann stehen.
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
-import { RAND_OBEN, lineal, zeichne } from "./SchattenZeichnung.ts";
+import { RAND_OBEN, brichLinie, bruchVon, lineal, zeichne } from "./SchattenZeichnung.ts";
 import {
   blendenSzene,
   breiten,
@@ -42,6 +42,11 @@ const props = defineProps<{
   marken?: number[];
   /** Die Höhe der gewählten Marke in cm. */
   tipp?: number;
+  /** Eine Marke „Ziel“ am Schirm in dieser Höhe (cm). */
+  zielY?: number;
+  /** Bruchstelle: von … bis … (cm) fehlt ein Stück der Bank in der Zeichnung. */
+  bruchVon?: number;
+  bruchBis?: number;
   lampe2Y?: number;
   gegenstandX?: number;
   gegenstandVon?: number;
@@ -173,9 +178,12 @@ const H = computed(() => OY.value + z.value.boden * S);
 const X = (x: number) => OX + x * S;
 const Y = (y: number) => OY.value - y * S;
 const punkte = (liste: { x: number; y: number }[]) => liste.map((p) => `${X(p.x)},${Y(p.y)}`).join(" ");
-const lin = computed(() =>
-  st("lineal") && mitLineal.value && props.art === "blenden" ? lineal(eff.value) : undefined,
-);
+const lin = computed(() => {
+  if (!(st("lineal") && mitLineal.value && props.art === "blenden")) return [];
+  const l = lineal(eff.value);
+  const b = bruchVon(eff.value);
+  return b ? brichLinie(l, b) : [l];
+});
 const uid = useId();
 const pid = `schraffur-${uid}`;
 const cid = `rahmen-${uid}`;
@@ -216,9 +224,9 @@ const satz = computed(() => {
           <line x1="0" y1="0" x2="0" y2="4" stroke="currentColor" stroke-width="1.4" />
         </pattern>
       </defs>
-      <template v-if="lin">
-        <line :x1="X(lin.a.x)" :y1="Y(lin.a.y)" :x2="X(lin.b.x)" :y2="Y(lin.b.y)" class="l lineal-band" />
-        <line :x1="X(lin.a.x)" :y1="Y(lin.a.y)" :x2="X(lin.b.x)" :y2="Y(lin.b.y)" class="l l-hilfs lineal" />
+      <template v-for="(l, i) in lin" :key="'lineal' + i">
+        <line :x1="X(l.a.x)" :y1="Y(l.a.y)" :x2="X(l.b.x)" :y2="Y(l.b.y)" class="l lineal-band" />
+        <line :x1="X(l.a.x)" :y1="Y(l.a.y)" :x2="X(l.b.x)" :y2="Y(l.b.y)" class="l l-hilfs lineal" />
       </template>
       <clipPath :id="cid"><rect :x="0" :y="Y(z.hoch)" :width="W" :height="z.hoch * S" /></clipPath>
       <template v-for="(teil, i) in z.teile" :key="i">

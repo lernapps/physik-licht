@@ -11,7 +11,9 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, dass sich Licht geradeaus ausbreitet, und Lichtstrahlen zeichnen.
 
-          Eine kleine Lampe leuchtet auf eine **Blende**. Das ist eine Wand mit einem Loch. Das Licht, das durch das Loch geht, trifft den **Schirm**, eine Wand zum Auffangen, und macht dort einen hellen Fleck. Alle Maße stehen in cm. Stelle die Höhe der Lampe und die Höhe des Lochs ein. Schalte das Lineal an: Es zeigt die gerade Linie von der Lampe durch das Loch. Stelle die Lampe höher. Wohin wandert der Fleck?
+          Stell dir vor, du bist abends in deinem dunklen Zimmer. Vor deine Taschenlampe hältst du eine Pappe mit einem kleinen Loch. An der Wand gegenüber erscheint ein heller Fleck. Wo genau landet er?
+
+          Hier siehst du das von der Seite, auf einer Bank mit Maßen in cm. Links steht die Lampe. Die Pappe mit dem Loch heißt **Blende**. Die Wand zum Auffangen heißt **Schirm**. Stelle mit den Reglern die Höhe der Lampe und die Höhe des Lochs ein. Setze das Häkchen bei „Lineal anlegen“: Es zeigt die gerade Linie von der Lampe durch das Loch. Stelle die Lampe höher. Wohin wandert der Fleck?
       - type: vue-component
         id: blende-ausprobieren
         component: Schattenbox
@@ -43,10 +45,33 @@ blocks:
           - type: text
             text: |
               Zeichne einen Lichtstrahl mit dem Lineal: Lege es an die Lampe und an das Loch. Die Linie geht auf beiden Seiten des Lochs gleich steil weiter. Für 1 cm Weg ändert sich die Höhe immer um gleich viel. Auf dem doppelten Weg ändert sie sich doppelt so stark.
+      - type: text
+        text: |
+          Oft steht der Schirm weit weg. Dann lassen wir in der Zeichnung ein Stück der Bank weg. Die Stelle heißt **Bruchstelle** (zwei schräge Striche // auf der Bank). Die Skala zählt dahinter richtig weiter. Ein Lineal über die Bruchstelle hilft dann nicht: Der Weg ist viel länger, als er aussieht. Rechne mit der Regel oben. Ein Beispiel: Die Lampe steht 6 cm vor dem Loch und 1 cm höher. Steht der Schirm 30 cm hinter dem Loch, ist das 5-mal so weit. Also fällt das Licht dort um 5 cm. Stelle unten die Lampe und das Loch ein und prüfe am Satz unter der Zeichnung.
+      - type: vue-component
+        id: blende-bruchstelle
+        component: Schattenbox
+        props:
+          name: Eine Lampe, eine Blende mit einem Loch und weit dahinter ein Schirm, dazwischen eine Bruchstelle. Unter der Zeichnung steht die Höhe des Flecks.
+          art: blenden
+          lampeX: 2
+          lampeY: 7
+          blendeX: 8
+          lochY: 6
+          schirmX: 38
+          bruchVon: 11
+          bruchBis: 32
+          stellbar: [lampe, loch]
+          zeigen: [strahl, namen]
+        nojs: |
+          Eine Lampe steht bei 2 cm in 7 cm Höhe. Die Blende steht bei 8 cm, ihr Loch liegt in 6 cm Höhe. Der Schirm steht weit weg bei 38 cm; in der Zeichnung fehlt das Stück von 11 cm bis 32 cm (Bruchstelle). Auf den 6 cm bis zum Loch fällt das Licht um 1 cm. Der Schirm steht 30 cm hinter dem Loch, 5-mal so weit. Dort fällt das Licht um 5 cm und trifft den Schirm in 1 cm Höhe.
   - type: section
     id: uebung
     title: Übung
     blocks:
+      - type: text
+        text: |
+          Mia baut im Flur eine lange Lichtbahn. Sie will vorher wissen, wo der Fleck an der fernen Wand landet. So antwortest du: Lies die Maße an der Skala ab, wähle eine Marke und drücke „Prüfen“. Dann läuft das Licht, und gepunktet siehst du den Weg, den du angenommen hast.
       - type: vue-component
         id: fleck-marke
         component: SchattenAufgabe
@@ -55,11 +80,11 @@ blocks:
           frage: Das Licht geht von der Lampe durch das Loch der Blende. Auf welche Marke am Schirm trifft es?
         examples:
           accepted:
+            - { answer: C, seed: 1 }
+            - { answer: B, seed: 3 }
+          rejected:
             - { answer: A, seed: 1 }
             - { answer: D, seed: 3 }
-          rejected:
-            - { answer: B, seed: 1 }
-            - { answer: A, seed: 3 }
       - type: single-choice
         id: lampe-hoeher
         text: Die Lampe steht höher als das Loch. Du rückst den Schirm weiter weg. Was geschieht mit dem Fleck, und warum?
@@ -85,13 +110,13 @@ blocks:
         component: SchattenAufgabe
         props:
           art: ausrichten
-          frage: Das Licht soll durch alle drei Löcher gehen. Stelle das Loch der mittleren Blende ein.
+          frage: Das Licht soll durch alle drei Löcher gehen. Blende 3 steht weit weg. Stelle mit dem Regler das Loch der mittleren Blende ein.
         examples:
           accepted:
-            - { answer: 10, seed: 1 }
-            - { answer: 7, seed: 2 }
+            - { answer: 4, seed: 1 }
+            - { answer: 9, seed: 2 }
           rejected:
-            - { answer: 8, seed: 1 }
+            - { answer: 5, seed: 1 }
             - { answer: 6, seed: 2 }
       - type: single-choice
         id: toms-zeichnung
@@ -113,64 +138,16 @@ blocks:
         links:
           - title: Lichtstrahl (Wikipedia)
             url: "https://de.wikipedia.org/wiki/Lichtstrahl"
-      - type: generated
+      - type: vue-component
         id: fleck-hoehe
-        given:
-          L: { int: [3, 10] }
-          H: { int: [2, 11] }
-          a: { oneOf: [4, 8, 10] }
-          b: { oneOf: [6, 10, 14, 15] }
-        where:
-          - "L != H"
-          - "(H - L) * (H - L) <= 9"
-          - "decimals(b / a) > 0"
-          - "decimals(H + (H - L) * b / a) <= 1"
-          - "H + (H - L) * b / a >= 1"
-          - "H + (H - L) * b / a <= 12"
-        task:
-          text: "Eine kleine Lampe steht in {{L}} cm Höhe. {{a}} cm hinter ihr steht eine Blende, ihr Loch liegt in {{H}} cm Höhe. Der Schirm steht {{b}} cm hinter der Blende. In welcher Höhe trifft das Licht durch das Loch den Schirm?"
-        answer: { value: "H + (H - L) * b / a", compare: { number: { format: decimal, decimals: 1, unit: "cm" } } }
-        mistakes:
-          - value: "L"
-            message: "Das ist die Höhe der Lampe. Das Licht kehrt nicht dorthin zurück."
-          - value: "H"
-            message: "Das ist die Höhe des Lochs. Hinter dem Loch geht das Licht nicht waagerecht weiter."
-          - value: "H - (H - L) * b / a"
-            message: "Liegt das Loch unter der Lampe, geht das Licht weiter nach unten."
-        hint: "Um wie viel ändert sich die Höhe auf den {{a}} cm bis zum Loch? Hinter dem Loch ändert sie sich auf jedem Zentimeter genauso."
-        steps:
-          - "Von der Lampe bis zum Loch ändert sich die Höhe um {{H}} − {{L}} cm auf {{a}} cm Weg."
-          - 'Auf {{b}} cm hinter dem Loch ändert sie sich um $\frac{({{H}} - {{L}}) \cdot {{b}}}{{{a}}}$ cm. Der Fleck liegt in {{answer}} cm Höhe.'
-      - type: generated
-        id: loch-drei
-        given:
-          y1: { int: [2, 8] }
-          y2: { int: [2, 10] }
-          x2: { oneOf: [20, 30, 40] }
-          x3: { oneOf: [25, 35, 45, 55, 65] }
-        where:
-          - "(y2 - y1) * (y2 - y1) <= 9"
-          - "y2 != y1"
-          - "x3 > x2"
-          - "decimals((x3 - 10) / (x2 - 10)) > 0"
-          - "decimals(y1 + (y2 - y1) * (x3 - 10) / (x2 - 10)) <= 1"
-          - "y1 + (y2 - y1) * (x3 - 10) / (x2 - 10) >= 1"
-          - "y1 + (y2 - y1) * (x3 - 10) / (x2 - 10) <= 12"
-        task:
-          text: "Drei Blenden stehen hintereinander bei 10 cm, {{x2}} cm und {{x3}} cm. Das Licht geht durch das Loch der ersten Blende (Höhe {{y1}} cm) und das Loch der zweiten (Höhe {{y2}} cm). In welcher Höhe muss das Loch der dritten Blende liegen, damit das Licht auch dort durchgeht?"
-        answer:
-          {
-            value: "y1 + (y2 - y1) * (x3 - 10) / (x2 - 10)",
-            compare: { number: { format: decimal, decimals: 1, unit: "cm" } },
-          }
-        mistakes:
-          - value: "y2 + (y2 - y1)"
-            message: "Du hast die Höhenänderung noch einmal angesetzt. Blende 3 ist weiter weg, die Höhe ändert sich dort mehr."
-          - value: "y2"
-            message: "Das Licht geht nicht waagerecht weiter."
-          - value: "y1 + (y2 - y1) * (x3 - x2) / (x2 - 10)"
-            message: "Die Gerade beginnt schon beim ersten Loch."
-        hint: "Rechne aus, um wie viel sich die Höhe auf 1 cm Weg ändert. Nimm das mal den Weg bis Blende 3."
-        steps:
-          - "Von Blende 1 bis Blende 2 sind es {{x2}} − 10 cm. Die Höhe ändert sich dabei um {{y2}} − {{y1}} cm."
-          - 'Bis Blende 3 sind es {{x3}} − 10 cm. Dort liegt das Loch in $\frac{({{y2}} - {{y1}}) \cdot ({{x3}} - 10)}{{{x2}} - 10} + {{y1}} = {{answer}}$ cm Höhe.'
+        component: SchattenAufgabe
+        props:
+          art: lampe
+          frage: Der Fleck soll genau auf das Ziel am fernen Schirm fallen. Stelle mit dem Regler die Höhe der Lampe ein.
+        examples:
+          accepted:
+            - { answer: 7, seed: 1 }
+            - { answer: 4, seed: 2 }
+          rejected:
+            - { answer: 2, seed: 1 }
+            - { answer: 6, seed: 2 }

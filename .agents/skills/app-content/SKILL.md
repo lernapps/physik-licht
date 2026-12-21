@@ -46,13 +46,14 @@ Alle Zeichnungen sind SVG in den Komponenten. Keine eigenen Farben für Bedeutun
 | durchgezogen, mit Pfeilspitze | Lichtstrahl | mehrere Strahlen in einer Zeichnung: Name am Strahlende (A–D, R/G/B, „1“/„2“ für Lampe 1/2) |
 | gestrichelt | nur das Lot | „Lot“ |
 | strichpunktiert | Achse oder Bezugsebene (Linsenachse, Faserachse, Erdbahnebene) | „Achse“, „Erdbahnebene“ |
-| gepunktet | vorher, ohne, danach, deine Antwort (Spiegel vorher, Weg ohne Block/Prisma, Ort danach, dein Strahl) | „vorher“, „ohne …“, „danach“, „dein Strahl“ |
-| dünn durchgezogen, ohne Pfeil | Bahn, Rand, Tisch, Schirm | „Bahn“, „Schirm“ |
+| gepunktet | vorher, ohne, danach, deine Antwort, Lineal (Spiegel vorher, Weg ohne Block/Prisma, Ort danach, dein angenommener Weg nach falscher Antwort) | „vorher“, „ohne …“, „danach“, „dein Strahl“ |
+| dünn durchgezogen, ohne Pfeil | Bahn, Rand, Strahlen des Lichtfächers, die an der Blende enden | „Bahn“ |
+| dick durchgezogen | Wand: Blende, Schirm, Spiegel | „Blende“ (mehrere: „1“, „2“, „3“), „Schirm“, „Spiegel“ |
 | grau gefüllt | Gegenstand im Licht (Pappe, Blende, Abdeckung) | „Gegenstand“, „Blende“ |
 | dunkel gefüllt | kein Licht: Kernschatten, Nachtseite, dunkle Mondhälfte | „Kernschatten“, „Nacht“ |
 | hell gefüllt (hellgrau) | Halbschatten | „Halbschatten“ |
 | weiß | hell | – |
-| ≈ auf Tisch und Strahl | Bruchstelle: hier fehlt ein Stück der Strecke, die Maße stehen an der Zeichnung | Maßzahl |
+| // auf der Bank | Bruchstelle: hier fehlt ein Stück der Bank, die Skala zählt dahinter richtig weiter (Kapitel 1, eingeführt auf `geradlinige-lichtausbreitung`, Block `blende-bruchstelle`) | Skala in cm |
 
 Strahlen, die mehrere sind (zwei Lampen, Farben R/G/B), unterscheiden sich durch den Namen am Strahl; ein Strichmuster dafür ist verboten, weil gestrichelt und gepunktet schon belegt sind. Muster zusätzlich zur Füllung nur, wo der Kontrast es braucht.
 

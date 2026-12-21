@@ -40,6 +40,11 @@ export interface BoxProps {
   marken?: number[] | undefined;
   /** Die Höhe der Marke, die Lernende gewählt haben (Blenden). */
   tipp?: number | undefined;
+  /** Blenden: eine Marke „Ziel“ am Schirm in dieser Höhe (cm). */
+  zielY?: number | undefined;
+  /** Blenden: Bruchstelle. Die Strecke von `bruchVon` bis `bruchBis` (cm) fehlt in der Zeichnung; die Skala zählt richtig weiter. */
+  bruchVon?: number | undefined;
+  bruchBis?: number | undefined;
   /** Schatten: zweite Lampe (0: keine), Gegenstand von … bis … Höhe, Ort des Gegenstands. */
   lampe2Y?: number | undefined;
   gegenstandX?: number | undefined;
@@ -137,12 +142,12 @@ export function blendenElemente(s: BlendenSzene): Element[] {
 /** Der Strahl der Lampe durch das Loch der ersten Blende, mit allem, was ihm im Weg steht. */
 export function lichtweg(s: BlendenSzene): Weg {
   const b = s.blenden[0] as BlendeDaten;
-  return verfolge(s.lampe, v(b.x - s.lampe.x, b.loch - s.lampe.y), blendenElemente(s), 60);
+  return verfolge(s.lampe, v(b.x - s.lampe.x, b.loch - s.lampe.y), blendenElemente(s), 160);
 }
 
 /** Der Strahl der Lampe zu einem Punkt `ziel` (zum Beispiel an der Wand einer Blende). */
 export const strahlZu = (s: BlendenSzene, ziel: V): Weg =>
-  verfolge(s.lampe, minus(ziel, s.lampe), blendenElemente(s), 60);
+  verfolge(s.lampe, minus(ziel, s.lampe), blendenElemente(s), 160);
 
 /** Die Höhe des Flecks am Schirm in cm, oder `undefined`, wenn das Licht den Schirm nicht erreicht. */
 export function fleckHoehe(s: BlendenSzene): number | undefined {
