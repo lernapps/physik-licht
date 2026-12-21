@@ -357,10 +357,10 @@ function blenden(p: BoxProps, t: number): Zeichnung {
   const D = (x: number): number => (b ? (bx(b, x) ?? x) : x);
   let fertig: Teil[] = b ? brich({ teile, hoch: HOCH, boden: 3 }, b).teile : teile;
   if (b) {
-    // hinter der Bruchstelle stehen die Orte von Blenden und Schirm als Zahl unter der Bank; Skalenzahlen daneben fallen weg
-    const orte = [...s.blenden.map((bl) => bl.x), s.schirmX].filter((x) => x >= b.bis).map((x) => ({ x, z: D(x) }));
+    // mit Bruchstelle stehen die Orte von Lampe, Blenden und Schirm als Zahl unter der Bank; Skalenzahlen daneben fallen weg
+    const orte = [s.lampe.x, ...s.blenden.map((bl) => bl.x), s.schirmX].map((x) => ({ x, z: D(x) }));
     fertig = fertig.filter(
-      (t) => !(t.art === "text" && t.p.y < -1 && t.text !== "cm" && orte.some((o) => Math.abs(o.z - t.p.x) < 2.4)),
+      (t) => !(t.art === "text" && t.p.y < -1 && t.text !== "cm" && orte.some((o) => Math.abs(o.z - t.p.x) < 3.2)),
     );
     for (const o of orte) fertig.push(text(v(o.z, -1.75), String(o.x)));
   }
