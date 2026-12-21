@@ -37,6 +37,24 @@ Die Aufgabe ist selbst der Baustein, und ein Laie löst sie nur durch das Verfah
 | Tutor-Auswahlfeld ragt bei 360 px 7 px über den Rand; Bedienelemente der Vorlage (Optionsfelder, „Feedback“-Knopf) unter 44 px | Teil der Laufzeit `@lernapps/app-templates`, nicht dieser Seiten. |
 | Schatten `aenderung-vorhersage`: nur zwei der vier Antworten kommen vor | Der Gegenstand ist immer kleiner als der Lampenabstand; ein Versuch mit größeren Gegenständen ließ den naiven Löser unter 70 % fallen. Für eine zweite Version vorgemerkt. |
 
+## Runde 2 (nach den Korrekturen, alle 13 Seiten, 360 px, frischer Laie Klasse 7)
+
+Rohbericht: `/tmp/physik-licht-laientest2/bericht.md`. Gezählt wurde jede einzelne Aufgabe (Nr. 1 bis 3 je Komponente), die im ersten Versuch richtig war, wenn ein Alltagsweg bestand: 137 Aufgaben (Kapitel 1 und 2: 66, Kapitel 3 bis 5: 71). Die Zahl ist nicht mit Runde 1 vergleichbar (dort zählten Aufgabenblöcke). Anzeige: kein seitliches Scrollen, keine Schrift unter 11 px, keine abgeschnittenen Wörter; einzig das Tutor-Auswahlfeld der Vorlage ragt 7 px über den Rand. Keine Rückmeldung nennt das Ergebnis; einzelne nennen die Regel oder die Strategie (Beispiele im Rohbericht).
+
+Nicht ohne die Seite lösbar (0 von 3): Spiegel drehen, Drehung doppelt, Marke stellen, zwei Spiegel, Schirm stellen, Gegenstand rückt, Linse nachstellen, Prisma-Reihenfolge, Filter im Spektrum, Karte im Spektrum, Ben/Malkasten, Handykamera.
+
+Weiter ohne die Seite lösbar, nach Weg:
+
+| Weg des Laien | Aufgaben | Entscheidung |
+|---|---|---|
+| Zeichnung lesen mit Lineal oder Augenmaß | Fleck-Marke, Löcher ausrichten, Schatten Punkte ordnen, Finsternisse (erkennen, Sonnenort, Mondort), Faser, Reflexion `spiegel-ziel`, Winkel ablesen | bleibt: Baustein ist das Zeichnen und Ablesen von Strahlen; die Regel steht auf der Seite (Gerade, Lot, Seitenansicht); die Fehlvorstellungen sind die Optionen |
+| Dreisatz aus Zahlen im Aufgabentext oder der Zeichnung | Fleckhöhe, Loch drei, Schattengröße, Bildhöhe, Baum auf Netzhaut, Faser-Höchstwinkel (90° minus Grenzwinkel) | bleibt offen für die zweite Version: Der Strahlensatz ist die Regel der Seiten, aber die Zahlen im Text lassen die Rechnung ohne die Seite zu. Besserer Weg: Fehler in einer Auswertung finden, Zahlen nur in der Zeichnung. Vorgemerkt. |
+| Schnittmengen aus den gezeigten R/G/B-Feldern | Vorgang zuordnen, Körper im Licht, Anteile am Auge, Filterkette | bleibt: Die Streifen tragen die UND-Regel, die Seite lehrt, dass Filter und Körper nur Anteile durchlassen oder zurückwerfen. Zweiter Weg: Fehler finden (Malkasten, Ben) wird von Laien nicht gelöst. |
+| Alltagswissen | Stab im Wasser, Münze, Tim, Mia, Max, Kissen/Staub, nasse Straße, Halbmond links, halbe Linse | bleibt: Kontrollfragen zu Fehlvorstellungen mit Begründung; je Seite höchstens zwei |
+| Merkregel oder Sichtlinie | Quelle oder beleuchtet, Welche Augen sehen den Ball, Weg des Lichts | bleibt: Grundregel Sehen ist Klasse 5 und 6; die Aufgabe prüft sie an Grenzfällen |
+
+Der Owner entscheidet, ob die Dreisatz-Aufgaben vor dem Merge umgebaut werden oder in einer zweiten Version.
+
 ## Fachprüfung (Sub-Agent mit der Prüfliste des Owners)
 
 Alle Zahlenaufgaben und Seeds nachgerechnet: keine Musterlösung ist falsch. Prüfliste: Strahlenmodell als Modell mit Grenze (erfüllt, Rückblick auf der letzten Seite); Mondphasen nicht durch den Erdschatten (nur als falsche Option; der Merksatz mit der negierten Aussage ist umformuliert); Handykamera mit Vorbehalt Infrarotfilter (erfüllt); Wellenmodell nirgends sonst (erfüllt, nur das Wort Wellenlänge im Rückblick); Absorption, Emission, Transmission und geradlinige Lichtausbreitung werden hier gelehrt (erfüllt).
