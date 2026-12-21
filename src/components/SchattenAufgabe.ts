@@ -88,7 +88,12 @@ function reihum<T>(liste: readonly T[], loesung: (x: T) => string | number, salz
   const reihen = mische(zufall(salz + 1), [...gruppen.values()]);
   const aus: T[] = [];
   for (let i = 0; aus.length < liste.length; i++) for (const r of reihen) if (i < r.length) aus.push(r[i] as T);
-  return aus;
+  // in Fenstern von zwei Runden mischen: die Lösungen bleiben gleich verteilt, folgen aber keinem Takt
+  const fenster = 2 * reihen.length;
+  const n = zufall(salz + 2);
+  const gemischt: T[] = [];
+  for (let i = 0; i < aus.length; i += fenster) gemischt.push(...mische(n, aus.slice(i, i + fenster)));
+  return gemischt;
 }
 const nimm = <T>(liste: readonly T[], seed: number): T => liste[(seed - 1) % liste.length] as T;
 
@@ -121,10 +126,10 @@ function fleckListe(): FleckFall[] {
   if (FLECK) return FLECK;
   const liste: FleckFall[] = [];
   const n = zufall(4711);
-  for (const lx of [1, 2, 3])
+  for (const lx of [2, 3])
     for (const a of [4, 5, 6, 8])
       for (let b = 18; b <= 60; b += 2)
-        for (let ly = 2; ly <= 11; ly++)
+        for (let ly = 3; ly <= 9; ly++)
           for (const d of [-3, -2, -1, 1, 2, 3]) {
             const hy = ly + d;
             if (hy < 1 || hy > 12) continue;
@@ -243,6 +248,7 @@ function lampeAufgabe(seed: number): Task {
 // Ausrichten: wo muss das Loch der mittleren Blende liegen? Blende 3 steht weit weg hinter der Bruchstelle.
 
 interface Ausricht {
+  lx: number;
   x1: number;
   x2: number;
   x3: number;
@@ -253,30 +259,37 @@ interface Ausricht {
 }
 let AUSRICHT: Ausricht[] | undefined;
 /** Wo die mittlere Blende das Loch hätte, wenn man das Lineal in der Zeichnung über die Lücke legt. */
-const linealAusricht = (l: Omit<Ausricht, "yl" | "y2">): number =>
-  l.y1 + ((l.y3 - l.y1) * (l.x2 - l.x1)) / (l.x2 + 3 + 2 + 3 - l.x1);
+const linealAusricht = (l: Omit<Ausricht, "yl" | "y2" | "lx">): number => {
+  // in der Zeichnung: Loch 1 bei x1, die Lücke beginnt 3 cm dahinter, Blende 2 steht 3 cm hinter der Lücke
+  const x2z = l.x1 + 3 + 2 + 3;
+  const x3z = x2z + (l.x3 - l.x2);
+  return l.y1 + ((l.y3 - l.y1) * (x2z - l.x1)) / (x3z - l.x1);
+};
 function ausrichtListe(): Ausricht[] {
   if (AUSRICHT) return AUSRICHT;
   const liste: Ausricht[] = [];
-  for (const x1 of [4, 5, 6, 7, 8, 9])
-    for (let x2 = x1 + 3; x2 <= x1 + 6; x2++)
-      for (let x3 = x2 + 16; x3 <= x2 + 50; x3++)
-        for (let y1 = 1; y1 <= 12; y1++)
-          for (let y3 = 1; y3 <= 12; y3++) {
-            const dy = y3 - y1;
-            if (Math.abs(dy) < 3) continue;
-            const y2 = y1 + (dy * (x2 - x1)) / (x3 - x1);
-            const yl = y1 - (dy * (x1 - 2)) / (x3 - x1);
-            const ys = y1 + (dy * (x3 + 3 - x1)) / (x3 - x1);
-            if (!Number.isInteger(y2) || !Number.isInteger(yl)) continue;
-            if (y2 < 1 || y2 > 12 || yl < 1 || yl > 12 || ys < 1 || ys > 12) continue;
-            // der Regler startet bei 6 cm: der Startwert ist nie die Lösung
-            if (y2 === 6 || y2 === y1) continue;
-            // die Mitte der beiden Löcher, die Höhe der Lampe und das Lineal über die Lücke sind falsche Antworten
-            if (Math.abs(y2 - (y1 + y3) / 2) < 1 || y2 === yl) continue;
-            if (Math.abs(y2 - linealAusricht({ x1, x2, x3, y1, y3 })) < 1) continue;
-            liste.push({ x1, x2, x3, y1, y2, y3, yl });
-          }
+  // Blende 2 und 3 stehen beide weit weg hinter der Bruchstelle: ein Lineal von der Lampe durch Loch 1 trifft nicht
+  for (const lx of [1, 2, 3])
+    for (const x1 of [4, 5, 6, 7, 8])
+      for (let x3 = x1 + 20; x3 <= x1 + 90; x3++)
+        for (let e = 3; e <= 7; e++)
+          for (let y1 = 1; y1 <= 12; y1++)
+            for (let y3 = 1; y3 <= 12; y3++) {
+              const x2 = x3 - e;
+              const dy = y3 - y1;
+              if (Math.abs(dy) < 2 || x1 - lx < 2) continue;
+              const y2 = y1 + (dy * (x2 - x1)) / (x3 - x1);
+              const yl = y1 - (dy * (x1 - lx)) / (x3 - x1);
+              const ys = y1 + (dy * (x3 + 3 - x1)) / (x3 - x1);
+              if (!Number.isInteger(y2) || !Number.isInteger(2 * yl)) continue;
+              if (y2 < 1 || y2 > 12 || yl < 3 || yl > 9 || ys < 1 || ys > 12) continue;
+              // der Regler startet bei 6 cm: der Startwert ist nie die Lösung
+              if (y2 === 6 || y2 === y1 || y2 === y3) continue;
+              // die Mitte der beiden Löcher, die Höhe der Lampe und das Lineal über die Lücke sind falsche Antworten
+              if (Math.abs(y2 - (y1 + y3) / 2) < 1 || y2 === yl) continue;
+              if (Math.abs(y2 - linealAusricht({ x1, x2, x3, y1, y3 })) < 1) continue;
+              liste.push({ lx, x1, x2, x3, y1, y2, y3, yl });
+            }
   AUSRICHT = reihum(liste, (l) => l.y2, 13);
   return AUSRICHT;
 }
@@ -284,10 +297,10 @@ function ausrichtListe(): Ausricht[] {
 function ausrichten(seed: number): Task {
   const l = nimm(ausrichtListe(), seed);
   const box: BoxProps = {
-    name: "Eine Lampe, drei Blenden mit je einem Loch und ein Schirm; die dritte Blende steht weit weg hinter einer Bruchstelle. Das Loch der mittleren Blende kannst du verschieben",
+    name: "Eine Lampe, drei Blenden mit je einem Loch und ein Schirm; Blende 2 und 3 stehen weit weg hinter einer Bruchstelle. Das Loch der mittleren Blende kannst du verschieben",
     art: "blenden",
     zeigen: ["namen"],
-    lampeX: 2,
+    lampeX: l.lx,
     lampeY: l.yl,
     blendeX: l.x1,
     lochY: l.y1,
@@ -295,8 +308,8 @@ function ausrichten(seed: number): Task {
     blende3X: l.x3,
     loch3Y: l.y3,
     schirmX: l.x3 + 3,
-    bruchVon: l.x2 + 3,
-    bruchBis: l.x3 - 3,
+    bruchVon: l.x1 + 3,
+    bruchBis: l.x2 - 3,
   };
   return {
     art: "ausrichten",
@@ -306,7 +319,7 @@ function ausrichten(seed: number): Task {
     optionen: [],
     danach: { zeigen: ["strahl", "namen"], loch2Y: l.y2 },
     lage: "",
-    daten: { lampe: l.yl, x1: l.x1, y1: l.y1, x2: l.x2, x3: l.x3, y3: l.y3, ziel: l.y2 },
+    daten: { lampeX: l.lx, lampe: l.yl, x1: l.x1, y1: l.y1, x2: l.x2, x3: l.x3, y3: l.y3, ziel: l.y2 },
     fall: "ausrichten",
   };
 }
@@ -369,12 +382,25 @@ const WEGE: readonly WegFall[] = [
   },
 ];
 
+/** Die sechs Reihenfolgen von drei Dingen. */
+const REIHEN = [
+  [0, 1, 2],
+  [0, 2, 1],
+  [1, 0, 2],
+  [1, 2, 0],
+  [2, 0, 1],
+  [2, 1, 0],
+] as const;
 function weg(seed: number): Task {
-  const next = rng(seed, 3);
-  const f = WEGE[(seed - 1) % WEGE.length] as WegFall;
+  // fest je Nummer: der Fall, der Platz des richtigen Bilds und die Reihenfolge der falschen; bis 96 alle verschieden
+  const i = seed - 1;
+  const f = WEGE[i % WEGE.length] as WegFall;
+  const runde = Math.floor(i / WEGE.length);
+  const platz = (i + runde) % 4;
   const richtigCode: WegCode = f.sieht === "ding" ? "QDA" : "QA";
-  const falsch: WegCode[] = f.sieht === "ding" ? ["AD", "DA", "QD"] : ["AQ", "QDA", "QD"];
-  const codes = mische(next, [richtigCode, ...falsch]);
+  const falschAlle: WegCode[] = f.sieht === "ding" ? ["AD", "DA", "QD"] : ["AQ", "QDA", "QD"];
+  const falsch = (REIHEN[runde % 6] as readonly number[]).map((k) => falschAlle[k] as WegCode);
+  const codes = [...falsch.slice(0, platz), richtigCode, ...falsch.slice(platz)];
   const boxen = codes.map((code): BoxProps => ({
     name: `Weg des Lichts: ${CODE_TEXT[code]}`,
     art: "sehen",
@@ -499,6 +525,7 @@ function punkte(seed: number): Task {
     const box: BoxProps = {
       name: "Zwei Lampen übereinander, ein Gegenstand und ein Schirm mit den Punkten A, B und C",
       art: "schatten",
+      zeigen: ["namen"],
       lampeX: 2,
       lampeY: l1,
       lampe2Y: l1 + delta,
@@ -514,7 +541,7 @@ function punkte(seed: number): Task {
       richtig: ks.join("-"),
       eingabe: "drei",
       optionen: KLASSEN.map((k) => ({ wert: k, text: KLASSE_TEXT[k] as string })),
-      danach: { zeigen: ["grenzen", "bereiche"] },
+      danach: { zeigen: ["grenzen", "bereiche", "namen"] },
       lage: "",
       daten: {
         l1,
@@ -556,78 +583,113 @@ const AEND_OPTIONEN = [
   { wert: "gk", text: "Der Kernschatten wird größer, der Halbschatten kleiner." },
   { wert: "gg", text: "Kernschatten und Halbschatten werden beide größer." },
   { wert: "kk", text: "Kernschatten und Halbschatten werden beide kleiner." },
+  { wert: "ng", text: "Der Kernschatten bleibt gleich, der Halbschatten wird größer." },
+  { wert: "nk", text: "Der Kernschatten bleibt gleich, der Halbschatten wird kleiner." },
 ];
 
+interface AendFall {
+  fall: (typeof AENDERUNGEN)[number];
+  vor: BoxProps;
+  nach: Partial<BoxProps>;
+  richtig: string;
+  a: number;
+  delta: number;
+  h: number;
+  b0: { kern: number; halb: number };
+  b1: { kern: number; halb: number };
+}
+let AEND: AendFall[] | undefined;
+/** Alle Vorhersage-Aufgaben: die Lösungen „kg“, „gk“, „ng“, „nk“ reihum. Fälle, in denen alles zugleich größer oder
+ * kleiner wird, fehlen: dort hätte die Alltagsregel „alles wächst mit“ recht. */
+function aendListe(): AendFall[] {
+  if (AEND) return AEND;
+  const liste: AendFall[] = [];
+  for (const fall of AENDERUNGEN)
+    for (const gx of [10, 12])
+      for (const a of [6, 7, 8])
+        for (const delta of [2, 3, 4, 5, 6])
+          for (const h of [2, 3, 4, 5, 6])
+            for (let von = 2; von <= 8; von++)
+              for (const dsx of [4, 6, 8, 10]) {
+                const lx = gx - a;
+                // die Lampen stehen um die Mitte des Gegenstands, damit die Schatten auf dem Schirm bleiben
+                const l1 = Math.round(von + h / 2 - delta / 2);
+                const sx = gx + dsx;
+                const vor: BoxProps = {
+                  name: "Zwei Lampen übereinander, ein Gegenstand und ein Schirm",
+                  art: "schatten",
+                  lampeX: lx,
+                  lampeY: l1,
+                  lampe2Y: l1 + delta,
+                  gegenstandX: gx,
+                  gegenstandVon: von,
+                  gegenstandBis: von + h,
+                  schirmX: sx,
+                  zeigen: ["grenzen", "bereiche", "namen"],
+                };
+                const nach: Partial<BoxProps> = {};
+                if (fall === "naeher") nach.nachLampeX = lx + 3;
+                if (fall === "weiter") nach.nachLampeX = lx - 3;
+                if (fall === "auseinander") nach.nachLampe2Y = l1 + delta + 2;
+                if (fall === "zusammen") nach.nachLampe2Y = l1 + delta - 2;
+                if (fall === "schirm-weg") nach.nachSchirmX = sx + 4;
+                if (fall === "schirm-heran") nach.nachSchirmX = sx - 4;
+                if (l1 < 1 || l1 + delta > 12) continue;
+                // rechts vom Schirm braucht das Wort „Kernschatten“ Platz
+                if (
+                  sx > 21 ||
+                  (nach.nachLampeX ?? 2) < 1 ||
+                  (nach.nachLampe2Y ?? 1) > 12 ||
+                  (nach.nachSchirmX ?? 21) > 21
+                )
+                  continue;
+                if ((nach.nachLampe2Y ?? 99) - l1 < 1 || (nach.nachSchirmX ?? 99) < gx + 3) continue;
+                const s0 = schattenSzene(vor);
+                const s1 = schattenSzene({
+                  ...vor,
+                  lampeX: nach.nachLampeX ?? lx,
+                  lampe2Y: nach.nachLampe2Y ?? l1 + delta,
+                  schirmX: nach.nachSchirmX ?? sx,
+                });
+                const alle = [s0, s1].flatMap((sz) => sz.lampen.flatMap((l) => intervall(l, sz)));
+                if (alle.some((y) => y < 0.5 || y > 12.5)) continue;
+                const b0 = breiten(s0);
+                const b1 = breiten(s1);
+                const dk = b1.kern - b0.kern;
+                const dh = b1.halb - b0.halb;
+                if (Math.abs(dh) < 0.6 || Math.min(b0.kern, b1.kern) < 1) continue;
+                const k = Math.abs(dk) < 1e-6 ? "n" : Math.abs(dk) >= 0.6 ? (dk < 0 ? "k" : "g") : undefined;
+                if (k === undefined) continue;
+                const richtig = `${k}${dh < 0 ? "k" : "g"}`;
+                if (richtig === "gg" || richtig === "kk") continue;
+                liste.push({ fall, vor, nach, richtig, a, delta, h, b0, b1 });
+              }
+  AEND = reihum(liste, (f) => f.richtig, 21);
+  return AEND;
+}
+
 function aenderung(seed: number): Task {
-  const next = rng(seed, 6);
-  const fall = AENDERUNGEN[(seed - 1) % AENDERUNGEN.length] as (typeof AENDERUNGEN)[number];
-  return suche(next, (n) => {
-    const gx = wahl(n, [10, 12]);
-    const a = wahl(n, [6, 7, 8]);
-    const lx = gx - a;
-    const delta = wahl(n, [5, 6]);
-    const h = wahl(n, [2, 3]);
-    const von = ganz(n, 4, 7);
-    // die Lampen stehen um die Mitte des Gegenstands, damit die Schatten auf dem Schirm bleiben
-    const l1 = Math.round(von + h / 2 - delta / 2);
-    const sx = gx + wahl(n, [4, 6, 8, 10]);
-    const vor: BoxProps = {
-      name: "Zwei Lampen übereinander, ein Gegenstand und ein Schirm",
-      art: "schatten",
-      lampeX: lx,
-      lampeY: l1,
-      lampe2Y: l1 + delta,
-      gegenstandX: gx,
-      gegenstandVon: von,
-      gegenstandBis: von + h,
-      schirmX: sx,
-      zeigen: ["grenzen", "bereiche"],
-    };
-    const nach: Partial<BoxProps> = {};
-    if (fall === "naeher") nach.nachLampeX = lx + 3;
-    if (fall === "weiter") nach.nachLampeX = lx - 3;
-    if (fall === "auseinander") nach.nachLampe2Y = l1 + delta + 2;
-    if (fall === "zusammen") nach.nachLampe2Y = l1 + delta - 2;
-    if (fall === "schirm-weg") nach.nachSchirmX = sx + 4;
-    if (fall === "schirm-heran") nach.nachSchirmX = sx - 4;
-    if ((nach.nachLampeX ?? 2) < 1 || (nach.nachLampe2Y ?? 1) > 12 || (nach.nachSchirmX ?? 28) > 28) return undefined;
-    if ((nach.nachLampe2Y ?? 99) - l1 <= h || (nach.nachSchirmX ?? 99) < gx + 3) return undefined;
-    const s0 = schattenSzene(vor);
-    const s1 = schattenSzene({
-      ...vor,
-      lampeX: nach.nachLampeX ?? lx,
-      lampe2Y: nach.nachLampe2Y ?? l1 + delta,
-      schirmX: nach.nachSchirmX ?? sx,
-    });
-    const alle = [s0, s1].flatMap((s) => s.lampen.flatMap((l) => intervall(l, s)));
-    if (alle.some((y) => y < 0.5 || y > 12.5)) return undefined;
-    const b0 = breiten(s0);
-    const b1 = breiten(s1);
-    const dk = b1.kern - b0.kern;
-    const dh = b1.halb - b0.halb;
-    if (Math.abs(dk) < 0.6 || Math.abs(dh) < 0.6 || Math.max(b0.kern, b1.kern) < 1) return undefined;
-    const richtig = `${dk < 0 ? "k" : "g"}${dh < 0 ? "k" : "g"}`;
-    return {
-      art: "aenderung",
-      boxen: [vor],
-      richtig,
-      eingabe: "wahl",
-      optionen: AEND_OPTIONEN,
-      danach: nach,
-      lage: `${AEND_TEXT[fall]} Gestrichelt ist der Ort danach.`,
-      daten: {
-        fall,
-        lampenAbstand: a,
-        delta,
-        h,
-        kern0: rund(b0.kern),
-        kern1: rund(b1.kern),
-        halb0: rund(b0.halb),
-        halb1: rund(b1.halb),
-      },
+  const { fall, vor, nach, richtig, a, delta, h, b0, b1 } = nimm(aendListe(), seed);
+  return {
+    art: "aenderung",
+    boxen: [vor],
+    richtig,
+    eingabe: "wahl",
+    optionen: AEND_OPTIONEN,
+    danach: nach,
+    lage: `${AEND_TEXT[fall]} Gepunktet ist der Ort danach.`,
+    daten: {
       fall,
-    } satisfies Task;
-  });
+      lampenAbstand: a,
+      delta,
+      h,
+      kern0: rund(b0.kern),
+      kern1: rund(b1.kern),
+      halb0: rund(b0.halb),
+      halb1: rund(b1.halb),
+    },
+    fall,
+  } satisfies Task;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -750,7 +812,7 @@ function nebelAufgabe(seed: number): Task {
     if (marken.some((m, i) => marken.some((q, j) => j > i && Math.hypot(m.x - q.x, m.y - q.y) < 2.2))) return undefined;
     const reihe = mische(n, marken);
     const box: BoxProps = {
-      name: `Eine Lampe wirft ein Lichtbündel auf eine Wand${mitPappe ? ", eine Pappe steht im Weg" : ""}, ${nebel ? "die Luft ist voller Nebel" : "die Luft ist klar"}. Fünf Marken A bis E`,
+      name: `Eine Lampe wirft ein Lichtbündel auf einen Schirm${mitPappe ? ", eine Pappe steht im Weg" : ""}, ${nebel ? "die Luft ist voller Nebel" : "die Luft ist klar"}. Fünf Marken A bis E`,
       art: "streuung",
       bild: "nebel",
       lampeX: 3,
@@ -902,7 +964,7 @@ export function naivAlle(task: Task): Answer[] {
         y1: Number(d["y1"]),
         y3: Number(d["y3"]),
       };
-      return [n, Math.round(linealAusricht(l)), l.y1, Number(d["lampe"])];
+      return [n, Math.round(linealAusricht(l)), l.y1, Number(d["lampe"]), l.y3];
     }
     default:
       return [n];
@@ -927,7 +989,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
       if (hoehe !== undefined && (hoehe - Number(d["loch"])) * (Number(d["loch"]) - Number(d["lampe"])) < 0)
         return "Die Richtung stimmt nicht: Liegt das Loch unter der Lampe, geht das Licht dahinter weiter nach unten. Es geht nicht wieder nach oben.";
       if (hoehe === Number(d["lineal"]))
-        return "Ein Lineal über die Bruchstelle trifft nicht: In der Lücke fehlt ein langes Stück Weg. Lies an der Skala ab, wie weit der Schirm hinter dem Loch steht, und rechne mit der Merkregel.";
+        return "Ein Lineal über die Bruchstelle trifft nicht: In der Lücke fehlt ein langes Stück Weg. Lies an der Skala ab, wie weit der Schirm hinter dem Loch steht, und rechne mit der Regel im Kasten „Merke“.";
       return "Lies an der Skala ab: Um wie viel ändert sich die Höhe von der Lampe bis zum Loch, auf wie vielen Zentimetern? Wie oft so weit steht der Schirm hinter dem Loch? So oft ändert sich die Höhe dort.";
     }
     case "lampe": {
@@ -939,14 +1001,14 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
         return "Mit der Lampe in Höhe des Lochs geht das Licht waagerecht weiter und verfehlt das Ziel.";
       if (typeof answer === "number" && (answer - hy) * (ziel - hy) > 0)
         return "Die Richtung stimmt nicht: Liegt das Ziel über dem Loch, muss die Lampe unter dem Loch stehen, und umgekehrt.";
-      return "Ein Lineal über die Bruchstelle trifft nicht. Lies ab, wie weit der Schirm hinter dem Loch steht und wie weit die Lampe davor. Die Höhe ändert sich vor dem Loch im selben Verhältnis wie dahinter.";
+      return "Lies an der Skala ab, wie weit der Schirm hinter dem Loch steht und wie weit die Lampe davor. Wie oft so weit ist der Schirm entfernt? So oft größer ist die Höhenänderung hinter dem Loch als davor.";
     }
     case "ausrichten":
       if (falsch)
         return "Du hast die Mitte zwischen Loch 1 und Loch 3 genommen. Das passt nur, wenn Blende 2 genau in der Mitte zwischen den beiden steht. Lies die Abstände an der Skala ab.";
       if (answer === Number(d["lampe"]) || answer === Number(d["y1"]))
         return "Das Licht geht schräg durch Loch 1, nicht waagerecht. Hinter Loch 1 ändert sich die Höhe weiter.";
-      return "Ein Lineal über die Bruchstelle trifft nicht: Blende 3 steht viel weiter weg, als es aussieht. Lies die Abstände an der Skala ab. Blende 2 hat nur einen kleinen Teil des Wegs von Loch 1 bis Loch 3 hinter sich, also auch nur diesen Teil der Höhenänderung.";
+      return "Lies die Abstände an der Skala ab: Die Blenden 2 und 3 stehen hinter der Bruchstelle weit weg. Welcher Teil des Wegs von Loch 1 bis Loch 3 liegt vor Blende 2? Diesen Teil der Höhenänderung hat das Licht dort schon hinter sich.";
     case "weg": {
       const codes = String(d["codes"]).split(",");
       const code = codes[Number(answer) - 1];
@@ -995,7 +1057,7 @@ const lang = (task: Task): string => {
     case "lampe":
       return `Die Lampe steht bei 2 cm, ihre Höhe stellst du ein. Die Blende steht bei ${d["blendeX"]} cm, ihr Loch liegt in ${d["loch"]} cm Höhe. Der Schirm steht weit weg bei ${d["schirmX"]} cm, das Ziel liegt dort in ${d["ziel"]} cm Höhe.`;
     case "ausrichten":
-      return `Die Lampe steht bei 2 cm in ${d["lampe"]} cm Höhe. Blende 1 steht bei ${d["x1"]} cm mit dem Loch in ${d["y1"]} cm Höhe, Blende 2 steht bei ${d["x2"]} cm, Blende 3 weit weg bei ${d["x3"]} cm mit dem Loch in ${d["y3"]} cm Höhe. Das Licht soll durch alle drei Löcher gehen.`;
+      return `Die Lampe steht bei ${d["lampeX"]} cm in ${zahl(Number(d["lampe"]))} cm Höhe. Blende 1 steht bei ${d["x1"]} cm mit dem Loch in ${d["y1"]} cm Höhe, Blende 2 steht weit weg bei ${d["x2"]} cm, Blende 3 bei ${d["x3"]} cm mit dem Loch in ${d["y3"]} cm Höhe. Das Licht soll durch alle drei Löcher gehen.`;
     case "weg":
       return `${d["text"]} Vier Bilder zeigen Pfeile für den Weg des Lichts: ${String(d["codes"])
         .split(",")
@@ -1014,7 +1076,7 @@ const lang = (task: Task): string => {
     case "blickpunkte":
       return `Die Lampe steht bei ${d["lampeX"]} cm in ${d["lampe"]} cm Höhe, der Lichtfleck liegt bei ${d["fleckX"]} cm. Die Fläche ist ${Number(d["rau"]) ? "rau" : "glatt"}. Die Beobachter A bis E stehen an den Orten (Lage in cm, Höhe in cm) ${String(d["punkte"]).split(";").join(", ")}.`;
     default:
-      return `Die Lampe steht bei 3 cm in ${d["y"]} cm Höhe. Die Wand steht bei 26 cm${Number(d["pappeX"]) ? `, eine Pappe steht bei ${d["pappeX"]} cm im Weg` : ""}. Die Luft ist ${Number(d["nebel"]) ? "voller Nebel" : "klar"}. Die Marken A bis E stehen an den Orten (Lage in cm, Höhe in cm) ${String(d["punkte"]).split(";").join(", ")}.`;
+      return `Die Lampe steht bei 3 cm in ${d["y"]} cm Höhe. Der Schirm steht bei 26 cm${Number(d["pappeX"]) ? `, eine Pappe steht bei ${d["pappeX"]} cm im Weg` : ""}. Die Luft ist ${Number(d["nebel"]) ? "voller Nebel" : "klar"}. Die Marken A bis E stehen an den Orten (Lage in cm, Höhe in cm) ${String(d["punkte"]).split(";").join(", ")}.`;
   }
 };
 
@@ -1063,7 +1125,7 @@ const ABOUT: Record<Art, { task: string; mistake: string }> = {
     mistake: "Die Lampe in Höhe des Ziels gestellt, als ginge das Licht waagerecht.",
   },
   ausrichten: {
-    task: "Eine Lampe und drei Blenden, die dritte weit weg hinter einer Bruchstelle. Löcher der ersten und dritten Blende sind gegeben. Das Kind stellt die Höhe des Lochs in der mittleren Blende so ein, dass das Licht durch alle drei Löcher geht.",
+    task: "Eine Lampe und drei Blenden, die zweite und dritte weit weg hinter einer Bruchstelle. Löcher der ersten und dritten Blende sind gegeben. Das Kind stellt die Höhe des Lochs in der mittleren Blende so ein, dass das Licht durch alle drei Löcher geht.",
     mistake: "Das Loch in die Mitte zwischen die beiden anderen gelegt, obwohl die Blende nicht in der Mitte steht.",
   },
   weg: {
@@ -1087,7 +1149,7 @@ const ABOUT: Record<Art, { task: string; mistake: string }> = {
     mistake: "Eine raue Fläche werfe kein Licht zurück; eine glatte sieht man von überall.",
   },
   nebel: {
-    task: "Ein Lichtbündel von der Lampe zur Wand, vielleicht mit einer Pappe im Weg, in klarer Luft oder Nebel. Fünf Marken. Das Kind wählt, welche man von der Seite leuchten sieht.",
+    task: "Ein Lichtbündel von der Lampe zum Schirm, vielleicht mit einer Pappe im Weg, in klarer Luft oder Nebel. Fünf Marken. Das Kind wählt, welche man von der Seite leuchten sieht.",
     mistake: "Das Lichtbündel sieht man auf seinem ganzen Weg, auch in klarer Luft und hinter der Pappe.",
   },
 };

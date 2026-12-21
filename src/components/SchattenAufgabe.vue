@@ -107,7 +107,7 @@ const box = computed<BoxProps>(() => {
   if (props.art === "aenderung") return { ...b, ...task.value.danach, zeigen: [...(b.zeigen ?? []), "wohin"] };
   if (props.art === "fleck" && props.checked && wahl.value !== undefined) {
     const marken = b.marken ?? [];
-    return { ...b, zeigen: ["eigener"], tipp: marken[wahl.value.charCodeAt(0) - 65] };
+    return { ...b, zeigen: ["eigener", "namen"], tipp: marken[wahl.value.charCodeAt(0) - 65] };
   }
   return b;
 });
@@ -116,7 +116,7 @@ const mehrName = computed(() =>
     ? "Welche Augen sehen den Ball?"
     : props.art === "nebel"
       ? "Welche Marken siehst du leuchten?"
-      : "Von welchen Beobachtern aus siehst du den Fleck?",
+      : "Von welchen Beobachtern aus siehst du den Lichtfleck?",
 );
 </script>
 
@@ -135,7 +135,7 @@ const mehrName = computed(() =>
     </template>
     <Schattenbox v-else v-bind="rein(box)" :abspielen="abspielen" />
     <fieldset v-if="task.eingabe === 'wahl'" class="wahl" :class="{ reihe: art === 'fleck' }">
-      <legend>{{ art === "fleck" ? "Auf welche Marke trifft das Licht?" : "Deine Antwort" }}</legend>
+      <legend>Deine Antwort</legend>
       <label v-for="o in task.optionen" :key="o.wert" class="wahlzeile">
         <input type="radio" :name="gruppe" :checked="wahl === o.wert" @change="waehle(o.wert)" />
         <span>{{ o.text }}</span>

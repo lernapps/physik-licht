@@ -84,18 +84,20 @@ blocks:
       - type: generated
         id: brechungswinkel-vergleich
         given:
-          e: { pick: 1, from: { data: licht-uebergaenge } }
+          a: { pick: 1, from: { data: licht-uebergaenge } }
+          b: { pick: 1, from: { data: licht-uebergaenge } }
+          k: { oneOf: ["nur bei A", "nur bei B", "bei beiden", "bei beiden", "bei keinem"] }
+        where:
+          - '["bei keinem", "nur bei B", "nur bei A", "bei beiden"][2 * a.g + b.g] == k'
+          - "a.von != b.von or a.nach != b.nach"
+          - 'a.g + b.g >= 1 or a.antwort == "gleich" or b.antwort == "gleich"'
         task:
-          text: "Ein Lichtstrahl trifft unter {{e.einfall}}° zum Lot auf die Grenze von {{e.von}} zu {{e.nach}}. Ist der Brechungswinkel kleiner, größer oder gleich dem Einfallswinkel?"
-        answer: { value: "e.antwort", compare: { choice: [kleiner, größer, gleich] } }
-        mistakes:
-          - value: "e.f1"
-            message: "{{e.m1}}"
-          - value: "e.f2"
-            message: "{{e.m2}}"
-        hint: Schau auf die Reihenfolge der Stoffe und auf den Winkel.
+          text: "Strahl A trifft unter {{a.einfall}}° zum Lot auf die Grenze von {{a.von}} zu {{a.nach}}. Strahl B trifft unter {{b.einfall}}° zum Lot auf die Grenze von {{b.von}} zu {{b.nach}}. Bei welchem Strahl ist der Brechungswinkel größer als der Einfallswinkel?"
+        answer: { value: k, compare: { choice: [nur bei A, nur bei B, bei beiden, bei keinem] } }
+        hint: Schau bei jedem Strahl auf die Reihenfolge der Stoffe und auf den Winkel. Vom Lot weg heißt größerer Brechungswinkel.
         steps:
-          - "Von {{e.von}} zu {{e.nach}} bei {{e.einfall}}°: {{e.satz}}"
+          - "Strahl A, von {{a.von}} zu {{a.nach}} bei {{a.einfall}}°: {{a.satz}}"
+          - "Strahl B, von {{b.von}} zu {{b.nach}} bei {{b.einfall}}°: {{b.satz}} Also: {{answer}}."
       - type: generated
         id: messreihe-pruefen
         given:

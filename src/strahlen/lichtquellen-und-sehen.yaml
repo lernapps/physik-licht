@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du Lichtquellen und beleuchtete Körper unterscheiden und erklären, wie wir etwas sehen. Du weißt schon, dass Licht geradeaus geht und wie man Lichtstrahlen zeichnet ([Geradlinige Lichtausbreitung](/strahlen/geradlinige-lichtausbreitung/)).
 
-          Im dunklen Raum stehen eine Lampe, ein Ball und ein Auge. Die dicken Pfeile zeigen den Weg des Lichts, die dünnen Pfeile zeigen: Der Ball wirft Licht in viele Richtungen zurück. Schalte die Lampe aus. Nimm den Ball weg. Was sieht das Auge jeweils?
+          Im dunklen Raum stehen eine Lampe, ein Ball und ein Auge. Die dicken Pfeile zeigen den Weg des Lichts ins Auge. Die dünnen Pfeile zeigen: Licht geht von der Lampe zum Ball, und der Ball wirft es in viele Richtungen zurück. Nimm das Häkchen bei „Lampe an“ weg. Setze es wieder und nimm das Häkchen bei „Ball da“ weg. Was sieht das Auge jeweils?
       - type: vue-component
         id: sehen-ausprobieren
         component: Schattenbox
@@ -55,24 +55,35 @@ blocks:
         component: SchattenAufgabe
         props:
           art: weg
-          frage: Welches Bild zeigt den Weg des Lichts, durch den du das siehst?
+          frage: Welches Bild zeigt den Weg des Lichts, durch den du das siehst? Wähle ein Bild.
         examples:
           accepted:
-            - { answer: "4", seed: 1 }
+            - { answer: "1", seed: 1 }
             - { answer: "2", seed: 2 }
           rejected:
-            - { answer: "1", seed: 1 }
+            - { answer: "4", seed: 1 }
             - { answer: "1", seed: 2 }
       - type: generated
         id: quelle-oder-beleuchtet
         given:
-          e: { pick: 1, from: { data: licht-dinge } }
+          a: { pick: 1, from: { data: licht-dinge } }
+          b: { pick: 1, from: { data: licht-dinge } }
+          c: { pick: 1, from: { data: licht-dinge } }
+          k: { oneOf: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3] }
+        where:
+          - "a.name != b.name and a.name != c.name and b.name != c.name"
+          - "a.q + b.q + c.q == k"
+          - "a.h + b.h + c.h != k"
         task:
-          text: "Du siehst {{e.name}}. Ist das eine Lichtquelle oder ein beleuchteter Körper?"
-        answer: { value: "e.art", compare: { choice: [Lichtquelle, beleuchteter Körper] } }
-        hint: "Frage dich: Erzeugt es das Licht selbst, oder wirft es Licht zurück, das von woanders kommt? Hell sein allein sagt es nicht."
+          text: "Du siehst {{a.name}}, {{b.name}} und {{c.name}}. Wie viele davon sind Lichtquellen?"
+        answer: { value: "k", compare: { number: { format: integer } } }
+        mistakes:
+          - value: "a.h + b.h + c.h"
+            message: "Du hast gezählt, was hell aussieht. Hell sein allein sagt nichts: Auch ein beleuchteter Körper kann hell wirken."
+        hint: "Frage dich bei jedem Ding: Erzeugt es das Licht selbst, oder wirft es Licht zurück, das von woanders kommt?"
         steps:
-          - "{{e.grund}} Es ist also: {{answer}}."
+          - "{{a.grund}} {{b.grund}} {{c.grund}}"
+          - "Also sind es {{answer}} Lichtquellen."
       - type: single-choice
         id: lampe-aus
         text: Im ganz dunklen Raum liegt ein Ball. Du schaltest die Lampe aus, die ihn beleuchtet hat. Was siehst du vom Ball, und warum?
@@ -98,7 +109,7 @@ blocks:
         component: SchattenAufgabe
         props:
           art: augen
-          frage: Welche Augen sehen den Ball?
+          frage: Eine Pappe steht im Weg, das Licht geht nicht durch sie hindurch. Welche Augen sehen den Ball? Setze bei jedem passenden Auge ein Häkchen.
         examples:
           accepted:
             - { answer: "D", seed: 1 }

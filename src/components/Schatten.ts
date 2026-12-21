@@ -7,7 +7,8 @@ import type { Element, Helligkeit, V, Weg } from "./Licht.ts";
 /** Höhe der Bank in cm: Blenden und Schirm reichen bis hierher. */
 export const HOCH = 13;
 /** Breite eines Lochs in einer Blende in cm. */
-export const LOCH = 0.8;
+/** Das Loch einer Blende ist winzig (Modell): nur ein schmales Bündel kommt durch, wir zeichnen seine Mitte als Strahl. */
+export const LOCH = 0.35;
 /** Radius des Balls in cm. */
 export const BALL = 1.3;
 /** Dauer eines Ablaufs nach „Prüfen“ in ms: er läuft in Echtzeit. */

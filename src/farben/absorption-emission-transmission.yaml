@@ -112,17 +112,22 @@ blocks:
           f: { pick: 1, from: { data: farben-filter } }
           k: { pick: 1, from: { data: farben-koerper } }
         where:
-          - "(l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b >= 1 and l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b < k.r + k.g + k.b) or (l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b == 0 and k.r + k.g + k.b >= 2 and f.r + f.g + f.b == 2)"
+          - "l.r + l.g + l.b >= 2 and f.r + f.g + f.b >= 2 and k.r + k.g + k.b >= 1"
+          - "l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b >= 1 or k.r + k.g + k.b >= 2"
+          - '["keiner", "nur Blau", "nur Grün", "Grün und Blau", "nur Rot", "Rot und Blau", "Rot und Grün", "alle drei"][4 * l.r * f.r * k.r + 2 * l.g * f.g * k.g + l.b * f.b * k.b] != ["keiner", "nur Blau", "nur Grün", "Grün und Blau", "nur Rot", "Rot und Blau", "Rot und Grün", "alle drei"][4 * k.r + 2 * k.g + k.b]'
         task:
-          text: "Eine Lampe sendet {{l.text}}. Das Licht geht durch einen Filter, der {{f.text}} durchlässt. Danach trifft es einen Körper, der {{k.text}} zurückwirft. Wie viele der drei Anteile (R, G, B) kommen ins Auge?"
+          text: "Eine Lampe sendet {{l.text}}. Das Licht geht durch einen Filter, der {{f.text}} durchlässt. Danach trifft es einen Körper, der {{k.text}} zurückwirft. Welche Anteile (R, G, B) kommen ins Auge?"
         answer:
-          { value: "l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b", compare: { number: { format: integer } } }
+          value: '["keiner", "nur Blau", "nur Grün", "Grün und Blau", "nur Rot", "Rot und Blau", "Rot und Grün", "alle drei"][4 * l.r * f.r * k.r + 2 * l.g * f.g * k.g + l.b * f.b * k.b]'
+          compare:
+            { choice: [keiner, nur Rot, nur Grün, nur Blau, Rot und Grün, Grün und Blau, Rot und Blau, alle drei] }
         mistakes:
-          - value: "l.r + l.g + l.b + f.r + f.g + f.b + k.r + k.g + k.b"
-            message: Du hast die Anteile von Lampe, Filter und Körper zusammengezählt. Ins Auge kommt nur, was überall durchkommt.
+          - value: '["keiner", "nur Blau", "nur Grün", "Grün und Blau", "nur Rot", "Rot und Blau", "Rot und Grün", "alle drei"][4 * k.r + 2 * k.g + k.b]'
+            message: Du hast genommen, was der Körper zurückwerfen kann. Er wirft aber nur zurück, was bei ihm ankommt. Prüfe, was Lampe und Filter durchlassen.
         hint: Gehe die Anteile R, G und B einzeln durch. Ein Anteil kommt nur an, wenn Lampe, Filter und Körper ihn alle haben.
         steps:
-          - Die Lampe sendet {{l.text}}, der Filter lässt {{f.text}} durch, der Körper wirft {{k.text}} zurück. Ins Auge kommt nur, was in allen dreien vorkommt. Das sind {{answer}} Anteile.
+          - Die Lampe sendet {{l.text}}, der Filter lässt {{f.text}} durch, der Körper wirft {{k.text}} zurück. Ins Auge kommt nur, was in allen dreien vorkommt.
+          - "Das ist: {{answer}}."
       - type: vue-component
         id: filterkette
         component: FarbAufgabe

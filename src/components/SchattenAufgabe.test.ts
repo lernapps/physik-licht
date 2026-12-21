@@ -199,7 +199,8 @@ test("aenderung: alle sechs Änderungen kommen vor, die Lösung folgt aus den Br
         schirmX: task.danach.nachSchirmX ?? box.schirmX ?? 20,
       }),
     );
-    expect(task.richtig).toBe(`${nach.kern < vor.kern ? "k" : "g"}${nach.halb < vor.halb ? "k" : "g"}`);
+    const kern = Math.abs(nach.kern - vor.kern) < 1e-6 ? "n" : nach.kern < vor.kern ? "k" : "g";
+    expect(task.richtig).toBe(`${kern}${nach.halb < vor.halb ? "k" : "g"}`);
   }
   expect(faelle.size).toBe(6);
 });
@@ -276,7 +277,7 @@ test("ausrichten: der Regler startet bei 6 cm, das ist nie die Lösung", () => {
 });
 
 // Runde 2: mehrere naive Löser, keine konstante Antwort, nicht „die größte Zahl“, genug verschiedene Aufgaben
-const RUNDE2: Art[] = ["fleck", "lampe", "ausrichten"];
+const RUNDE2: Art[] = ["fleck", "lampe", "ausrichten", "weg", "aenderung"];
 for (const art of RUNDE2) {
   const aufgaben = seeds.map((seed) => generate(seed, props(art)));
   test(`${art}: jeder naive Löser liegt bei mindestens 70 % falsch`, () => {
@@ -303,7 +304,7 @@ for (const art of RUNDE2) {
     expect(trifft(aufgaben, check, groesste)).toBeLessThanOrEqual(0.3);
   });
   test(`${art}: mindestens 67 verschiedene Aufgaben`, () => {
-    expect(verschieden(aufgaben, (t) => t.boxen)).toBe(67);
+    expect(verschieden(aufgaben, (t) => [t.boxen, t.danach, t.lage])).toBe(67);
   });
 }
 

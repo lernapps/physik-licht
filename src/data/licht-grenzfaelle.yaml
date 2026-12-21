@@ -1,11 +1,12 @@
 # Strahlen im Stoff, die von innen auf die Grenze zur Luft treffen (Seite totalreflexion-lichtleiter).
 # `grenz` ist der Grenzwinkel gegen Luft, so gerundet, wie ihn die Seite nennt. Total zurückgeworfen wird ab einem größeren Winkel.
-# `f` ist die falsche Antwort, `m` ihre Rückmeldung: sie nennt den Fehler und den Weg, nie das Ergebnis.
+# `t` ist 1, wenn der Strahl total zurückgeworfen wird (zum Zählen). `f` ist die falsche Antwort, `m` ihre Rückmeldung: sie nennt den Fehler und den Weg, nie das Ergebnis.
 - {
     stoff: Glas,
     grenz: 42,
     winkel: 43,
     antwort: totalreflektiert,
+    t: 1,
     f: tritt aus,
     m: "Der Strahl tritt nur aus, solange sein Winkel kleiner als der Grenzwinkel ist. Vergleiche den Winkel mit dem Grenzwinkel.",
   }
@@ -14,6 +15,7 @@
     grenz: 42,
     winkel: 44,
     antwort: totalreflektiert,
+    t: 1,
     f: tritt aus,
     m: "Der Strahl tritt nur aus, solange sein Winkel kleiner als der Grenzwinkel ist. Vergleiche den Winkel mit dem Grenzwinkel.",
   }
@@ -22,6 +24,7 @@
     grenz: 42,
     winkel: 40,
     antwort: tritt aus,
+    t: 0,
     f: totalreflektiert,
     m: "Nicht jeder große Winkel führt zur Totalreflexion. Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs, nicht mit einem festen Wert.",
   }
@@ -30,6 +33,7 @@
     grenz: 49,
     winkel: 46,
     antwort: tritt aus,
+    t: 0,
     f: totalreflektiert,
     m: "Nicht jeder große Winkel führt zur Totalreflexion. Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs, nicht mit einem festen Wert.",
   }
@@ -38,6 +42,7 @@
     grenz: 49,
     winkel: 47,
     antwort: tritt aus,
+    t: 0,
     f: totalreflektiert,
     m: "Nicht jeder große Winkel führt zur Totalreflexion. Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs, nicht mit einem festen Wert.",
   }
@@ -46,6 +51,7 @@
     grenz: 49,
     winkel: 47,
     antwort: tritt aus,
+    t: 0,
     f: totalreflektiert,
     m: "Nicht jeder große Winkel führt zur Totalreflexion. Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs, nicht mit einem festen Wert.",
   }
@@ -54,6 +60,7 @@
     grenz: 49,
     winkel: 48,
     antwort: tritt aus,
+    t: 0,
     f: totalreflektiert,
     m: "Nicht jeder große Winkel führt zur Totalreflexion. Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs, nicht mit einem festen Wert.",
   }
@@ -62,6 +69,7 @@
     grenz: 49,
     winkel: 48,
     antwort: tritt aus,
+    t: 0,
     f: totalreflektiert,
     m: "Nicht jeder große Winkel führt zur Totalreflexion. Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs, nicht mit einem festen Wert.",
   }
@@ -70,6 +78,7 @@
     grenz: 49,
     winkel: 52,
     antwort: totalreflektiert,
+    t: 1,
     f: tritt aus,
     m: "Der Strahl tritt nur aus, solange sein Winkel kleiner als der Grenzwinkel ist. Vergleiche den Winkel mit dem Grenzwinkel.",
   }
@@ -78,6 +87,7 @@
     grenz: 24,
     winkel: 28,
     antwort: totalreflektiert,
+    t: 1,
     f: tritt aus,
     m: "Der Strahl tritt nur aus, solange sein Winkel kleiner als der Grenzwinkel ist. Vergleiche den Winkel mit dem Grenzwinkel.",
   }
@@ -86,6 +96,7 @@
     grenz: 24,
     winkel: 32,
     antwort: totalreflektiert,
+    t: 1,
     f: tritt aus,
     m: "Der Strahl tritt nur aus, solange sein Winkel kleiner als der Grenzwinkel ist. Vergleiche den Winkel mit dem Grenzwinkel.",
   }
@@ -94,6 +105,7 @@
     grenz: 24,
     winkel: 36,
     antwort: totalreflektiert,
+    t: 1,
     f: tritt aus,
     m: "Der Strahl tritt nur aus, solange sein Winkel kleiner als der Grenzwinkel ist. Vergleiche den Winkel mit dem Grenzwinkel.",
   }
@@ -102,6 +114,7 @@
     grenz: 24,
     winkel: 40,
     antwort: totalreflektiert,
+    t: 1,
     f: tritt aus,
     m: "Der Strahl tritt nur aus, solange sein Winkel kleiner als der Grenzwinkel ist. Vergleiche den Winkel mit dem Grenzwinkel.",
   }
@@ -110,6 +123,7 @@
     grenz: 24,
     winkel: 20,
     antwort: tritt aus,
+    t: 0,
     f: totalreflektiert,
     m: "Nicht jeder große Winkel führt zur Totalreflexion. Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs, nicht mit einem festen Wert.",
   }

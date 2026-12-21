@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du Schatten mit der geraden Ausbreitung des Lichts erklären und ihre Form vorhersagen. Du weißt schon, dass Licht geradeaus geht ([Geradlinige Lichtausbreitung](/strahlen/geradlinige-lichtausbreitung/)).
 
-          Eine kleine Lampe leuchtet auf einen Gegenstand aus Pappe. Auf dem Schirm dahinter entsteht ein Schatten. Die Linien sind die Strahlen, die am Rand des Gegenstands vorbeigehen. Schiebe die Lampe näher an den Gegenstand. Was geschieht mit dem Schatten?
+          Eine kleine Lampe leuchtet auf einen Gegenstand aus Pappe. Auf dem Schirm dahinter entsteht ein Schatten. Die Linien sind die Strahlen, die am Rand des Gegenstands vorbeigehen. Stelle mit dem Regler „Abstand Lampe – Gegenstand“ die Lampe näher an den Gegenstand. Was geschieht mit dem Schatten?
       - type: vue-component
         id: schatten-eine-lampe
         component: Schattenbox
@@ -31,12 +31,12 @@ blocks:
           Rückt die Lampe näher an den Gegenstand, wird der Schatten größer.
       - type: text
         text: |
-          Jetzt leuchten zwei Lampen. Wohin keine Lampe Licht schickt, ist es ganz dunkel: der **Kernschatten** (schwarz). Wohin nur eine Lampe Licht schickt, ist es halb dunkel: der **Halbschatten** (schraffiert). Verschiebe die zweite Lampe und die Abstände und beobachte, wie sich die Streifen am Schirm ändern.
+          Jetzt leuchten zwei Lampen. Wohin keine Lampe Licht schickt, ist es ganz dunkel: der **Kernschatten** (dunkel gefüllt). Wohin nur eine Lampe Licht schickt, ist es halb dunkel: der **Halbschatten** (hellgrau). Die Lampen tragen die Nummern 1 und 2. Stelle mit den Reglern die Höhe der Lampe 2 und den Abstand Lampen – Gegenstand ein und beobachte, wie sich die Streifen am Schirm ändern.
       - type: vue-component
         id: schatten-zwei-lampen
         component: Schattenbox
         props:
-          name: Zwei Lampen untereinander, ein Gegenstand aus Pappe und ein Schirm. Am Schirm sind der Kernschatten (voll) und der Halbschatten (schraffiert) eingezeichnet.
+          name: Zwei Lampen untereinander, ein Gegenstand aus Pappe und ein Schirm. Am Schirm sind der Kernschatten (dunkel) und der Halbschatten (hellgrau) eingezeichnet.
           art: schatten
           lampeX: 4
           lampeY: 5
@@ -70,7 +70,10 @@ blocks:
         blocks:
           - type: text
             text: |
-              Je näher die Lampen am Gegenstand und je weiter sie auseinander stehen, desto breiter ist der Halbschatten. Je näher der Schirm am Gegenstand ist, desto schärfer ist der Schatten. Bei einer kleinen Lampe gilt: Die Schattenhöhe ist das Vielfache der Gegenstandshöhe, um das der Schirm weiter von der Lampe entfernt ist als der Gegenstand. Schattenhöhe zu Höhe verhält sich wie Abstand Lampe–Schirm zu Abstand Lampe–Gegenstand.
+              Je näher die Lampen am Gegenstand und je weiter sie auseinander stehen, desto breiter ist der Halbschatten. Je näher der Schirm am Gegenstand ist, desto schärfer ist der Schatten. Bei einer kleinen Lampe gilt: Die Schattenhöhe ist das Vielfache der Gegenstandshöhe, um das der Schirm weiter von der Lampe entfernt ist als der Gegenstand. Schattenhöhe zu Höhe verhält sich wie Abstand Lampe–Schirm zu Abstand Lampe–Gegenstand. Ist der Gegenstand genau so hoch, wie die zwei Lampen auseinander stehen, laufen die Ränder des Kernschattens parallel: Schiebst du dann die Lampen oder den Schirm, bleibt der Kernschatten gleich hoch.
+      - type: text
+        text: |
+          Bei zwei Lampen rechnest du den Schatten jeder Lampe einzeln aus. Der **Kernschatten** ist das Stück am Schirm, das in beiden Schatten liegt. Ein Beispiel: Die Lampen stehen in 5 cm und 6 cm Höhe, 10 cm vor einer Pappe von 6 cm bis 8 cm Höhe. Der Schirm steht 10 cm dahinter, doppelt so weit von den Lampen. Lampe 1 wirft Schatten von 7 cm bis 11 cm, Lampe 2 von 6 cm bis 10 cm. In beiden Schatten liegt das Stück von 7 cm bis 10 cm: 3 cm Kernschatten.
   - type: section
     id: uebung
     title: Übung
@@ -113,14 +116,14 @@ blocks:
         component: SchattenAufgabe
         props:
           art: aenderung
-          frage: Sage vorher, wie sich Kernschatten und Halbschatten am Schirm ändern. Nach „Prüfen“ läuft es ab.
+          frage: Sage vorher, wie sich Kernschatten und Halbschatten am Schirm ändern. Wähle eine Antwort. Nach „Prüfen“ läuft es ab.
         examples:
           accepted:
-            - { answer: kg, seed: 1 }
-            - { answer: gk, seed: 2 }
-          rejected:
             - { answer: gk, seed: 1 }
-            - { answer: kg, seed: 2 }
+            - { answer: ng, seed: 2 }
+          rejected:
+            - { answer: kg, seed: 1 }
+            - { answer: gg, seed: 2 }
       - type: single-choice
         id: kern-hinter-gegenstand
         text: "Max sagt: „Direkt hinter dem Gegenstand liegt auf dem Schirm immer der Kernschatten.“ Stimmt das bei zwei Lampen, wenn der Schirm weit hinter dem Gegenstand steht?"
@@ -141,24 +144,29 @@ blocks:
       - type: generated
         id: schattengroesse
         given:
-          h: { oneOf: [3, 4, 5, 6, 8, 9, 10, 12] }
-          a: { oneOf: [10, 15, 20, 30] }
-          b: { oneOf: [10, 15, 20, 30, 40] }
+          L1: { int: [2, 8] }
+          d: { oneOf: [1, 2, 3] }
+          u: { int: [3, 9] }
+          g: { oneOf: [2, 3, 4, 5, 6] }
+          a: { oneOf: [10, 20] }
+          b: { oneOf: [10, 20, 30, 40] }
         where:
-          - "decimals(h * (a + b) / a) == 0"
-          - "a != b"
-          - "h != a"
+          - "(u + g) * (a + b) / a - L1 * b / a <= 30"
+          - "u * (a + b) / a - (L1 + d) * b / a >= 0"
+          - "decimals(g * (a + b) / a - d * b / a) == 0 and decimals(d * b / a) == 0"
+          - "g * (a + b) / a - d * b / a > 0"
+          - "g * (a + b) / a - d * b / a != g"
         task:
-          text: "Eine kleine Lampe steht {{a}} cm vor einem Gegenstand, der {{h}} cm hoch ist. Der Schirm steht {{b}} cm hinter dem Gegenstand. Wie hoch ist der Schatten auf dem Schirm?"
-        answer: { value: "h * (a + b) / a", compare: { number: { format: integer, unit: "cm" } } }
+          text: "Zwei kleine Lampen stehen übereinander, die untere in {{L1}} cm Höhe, die obere {{d}} cm darüber. {{a}} cm vor ihnen hängt eine {{g}} cm hohe Pappe, ihr unterer Rand in {{u}} cm Höhe. Der Schirm steht {{b}} cm hinter der Pappe. Wie hoch ist der Streifen Kernschatten am Schirm?"
+        answer: { value: "g * (a + b) / a - d * b / a", compare: { number: { format: integer, unit: "cm" } } }
         mistakes:
-          - value: "h"
-            message: "Der Schatten ist nicht so hoch wie der Gegenstand. Die Strahlen gehen auseinander, darum ist der Schatten größer."
-          - value: "h * b / a"
-            message: "Du hast nur das Stück gerechnet, um das der Schatten über den Gegenstand hinausgeht. Der Schatten ist so hoch wie der Gegenstand plus dieses Stück."
-          - value: "h + b"
-            message: "Der Schatten wächst nicht um die Strecke zum Schirm. Er wächst im Verhältnis: Der Schirm ist weiter von der Lampe weg als der Gegenstand."
-        hint: "Der Schirm ist ({{a}} + {{b}}) cm von der Lampe entfernt, der Gegenstand {{a}} cm. Im selben Verhältnis ist der Schatten höher als der Gegenstand."
+          - value: "g * (a + b) / a"
+            message: "So hoch ist der Schatten einer einzigen Lampe. Bei zwei Lampen liegt der Kernschatten nur dort, wo beide Schatten übereinanderliegen."
+          - value: "g * (a + b) / a + d * b / a"
+            message: "Das ist alles, was nicht hell ist: Kernschatten und Halbschatten zusammen. Gefragt ist nur der Streifen, den keine Lampe erreicht."
+          - value: "g"
+            message: "Der Schatten ist nicht so hoch wie die Pappe. Die Strahlen gehen auseinander."
+        hint: "Rechne für jede Lampe aus, von wo bis wo ihr Schatten am Schirm reicht. Der Kernschatten ist das Stück, das in beiden Schatten liegt."
         steps:
-          - 'Verhältnis der Abstände von der Lampe: $\frac{{{a}} + {{b}}}{{{a}}}$.'
-          - 'Höhe des Schattens: $\frac{{{a}} + {{b}}}{{{a}}} \cdot {{h}} = {{answer}}$ cm.'
+          - 'Der Schirm ist $\frac{{{a}} + {{b}}}{{{a}}}$-mal so weit von den Lampen weg wie die Pappe. So oft so hoch wie die Pappe ({{g}} cm) ist der Schatten jeder Lampe.'
+          - "Die obere Lampe steht {{d}} cm höher. Ihr Schatten liegt darum tiefer, um diesen Unterschied mal {{b}} : {{a}}. Um so viel ist das Stück kürzer, das in beiden Schatten liegt. Der Kernschatten ist {{answer}} cm hoch."

@@ -281,7 +281,8 @@ const satz = computed(() => {
       </label>
       <label v-if="st('abstand')">
         <span
-          >Abstand Lampen – Gegenstand: <b>{{ zahl(abstand) }}</b> cm</span
+          >{{ lampe2Y || props.lampe2Y ? "Abstand Lampen – Gegenstand" : "Abstand Lampe – Gegenstand" }}:
+          <b>{{ zahl(abstand) }}</b> cm</span
         >
         <input v-model.number="abstand" type="range" min="4" max="8" step="1" />
       </label>
@@ -291,7 +292,7 @@ const satz = computed(() => {
       </label>
       <label v-if="st('ballDa')" class="schalter">
         <input v-model="ballDa" type="checkbox" />
-        <span>Ball auf dem Tisch</span>
+        <span>Ball da</span>
       </label>
       <label v-if="st('rau')" class="schalter">
         <input v-model="rau" type="checkbox" />
@@ -365,7 +366,15 @@ svg {
 }
 .f-strich {
   fill: none;
-  stroke-dasharray: 3 3;
+  stroke-dasharray: 1.5 3;
+}
+.p-hell {
+  fill: currentColor;
+  fill-opacity: 0.22;
+}
+.p-grau {
+  fill: currentColor;
+  fill-opacity: 0.5;
 }
 .lineal-band {
   stroke-width: 9;

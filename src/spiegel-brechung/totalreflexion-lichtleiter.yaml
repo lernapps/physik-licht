@@ -74,16 +74,22 @@ blocks:
       - type: generated
         id: total-ja-nein
         given:
-          e: { pick: 1, from: { data: licht-grenzfaelle } }
+          a: { pick: 1, from: { data: licht-grenzfaelle } }
+          b: { pick: 1, from: { data: licht-grenzfaelle } }
+          k: { oneOf: ["nur bei A", "nur bei B", "bei beiden", "bei keinem", "nur bei B"] }
+        where:
+          - '["bei keinem", "nur bei B", "nur bei A", "bei beiden"][2 * a.t + b.t] == k'
+          - "a.stoff != b.stoff or a.winkel != b.winkel"
         task:
-          text: "Ein Strahl im {{e.stoff}} trifft unter {{e.winkel}}° zum Lot von innen auf die Grenze zur Luft. Was geschieht?"
-        answer: { value: "e.antwort", compare: { choice: [totalreflektiert, tritt aus] } }
+          text: "Strahl A läuft in {{a.stoff}} und trifft unter {{a.winkel}}° zum Lot von innen auf die Grenze zur Luft. Strahl B läuft in {{b.stoff}} und trifft unter {{b.winkel}}° zum Lot auf die Grenze zur Luft. Welcher Strahl wird total zurückgeworfen?"
+        answer: { value: k, compare: { choice: [nur bei A, nur bei B, bei beiden, bei keinem] } }
         mistakes:
-          - value: "e.f"
-            message: "{{e.m}}"
-        hint: Vergleiche den Winkel mit dem Grenzwinkel dieses Stoffs in der Tabelle.
+          - value: '["bei keinem", "nur bei B", "nur bei A", "bei beiden"][2 * (1 - a.t) + 1 - b.t]'
+            message: "Du hast es genau umgekehrt. Total zurückgeworfen wird ein Strahl, dessen Winkel zum Lot größer ist als der Grenzwinkel seines Stoffs."
+        hint: Vergleiche bei jedem Strahl den Winkel mit dem Grenzwinkel seines Stoffs in der Tabelle.
         steps:
-          - "Der Grenzwinkel von {{e.stoff}} ist {{e.grenz}}°. Bei {{e.winkel}}° gilt: {{answer}}."
+          - "Der Grenzwinkel von {{a.stoff}} ist {{a.grenz}}°, Strahl A trifft unter {{a.winkel}}° auf. Der Grenzwinkel von {{b.stoff}} ist {{b.grenz}}°, Strahl B trifft unter {{b.winkel}}° auf."
+          - "Total zurückgeworfen wird nur ein Strahl über dem Grenzwinkel: {{answer}}."
       - type: vue-component
         id: licht-in-faser
         component: LichtAufgabe
