@@ -37,7 +37,53 @@ Jede Übungskomponente folgt dem Explainer-Vertrag (`answer`, `seed`, `checked`;
 
 ## Figures
 
-Alle Zeichnungen sind SVG in den Komponenten. Keine eigenen Farben: Linienart, Muster und Beschriftung unterscheiden (Strahlen durchgezogen, Lot gestrichelt, Hilfslinien punktiert). Schrift mindestens 11 px bei 360 px Breite. Jede Zeichnung hat einen Text für Screenreader und für Lesende ohne JavaScript.
+Alle Zeichnungen sind SVG in den Komponenten. Keine eigenen Farben für Bedeutungen: Linienart, Füllung und Beschriftung unterscheiden. Schrift mindestens 11 px bei 360 px Breite. Jede Zeichnung hat einen Text für Screenreader und für Lesende ohne JavaScript.
+
+### Linien und Flächen (gilt in jeder Komponente)
+
+| Zeichen | Bedeutung | Beschriftung |
+|---|---|---|
+| durchgezogen, mit Pfeilspitze | Lichtstrahl | mehrere Strahlen in einer Zeichnung: Name am Strahlende (A–D, R/G/B, „1“/„2“ für Lampe 1/2) |
+| gestrichelt | nur das Lot | „Lot“ |
+| strichpunktiert | Achse oder Bezugsebene (Linsenachse, Faserachse, Erdbahnebene) | „Achse“, „Erdbahnebene“ |
+| gepunktet | vorher, ohne, danach, deine Antwort (Spiegel vorher, Weg ohne Block/Prisma, Ort danach, dein Strahl) | „vorher“, „ohne …“, „danach“, „dein Strahl“ |
+| dünn durchgezogen, ohne Pfeil | Bahn, Rand, Tisch, Schirm | „Bahn“, „Schirm“ |
+| grau gefüllt | Gegenstand im Licht (Pappe, Blende, Abdeckung) | „Gegenstand“, „Blende“ |
+| dunkel gefüllt | kein Licht: Kernschatten, Nachtseite, dunkle Mondhälfte | „Kernschatten“, „Nacht“ |
+| hell gefüllt (hellgrau) | Halbschatten | „Halbschatten“ |
+| weiß | hell | – |
+| ≈ auf Tisch und Strahl | Bruchstelle: hier fehlt ein Stück der Strecke, die Maße stehen an der Zeichnung | Maßzahl |
+
+Strahlen, die mehrere sind (zwei Lampen, Farben R/G/B), unterscheiden sich durch den Namen am Strahl; ein Strichmuster dafür ist verboten, weil gestrichelt und gepunktet schon belegt sind. Muster zusätzlich zur Füllung nur, wo der Kontrast es braucht.
+
+## Components
+
+Jede Komponente wird beim ersten Einsatz in der App mit einer kleinen Geschichte eingeführt (2–4 Sätze, „Stell dir vor …“, Alltag der Stufe), danach: was man sieht, was man bedient. Eine Aufgabenkomponente bekommt vor ihrer ersten Aufgabe einen Satz Geschichte und „So antwortest du“. Auf jeder weiteren Seite nennt der Text die Bedienelemente, die dort vorkommen. Nichts Ungenutztes: Was eine Komponente auf einer Seite zeigt (Regler, Legende, Beschriftung, Größe), kommt im Text der Seite vor oder wird dort gebraucht.
+
+| Komponente | Einführung (Seite, Block) | Geschichte | Bedienung | Begriffe | Beschriftung in der Zeichnung |
+|---|---|---|---|---|---|
+| Schattenbox | strahlen/geradlinige-lichtausbreitung, `blende-ausprobieren` | Taschenlampe im dunklen Zimmer, Pappe mit Loch, Fleck an der Wand | Regler „Höhe der Lampe“, „Höhe der Lampe 2“, „Höhe des Lochs“, „Abstand Lampe – Gegenstand“ (bei zwei Lampen „Abstand Lampen – Gegenstand“), Schritt 1 cm; Kästchen „Lineal anlegen“, „Lampe an“, „Ball da“, „Fläche ist rau“, „Nebel in der Luft“ | Lampe, Blende, Loch, Schirm, Fleck, Gegenstand, Kernschatten, Halbschatten, Bruchstelle | Lampe (1, 2), Blende (1, 2, 3), Schirm, Fleck, Gegenstand, Kernschatten, Halbschatten, Auge, Ball, Marken A–E, Skala in cm |
+| SchattenAufgabe | strahlen/geradlinige-lichtausbreitung, `fleck-marke` | Mia will den Lichtfleck auf eine Marke am Schirm bringen | Auswahl „Marke A…“, Regler (Schritt 1 cm), Kästchen „Auge A…“/„Beobachter A…“, Auswahl je Punkt „hell / Halbschatten / Kernschatten“, Auswahl „Bild 1…4“; danach „Prüfen“, der Strahl läuft in Echtzeit | wie Schattenbox | wie Schattenbox |
+| Mondbahn | sonne-erde-mond/mondphasen, `bahn-ausprobieren` | Jeden Abend zur gleichen Zeit aus dem Fenster nach dem Mond schauen | Regler „Stellung des Monds auf der Bahn“ (5°), Knöpfe „Eine Marke zurück/weiter“, „Mond laufen lassen“; Auswahl „Neumond/Vollmond“, Regler „Monate später“ | Bahn, Marke, Neumond, zunehmend, Vollmond, abnehmend, Erdbahnebene | Sonne, Erde, Mond, Marken, Erdbahnebene |
+| MondAufgabe | sonne-erde-mond/mondphasen, `marke-stellen` | Lea hat den Mond fotografiert und will wissen, wo er auf der Bahn stand | Auswahl „Marke 1–8“ (auch Klick), Auswahl der Scheibe, Auswahl „Deine Antwort“ | wie Mondbahn | wie Mondbahn; Scheibe „So sieht die Erde den Mond“ |
+| Mondschatten | sonne-erde-mond/finsternisse, `sonnenort-ausprobieren` | Mitten am Tag wird es für ein paar Minuten dunkel | Regler „Dein Ort“ | Kernschatten, Halbschatten, Nachtseite | Sonne, Erde, Mond, Du, Orte A–D, Kernschatten, Halbschatten |
+| Lichtbox | spiegel-brechung/reflexion, `spiegel-ausprobieren` | Mit einem Taschenspiegel einen Sonnenfleck an die Tafel lenken | Regler mit − / + „Spiegel drehen“, „Einfallswinkel“, „Winkel zur Achse“ (1°); Auswahl „Stoff“, „Der Strahl kommt aus“ | Lot, Einfallswinkel, Ausfallswinkel, Brechungswinkel, Grenzwinkel, Totalreflexion, Achse | Lampe, Spiegel, Lot, vorher, Stoffnamen, Achse, Winkel in ° |
+| LichtAufgabe | spiegel-brechung/reflexion, `winkel-ablesen` | Ein Laserstrahl in einem Escape-Raum soll über Spiegel ins Ziel | Regler mit − / +, Eingabe „Deine Antwort in Grad“, Auswahl „Deine Antwort“, Kästchen | wie Lichtbox | wie Lichtbox; Wege A–D mit Namen am Strahl |
+| Linsenbox | linsen-auge/sammellinse-abbildung, `schirm-suchen` | Mit einer Lupe das Fenster auf die Wand abbilden | Regler mit − / + in Kästchen „Gegenstandsweite g“, „Brennweite f“, „Schirm“, „Brennweite der Augenlinse“; Auswahl „Linse abdecken“, „Brille“; Kästchen „Parallelstrahl bis zur Linse zeigen“, „Mittelpunktstrahl zeigen“ | Sammellinse, Brennpunkt F, Brennweite f, Gegenstandsweite g, Bildweite b, Parallelstrahl, Mittelpunktstrahl, Netzhaut, Augenlänge | Gegenstand, Linse, F, 2F, Achse, Schirm, Netzhaut, Brille, scharf/unscharf |
+| LinsenAufgabe | linsen-auge/sammellinse-abbildung, `weg-hinter-linse` | Ein Fotoapparat soll scharf stellen | Auswahl „Deine Antwort“; Regler und Kästchen der Linsenbox | wie Linsenbox | wie Linsenbox |
+| Farbbox | farben/absorption-emission-transmission, `kette-ausprobieren` | Ein roter Scheinwerfer im Theater auf einem weißen Kleid | Auswahl „Lampe“, „Filter“, „Körper“, „Prisma“; Knopf „Licht laufen lassen“ | Anteil, R/G/B, Filter, Körper, Absorption, Transmission, Emission, Prisma, Spektrum | Lampe, Filter, Körper, Auge, Schirm, Felder R/G/B, Strahlen mit Namen R/G/B |
+| FarbAufgabe | farben/absorption-emission-transmission, `vorgang-zuordnen` | Die Bühnentechnik plant Licht für ein Stück | Auswahl „Deine Antwort“ | wie Farbbox | wie Farbbox |
+
+Diese Tabelle ist das Soll; die Kapitel-Slices gleichen die Komponenten an. Ändert sich eine Bedienung, ändert sich die Zeile hier im selben Commit.
+
+## Exercises that need the page (Runde 2)
+
+- Jede Aufgabe braucht einen Gedanken der Seite (Regel, Begriff, Größe, Tabelle), der nicht im Aufgabentext steht. Fehlt er auf der Seite, kommt ein kurzer Block dazu oder die Aufgabe fliegt raus.
+- Gibt es eine Zeichnung, stehen die Zahlen dort. Lineal-Abkürzungen am Bildschirm sind zu verhindern (Bruchstelle, Ziel jenseits der Zeichnung).
+- Je Generator mehrere naive Löser (Alltag, Dreisatz mit Textzahlen, konstante Antwort, größte Zahl); jeder liegt bei mindestens 70 % der 67 Seeds falsch, keine konstante Antwort und nicht „die größte Zahl“ trifft mehr als 30 %.
+- Aufgaben mit nur zwei Antworten meiden; bleibt eine, Begründung im Laientest-Bericht.
+- Kein Pool unter 67 verschiedenen Aufgaben, wo der Generator mehr hergibt.
+- Übungs-IDs bleiben, auch wenn die Art wechselt.
 
 ## Sources
 

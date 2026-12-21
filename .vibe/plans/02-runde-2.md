@@ -4,7 +4,7 @@
 # Archetype, as in the app's first plan. Allowed values: explainer, interactive, quiz.
 archetype: explainer
 # Current phase. Allowed values: explore, plan, code, commit.
-phase: plan
+phase: code
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
@@ -34,6 +34,8 @@ Die Übungen verlangen die Seite: Die Dreisatz-Aufgaben lesen ihre Werte aus ein
 - Branch `runde-2` ab `origin/main` statt `increment/02-runde-2`: Vorgabe des Orchestrators für alle Physik-Apps.
 - Checkpoints beantwortet der Orchestrator (spricht für den Owner); Antworten mit „(Orchestrator)“.
 - Keine neuen Bausteine, keine neuen Seiten; Seiten-IDs, URLs und Tutorregeln bleiben.
+- Kein `scope`: keine offene Aufgabe, kein Material des Owners (wie in Version 1).
+- Übungs-IDs bleiben, auch wo die Art wechselt (`fleck-hoehe`, `bildhoehe`); nur `loch-drei` fällt weg (keine Tutorregel, kein Seitentext nennt es).
 
 ## Notes
 
@@ -123,8 +125,9 @@ Drin: die Funde aus Issue #2, Einführung jeder Komponente mit Geschichte, gleic
 - [x] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
 - [x] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
       what is new. At most 2 questions.
-- [ ] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
+- [x] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
       them, then ask again.
+      Creator: Plan: Ja, bau so; Leitfaden zuerst, dann Musterseite, dann Checkpoint Musterseite mit Screenshots (360 px, Desktop) und Bericht des fremden Laientests. Legende ja, mit zwei Änderungen: Kernschatten und Unbeleuchtetes dunkel gefüllt, Halbschatten hell gefüllt, je mit Namen, gepunktet nur für Linien; Faser mit 4 Antworten (beide / nur der flachere / nur der steilere / keiner). Sub-Agenten für Kapitel 2–5 erlaubt, mit fertigem Leitfaden (Orchestrator)
 
 ### Content method
 
@@ -134,14 +137,14 @@ Linien und Flächen, in jeder Komponente gleich (kommt als Legende in den Leitfa
 - Achse und Bezugsebene (Linsenachse, Faserachse, Erdbahnebene): strichpunktiert, beschriftet.
 - Vorher, ohne, eigene Antwort (Spiegel vorher, Weg ohne Block/Prisma, Ort danach, dein Strahl): gepunktet, beschriftet.
 - Bahn, Ränder, Gegenstände: dünn durchgezogen ohne Pfeil; Gegenstände (Pappe, Blende, Abdeckung) grau gefüllt und beschriftet.
-- Flächen: unbeleuchtet (Kernschatten, Nachtseite, dunkle Mondhälfte) schraffiert; Halbschatten gepunktet; hell weiß.
+- Flächen: unbeleuchtet (Kernschatten, Nachtseite, dunkle Mondhälfte) dunkel gefüllt; Halbschatten hell gefüllt (grau); je mit Namen an der Fläche; hell weiß. Muster zusätzlich nur, wo der Kontrast es braucht. Gepunktet gibt es nur für Linien.
 
 Muster je Slice:
 - Geschichte vor dem ersten Einsatz jeder Komponente, 2–4 Sätze, aus dem Alltag der Stufe („Stell dir vor …“), danach was man sieht und was man bedient. Aufgabenkomponenten: ein Satz Geschichte vor der ersten Aufgabe der Seite, auf der sie zuerst vorkommt, plus „So antwortest du“.
 - Bruchstelle (Kapitel 1, neu in Schattenbox): Zwei schräge Striche (≈) auf Tisch und Strahl; links und rechts maßstäblich, dazwischen fehlt ein Stück, die Maße stehen an der Zeichnung (Bemaßungspfeil „40 cm“). Grund: Der Lineal-Trick ersetzt sonst die Regel der Seite. Die Seite führt sie in der Erklärung mit einer Schattenbox ein (Lernaktion: Schirm wegrücken, bis er hinter die Bruchstelle springt; Merke: auf dem doppelten Weg doppelte Höhenänderung). Kann: Werte zeigen, Strahl nach „Prüfen“ durch die Lücke weiterführen. Kann nicht: Ablesen mit dem Lineal über die Lücke.
 - Umkehraufgabe (`fleck-hoehe`, SchattenAufgabe art `lampe`): Regler für die Höhe der Lampe, Ziel ist eine Marke am fernen Schirm.
 - Konstruktionsaufgabe Bildhöhe (`bildhoehe`, LinsenAufgabe art `bildhoehe`): Zeichnung wie `schirm`, ohne Schirm; Auswahl der Bildhöhe aus vier Kästchen-Werten (richtig, so groß wie der Gegenstand, Bild im Brennpunkt, Weiten vertauscht).
-- Generated mit Seitenwissen: `schattengroesse` (zwei Lampen, Breite des Kernschattens), `baum-netzhaut` (Augenlänge nur auf der Seite), `faser-hoechstwinkel` (Stoff aus der Tabelle, zwei Strahlen, drei Antworten: beide / nur der flachere / keiner), `quelle-oder-beleuchtet` (drei Dinge, Anzahl der Lichtquellen 0–3). Je Generator mehrere naive Löser (Alltag, Dreisatz mit Textzahlen, konstante Antwort, größte Zahl), jeder ≥ 70 % falsch.
+- Generated mit Seitenwissen: `schattengroesse` (zwei Lampen, Breite des Kernschattens), `baum-netzhaut` (Augenlänge nur auf der Seite), `faser-hoechstwinkel` (Stoff aus der Tabelle, zwei Strahlen, vier Antworten: beide / nur der flachere / nur der steilere / keiner), `quelle-oder-beleuchtet` (drei Dinge, Anzahl der Lichtquellen 0–3). Je Generator mehrere naive Löser (Alltag, Dreisatz mit Textzahlen, konstante Antwort, größte Zahl), jeder ≥ 70 % falsch.
 - Seitenwissen vorher: Was eine Aufgabe neu braucht, steht vorher auf der Seite (Bruchstelle und Merke Kap. 1, Kernschatten-Breite mit zwei Lampen als Beispiel in der Erklärung Schatten, Augenlänge 24 mm auf der Seite Auge).
 - Alte gespeicherte Stände: Test, dass eine Seite mit altem Stand (alte Art, `loch-drei`) lädt; Browser-Check mit altem localStorage.
 - Radiogruppen: Name aus `useId()`, Test mit zwei Komponenten auf einer Seite.
@@ -159,15 +162,15 @@ Je Seite Voraussetzungen: unverändert (kein Recap).
 
 ### Tasks
 
-- [ ] `git switch -c increment/<NN>-<short name>` from `main`. Commit this plan on it.
-- [ ] Load skill `lernapps-cli`. Update the app as its section "Update" says. Commit the update alone and fix its
+- [x] (skipped: Branch runde-2 nach Vorgabe des Orchestrators, schon angelegt) `git switch -c increment/<NN>-<short name>` from `main`. Commit this plan on it.
+- [x] Load skill `lernapps-cli`. Update the app as its section "Update" says. Commit the update alone and fix its
       findings before any content. The update replaces the `lernapps-*` skills: read again those you use.
-- [ ] Load skill `lernapps-explainer` and the content guide.
-- [ ] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
+- [x] Load skill `lernapps-explainer` and the content guide.
+- [x] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
       skill `lernapps-explainer` names for this app's content.
-- [ ] Decide whether the app needs `scope`, as "`scope`" in
+- [x] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
-- [ ] Leitfaden zuerst: Linienarten-Legende, Tabelle je Komponente (Name, Bedienung, Begriffe, Beschriftung, Seite der Einführung), Muster Geschichte und Übungs-Umbau in .agents/skills/app-content/SKILL.md (ich selbst, kein Sub-Agent)
+- [x] Leitfaden zuerst: Linienarten-Legende, Tabelle je Komponente (Name, Bedienung, Begriffe, Beschriftung, Seite der Einführung), Muster Geschichte und Übungs-Umbau in .agents/skills/app-content/SKILL.md (ich selbst, kein Sub-Agent)
 - [ ] Musterseite strahlen/geradlinige-lichtausbreitung: Geschichte für Schattenbox und SchattenAufgabe, Bruchstelle in der Zeichnung, fleck-marke und loecher-ausrichten mit fernem Schirm/Blende und Pool ≥ 67, fleck-hoehe als Umkehraufgabe (ID bleibt), loch-drei raus, Schirm-Beschriftung, naive Löser, Test alter gespeicherter Stand (ich selbst)
 - [ ] strahlen/lichtquellen-und-sehen, schatten, streuung: quelle-oder-beleuchtet mit drei Dingen, schattengroesse mit zwei Lampen (Kernschatten), Pools weg und aenderung ≥ 67, Beschriftungen (Gegenstand, Schirm statt Wand/Pappe), Linienarten, „Abstand Lampe“ (ich selbst, nach der Musterseite)
 - [ ] sonne-erde-mond: Geschichte für Mondbahn, MondAufgabe, Mondschatten; Mond und Sonne beschriften, Prozent und ungenutzte Knöpfe einbinden oder entfernen, eine Unterschrift der Mondscheibe, Linienarten Seitenansicht, Pools marke und scheibe (Sub-Agent A möglich, eigener Worktree)
