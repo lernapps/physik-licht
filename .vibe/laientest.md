@@ -66,3 +66,27 @@ Bleibt (Modellvereinfachungen und Umfang): das reduzierte Auge mit 24 mm Länge 
 ## Nicht geprüft
 
 Safari und Firefox, Bildschirmleser und Tastaturbedienung von Hand, Lehrplan und Schulbuch eines Bundeslands.
+
+## Runde 2 der Überarbeitung (Issue #2, Branch `runde-2`)
+
+Prüfer: frische Sub-Agenten ohne Kenntnis der Absicht und der Lösungen, nur Browser (Brief der Vorlage `lernapps-learner-check`). Erst die Übung ohne die Seite (5 Aufgabennummern je Übung), dann die Seite lesen.
+
+### Kapitel 1, Musterseite `geradlinige-lichtausbreitung` (Laie Klasse 5, 360 und 1280 px)
+
+Ohne die Seite im ersten Versuch richtig (vor den Korrekturen):
+
+| Übung | Richtig | Weg | Entscheidung |
+|---|---|---|---|
+| `fleck-marke` (ferner Schirm hinter der Bruchstelle) | 0 von 5 | Lineal über die Bruchstelle | bleibt; nach dem Lesen 5 von 5 |
+| `fleck-hoehe` (Lampe einstellen, Umkehraufgabe) | 1 von 5 | Lineal, einmal geraten | bleibt; nach dem Lesen 5 von 5 |
+| `loecher-ausrichten` | 5 von 5 | Lineal von der Lampe durch Loch 1 bis Blende 2 (Blende 2 stand vor der Bruchstelle) | behoben: Blende 2 und 3 stehen jetzt beide hinter der Bruchstelle |
+| `lampe-hoeher` | 1 von 1 | Alltag („Taschenlampe zeigt nach unten“), Option mit „Gerade“ | ersetzt: Vorhersage „Blende näher an die Lampe“, Optionen gleich gebaut |
+| `toms-zeichnung` | 1 von 1 | Abzählen der Zahlen im Text | ersetzt: Fehler finden mit der Bruchstelle (Lineal über die Lücke), keine Zahlen |
+
+Weitere Funde, behoben: Lineal-Häkchen ohne Wirkung (entfernt), Fächerlinien unerklärt, Einstieg zeigt das Ergebnis vor der Vorhersage (jetzt erst „Was glaubst du?“), Beispiel der Bruchstelle stand schon eingestellt (startet jetzt anders), „≈“ statt „//“, Höhen zwischen Gitterlinien zu schätzen (Höhen von Lampe, Löchern, Marken und Ziel stehen jetzt an der Zeichnung, Orte hinter der Bruchstelle unter der Bank), Skalenzahlen stießen an die Bruchstriche und „cm“, „Fleck“ lag auf einer Marke, Legende brach um („Deine Antwort“), Rückmeldungen sprachen vom Lineal, obwohl keins benutzt wurde, „Verhältnis“ und „Merkregel“ (jetzt „Regel im Kasten „Merke““), Namen fehlten nach falscher Antwort.
+
+Nicht übernommen: Schrift in den Zeichnungen „8–9 px“ (gemessen: Textkasten 14 px bei 360 px, Schriftgröße etwa 11,4 px); „Worum geht es?“ nennt die ganze App (Text der Vorlage); grauer „Prüfen“-Knopf nach Fehler (Vorlage).
+
+### Fachprüfung Kapitel 1 (Musterseite)
+
+Rechnungen, Strahlen über die Bruchstelle und Lösungen nachgemessen: stimmen. Behoben: Loch zu groß (ein ganzes Bündel traf mehrere Marken; jetzt winziges Loch, Lampe als Punkt, im Text als Modell benannt), „Strahl“ gegen „Lichtbündel“ klargestellt, „das Licht fällt“ ersetzt durch „die Höhe nimmt ab“ / „läuft schräg nach unten“, Lösungen der Marken folgten einem Fünfertakt (jetzt gemischt), Reihenfolge der Übung von leicht zu schwer, Wikipedia-Links für Klasse 5 entfernt. Bleibt: Die Merkregel ist eine proportionale Zuordnung; alle Zahlen gehen glatt auf (Vielfache), die Rechnung bleibt in Klasse 5 und 6 machbar.
