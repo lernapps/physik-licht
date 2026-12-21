@@ -15,13 +15,14 @@ import {
   X_RECHTS,
   abbildung,
   augenBild,
+  bildSpitze,
   ferne,
   kuerze,
   lageBei,
   schirmBild,
 } from "./Linsen.ts";
 import type { Deck, Stell, Zeige } from "./Linsen.ts";
-import { augenLinien, gesamtWeg, linsenLinien, wegBisSchirm } from "./LinsenBild.ts";
+import { augenLinien, gesamtWeg, imRahmen, linsenLinien, wegBisSchirm } from "./LinsenBild.ts";
 import type { Linie } from "./LinsenBild.ts";
 import type { V } from "./Licht.ts";
 
@@ -33,6 +34,8 @@ const props = defineProps<{
   g: number;
   /** Brennweite der Linse (beim Auge: der Augenlinse) in Kästchen. */
   f: number;
+  /** Höhe des Gegenstandspfeils in Kästchen (ohne Angabe 1,5). */
+  G?: number;
   /** Ort des Schirms rechts von der Linse; ohne Angabe gibt es keinen Schirm. */
   schirm?: number;
   /** Der frühere Ort des Schirms (gestrichelt) und die frühere Stellung des Gegenstands (gestrichelt). */
@@ -50,15 +53,19 @@ const props = defineProps<{
   /** Knöpfe, die einen Hilfsstrahl ein- und ausschalten. */
   hilfe?: ("parallel" | "mitte")[];
   stellbar?: Stell[];
-  /** Ein Strahl von der Pfeilspitze, der erst nach `ergebnis` ganz gezeigt wird. */
-  einfall?: "parallel" | "mitte" | "brenn";
+  /** Strahlen A, B von der Pfeilspitze, die erst nach `ergebnis` ganz gezeigt werden. */
+  einfall?: ("parallel" | "mitte" | "brenn")[];
   /** Strahlen und Bild erst zeigen, wenn `ergebnis` wahr ist. */
   erst?: boolean;
   ergebnis?: boolean;
 }>();
 const emit = defineEmits<{ stell: [string, number | string] }>();
 
-const gruppe = `lb-${useId()}`;
+const uid = useId();
+const gruppe = `lb-${uid}`;
+const idFlaeche = `lb-flaeche-${uid}`;
+const idKasten = `lb-kasten-${uid}`;
+const H = computed(() => props.G ?? GEGENSTAND);
 const istAuge = computed(() => props.art === "auge");
 const st = (k: Stell) => (props.stellbar ?? []).includes(k);
 const zg = (k: Zeige) => (props.zeigen ?? []).includes(k);
@@ -93,6 +100,7 @@ const linse = computed(() => ({
   s: props.schirm === undefined ? null : sW.value,
   deckLinse: deckW.value,
   deckGegenstand: props.deckGegenstand ?? "keine",
+  G: H.value,
 }));
 const brilleF = computed(() =>
   brilleW.value === "keine" ? 0 : brilleW.value === "sammel" ? staerke.value : -staerke.value,
@@ -151,17 +159,21 @@ const augenErgebnis = computed(() =>
       })
     : { linien: [] as Linie[], punkt: null },
 );
+/** Der sichtbare Rahmen der Zeichnung in Kästchen: Strahlen enden dort, mit Pfeilspitze und Name. */
+const Y_OBEN = 4.8;
+const Y_UNTEN = -3.5;
 const alleLinien = computed<Linie[]>(() =>
-  istAuge.value
+  (istAuge.value
     ? augenErgebnis.value.linien
     : linsenLinien(linse.value, {
         strahlen: sieht.value && zg("strahlen"),
-        rand: sieht.value && zg("rand"),
         parallelHilfe: hParallel.value,
         mitteHilfe: hMitte.value,
         einfall: props.einfall,
         einfallVoll: sieht.value,
-      }),
+        konstruktion: sieht.value && zg("konstruktion"),
+      })
+  ).map((l) => ({ ...l, punkte: imRahmen(l.punkte, X_RECHTS, Y_UNTEN, Y_OBEN) })),
 );
 const gesamt = computed(() => gesamtWeg(alleLinien.value));
 const lage = computed(() => lageBei(ms.value, gesamt.value));
@@ -178,8 +190,31 @@ const sx = (x: number) => 8 + (x - xl.value) * k.value;
 const sy = (y: number) => AY - y * k.value;
 const pfad = (p: readonly V[]) =>
   p.map((q, i) => `${i ? "L" : "M"}${sx(q.x).toFixed(1)} ${sy(q.y).toFixed(1)}`).join(" ");
+/** Pfeilspitze am Ende eines Linienzugs (Bildschirmkoordinaten) und der Ort für den Namen daneben. */
+function ende(p: readonly V[]): { spitze: string; nx: number; ny: number } | null {
+  if (p.length < 2) return null;
+  const a = p[p.length - 2] as V;
+  const b = p[p.length - 1] as V;
+  const dx = sx(b.x) - sx(a.x);
+  const dy = sy(b.y) - sy(a.y);
+  const l = Math.hypot(dx, dy);
+  if (l < 1) return null;
+  const ux = dx / l;
+  const uy = dy / l;
+  const X = sx(b.x);
+  const Y = sy(b.y);
+  const f = (z: number) => z.toFixed(1);
+  const spitze = `M${f(X - 7 * ux - 4 * uy)} ${f(Y - 7 * uy + 4 * ux)} L${f(X)} ${f(Y)} L${f(X - 7 * ux + 4 * uy)} ${f(Y - 7 * uy - 4 * ux)}`;
+  // der Name steht links neben der Laufrichtung, ein Stück vor der Spitze
+  const nx = Math.min(W - 8, Math.max(8, X - 12 * ux + 10 * uy));
+  const ny = Math.min(HM - 30, Math.max(14, Y - 12 * uy - 10 * ux + 4));
+  return { spitze, nx, ny };
+}
 const sichtLinien = computed(() =>
-  alleLinien.value.map((l) => ({ stil: l.stil, d: pfad(l.animiert ? kuerze(l.punkte, lage.value.weg) : l.punkte) })),
+  alleLinien.value.map((l) => {
+    const p = l.animiert ? kuerze(l.punkte, lage.value.weg) : l.punkte;
+    return { stil: l.stil, name: l.name, d: pfad(p), ende: ende(p) };
+  }),
 );
 const ticks = computed(() =>
   Array.from({ length: Math.floor(X_RECHTS - xl.value) + 1 }, (_, i) => Math.ceil(xl.value) + i),
@@ -188,17 +223,22 @@ const zahlen = computed(() => ticks.value.filter((t) => t % 2 === 0 && t !== 0 &
 const raster = computed(() => Array.from({ length: 9 }, (_, i) => i - 4));
 const fertig = computed(() => lage.value.fertig);
 const NAMEN: Record<string, string> = {
-  parallel: "Parallelstrahl",
-  mitte: "Mittelpunktstrahl",
-  brenn: "Brennpunktstrahl",
-  rand: "Strahl durch den Rand der Linse",
-  einfall: "Strahl von der Spitze",
+  parallel: "1: Parallelstrahl",
+  mitte: "2: Mittelpunktstrahl",
+  brenn: "3: Brennpunktstrahl",
+  einfall: "A, B: Strahlen von der Spitze",
   augeEin: "Strahl ins Auge",
-  frei: "Fortsetzung hinter der Netzhaut",
+  frei: "ohne Netzhaut weiter",
 };
 /** Welche Linienarten gerade gezeichnet sind: für die Legende unter der Figur. */
 const legende = computed(() =>
   [...new Set(alleLinien.value.map((l) => l.stil))].map((stil) => ({ stil, name: NAMEN[stil] })),
+);
+/** Das Bild der Spitze, wenn es konstruiert wird (Aufgabe Bildhöhe): erst, wenn das Licht dort ist. */
+const konstruiertesBild = computed(() =>
+  !istAuge.value && zg("konstruktion") && sieht.value && fertig.value && gW.value > fW.value
+    ? bildSpitze(linse.value)
+    : null,
 );
 /** „Schirm“ steht rechts neben dem Balken, am rechten Rand links davon. */
 const schirmRechts = computed(() => sx(sW.value) + 7 + 44 <= W - 2);
@@ -225,7 +265,7 @@ const bildDa = computed(
     sieht.value &&
     zg("bild") &&
     props.schirm !== undefined &&
-    (ms.value === Infinity || lage.value.weg >= wegBisSchirm(gW.value, sW.value) - 1e-9),
+    (ms.value === Infinity || lage.value.weg >= wegBisSchirm(gW.value, sW.value, H.value) - 1e-9),
 );
 const abb = computed(() => abbildung(gW.value, fW.value));
 const hoehePx = (y: number) => BILD_Y - y * KY;
@@ -268,10 +308,10 @@ const regler = computed<Regler[]>(() => {
     liste.push({ key, label, min, max, schritt: 0.5, wert, text });
   if (st("g")) mk("g", "Gegenstandsweite g", 2, 12, gW.value);
   if (st("f")) mk("f", "Brennweite f", 1.5, 4, fW.value);
-  if (st("schirm")) mk("schirm", "Schirmstellung", 1, 9, sW.value);
-  if (st("fe")) mk("fe", "Brennweite der Augenlinse", 1.5, 9, fW.value);
+  if (st("schirm")) mk("schirm", "Schirm", 1, 9, sW.value);
+  if (st("fe")) mk("fe", "Brennweite f", 1.5, 9, fW.value);
   if (st("gAuge"))
-    mk("gAuge", "Gegenstandsweite", 3, 14, gA.value, gA.value >= 14 ? "sehr weit weg" : `${zahl(gA.value)} Kästchen`);
+    mk("gAuge", "Gegenstandsweite g", 3, 14, gA.value, gA.value >= 14 ? "sehr weit weg" : `${zahl(gA.value)} Kästchen`);
   return liste;
 });
 function setze(key: Stell, wert: number): void {
@@ -306,11 +346,8 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
   <div class="linsenbox">
     <svg :viewBox="`0 0 ${W} ${hoehe}`" role="img" :aria-label="beschreibung">
       <defs>
-        <pattern id="lb-schraffur" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="5" stroke="currentColor" stroke-width="1.5" />
-        </pattern>
-        <clipPath id="lb-flaeche"><rect x="0" y="4" :width="W" :height="HM - 30" /></clipPath>
-        <clipPath id="lb-kasten1"><rect x="170" :y="HM + 26" width="140" height="92" /></clipPath>
+        <clipPath :id="idFlaeche"><rect x="0" y="4" :width="W" :height="HM - 30" /></clipPath>
+        <clipPath :id="idKasten"><rect x="170" :y="HM + 26" width="140" height="92" /></clipPath>
       </defs>
       <!-- Kästchen, Achse, Skala -->
       <g class="raster">
@@ -318,6 +355,7 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
         <line v-for="t in raster" :key="'ry' + t" :x1="sx(xl)" :y1="sy(t)" :x2="sx(X_RECHTS)" :y2="sy(t)" />
       </g>
       <line :x1="sx(xl)" :y1="sy(0)" :x2="sx(X_RECHTS)" :y2="sy(0)" class="achse" />
+      <text :x="W - 4" :y="sy(0) - 4" text-anchor="end" class="klein halo">Achse</text>
       <g>
         <line
           v-for="t in ticks"
@@ -334,7 +372,7 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
         <text :x="W / 2" :y="HM + OFF - 6" text-anchor="middle" class="klein">Abstand von der Linse in Kästchen</text>
       </g>
 
-      <g clip-path="url(#lb-flaeche)">
+      <g :clip-path="`url(#${idFlaeche})`">
         <!-- Schirm (unter den Brennpunkten, damit F lesbar bleibt) -->
         <g v-if="schirm !== undefined">
           <line :x1="sx(sW)" :y1="sy(HALB + 0.6)" :x2="sx(sW)" :y2="sy(-HALB - 0.6)" class="schirm" />
@@ -359,7 +397,7 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
         <!-- Brennpunkte: die Striche hier, die Buchstaben nach den Strahlen -->
         <g v-if="!istAuge || zg('f')">
           <line
-            v-for="s in [-1, 1]"
+            v-for="s in istAuge ? [1] : [-1, 1]"
             :key="'f' + s"
             :x1="sx(s * fW)"
             :y1="sy(0) - 6"
@@ -415,32 +453,57 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
 
         <!-- Gegenstand -->
         <template v-if="!istAuge || Number.isFinite(auge.g)">
-          <path :d="pfeil(-(istAuge ? auge.g : gW), 0, istAuge ? auge.quelleY : GEGENSTAND)" class="gegenstand" />
+          <path :d="pfeil(-(istAuge ? auge.g : gW), 0, istAuge ? auge.quelleY : H)" class="gegenstand" />
+          <text v-if="!istAuge && zg('hoehe')" :x="sx(-gW) - 6" :y="sy(H / 2) + 5" text-anchor="end" class="klein halo">
+            G = {{ zahl(H) }}
+          </text>
           <rect
             v-if="!istAuge && deckGegenstand === 'oben'"
             :x="sx(-gW) - 6"
-            :y="sy(GEGENSTAND)"
+            :y="sy(H)"
             width="12"
-            :height="sy(GEGENSTAND / 2) - sy(GEGENSTAND)"
+            :height="sy(H / 2) - sy(H)"
             class="deckel"
           />
           <rect
             v-if="!istAuge && deckGegenstand === 'unten'"
             :x="sx(-gW) - 6"
-            :y="sy(GEGENSTAND / 2)"
+            :y="sy(H / 2)"
             width="12"
-            :height="sy(0) - sy(GEGENSTAND / 2)"
+            :height="sy(0) - sy(H / 2)"
             class="deckel"
           />
         </template>
-        <path v-if="geist !== undefined" :d="pfeil(-geist, 0, GEGENSTAND)" class="gegenstand geist" />
+        <template v-if="geist !== undefined">
+          <path :d="pfeil(-geist, 0, H)" class="gegenstand geist" />
+          <text :x="sx(-geist)" :y="sy(H) - 6" text-anchor="middle" class="klein halo">
+            {{ ergebnis && erst ? "vorher" : "danach" }}
+          </text>
+        </template>
         <text v-if="istAuge && !Number.isFinite(auge.g)" :x="sx(xl) + 4" :y="sy(2.2)" class="klein">
           ferner Gegenstand →
         </text>
         <text v-else-if="istAuge" :x="sx(xl) + 4" :y="sy(2.2)" class="klein">naher Gegenstand</text>
 
         <!-- Strahlen -->
-        <path v-for="(l, i) in sichtLinien" :key="'l' + i" :d="l.d" :class="['strahl', l.stil]" />
+        <g v-for="(l, i) in sichtLinien" :key="'l' + i">
+          <path :d="l.d" :class="['strahl', l.stil]" />
+          <path v-if="l.ende && l.stil !== 'frei'" :d="l.ende.spitze" class="spitze" />
+          <text v-if="l.ende && l.name" :x="l.ende.nx" :y="l.ende.ny" text-anchor="middle" class="klein halo name">
+            {{ l.name }}
+          </text>
+        </g>
+        <g v-if="konstruiertesBild">
+          <path :d="pfeil(konstruiertesBild.x, 0, konstruiertesBild.y)" class="gegenstand" />
+          <text
+            :x="sx(konstruiertesBild.x) + 7"
+            :y="sy(konstruiertesBild.y / 2) + 5"
+            text-anchor="start"
+            class="klein halo"
+          >
+            Bild
+          </text>
+        </g>
         <g v-if="istAuge && augenErgebnis.punkt && fertig && zg('bildpunkt')">
           <path
             :d="`M${sx(augenErgebnis.punkt.x) - 5} ${sy(augenErgebnis.punkt.y) - 5} l10 10 m0 -10 l-10 10`"
@@ -451,7 +514,7 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
         <!-- Beschriftung der Brennpunkte über den Strahlen -->
         <g v-if="!istAuge || zg('f')">
           <text
-            v-for="s in [-1, 1]"
+            v-for="s in istAuge ? [1] : [-1, 1]"
             :key="'ft' + s"
             :x="sx(s * fW)"
             :y="sy(0) + 20"
@@ -506,25 +569,25 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
         <rect x="170" :y="HM + 26" width="140" height="92" class="kasten" />
         <circle cx="80" :cy="BILD_Y" r="2" class="punkt-voll" />
         <circle v-if="!(bildDa && !abb.real)" cx="240" :cy="BILD_Y" r="2" class="punkt-voll" />
-        <path :d="`M80 ${BILD_Y} V${hoehePx(GEGENSTAND)} m-4 7 l4 -7 l4 7`" class="gegenstand" />
+        <path :d="`M80 ${BILD_Y} V${hoehePx(H)} m-4 7 l4 -7 l4 7`" class="gegenstand" />
         <rect
           v-if="deckGegenstand === 'oben'"
           x="73"
-          :y="hoehePx(GEGENSTAND)"
+          :y="hoehePx(H)"
           width="14"
-          :height="hoehePx(GEGENSTAND / 2) - hoehePx(GEGENSTAND)"
+          :height="hoehePx(H / 2) - hoehePx(H)"
           class="deckel"
         />
         <rect
           v-if="deckGegenstand === 'unten'"
           x="73"
-          :y="hoehePx(GEGENSTAND / 2)"
+          :y="hoehePx(H / 2)"
           width="14"
-          :height="BILD_Y - hoehePx(GEGENSTAND / 2)"
+          :height="BILD_Y - hoehePx(H / 2)"
           class="deckel"
         />
         <text v-if="bildDa && !abb.real" x="240" :y="BILD_Y + 4" text-anchor="middle" class="klein">kein Bild</text>
-        <g v-else-if="bildDa && bd" clip-path="url(#lb-kasten1)" :opacity="0.3 + 0.7 * bd.hell">
+        <g v-else-if="bildDa && bd" :clip-path="`url(#${idKasten})`" :opacity="0.3 + 0.7 * bd.hell">
           <template v-if="bd.scharf">
             <path :d="`M240 ${hoehePx(bd.kern[0])} V${hoehePx(bd.kern[1])}`" class="gegenstand" />
             <path v-if="spitzeDa" :d="`M236 ${hoehePx(bd.kern[1]) - 7} l4 7 l4 -7`" class="gegenstand" />
@@ -629,6 +692,8 @@ svg {
 .achse {
   stroke: currentColor;
   stroke-width: 1.2;
+  /* strichpunktiert: Achse (Legende des Leitfadens) */
+  stroke-dasharray: 10 3 2 3;
 }
 .strich {
   stroke: currentColor;
@@ -676,7 +741,9 @@ svg {
   stroke-width: 2.5;
 }
 .deckel {
-  fill: url(#lb-schraffur);
+  /* grau gefüllt: Gegenstand im Licht, hier die Abdeckung */
+  fill: currentColor;
+  fill-opacity: 0.5;
   stroke: currentColor;
   stroke-width: 1.5;
 }
@@ -700,9 +767,10 @@ svg {
   stroke: currentColor;
   stroke-width: 2.5;
 }
+/* gepunktet: vorher oder danach (Legende des Leitfadens) */
 .geist {
-  stroke-dasharray: 3 3;
-  opacity: 0.6;
+  stroke-dasharray: 1.5 3;
+  opacity: 0.7;
 }
 .schirm {
   stroke: currentColor;
@@ -716,17 +784,19 @@ svg {
   stroke: currentColor;
   stroke-width: 1.6;
 }
-.strahl.mitte {
-  stroke-dasharray: 7 3;
-}
-.strahl.brenn {
-  stroke-dasharray: 2 3;
-  stroke-width: 2;
-}
-.strahl.rand,
+/* alle Strahlen durchgezogen; nur „ohne Netzhaut weiter“ ist gepunktet */
 .strahl.frei {
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
+  stroke-width: 1.2;
+  stroke-dasharray: 1.5 3;
+}
+.spitze {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.name {
+  font-weight: bold;
 }
 .strahl.einfall,
 .strahl.augeEin {

@@ -1,5 +1,6 @@
 import { expect, test } from "vite-plus/test";
-import { augenLinien, gesamtWeg, linsenLinien, wegBisSchirm } from "./LinsenBild.ts";
+import { augenLinien, gesamtWeg, imRahmen, linsenLinien, wegBisSchirm } from "./LinsenBild.ts";
+import { v } from "./Licht.ts";
 import { LICHT_TEMPO, abbildung, bahnLaenge, kuerze, lageBei } from "./Linsen.ts";
 import type { LinsenAnordnung } from "./Linsen.ts";
 
@@ -10,11 +11,16 @@ const anord = (g: number, f: number, s: number | null): LinsenAnordnung => ({
   deckLinse: "keine",
   deckGegenstand: "keine",
 });
-const aus = { strahlen: false, rand: false, parallelHilfe: false, mitteHilfe: false, einfallVoll: false };
+const aus = { strahlen: false, parallelHilfe: false, mitteHilfe: false, einfallVoll: false };
 
 test("ohne Ergebnis zeigt die Box keinen Strahl; Hilfen und der Einfallstrahl stehen sofort da", () => {
   expect(linsenLinien(anord(6, 3, null), aus)).toEqual([]);
-  const hilfen = linsenLinien(anord(6, 3, null), { ...aus, parallelHilfe: true, mitteHilfe: true, einfall: "brenn" });
+  const hilfen = linsenLinien(anord(6, 3, null), {
+    ...aus,
+    parallelHilfe: true,
+    mitteHilfe: true,
+    einfall: ["brenn"] as const,
+  });
   expect(hilfen.map((l) => l.stil)).toEqual(["parallel", "mitte", "einfall"]);
   expect(hilfen.every((l) => !l.animiert)).toBe(true);
   // der Parallelstrahl endet an der Linse, damit der Weg dahinter nicht verraten wird
@@ -24,8 +30,9 @@ test("ohne Ergebnis zeigt die Box keinen Strahl; Hilfen und der Einfallstrahl st
 
 test("mit Ergebnis laufen alle drei Hilfsstrahlen und treffen sich beim Bild", () => {
   const a = anord(6, 3, 6);
-  const linien = linsenLinien(a, { ...aus, strahlen: true, rand: true });
-  expect(linien.filter((l) => l.stil === "rand")).toHaveLength(2);
+  const linien = linsenLinien(a, { ...aus, strahlen: true });
+  // jeder Strahl trägt seinen Namen am Ende: 1, 2, 3
+  expect(linien.map((l) => l.name)).toEqual(["1", "2", "3"]);
   const b = abbildung(6, 3).b;
   for (const stil of ["parallel", "mitte", "brenn"] as const) {
     const l = linien.find((x) => x.stil === stil)!;
@@ -48,7 +55,7 @@ test("Echtzeit: nach 2 s ist das Licht 2 s weit gelaufen, nicht früher und nich
   expect(bahnLaenge(bis2s)).toBeCloseTo(2 * LICHT_TEMPO, 9);
   expect(bahnLaenge(kuerze(mitte.punkte, lageBei(1000, gesamt).weg))).toBeCloseTo(LICHT_TEMPO, 9);
   // das Bild auf dem Schirm erscheint, wenn der Mittelpunktstrahl ihn erreicht
-  expect(wegBisSchirm(6, 6)).toBeCloseTo(Math.hypot(6, 1.5) + Math.hypot(6, 1.5), 9);
+  expect(wegBisSchirm(6, 6, 1.5)).toBeCloseTo(Math.hypot(6, 1.5) + Math.hypot(6, 1.5), 9);
 });
 
 test("Auge: ohne Ergebnis keine Strahlen; mit Ergebnis zwei Randstrahlen und der Bildpunkt hinter der Netzhaut", () => {
@@ -72,4 +79,26 @@ test("Auge, nah: der Mittelpunktstrahl trifft die Netzhaut dort, wo das Bild der
   const mitte = r.linien.find((l) => l.stil === "mitte")!;
   expect(mitte.punkte.at(-1)!.x).toBe(6);
   expect(mitte.punkte.at(-1)!.y).toBeCloseTo(-0.6, 9);
+});
+
+test("Konstruktion: Parallel- und Mittelpunktstrahl enden beide im Bild der Spitze, B : G = b : g", () => {
+  const a = { ...anord(6, 2, null), G: 2 };
+  const linien = linsenLinien(a, { ...aus, konstruktion: true });
+  expect(linien.map((l) => l.stil)).toEqual(["parallel", "mitte"]);
+  for (const l of linien) {
+    expect(l.punkte.at(-1)!.x).toBeCloseTo(3, 9);
+    expect(l.punkte.at(-1)!.y).toBeCloseTo(-1, 9);
+  }
+});
+
+test("zwei Strahlen A und B von der Spitze tragen ihre Namen", () => {
+  const l = linsenLinien(anord(6, 2, null), { ...aus, einfall: ["parallel", "brenn"] });
+  expect(l.map((x) => x.name)).toEqual(["A", "B"]);
+  expect(l.every((x) => x.punkte.length === 2)).toBe(true);
+});
+
+test("Rahmen: ein Strahl endet dort, wo er die Zeichnung verlässt", () => {
+  const p = imRahmen([v(-6, 1), v(0, 1), v(6, -5)], 9.5, -3.5, 4.8);
+  expect(p.at(-1)!.y).toBeCloseTo(-3.5, 9);
+  expect(p.at(-1)!.x).toBeCloseTo(4.5, 9);
 });

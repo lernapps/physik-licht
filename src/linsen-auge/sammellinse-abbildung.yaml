@@ -9,9 +9,13 @@ blocks:
     blocks:
       - type: text
         text: |
-          Nach dieser Seite kannst du das Bild einer Sammellinse mit Strahlen zeichnen und sagen, wo der Schirm stehen muss. Eine **Sammellinse** ist ein Stück Glas, das in der Mitte dicker ist als am Rand. Ihr Zeichen ist ein Doppelpfeil. Wie Glas das Licht lenkt, weißt du von der [Brechung](/spiegel-brechung/brechung/).
+          Nach dieser Seite kannst du das Bild einer Sammellinse mit Strahlen zeichnen und sagen, wo der Schirm stehen muss.
 
-          Links steht ein Pfeil als Gegenstand. Strahlen, die parallel zur Achse auf die Linse treffen, laufen hinter ihr durch einen Punkt auf der Achse: den **Brennpunkt F**. Sein Abstand zur Linse heißt **Brennweite f**. Die Zahlen unten zählen Kästchen von der Linse aus. Verschiebe den Schirm, bis das Bild scharf ist. Rücke dann den Gegenstand mit dem Regler näher an die Linse und suche das Bild neu.
+          Stell dir vor, du hältst in deinem Zimmer eine Lupe zwischen das helle Fenster und die Wand. Du schiebst sie langsam hin und her. Plötzlich ist das Fenster scharf an der Wand zu sehen, klein und auf dem Kopf!
+
+          Die Lupe ist eine **Sammellinse**: Glas, das in der Mitte dicker ist als am Rand. Wie Glas das Licht lenkt, weißt du von der [Brechung](/spiegel-brechung/brechung/). In der Zeichnung ist die Linse ein Doppelpfeil auf der strichpunktierten **Achse**. Strahlen, die parallel zur Achse kommen, laufen hinter der Linse durch den **Brennpunkt F**. Sein Abstand zur Linse ist die **Brennweite f**. Alle Abstände zählst du in Kästchen von der Linse aus.
+
+          Links steht ein Pfeil als Gegenstand, sein Abstand zur Linse ist die **Gegenstandsweite g**. Rechts steht der Schirm (die Wand). Darunter siehst du das Bild auf dem Schirm von vorn. Schiebe den Schirm mit dem Regler „Schirm“, bis das Bild scharf ist. Dann ist sein Abstand zur Linse die **Bildweite b**. Rücke danach den Gegenstand mit dem Regler „Gegenstandsweite g“ näher heran und suche das Bild neu.
       - type: vue-component
         id: schirm-suchen
         component: Linsenbox
@@ -33,11 +37,11 @@ blocks:
         text: |
           Von der Spitze des Pfeils gehen viele Strahlen aus. Drei **Hilfsstrahlen** haben einen festen Weg:
 
-          - **Parallelstrahl:** Er kommt parallel zur Achse und läuft hinter der Linse durch den rechten Brennpunkt.
-          - **Mittelpunktstrahl:** Er geht durch die Mitte der Linse ohne Knick.
-          - **Brennpunktstrahl:** Er geht durch den linken Brennpunkt und läuft hinter der Linse parallel zur Achse.
+          - **Parallelstrahl (1):** Er kommt parallel zur Achse und läuft hinter der Linse durch den rechten Brennpunkt.
+          - **Mittelpunktstrahl (2):** Er geht durch die Mitte der Linse ohne Knick.
+          - **Brennpunktstrahl (3):** Er geht durch den linken Brennpunkt und läuft hinter der Linse parallel zur Achse.
 
-          Wo sich die Strahlen wieder treffen, liegt die Spitze des Bildes. Zwei Hilfsstrahlen genügen. Der Punkt 2F liegt doppelt so weit von der Linse entfernt wie F.
+          Wo sich die Strahlen wieder treffen, liegt die Spitze des Bildes. Zwei Hilfsstrahlen genügen. Der Punkt 2F liegt doppelt so weit von der Linse entfernt wie F. In der Zeichnung steht die Nummer am Ende jedes Strahls.
       - type: vue-component
         id: hilfsstrahlen-zeigen
         component: Linsenbox
@@ -50,7 +54,7 @@ blocks:
           stellbar: [g]
           zeigen: [zweif, bild, strahlen]
         nojs: |
-          Der Pfeil steht 7,5 Kästchen vor der Linse, f ist 3 Kästchen. Parallelstrahl (durchgezogen), Mittelpunktstrahl (lang gestrichelt) und Brennpunktstrahl (gepunktet) treffen sich 5 Kästchen hinter der Linse, unter der Achse. Dort steht der Schirm: Das Bild ist scharf, kleiner und steht auf dem Kopf.
+          Der Pfeil ist 1,5 Kästchen hoch und steht 7,5 Kästchen vor der Linse, f ist 3 Kästchen. Parallelstrahl (1), Mittelpunktstrahl (2) und Brennpunktstrahl (3) treffen sich 5 Kästchen hinter der Linse, 1 Kästchen unter der Achse. Dort steht der Schirm: Das Bild ist scharf, kleiner und steht auf dem Kopf. Mit dem Regler „Gegenstandsweite g“ rückst du den Pfeil, zum Beispiel auf 4,5 Kästchen: Dann treffen sich die Strahlen 9 Kästchen hinter der Linse, 3 Kästchen unter der Achse.
       - type: table
         caption: Wo der Gegenstand steht und wie das Bild aussieht
         header: ["Gegenstand", "Bild", "Schirm"]
@@ -64,6 +68,9 @@ blocks:
           Der Mittelpunktstrahl bildet vor und hinter der Linse zwei gleich geformte Dreiecke. Darum verhalten sich Bildgröße $B$ und Gegenstandsgröße $G$ wie Bildweite $b$ und Gegenstandsweite $g$. Die Weiten zählst du von der Linse aus.
       - type: formula
         formula: '\frac{B}{G} = \frac{b}{g}'
+      - type: text
+        text: |
+          Ein Beispiel mit der Zeichnung oben: Stelle mit dem Regler „Gegenstandsweite g“ den Pfeil auf 4,5 Kästchen. Der Pfeil ist G = 1,5 Kästchen hoch. Parallel- und Mittelpunktstrahl kreuzen sich b = 9 Kästchen hinter der Linse. Das ist doppelt so weit wie g, also ist das Bild doppelt so hoch: $B = 1{,}5 \cdot \frac{9}{4{,}5} = 3$ Kästchen, unter der Achse. Zähle es in der Zeichnung nach.
       - type: note
         title: Merke
         blocks:
@@ -89,24 +96,27 @@ blocks:
         nojs: |
           Ohne Deckel ist das Bild auf dem Schirm scharf und hell. Mit einer abgedeckten Hälfte der Linse bleibt das Bild ganz und scharf, aber es ist halb so hell.
       - type: text
-        text: Von jedem Punkt des Gegenstands gehen viele Strahlen durch die ganze Linse. Mit der halben Linse kommen weniger Strahlen an. Das Bild bleibt ganz, wird aber dunkler. Deckst du dagegen den Gegenstand ab, fehlt der Teil auch im Bild.
+        text: Von jedem Punkt des Gegenstands gehen viele Strahlen durch die ganze Linse. Mit der halben Linse kommen weniger Strahlen an. Das Bild bleibt ganz, wird aber dunkler. Deckst du dagegen einen Teil des Gegenstands ab, fehlt dieser Teil auch im Bild. Denk daran, dass das Bild auf dem Kopf steht.
   - type: section
     id: uebung
     title: Übung
     blocks:
+      - type: text
+        text: |
+          Stell dir vor, du baust eine einfache Kamera: vorn eine Sammellinse, hinten ein Schirm. Damit sie scharf stellen kann, musst du wissen, wie die Strahlen hinter der Linse laufen. So antwortest du in den nächsten Aufgaben: Lies F, 2F und die Kästchen in der Zeichnung ab. Wähle deine Antwort oder stelle den Regler ein und drücke „Prüfen“. Dann läuft das Licht durch die Linse.
       - type: vue-component
         id: weg-hinter-linse
         component: LinsenAufgabe
         props:
           art: strahl
-          frage: Ein Strahl von der Spitze des Gegenstands trifft die Linse. Wie läuft er hinter der Linse weiter?
+          frage: Zwei Strahlen A und B gehen von der Spitze des Gegenstands zur Linse. Wie läuft jeder von ihnen hinter der Linse weiter? Wähle für A und für B je eine Antwort.
         examples:
           accepted:
-            - { answer: parallel, seed: 1 }
-            - { answer: brennpunkt, seed: 2 }
+            - { answer: "brennpunkt,parallel", seed: 1 }
+            - { answer: "parallel,gerade", seed: 3 }
           rejected:
-            - { answer: zweif, seed: 1 }
-            - { answer: parallel, seed: 2 }
+            - { answer: "brennpunkt,gerade", seed: 1 }
+            - { answer: "gerade,gerade", seed: 3 }
       - type: single-choice
         id: tims-zeichnung
         text: "Tim zeichnet das Bild einer Sammellinse. Den Mittelpunktstrahl zeichnet er gerade durch die Mitte. Den Parallelstrahl lässt er hinter der Linse waagerecht weiterlaufen. Die beiden Strahlen treffen sich nie. Was hat er falsch gemacht?"
@@ -135,28 +145,28 @@ blocks:
           frage: Wie sieht das Bild des Gegenstands auf dem Schirm aus?
         examples:
           accepted:
-            - { answer: gr-kopf, seed: 1 }
-            - { answer: kl-kopf, seed: 2 }
+            - { answer: "gl-kopf", seed: 1 }
+            - { answer: "gr-kopf", seed: 3 }
           rejected:
-            - { answer: gr-auf, seed: 1 }
-            - { answer: gr-kopf, seed: 2 }
+            - { answer: "gr-auf", seed: 1 }
+            - { answer: "gr-auf", seed: 3 }
       - type: single-choice
         id: fenster-an-der-wand
-        text: Lena hält eine Sammellinse zwischen ein weit entferntes Fenster und eine Wand. Sie schiebt die Linse, bis das Fenster scharf an der Wand erscheint. Wo steht die Wand, und wie steht das Fenster?
+        text: Lena hält ihre Lupe so, dass das ferne Fenster scharf an der Wand erscheint. Die Wand ist dann 10 cm von der Lupe entfernt. Jetzt stellt sie eine Kerze 15 cm vor die Lupe. Wie weit muss die Wand jetzt von der Lupe weg sein, damit die Flamme scharf ist?
         options:
-          - text: So weit hinten wie das Fenster vorn, auf dem Kopf.
+          - text: weniger als 10 cm weit weg
             correct: false
-            info: So weit hinten wie der Gegenstand vorn liegt das Bild nur, wenn der Gegenstand bei 2F steht. Das Fenster steht viel weiter weg.
-          - text: Etwa zwei Brennweiten hinter der Linse, auf dem Kopf.
+            info: Näher als der Brennpunkt liegt nie ein Bild auf dem Schirm. Rückt der Gegenstand näher, rückt das Bild weiter nach hinten.
+          - text: genau 10 cm weit weg
             correct: false
-            info: Zwei Brennweiten hinter der Linse liegt das Bild eines Gegenstands, der bei 2F steht. Das Fenster ist weiter weg.
-          - text: Etwa eine Brennweite hinter der Linse, richtig herum.
+            info: Bei 10 cm liegt das Bild nur für ferne Dinge, deren Strahlen fast parallel kommen. Die Kerze ist nah.
+          - text: 10 bis 20 cm weit weg
             correct: false
-            info: Eine Sammellinse stellt ein Bild auf dem Schirm immer auf den Kopf. Prüfe, wohin Parallel- und Mittelpunktstrahl laufen.
-          - text: Etwa eine Brennweite hinter der Linse, auf dem Kopf.
+            info: Dort liegt das Bild, wenn der Gegenstand weiter weg steht als 2F. Prüfe, wo die Kerze im Vergleich zu F und 2F steht.
+          - text: mehr als 20 cm weit weg
             correct: true
-            info: Von einem sehr fernen Punkt kommen die Strahlen fast parallel. Sie treffen sich im Brennpunkt.
-        explanation: Strahlen eines sehr fernen Gegenstands sind fast parallel. Sie laufen wie der Parallelstrahl durch den Brennpunkt, und das Bild steht auf dem Kopf.
+            info: Die Kerze steht zwischen F und 2F. Dann liegt das Bild weiter weg als 2F.
+        explanation: Beim fernen Fenster laufen die Strahlen fast parallel in den Brennpunkt. Die Brennweite der Lupe ist also 10 cm, 2F liegt bei 20 cm. Die Kerze steht bei 15 cm zwischen F und 2F, ihr Bild liegt nach der Tabelle weiter weg als 2F.
         links:
           - title: Brennweite (Wikipedia)
             url: "https://de.wikipedia.org/wiki/Brennweite"
@@ -165,60 +175,50 @@ blocks:
         component: LinsenAufgabe
         props:
           art: schirm
-          frage: Stelle den Schirm dorthin, wo das Bild scharf wird. Lies g und f an den Kästchen ab. Mit den Knöpfen kannst du den Parallelstrahl bis zur Linse und den Mittelpunktstrahl zeigen. Den Parallelstrahl musst du hinter der Linse selbst fortsetzen.
+          frage: Stelle den Schirm mit dem Regler „Schirm“ dorthin, wo das Bild scharf wird. Lies g und f an den Kästchen ab. Kreuze an, ob du den Parallelstrahl bis zur Linse und den Mittelpunktstrahl sehen willst. Den Parallelstrahl setzt du hinter der Linse selbst fort.
         examples:
           accepted:
-            - { answer: 3, seed: 1 }
-            - { answer: 3.5, seed: 2 }
+            - { answer: 7.5, seed: 1 }
+            - { answer: 3.5, seed: 3 }
           rejected:
             - { answer: 5, seed: 1 }
-            - { answer: 6, seed: 2 }
+            - { answer: 8, seed: 3 }
       - type: vue-component
         id: halbe-linse
         component: LinsenAufgabe
         props:
           art: abdecken
-          frage: Ein Teil der Linse, des Gegenstands oder beides ist abgedeckt, der Schirm steht scharf. Wie sieht das Bild aus?
+          frage: Ein Teil der Linse, des Gegenstands oder beides ist grau abgedeckt. Der Schirm steht dort, wo das Bild scharf ist. Wie sieht das Bild auf dem Schirm aus?
         examples:
           accepted:
-            - { answer: dunkel, seed: 1 }
-            - { answer: fuss-dunkel, seed: 2 }
+            - { answer: "unten-dunkel", seed: 1 }
+            - { answer: "oben", seed: 3 }
           rejected:
-            - { answer: fuss, seed: 1 }
-            - { answer: hell, seed: 2 }
+            - { answer: "oben", seed: 1 }
+            - { answer: "unten", seed: 3 }
       - type: vue-component
         id: gegenstand-rueckt
         component: LinsenAufgabe
         props:
           art: naeher
-          frage: Der Gegenstand rückt an die gestrichelte Stelle. Du stellst den Schirm neu, bis das Bild wieder scharf ist. Wo steht der Schirm dann?
+          frage: Der Gegenstand rückt an die gepunktete Stelle „danach“. Du stellst den Schirm neu, bis das Bild wieder scharf ist. Wo steht der Schirm dann?
         examples:
           accepted:
-            - { answer: zw, seed: 1 }
-            - { answer: zweif, seed: 2 }
+            - { answer: "zweif", seed: 1 }
+            - { answer: "zweif", seed: 3 }
           rejected:
-            - { answer: bleibt, seed: 1 }
-            - { answer: hinter, seed: 2 }
-      - type: generated
+            - { answer: "zw", seed: 1 }
+            - { answer: "zw", seed: 3 }
+      - type: vue-component
         id: bildhoehe
-        given:
-          G: { oneOf: [2, 3, 4, 5, 6] }
-          g: { oneOf: [6, 8, 10, 12, 15, 20] }
-          D: { oneOf: [9, 10, 14, 16, 18, 20, 22, 25, 30] }
-        where:
-          - "D > g"
-          - "D - g != g"
-          - "decimals(G * (D - g) / g) <= 1"
-        task:
-          text: "Ein Pfeil ist {{G}} cm hoch. Pfeil und Schirm stehen {{D}} cm auseinander. Die Linse steht {{g}} cm vom Pfeil entfernt, und das Bild auf dem Schirm ist scharf. Wie hoch ist das Bild?"
-        answer: { value: "G * (D - g) / g", compare: { number: { format: decimal, decimals: 1, unit: "cm" } } }
-        mistakes:
-          - value: "G * D / g"
-            message: Die Bildweite zählst du von der Linse aus, nicht vom Pfeil. Der Abstand von Pfeil und Schirm ist die Summe aus Gegenstandsweite und Bildweite.
-          - value: "G * g / (D - g)"
-            message: Du hast die Weiten vertauscht. Das Bild ist im Verhältnis b zu g so groß wie der Gegenstand, nicht g zu b.
-          - value: "G"
-            message: Das Bild ist nur gleich groß, wenn der Gegenstand bei 2F steht. Hier sind Bildweite und Gegenstandsweite verschieden.
-        hint: Die Bildweite ist der Abstand von der Linse zum Schirm. Das Verhältnis Bild zu Gegenstand ist gleich dem Verhältnis Bildweite zu Gegenstandsweite.
-        steps:
-          - 'Die Bildweite ist $b = {{D}}\ \text{cm} - {{g}}\ \text{cm}$. Dann ist $B = G \cdot \frac{b}{g}$, also {{answer}} cm.'
+        component: LinsenAufgabe
+        props:
+          art: bildhoehe
+          frage: Wie hoch ist das Bild des Pfeils, in Kästchen? Einen Schirm gibt es nicht. Kreuze an, ob du den Parallelstrahl bis zur Linse und den Mittelpunktstrahl sehen willst, und konstruiere den Bildpunkt.
+        examples:
+          accepted:
+            - { answer: "0.5", seed: 1 }
+            - { answer: "2", seed: 3 }
+          rejected:
+            - { answer: "1.5", seed: 1 }
+            - { answer: "3", seed: 3 }

@@ -11,7 +11,9 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, wie das Auge ein Bild erzeugt und wie eine Brille Fehlsichtigkeit ausgleicht. Du kennst die Sammellinse von der [Seite davor](/linsen-auge/sammellinse-abbildung/).
 
-          Das Auge hat eine Linse und hinten die **Netzhaut**. Sie ist der Schirm des Auges. Der Abstand von der Linse zur Netzhaut ist die Augenlänge, hier 6 Kästchen. Scharf siehst du, wenn der **Bildpunkt** auf der Netzhaut liegt. Das **F** ist der Brennpunkt der Augenlinse: Dort treffen sich parallele Strahlen. Ein ferner Gegenstand schickt fast parallele Strahlen ins Auge. Stelle mit dem Regler die Brennweite der Augenlinse so ein, dass der Lichtfleck auf der Netzhaut scharf ist.
+          Wir zeichnen das Auge ganz einfach: vorn eine Linse, hinten die **Netzhaut**. Sie ist der Schirm des Auges. Ihr Abstand zur Linse ist die **Augenlänge**, hier 6 Kästchen. Ein echtes Auge ist etwa 24 mm lang. Scharf siehst du, wenn der **Bildpunkt** auf der Netzhaut liegt (×). Das **F** hinter der Augenlinse ist ihr Brennpunkt: Dort treffen sich parallele Strahlen. Ein ferner Gegenstand schickt fast parallele Strahlen ins Auge.
+
+          Stelle mit dem Regler „Brennweite f“ die Augenlinse so ein, dass der Lichtfleck auf der Netzhaut scharf ist. Liegt der Bildpunkt hinter der Netzhaut, zeigt eine gepunktete Linie „ohne Netzhaut weiter“, wo sich die Strahlen treffen würden.
       - type: vue-component
         id: auge-scharf
         component: Linsenbox
@@ -69,7 +71,7 @@ blocks:
             text: Eine Zerstreuungslinse schiebt den Bildpunkt nach hinten, eine Sammellinse nach vorn.
       - type: text
         text: |
-          Nahe Gegenstände schicken auseinanderlaufende Strahlen ins Auge. Ihr Bildpunkt liegt weiter hinten. Darum macht das Auge seine Linse dicker, mit kleinerer Brennweite. Das heißt **Scharfstellen**. Rücke den Gegenstand mit dem Regler nah heran und stelle dann die Brennweite nach.
+          Nahe Gegenstände schicken auseinanderlaufende Strahlen ins Auge. Ihr Bildpunkt liegt weiter hinten. Darum macht das Auge seine Linse dicker, mit kleinerer Brennweite. Das heißt **Scharfstellen**. Rücke den Gegenstand mit dem Regler „Gegenstandsweite g“ nah heran und stelle dann „Brennweite f“ nach.
       - type: vue-component
         id: nah-scharfstellen
         component: Linsenbox
@@ -84,6 +86,9 @@ blocks:
           zeigen: [f, strahlen, bildpunkt]
         nojs: |
           Das Auge ist 6 Kästchen lang. Ein Pfeil steht 12 Kästchen vor ihm. Mit der Brennweite 6 Kästchen läge der Bildpunkt hinter der Netzhaut, mit 4 Kästchen liegt er genau auf ihr: Das Bild ist scharf. Steht der Pfeil 6 Kästchen entfernt, braucht die Linse 3 Kästchen.
+      - type: text
+        text: |
+          Wie groß ist das Bild auf der Netzhaut? Es gilt wieder $B : G = b : g$ von der [Seite davor](/linsen-auge/sammellinse-abbildung/). Die Bildweite b ist immer die Augenlänge, 24 mm. Ein Beispiel: Ein Mensch ist 1,8 m groß und steht 18 m vor dir. Er ist 10-mal so weit weg wie groß. Darum ist sein Bild 10-mal kleiner als die Augenlänge: $B = 1{,}8 \cdot \frac{24\ \text{mm}}{18} = 2{,}4\ \text{mm}$.
   - type: section
     id: uebung
     title: Übung
@@ -93,27 +98,27 @@ blocks:
         component: LinsenAufgabe
         props:
           art: bildpunkt
-          frage: Wo liegt der Bildpunkt, wenn das Auge so bleibt, wie es gezeichnet ist?
+          frage: Hier siehst du zwei Augen, A und B. Wo liegt bei jedem der Bildpunkt, wenn das Auge so bleibt, wie es gezeichnet ist? Wähle für A und für B je eine Antwort.
         examples:
           accepted:
-            - { answer: vor, seed: 1 }
-            - { answer: hinter, seed: 2 }
+            - { answer: "hinter,vor", seed: 1 }
+            - { answer: "auf,auf", seed: 3 }
           rejected:
-            - { answer: auf, seed: 1 }
-            - { answer: vor, seed: 2 }
+            - { answer: "auf,auf", seed: 1 }
+            - { answer: "vor,auf", seed: 3 }
       - type: vue-component
         id: brille-waehlen
         component: LinsenAufgabe
         props:
           art: brille
-          frage: Ferne Gegenstände sollen scharf werden. Welche Brille braucht dieses Auge?
+          frage: Ferne Gegenstände sollen für beide Augen scharf werden. Welche Brille braucht Auge A, welche Auge B?
         examples:
           accepted:
-            - { answer: zerstreu, seed: 1 }
-            - { answer: keine, seed: 2 }
+            - { answer: "keine,zerstreu", seed: 1 }
+            - { answer: "zerstreu,keine", seed: 3 }
           rejected:
-            - { answer: keine, seed: 1 }
-            - { answer: sammel, seed: 2 }
+            - { answer: "sammel,sammel", seed: 1 }
+            - { answer: "sammel,sammel", seed: 3 }
       - type: single-choice
         id: jans-brille
         text: "Jan sieht Fernes unscharf, der Bildpunkt liegt bei ihm vor der Netzhaut. Er sagt: Ich brauche eine Sammellinse, denn sie bringt die Strahlen früher zusammen. Was ist falsch?"
@@ -139,14 +144,14 @@ blocks:
         component: LinsenAufgabe
         props:
           art: nah
-          frage: Das Auge sieht den Pfeil scharf, wenn sein Bild auf der Netzhaut liegt. Stelle die Brennweite der Augenlinse dafür ein. Mit den Knöpfen kannst du zwei Hilfsstrahlen zeigen.
+          frage: Das Auge sieht den Pfeil scharf, wenn sein Bild auf der Netzhaut liegt. Stelle dafür den Regler „Brennweite f“ ein. Kreuze an, ob du den Parallelstrahl bis zur Linse und den Mittelpunktstrahl sehen willst.
         examples:
           accepted:
             - { answer: 3, seed: 1 }
-            - { answer: 2, seed: 2 }
+            - { answer: 4, seed: 3 }
           rejected:
-            - { answer: 5, seed: 1 }
-            - { answer: 4, seed: 2 }
+            - { answer: 6.5, seed: 1 }
+            - { answer: 6.5, seed: 3 }
       - type: single-choice
         id: buch-und-berg
         text: Du liest ein Buch und schaust dann aus dem Fenster auf einen fernen Berg. Was macht deine Augenlinse, und warum?
@@ -178,7 +183,7 @@ blocks:
           - "g - d != 24"
           - "decimals(G * 24 / (g - d)) <= 2"
         task:
-          text: "Ein Baum ist {{G}} m hoch. Du stehst {{g}} m von ihm entfernt und gehst dann {{d}} m auf ihn zu. Dein Auge ist 24 mm lang. Wie hoch ist das Bild des Baums jetzt auf der Netzhaut?"
+          text: "Ein Baum ist {{G}} m hoch. Du stehst {{g}} m von ihm entfernt und gehst dann {{d}} m auf ihn zu. Wie hoch ist das Bild des Baums jetzt auf deiner Netzhaut?"
         answer: { value: "G * 24 / (g - d)", compare: { number: { format: decimal, decimals: 2, unit: "mm" } } }
         mistakes:
           - value: "G * 24 / g"
@@ -187,6 +192,6 @@ blocks:
             message: Du hast die Längen vertauscht. Die Bildgröße verhält sich zur Gegenstandsgröße wie die Augenlänge zur Entfernung des Baums.
           - value: "G"
             message: Das Bild auf der Netzhaut ist nicht so groß wie der Baum. Vergleiche die Augenlänge mit der Entfernung des Baums.
-        hint: Die Netzhaut ist der Schirm des Auges, ihr Abstand zur Linse ist die Bildweite. Wie weit steht der Baum jetzt von dir?
+        hint: Die Netzhaut ist der Schirm des Auges, ihr Abstand zur Linse ist die Bildweite. Wie lang ein echtes Auge ist, steht im Abschnitt „Ausprobieren“. Wie weit steht der Baum jetzt von dir?
         steps:
           - '$B = G \cdot \frac{b}{g}$ mit der Augenlänge $b = 24\ \text{mm}$ und der neuen Entfernung $g = {{g}}\ \text{m} - {{d}}\ \text{m}$. Das gibt {{answer}} mm.'

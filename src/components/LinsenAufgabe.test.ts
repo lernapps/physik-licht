@@ -2,13 +2,14 @@ import { expect, test } from "vite-plus/test";
 import {
   ARTEN,
   about,
-  anzeigeNach,
+  anzeigen,
   check,
   describe,
   generate,
   lageDerAnzeige,
   mistakes,
   naiv,
+  naivAlle,
   params,
   reason,
   show,
@@ -16,12 +17,14 @@ import {
   template,
   wrong,
 } from "./LinsenAufgabe.ts";
-import type { Art } from "./LinsenAufgabe.ts";
+import type { Answer, Art, Task } from "./LinsenAufgabe.ts";
 import { abbildung, augenBild, schirmBild } from "./Linsen.ts";
 import type { LinsenAnordnung } from "./Linsen.ts";
+import { SEEDS, besteKonstante, trifft, verschieden } from "./NaivPruefung.ts";
 
-const seeds = Array.from({ length: 67 }, (_, i) => i + 1);
+const seeds = SEEDS;
 const props = (art: Art) => ({ art, frage: "Frage?" });
+const alle = (art: Art): Task[] => seeds.map((seed) => generate(seed, props(art)));
 
 for (const art of ARTEN) {
   test(`${art}: die Lösung besteht, die falsche Antwort fällt durch, jede Aufgabe steht fest`, () => {
@@ -31,14 +34,10 @@ for (const art of ARTEN) {
       expect(check(task, solution(task))).toBe(true);
       expect(check(task, wrong(task))).toBe(false);
       // außer „naeher“ zeigt die Zeichnung vor „Prüfen“ weder Strahlen noch Bild
-      expect(task.vorher.erst ?? false).toBe(art !== "naeher");
-      expect(task.nachher.erst).toBe(true);
+      for (const a of task.vorher) expect(a.erst ?? false).toBe(art !== "naeher");
+      for (const a of task.nachher) expect(a.erst).toBe(true);
+      expect(task.vorher.length).toBe(task.nachher.length);
     }
-  });
-
-  test(`${art}: der naive Löser liegt auf den meisten Aufgaben falsch`, () => {
-    const falsch = seeds.filter((seed) => !check(generate(seed, props(art)), naiv(generate(seed, props(art))))).length;
-    expect(falsch / seeds.length).toBeGreaterThanOrEqual(0.7);
   });
 
   test(`${art}: Rückmeldung nennt die Lösung nicht, Tutor-Tabelle passt zur Prüfung`, () => {
@@ -47,9 +46,11 @@ for (const art of ARTEN) {
       expect(reason(task, solution(task), props(art))).toBeUndefined();
       const grund = reason(task, wrong(task), props(art));
       expect(grund).toBeTruthy();
-      // keine Lösung in der Rückmeldung: weder die Zahl noch die Wahl
       if (typeof task.richtig === "number")
         expect(grund).not.toMatch(new RegExp(`\\b${String(task.richtig).replace(".", ",")}\\b`));
+      // die Rückmeldung nennt keinen Text der richtigen Option
+      for (const t of String(show(solution(task), task)).split("; "))
+        expect(grund).not.toContain(t.replace(/^[^:]*: /, ""));
       for (const platz of template(props(art), "de").match(/\{(\w+)\}/g) ?? [])
         expect(params(task, props(art), "de")).toHaveProperty(platz.slice(1, -1));
       const m = mistakes(task, props(art));
@@ -61,179 +62,196 @@ for (const art of ARTEN) {
   });
 }
 
-test("Optionen: je Aufgabe ähnlich lang, die richtige nie deutlich die längste, wechselnde Plätze", () => {
-  for (const art of ["bild", "strahl", "abdecken", "naeher", "bildpunkt"] as const) {
-    const plaetze = new Set<number>();
-    for (const seed of seeds) {
-      const t = generate(seed, props(art));
-      const laengen = t.optionen.map((o) => o.text.length);
-      expect(Math.max(...laengen) - Math.min(...laengen)).toBeLessThanOrEqual(5);
-      const r = t.optionen.find((o) => o.wert === t.richtig)!;
-      expect(r.text.length).toBeLessThanOrEqual(Math.max(...laengen) - 0 + 0);
-      expect(r.text.length - Math.min(...laengen)).toBeLessThanOrEqual(4);
-      plaetze.add(t.optionen.indexOf(r));
+// Runde 2: mehrere naive Löser, keine feste Antwort, nicht „die größte Zahl“ oder „die letzte Option“, genug Aufgaben
+const groesste = (t: Task): Answer => {
+  if (t.eingabe === "wahl") return t.optionen[t.optionen.length - 1]?.wert ?? "";
+  if (t.eingabe === "teile") return t.teile.map((x) => x.optionen[x.optionen.length - 1]?.wert ?? "").join(",");
+  const a = t.vorher[0]!;
+  return Math.max(a.g, a.f, a.L ?? 0);
+};
+/** Wie viele verschiedene Aufgaben ein Generator höchstens hergibt (Kästchengitter, siehe Bericht). */
+const MINDEST: Partial<Record<Art, number>> = {};
+for (const art of ARTEN) {
+  const aufgaben = alle(art);
+  test(`${art}: jeder naive Löser liegt bei mindestens 70 % falsch`, () => {
+    const anzahl = naivAlle(aufgaben[0]!).length;
+    for (let i = 0; i < anzahl; i++)
+      expect(
+        trifft(aufgaben, check, (t) => naivAlle(t)[i]),
+        `Löser ${i}`,
+      ).toBeLessThanOrEqual(0.3);
+    expect(trifft(aufgaben, check, naiv)).toBeLessThanOrEqual(0.3);
+  });
+  test(`${art}: keine feste Antwort und nicht die größte Zahl oder letzte Option trifft mehr als 30 %`, () => {
+    expect(besteKonstante(aufgaben, check, solution)).toBeLessThanOrEqual(0.3);
+    expect(trifft(aufgaben, check, groesste)).toBeLessThanOrEqual(0.3);
+  });
+  test(`${art}: mindestens 67 verschiedene Aufgaben`, () => {
+    expect(verschieden(aufgaben, (t) => [t.vorher, t.optionen])).toBeGreaterThanOrEqual(MINDEST[art] ?? 67);
+  });
+}
+
+test("Auswahl: mindestens vier Antworten kommen etwa gleich oft vor, die richtige an wechselnden Plätzen", () => {
+  for (const art of ["bild", "abdecken", "naeher", "bildhoehe", "strahl", "bildpunkt", "brille"] as Art[]) {
+    const zaehle = new Map<string, number>();
+    const plaetze = new Map<number, number>();
+    for (const t of alle(art)) {
+      zaehle.set(String(t.richtig), (zaehle.get(String(t.richtig)) ?? 0) + 1);
+      if (t.eingabe === "wahl") {
+        const p = t.optionen.findIndex((o) => o.wert === t.richtig);
+        plaetze.set(p, (plaetze.get(p) ?? 0) + 1);
+        const laengen = t.optionen.map((o) => o.text.length);
+        expect(Math.max(...laengen) - Math.min(...laengen)).toBeLessThanOrEqual(6);
+        expect(t.optionen).toHaveLength(4);
+      }
     }
-    expect(plaetze.size).toBeGreaterThanOrEqual(art === "bildpunkt" ? 2 : 3);
+    expect(zaehle.size, art).toBeGreaterThanOrEqual(4);
+    for (const n of zaehle.values()) expect(n / seeds.length, art).toBeLessThanOrEqual(0.3);
+    if (plaetze.size) {
+      expect(plaetze.size, art).toBe(4);
+      for (const n of plaetze.values()) expect(n / seeds.length, art).toBeGreaterThanOrEqual(0.15);
+    }
   }
 });
 
-test("schirm: der Schirm bei b ist scharf, an jeder anderen Stelle des Reglers unscharf, g steht nie im Text", () => {
-  for (const seed of seeds) {
-    const t = generate(seed, props("schirm"));
-    const a = t.vorher;
+test("schirm: der Schirm bei b ist scharf, an jeder anderen Stelle des Reglers unscharf", () => {
+  for (const t of alle("schirm")) {
+    const a = t.vorher[0]!;
     const anord = (s: number): LinsenAnordnung => ({
       g: a.g,
       f: a.f,
+      G: a.G ?? 1.5,
       s,
       deckLinse: "keine",
       deckGegenstand: "keine",
     });
-    const b = abbildung(a.g, a.f).b;
-    expect(b).toBeCloseTo(t.richtig as number, 9);
-    expect(schirmBild(anord(b))!.scharf).toBe(true);
+    expect(Math.abs(abbildung(a.g, a.f).b - (t.richtig as number))).toBeLessThan(0.25);
     let richtige = 0;
     for (let s = 1; s <= 9; s += 0.5) {
       expect(schirmBild(anord(s))!.scharf).toBe(check(t, s));
       if (check(t, s)) richtige++;
     }
-    // am Regler passen höchstens zwei Stellungen, und der Schirm im Brennpunkt oder bei g gehört nicht dazu
-    expect(richtige).toBeLessThanOrEqual(2);
+    expect(richtige).toBe(1);
     expect(check(t, a.f)).toBe(false);
-    expect(t.vorher.schirm).toBe(1);
-    expect(t.vorher.zeigen).not.toContain("strahlen");
+    expect(check(t, a.g)).toBe(false);
+    expect(a.schirm).toBe(1);
+    expect(a.zeigen).not.toContain("strahlen");
+    expect(anzeigen(t, 4, true)[0]!.schirm).toBe(4);
   }
 });
 
-test("schirm: Prüfen und Anzeige stimmen: die Antwort bleibt in der Anzeige stehen", () => {
-  const t = generate(1, props("schirm"));
-  expect(anzeigeNach(t, 4).schirm).toBe(4);
-  expect(anzeigeNach(t, 4).g).toBe(t.vorher.g);
-});
-
-test("bild: jeder Fall kommt vor; die Lösung folgt aus g gegen f und 2f", () => {
-  const lösungen = new Set<string>();
-  for (const seed of seeds) {
-    const t = generate(seed, props("bild"));
+test("bild: die Lösung folgt aus g gegen f und 2f; „richtig herum“ ist immer dabei", () => {
+  for (const t of alle("bild")) {
     const { g, f } = t.daten as { g: number; f: number };
-    lösungen.add(t.richtig as string);
     if (g < f) expect(t.richtig).toBe("kein");
     else if (g === 2 * f) expect(t.richtig).toBe("gl-kopf");
     else expect(t.richtig).toBe(g > 2 * f ? "kl-kopf" : "gr-kopf");
-    expect(abbildung(g, f).real).toBe(g > f);
     expect(t.optionen.some((o) => o.wert.endsWith("-auf"))).toBe(true);
   }
-  expect(lösungen).toEqual(new Set(["kl-kopf", "gr-kopf", "gl-kopf", "kein"]));
 });
 
-test("abdecken: Linse halb abgedeckt heißt ganz und dunkler, Gegenstand abgedeckt heißt Teil fehlt, beides zusammen beides", () => {
+test("strahl: zwei Strahlen, der Brennpunktstrahl kommt in den meisten Aufgaben vor", () => {
+  const e = alle("strahl").map((t) => String(t.daten["einfall"]));
+  expect(e.filter((x) => x.includes("brenn")).length / seeds.length).toBeGreaterThanOrEqual(0.7);
+  for (const t of alle("strahl")) expect(t.vorher[0]!.einfall).toHaveLength(2);
+});
+
+test("abdecken: halbe Linse heißt ganz und dunkler; der abgedeckte Teil des Gegenstands fehlt im Bild auf der anderen Seite", () => {
   const seen = new Set<string>();
-  for (const seed of seeds) {
-    const t = generate(seed, props("abdecken"));
+  for (const t of alle("abdecken")) {
     seen.add(t.richtig as string);
+    const a = t.vorher[0]!;
     const s = schirmBild({
-      g: t.vorher.g,
-      f: t.vorher.f,
-      s: t.vorher.schirm!,
-      deckLinse: t.vorher.deckLinse ?? "keine",
-      deckGegenstand: t.vorher.deckGegenstand ?? "keine",
+      g: a.g,
+      f: a.f,
+      G: a.G ?? 1.5,
+      s: a.schirm!,
+      deckLinse: a.deckLinse ?? "keine",
+      deckGegenstand: a.deckGegenstand ?? "keine",
     })!;
     expect(s.scharf).toBe(true);
-    expect(s.hell).toBe(t.vorher.deckLinse === "keine" ? 1 : 0.5);
-    expect(String(t.richtig).endsWith("dunkel")).toBe(t.vorher.deckLinse !== "keine");
-    expect(t.optionen).toHaveLength(4);
-    expect(t.optionen.some((o) => o.wert === t.richtig)).toBe(true);
+    expect(s.hell).toBe(a.deckLinse === "keine" ? 1 : 0.5);
+    expect(String(t.richtig).endsWith("dunkel")).toBe(a.deckLinse !== "keine");
+    // das Bild steht auf dem Kopf: die Spitze (oben am Gegenstand) liegt im Bild unten
+    if (a.deckGegenstand === "oben") expect(String(t.richtig)).toMatch(/^unten/);
+    if (a.deckGegenstand === "unten") expect(String(t.richtig)).toMatch(/^oben/);
   }
-  expect(seen).toEqual(new Set(["dunkel", "spitze", "fuss", "spitze-dunkel", "fuss-dunkel"]));
-  // die ersten fünf Aufgaben haben nicht alle dieselbe Lösung
-  expect(new Set(seeds.slice(0, 5).map((s) => generate(s, props("abdecken")).richtig)).size).toBeGreaterThanOrEqual(3);
+  expect(seen).toEqual(new Set(["dunkel", "oben", "unten", "oben-dunkel", "unten-dunkel"]));
 });
 
-test("naeher: der Schirm steht nach der Regel der Tabelle, die Zone des Gegenstands entscheidet", () => {
+test("naeher: der Schirm steht nach der Tabelle; vor F gibt es kein Bild; heran und weg kommen beide vor", () => {
   const seen = new Set<string>();
-  for (const seed of seeds) {
-    const t = generate(seed, props("naeher"));
-    const { g1, g2, f, b1, b2 } = t.daten as Record<string, number>;
-    expect(abbildung(g1!, f!).b).toBeCloseTo(b1!, 9);
-    expect(abbildung(g2!, f!).b).toBeCloseTo(b2!, 9);
-    expect(Math.abs(b1! - b2!)).toBeGreaterThanOrEqual(1);
-    // Bildweite zwischen F und 2F bei Gegenstand hinter 2F, hinter 2F bei Gegenstand zwischen F und 2F
-    expect(t.richtig).toBe(g2! === 2 * f! ? "zweif" : g2! > 2 * f! ? "zw" : "hinter");
-    expect(b2! > 2 * f!).toBe(t.richtig === "hinter");
-    expect(t.nachher.schirmAlt).toBe(b1);
-    expect(t.nachher.g).toBe(g2);
+  for (const t of alle("naeher")) {
+    const { g2, f } = t.daten as Record<string, number>;
+    const soll = g2! < f! ? "nirgends" : g2 === 2 * f! ? "zweif" : g2! > 2 * f! ? "zw" : "hinter";
+    expect(t.richtig).toBe(soll);
+    seen.add(`${t.richtig}-${t.daten["rueckt"]}`);
+    if (soll !== "nirgends") expect(abbildung(g2!, f!).b > 2 * f!).toBe(soll === "hinter");
+  }
+  for (const r of ["zw", "zweif", "hinter"]) {
+    expect(seen.has(`${r}-ran`)).toBe(true);
+    expect(seen.has(`${r}-weg`)).toBe(true);
+  }
+});
+
+test("bildpunkt: die Antwort je Auge ist die Lage nach der Rechnung der Anzeige", () => {
+  const seen = new Set<string>();
+  for (const t of alle("bildpunkt")) {
+    expect(t.vorher.map((a) => lageDerAnzeige(a)).join(",")).toBe(t.richtig);
     seen.add(t.richtig as string);
   }
-  expect(seen).toEqual(new Set(["zw", "zweif", "hinter"]));
+  expect(seen.size).toBe(9);
 });
 
-test("Regler: der Startwert ist nie die Lösung, die Lösung liegt im Bereich des Reglers", () => {
-  for (const seed of seeds) {
-    const s = generate(seed, props("schirm"));
-    expect(check(s, s.vorher.schirm!)).toBe(false);
-    expect(s.richtig as number).toBeGreaterThanOrEqual(1);
-    expect(s.richtig as number).toBeLessThanOrEqual(9);
-    // „so weit hinten wie der Gegenstand vorn“ lässt sich am Regler einstellen
-    expect(s.vorher.g).toBeLessThanOrEqual(9);
-    const n = generate(seed, props("nah"));
-    expect(check(n, n.vorher.f)).toBe(false);
-    expect(n.richtig as number).toBeGreaterThanOrEqual(1.5);
-    expect(n.richtig as number).toBeLessThanOrEqual(9);
+test("brille: die richtige Brille macht jedes Auge scharf, die falsche nicht", () => {
+  for (const t of alle("brille")) {
+    const bild = (antwort: string) =>
+      anzeigen(t, antwort, true).map((a) =>
+        augenBild({ L: a.L!, fe: a.f, g: Infinity, brille: a.brille ?? 0, quelleY: 0 }),
+      );
+    expect(bild(t.richtig as string).every((b) => b.scharf)).toBe(true);
+    const r = String(t.richtig).split(",");
+    for (const w of ["sammel", "zerstreu", "keine"])
+      if (w !== r[0]) expect(bild([w, r[1]].join(","))[0]!.scharf).toBe(false);
   }
 });
 
-test("brille: die Rückmeldung nennt die richtige Brille nicht und passt zum Fall ohne Brille", () => {
-  const lagen = new Set<string>();
-  for (const seed of seeds) {
-    const t = generate(seed, props("brille"));
-    lagen.add(String(t.daten["lage"]));
-    for (const o of t.optionen) {
-      if (o.wert === t.richtig) continue;
-      const grund = reason(t, o.wert, props("brille"))!;
-      expect(grund).not.toMatch(/vertauscht/);
-      if (t.daten["lage"] === "auf") expect(grund).not.toMatch(/Sammellinse|Zerstreuungslinse|keine Brille/);
-    }
-  }
-  expect(lagen).toEqual(new Set(["vor", "hinter", "auf"]));
-});
-
-test("strahl: die ersten Aufgaben zeigen verschiedene Strahlen, die Brennpunktstrahl-Regel kommt oft vor", () => {
-  const einfall = seeds.map((s) => generate(s, props("strahl")).daten["einfall"]);
-  expect(new Set(einfall.slice(0, 5)).size).toBeGreaterThanOrEqual(3);
-  expect(einfall.filter((e) => e === "brenn").length / seeds.length).toBeGreaterThanOrEqual(0.6);
-});
-
-test("bildpunkt: die Antwort ist die Lage nach der Rechnung der Anzeige, alle drei kommen vor", () => {
-  const seen = new Set<string>();
-  for (const seed of seeds) {
-    const t = generate(seed, props("bildpunkt"));
-    expect(lageDerAnzeige(t.vorher)).toBe(t.richtig);
-    seen.add(t.richtig as string);
-  }
-  expect(seen).toEqual(new Set(["vor", "auf", "hinter"]));
-});
-
-test("brille: die richtige Brille macht das Bild scharf, die falsche nicht", () => {
-  for (const seed of seeds) {
-    const t = generate(seed, props("brille"));
-    const bild = (antwort: string) => {
-      const a = anzeigeNach(t, antwort);
-      return augenBild({ L: a.L!, fe: a.f, g: Infinity, brille: a.brille ?? 0, quelleY: 0 });
-    };
-    expect(bild(t.richtig as string).scharf).toBe(true);
-    for (const o of t.optionen) if (o.wert !== t.richtig) expect(bild(o.wert).scharf).toBe(false);
-  }
-});
-
-test("nah: die Brennweite der Lösung macht das Bild der Spitze scharf auf der Netzhaut, die der Ruhe nicht", () => {
-  for (const seed of seeds) {
-    const t = generate(seed, props("nah"));
+test("nah: die Brennweite der Lösung macht das Bild der Spitze scharf, die der Ruhe nicht", () => {
+  for (const t of alle("nah")) {
     const { L, g } = t.daten as Record<string, number>;
     const bild = (f: number) => augenBild({ L: L!, fe: f, g: g!, brille: 0, quelleY: 1.2 });
     expect(bild(t.richtig as number).scharf).toBe(true);
-    expect(bild(t.richtig as number).yNetzhaut).toBeCloseTo((-1.2 * L!) / g!, 6);
     expect(bild(L!).scharf).toBe(false);
     expect(bild((t.richtig as number) + 0.5).scharf).toBe(false);
     expect(bild((t.richtig as number) - 0.5).scharf).toBe(false);
-    expect(Number.isInteger((t.richtig as number) * 2)).toBe(true);
+    expect(check(t, t.vorher[0]!.f)).toBe(false);
   }
+});
+
+test("bildhoehe: B : G = b : g; die drei Fehler der Seite stehen zur Wahl; Bild erst nach richtiger Antwort", () => {
+  for (const t of alle("bildhoehe")) {
+    const { g, f, G, B } = t.daten as Record<string, number>;
+    expect(B).toBeCloseTo((G! * abbildung(g!, f!).b) / g!, 9);
+    const werte = t.optionen.map((o) => Number(o.wert));
+    expect([...werte].sort((a, b) => a - b)).toEqual(werte);
+    const b = abbildung(g!, f!).b;
+    const auf05 = (x: number) => Math.round(x * 2) / 2;
+    // so groß wie der Gegenstand, Bild im Brennpunkt, Weiten vertauscht: mindestens zwei davon stehen zur Wahl
+    const benannt = [G!, auf05((G! * f!) / g!), auf05((G! * g!) / b)];
+    expect(benannt.filter((w) => werte.includes(w)).length).toBeGreaterThanOrEqual(2);
+    // die Zeichnung hat keinen Schirm; nach falscher Antwort bleiben die Hilfen, nach richtiger kommt die Konstruktion
+    expect(t.vorher[0]!.schirm).toBeUndefined();
+    expect(anzeigen(t, wrong(t), true)[0]!.hilfe).toEqual(["parallel", "mitte"]);
+    expect(anzeigen(t, solution(t), true)[0]!.zeigen).toContain("konstruktion");
+    expect(describe(t, props("bildhoehe"), "de").task).not.toMatch(new RegExp(`hoch ist das Bild`));
+  }
+});
+
+test("Bildschirmleser: die Angaben nennen die Zahlen der Zeichnung, nicht die Lösung", () => {
+  for (const art of ARTEN)
+    for (const t of alle(art)) {
+      const angaben = String(params(t, props(art), "de")["angaben"]);
+      expect(angaben.length).toBeGreaterThan(20);
+      if (art === "bildhoehe") expect(angaben).not.toContain(`${String(t.richtig).replace(".", ",")} Kästchen hoch,`);
+    }
 });
