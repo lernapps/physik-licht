@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Spiegel und Brechung
+summary: "Du zeichnest den Weg des Lichts an Spiegeln und beim Übergang in Wasser oder Glas und erklärst den Lichtleiter."
+pages: [reflexion, brechung, totalreflexion-lichtleiter]

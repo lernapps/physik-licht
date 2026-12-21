@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Lichtquellen und Sehen
+description: "Lichtquellen und beleuchtete Körper unterscheiden und erklären, wie Licht ins Auge kommt."
+competencies: [lichtquellen-und-sehen]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du Lichtquellen und beleuchtete Körper unterscheiden und erklären, wie wir etwas sehen. Du weißt schon, dass Licht geradeaus geht und wie man Lichtstrahlen zeichnet ([Geradlinige Lichtausbreitung](/strahlen/geradlinige-lichtausbreitung/)).
+
+          Im dunklen Raum stehen eine Lampe, ein Ball und ein Auge. Die dicken Pfeile zeigen den Weg des Lichts, die dünnen Pfeile zeigen: Der Ball wirft Licht in viele Richtungen zurück. Schalte die Lampe aus. Nimm den Ball weg. Was sieht das Auge jeweils?
+      - type: vue-component
+        id: sehen-ausprobieren
+        component: Schattenbox
+        props:
+          name: Eine Lampe, ein Ball und ein Auge im dunklen Raum. Pfeile zeigen den Weg des Lichts von der Lampe zum Ball und zum Auge. Unter der Zeichnung steht, was das Auge sieht.
+          art: sehen
+          bild: einstieg
+          lichtAn: true
+          ballDa: true
+          stellbar: [lichtAn, ballDa]
+        nojs: |
+          Links steht eine Lampe, in der Mitte ein Ball, rechts ein Auge. Ist die Lampe an, geht Licht von ihr zum Ball und direkt zum Auge. Vom Ball geht Licht in viele Richtungen, ein Teil davon ins Auge. Das Auge sieht die Lampe und den Ball.
+          Nimmst du den Ball weg, sieht das Auge nur die Lampe. Schaltest du die Lampe aus, sieht das Auge nichts: Der Ball bekommt kein Licht, und die Lampe sendet keins.
+  - type: section
+    id: erklaerung
+    title: Wie Licht ins Auge kommt
+    blocks:
+      - type: text
+        text: |
+          Eine **Lichtquelle** erzeugt Licht selbst, zum Beispiel die Sonne, eine Kerze oder ein Bildschirm. Ein **beleuchteter Körper** erzeugt kein Licht. Er wirft nur Licht zurück, das von einer Lichtquelle kommt. Der Mond, ein Spiegel und ein Fahrradreflektor sind beleuchtete Körper, auch wenn sie hell aussehen.
+
+          Du siehst einen Gegenstand, wenn Licht von ihm in dein Auge kommt. Bei einer Lichtquelle geht das Licht direkt ins Auge. Bei einem beleuchteten Körper geht es von der Lichtquelle zum Körper und von dort ins Auge. Dein Auge sendet nichts aus: Es nimmt nur Licht auf.
+      - type: definition
+        term: Lichtquelle
+        explanation: Eine Lichtquelle erzeugt Licht selbst.
+      - type: definition
+        term: Beleuchteter Körper
+        explanation: Ein beleuchteter Körper wirft Licht zurück, das von einer Lichtquelle kommt.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Wir sehen etwas, wenn Licht von ihm in unser Auge kommt. Licht geht geradeaus: Steht etwas im Weg, kommt es nicht an.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: weg-bild
+        component: SchattenAufgabe
+        props:
+          art: weg
+          frage: Welches Bild zeigt den Weg des Lichts, durch den du das siehst?
+        examples:
+          accepted:
+            - { answer: "4", seed: 1 }
+            - { answer: "2", seed: 2 }
+          rejected:
+            - { answer: "1", seed: 1 }
+            - { answer: "1", seed: 2 }
+      - type: generated
+        id: quelle-oder-beleuchtet
+        given:
+          e: { pick: 1, from: { data: licht-dinge } }
+        task:
+          text: "Du siehst {{e.name}}. Ist das eine Lichtquelle oder ein beleuchteter Körper?"
+        answer: { value: "e.art", compare: { choice: [Lichtquelle, beleuchteter Körper] } }
+        hint: "Frage dich: Erzeugt es das Licht selbst, oder wirft es Licht zurück, das von woanders kommt? Hell sein allein sagt es nicht."
+        steps:
+          - "{{e.grund}} Es ist also: {{answer}}."
+      - type: single-choice
+        id: lampe-aus
+        text: Im ganz dunklen Raum liegt ein Ball. Du schaltest die Lampe aus, die ihn beleuchtet hat. Was siehst du vom Ball, und warum?
+        options:
+          - text: Den Ball noch, denn mein Auge schaut weiter zu ihm hin.
+            correct: false
+            info: Das Auge sendet nichts aus. Es sieht nur, was Licht in es hinein schickt.
+          - text: Den Ball dunkler, denn er leuchtet ein wenig von selbst.
+            correct: false
+            info: Ein Ball ist keine Lichtquelle. Ohne Licht von außen leuchtet er nicht.
+          - text: Nur seinen Rand, denn dort bleibt noch etwas Licht hängen.
+            correct: false
+            info: Es bleibt kein Licht im Ball hängen. Ohne Lampe ist der ganze Ball dunkel.
+          - text: Nichts mehr, denn von ihm kommt kein Licht mehr ins Auge.
+            correct: true
+            info: Ohne Lampe trifft kein Licht den Ball, und der Ball erzeugt keins. Dann kommt auch nichts von ihm ins Auge.
+        explanation: Wir sehen nur, was Licht in unser Auge schickt. Ein beleuchteter Körper schickt keins, wenn ihn kein Licht trifft.
+        links:
+          - title: Lichtquelle (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Lichtquelle"
+      - type: vue-component
+        id: augen-ball
+        component: SchattenAufgabe
+        props:
+          art: augen
+          frage: Welche Augen sehen den Ball?
+        examples:
+          accepted:
+            - { answer: "D", seed: 1 }
+            - { answer: "D", seed: 2 }
+          rejected:
+            - { answer: "A", seed: 1 }
+            - { answer: "A,B,C,D", seed: 2 }
+      - type: single-choice
+        id: mond-fehler
+        text: "Lena sagt: „Der Mond leuchtet nachts hell. Also ist der Mond eine Lichtquelle.“ Was stimmt daran nicht?"
+        options:
+          - text: Er ist viel zu weit weg, um eine Lichtquelle zu sein.
+            correct: false
+            info: Die Sonne ist weiter weg als der Mond und ist trotzdem eine Lichtquelle. Die Entfernung entscheidet nicht.
+          - text: Er wirft nur Licht der Sonne zurück und erzeugt keins.
+            correct: true
+            info: Der Mond ist ein beleuchteter Körper. Das Licht, das wir sehen, kommt von der Sonne.
+          - text: Er ist tagsüber nicht zu sehen, also leuchtet er nicht.
+            correct: false
+            info: Am Tag ist der Mond oft zu sehen. Entscheidend ist, ob er sein Licht selbst erzeugt.
+          - text: Er ist kleiner als die Sonne, darum zählt er nicht mit.
+            correct: false
+            info: Die Größe sagt nicht, ob etwas Licht erzeugt. Eine kleine Kerze ist eine Lichtquelle.
+        explanation: Hell aussehen und selbst leuchten ist nicht dasselbe. Der Mond erzeugt kein Licht, er wirft das der Sonne zurück.
+        links:
+          - title: Mond (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Mond"
+      - type: single-choice
+        id: spiegel-lichtquelle
+        text: In einem dunklen Raum leuchtet eine Taschenlampe auf einen Spiegel. Du siehst im Spiegel helles Licht. Ist der Spiegel eine Lichtquelle?
+        options:
+          - text: Ja, denn man sieht in ihm helles Licht im Auge.
+            correct: false
+            info: Das Licht im Spiegel kommt von der Taschenlampe. Der Spiegel erzeugt es nicht.
+          - text: Nein, er wirft das Licht der Lampe nur zurück.
+            correct: true
+            info: Ohne Taschenlampe bleibt der Spiegel dunkel. Er ist ein beleuchteter Körper.
+          - text: Ja, denn er schickt Licht in meine Richtung.
+            correct: false
+            info: Dass Licht von einem Körper ins Auge kommt, reicht nicht. Es kommt auf den Ursprung des Lichts an.
+          - text: Nein, ein Spiegel schluckt das Licht der Lampe.
+            correct: false
+            info: Ein Spiegel schluckt kaum Licht. Er wirft fast alles zurück.
+        explanation: Ein Spiegel erzeugt kein Licht. Er lenkt das Licht der Taschenlampe um, darum ist er ein beleuchteter Körper.
+        links:
+          - title: Spiegel (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Spiegel"

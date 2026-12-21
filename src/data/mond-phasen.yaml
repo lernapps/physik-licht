@@ -1,0 +1,145 @@
+# Von einer Phase zur nächsten Phase in `schritte` Marken (eine Marke = 45° der Bahn)
+- von: Neumond
+  bis: zunehmender Halbmond
+  schritte: 2
+- von: Neumond
+  bis: zunehmender Dreiviertelmond
+  schritte: 3
+- von: Neumond
+  bis: Vollmond
+  schritte: 4
+- von: Neumond
+  bis: abnehmender Dreiviertelmond
+  schritte: 5
+- von: Neumond
+  bis: abnehmender Halbmond
+  schritte: 6
+- von: Neumond
+  bis: abnehmende Sichel
+  schritte: 7
+- von: zunehmende Sichel
+  bis: zunehmender Dreiviertelmond
+  schritte: 2
+- von: zunehmende Sichel
+  bis: Vollmond
+  schritte: 3
+- von: zunehmende Sichel
+  bis: abnehmender Dreiviertelmond
+  schritte: 4
+- von: zunehmende Sichel
+  bis: abnehmender Halbmond
+  schritte: 5
+- von: zunehmende Sichel
+  bis: abnehmende Sichel
+  schritte: 6
+- von: zunehmende Sichel
+  bis: Neumond
+  schritte: 7
+- von: zunehmender Halbmond
+  bis: Vollmond
+  schritte: 2
+- von: zunehmender Halbmond
+  bis: abnehmender Dreiviertelmond
+  schritte: 3
+- von: zunehmender Halbmond
+  bis: abnehmender Halbmond
+  schritte: 4
+- von: zunehmender Halbmond
+  bis: abnehmende Sichel
+  schritte: 5
+- von: zunehmender Halbmond
+  bis: Neumond
+  schritte: 6
+- von: zunehmender Halbmond
+  bis: zunehmende Sichel
+  schritte: 7
+- von: zunehmender Dreiviertelmond
+  bis: abnehmender Dreiviertelmond
+  schritte: 2
+- von: zunehmender Dreiviertelmond
+  bis: abnehmender Halbmond
+  schritte: 3
+- von: zunehmender Dreiviertelmond
+  bis: abnehmende Sichel
+  schritte: 4
+- von: zunehmender Dreiviertelmond
+  bis: Neumond
+  schritte: 5
+- von: zunehmender Dreiviertelmond
+  bis: zunehmende Sichel
+  schritte: 6
+- von: zunehmender Dreiviertelmond
+  bis: zunehmender Halbmond
+  schritte: 7
+- von: Vollmond
+  bis: abnehmender Halbmond
+  schritte: 2
+- von: Vollmond
+  bis: abnehmende Sichel
+  schritte: 3
+- von: Vollmond
+  bis: Neumond
+  schritte: 4
+- von: Vollmond
+  bis: zunehmende Sichel
+  schritte: 5
+- von: Vollmond
+  bis: zunehmender Halbmond
+  schritte: 6
+- von: Vollmond
+  bis: zunehmender Dreiviertelmond
+  schritte: 7
+- von: abnehmender Dreiviertelmond
+  bis: abnehmende Sichel
+  schritte: 2
+- von: abnehmender Dreiviertelmond
+  bis: Neumond
+  schritte: 3
+- von: abnehmender Dreiviertelmond
+  bis: zunehmende Sichel
+  schritte: 4
+- von: abnehmender Dreiviertelmond
+  bis: zunehmender Halbmond
+  schritte: 5
+- von: abnehmender Dreiviertelmond
+  bis: zunehmender Dreiviertelmond
+  schritte: 6
+- von: abnehmender Dreiviertelmond
+  bis: Vollmond
+  schritte: 7
+- von: abnehmender Halbmond
+  bis: Neumond
+  schritte: 2
+- von: abnehmender Halbmond
+  bis: zunehmende Sichel
+  schritte: 3
+- von: abnehmender Halbmond
+  bis: zunehmender Halbmond
+  schritte: 4
+- von: abnehmender Halbmond
+  bis: zunehmender Dreiviertelmond
+  schritte: 5
+- von: abnehmender Halbmond
+  bis: Vollmond
+  schritte: 6
+- von: abnehmender Halbmond
+  bis: abnehmender Dreiviertelmond
+  schritte: 7
+- von: abnehmende Sichel
+  bis: zunehmende Sichel
+  schritte: 2
+- von: abnehmende Sichel
+  bis: zunehmender Halbmond
+  schritte: 3
+- von: abnehmende Sichel
+  bis: zunehmender Dreiviertelmond
+  schritte: 4
+- von: abnehmende Sichel
+  bis: Vollmond
+  schritte: 5
+- von: abnehmende Sichel
+  bis: abnehmender Dreiviertelmond
+  schritte: 6
+- von: abnehmende Sichel
+  bis: abnehmender Halbmond
+  schritte: 7

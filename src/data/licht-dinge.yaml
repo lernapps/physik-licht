@@ -1,0 +1,110 @@
+# Dinge für „Lichtquelle oder beleuchteter Körper?“. Die Namen verraten die Antwort nicht (kein „leuchtet“, kein „im Licht von …“).
+# hell: wirkt auf den ersten Blick hell oder leuchtend. Der naive Löser rät „hell = Lichtquelle“. Grenzfälle: Mond, Spiegel, Reflektor.
+- name: die Sonne
+  art: Lichtquelle
+  hell: true
+  grund: Die Sonne erzeugt ihr Licht selbst.
+- name: einen Blitz am Himmel
+  art: Lichtquelle
+  hell: true
+  grund: Der Blitz erzeugt sein Licht selbst.
+- name: das Display eines Handys, das gerade klingelt
+  art: Lichtquelle
+  hell: true
+  grund: Das Display erzeugt sein Licht selbst.
+- name: ein Glühwürmchen
+  art: Lichtquelle
+  hell: false
+  grund: Das Glühwürmchen erzeugt sein Licht selbst, auch wenn es schwach ist.
+- name: Holzkohle, die im Grill glimmt
+  art: Lichtquelle
+  hell: false
+  grund: Die glühende Kohle sendet selbst Licht aus.
+- name: eine Herdplatte, die rot glüht
+  art: Lichtquelle
+  hell: false
+  grund: Die heiße Platte sendet selbst Licht aus, auch wenn es nur schwach rot ist.
+- name: eine rote Diode am Ladegerät
+  art: Lichtquelle
+  hell: false
+  grund: Die Diode erzeugt ihr Licht selbst.
+- name: einen Stern am Nachthimmel
+  art: Lichtquelle
+  hell: false
+  grund: Ein Stern erzeugt sein Licht selbst. Er ist nur sehr weit weg.
+- name: einen Anglerfisch in der Tiefsee
+  art: Lichtquelle
+  hell: false
+  grund: Der Fisch erzeugt Licht an seiner Angel selbst. Es ist nur sehr schwach.
+- name: den glühenden Draht in einer Glühbirne
+  art: Lichtquelle
+  hell: false
+  grund: Der heiße Draht sendet selbst Licht aus.
+- name: eine Wunderkerze
+  art: Lichtquelle
+  hell: false
+  grund: Die Funken der Wunderkerze erzeugen ihr Licht selbst.
+- name: das Feuer eines Lagerfeuers
+  art: Lichtquelle
+  hell: false
+  grund: Die Flammen erzeugen ihr Licht selbst.
+- name: ein Polarlicht
+  art: Lichtquelle
+  hell: false
+  grund: Das Polarlicht erzeugt sein Licht selbst, hoch in der Luft.
+- name: den Mond
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Mond wirft das Licht der Sonne zurück.
+- name: einen Spiegel
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Spiegel wirft Licht zurück. Er erzeugt keins.
+- name: den Reflektor am Fahrrad
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Reflektor wirft Licht zurück. Er erzeugt keins.
+- name: ein Katzenauge am Straßenrand
+  art: beleuchteter Körper
+  hell: true
+  grund: Das Katzenauge wirft das Licht der Scheinwerfer zurück. Es erzeugt keins.
+- name: den Planeten Venus
+  art: beleuchteter Körper
+  hell: true
+  grund: Die Venus wirft das Licht der Sonne zurück.
+- name: den Planeten Mars
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Mars wirft das Licht der Sonne zurück.
+- name: frisch gefallenen Schnee
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Schnee wirft das Licht der Sonne zurück.
+- name: einen Diamanten
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Diamant wirft Licht zurück. Er erzeugt keins.
+- name: eine weiße Wolke
+  art: beleuchteter Körper
+  hell: true
+  grund: Die Wolke wirft das Licht der Sonne zurück.
+- name: ein Verkehrsschild
+  art: beleuchteter Körper
+  hell: true
+  grund: Das Schild wirft Licht zurück. Es erzeugt keins.
+- name: eine glänzende Christbaumkugel
+  art: beleuchteter Körper
+  hell: true
+  grund: Die Kugel wirft Licht zurück. Sie erzeugt keins.
+- name: einen Tautropfen auf einem Blatt
+  art: beleuchteter Körper
+  hell: true
+  grund: Der Tropfen lenkt Licht um und wirft Licht zurück. Er erzeugt keins.
+- name: die Erde, vom Weltraum aus gesehen
+  art: beleuchteter Körper
+  hell: true
+  grund: Die Erde wirft das Licht der Sonne zurück.
+- name: eine weiße Hauswand
+  art: beleuchteter Körper
+  hell: true
+  grund: Die Wand wirft Licht zurück. Sie erzeugt keins.

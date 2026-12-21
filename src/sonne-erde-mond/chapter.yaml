@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Sonne, Erde und Mond
+summary: "Du erklärst Mondphasen und Finsternisse mit Licht und Schatten von Sonne, Erde und Mond."
+pages: [mondphasen, finsternisse]

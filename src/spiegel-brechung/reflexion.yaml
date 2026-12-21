@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Reflexion
+description: "Das Reflexionsgesetz anwenden und den Weg des Lichts an einem Spiegel zeichnen: mit der Lichtbox."
+competencies: [reflexion]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du das Reflexionsgesetz anwenden und den Weg des Lichts an einem Spiegel zeichnen. Du weißt schon, dass Licht [geradeaus läuft](/strahlen/geradlinige-lichtausbreitung/).
+
+          Eine Lampe leuchtet auf einen kleinen Spiegel. Die gestrichelte Linie durch den Spiegel heißt **Lot**: Sie steht im Auftreffpunkt senkrecht auf dem Spiegel. Die Skala hat bei 0 oben ihre Mitte. Drehe den Spiegel mit dem Regler. Sobald du ihn drehst, zeigt eine zweite gestrichelte Linie mit dem Wort „vorher“ den Spiegel von vorher. Schau auf die beiden Winkel am Lot. Dreh den Spiegel einmal um 10°: Wie weit wandert der Strahl?
+      - type: vue-component
+        id: spiegel-ausprobieren
+        component: Lichtbox
+        props:
+          name: Eine Lampe leuchtet von links auf einen kleinen Spiegel in der Mitte einer Winkelskala. Das Lot steht senkrecht auf dem Spiegel.
+          art: spiegel
+          lot: 0
+          lampe: -30
+          skala: true
+          vergleich: true
+          stellbar: [spiegel]
+        nojs: |
+          Eine Lampe steht 30° links von der Senkrechten über dem Spiegel (auf der Skala ist 0 oben) und leuchtet auf einen kleinen Spiegel. Steht das Lot gerade, trifft der Strahl unter 30° zum Lot auf und wird unter 30° zum Lot zurückgeworfen, auf der anderen Seite. Dreht man den Spiegel um 10°, dreht sich das Lot um 10°. Der Einfallswinkel wird 40° oder 20° und der zurückgeworfene Strahl wandert um 20°.
+  - type: section
+    id: erklaerung
+    title: Das Reflexionsgesetz
+    blocks:
+      - type: text
+        text: |
+          Ein glatter Spiegel wirft das Licht zurück. Das heißt **Reflexion**. Der Strahl vor dem Spiegel ist der **einfallende** Strahl, der Strahl danach der **zurückgeworfene** Strahl. Das Lot steht senkrecht auf dem Spiegel. Der **Einfallswinkel** ist der Winkel zwischen einfallendem Strahl und Lot. Der **Ausfallswinkel** ist der Winkel zwischen Lot und zurückgeworfenem Strahl. Beide Winkel misst du zum Lot, nicht zur Spiegelfläche.
+      - type: definition
+        term: Reflexionsgesetz
+        explanation: Der Einfallswinkel ist gleich dem Ausfallswinkel. Einfallender Strahl, Lot und zurückgeworfener Strahl liegen in einer Ebene, wie auf einem Brett. In der Zeichnung liegen alle drei auf dem Papier.
+      - type: formula
+        formula: '\alpha_{\text{ein}} = \alpha_{\text{aus}}'
+      - type: text
+        text: |
+          Das Lot liegt also genau zwischen den beiden Strahlen. Der Winkel zwischen den Strahlen ist doppelt so groß wie der Einfallswinkel. Dreht sich der Spiegel um den Winkel $\alpha$, dreht sich das Lot mit, und der zurückgeworfene Strahl dreht sich um $2 \cdot \alpha$.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Winkel zählen vom Lot. Dreht sich der Spiegel um 10°, dreht sich der zurückgeworfene Strahl um 20°, in dieselbe Richtung wie der Spiegel.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: single-choice
+        id: tim-fehler
+        text: "Tim zeichnet einen Strahl, der unter 30° auf die Spiegelfläche trifft. Er schreibt: Einfallswinkel 30°, Ausfallswinkel 30°. Was ist falsch?"
+        options:
+          - text: Der Ausfallswinkel müsste doppelt so groß wie der Einfallswinkel sein.
+            correct: false
+            info: Einfalls- und Ausfallswinkel sind gleich groß. Doppelt so groß ist erst der Winkel zwischen den beiden Strahlen.
+          - text: Die Winkel müssen vom Lot aus gemessen werden, nicht vom Spiegel.
+            correct: true
+            info: Die 30° liegen zwischen Strahl und Spiegelfläche. Das Lot steht senkrecht auf der Fläche.
+          - text: Die Winkel müssen vom Spiegel aus gemessen werden, nicht vom Lot.
+            correct: false
+            info: Es ist umgekehrt. Einfalls- und Ausfallswinkel zählen immer vom Lot, das senkrecht auf dem Spiegel steht.
+          - text: Der Ausfallswinkel ist immer etwas kleiner als der Einfallswinkel.
+            correct: false
+            info: Beide Winkel sind beim glatten Spiegel gleich groß.
+        explanation: Einfalls- und Ausfallswinkel zählen immer zum Lot. Aus dem Winkel zur Spiegelfläche folgt der Winkel zum Lot.
+        links:
+          - title: Reflexion (Physik) (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Reflexion_(Physik)"
+      - type: vue-component
+        id: winkel-ablesen
+        component: LichtAufgabe
+        props:
+          art: ausfall
+        examples:
+          accepted:
+            - { answer: 55, seed: 1 }
+            - { answer: 56, seed: 1 }
+            - { answer: 120, seed: 2 }
+            - { answer: 60, seed: 3 }
+          rejected:
+            - { answer: 35, seed: 1 }
+            - { answer: 60, seed: 2 }
+            - { answer: 120, seed: 3 }
+      - type: generated
+        id: spiegel-drehen-rechnen
+        given:
+          b: { oneOf: [10, 16, 20, 24, 30, 36, 40, 50] }
+        task:
+          text: "Eine Lampe leuchtet auf einen Spiegel. Der zurückgeworfene Strahl soll sich um {{b}}° weiterdrehen. Um wie viel Grad drehst du den Spiegel?"
+        answer: { value: "b / 2", compare: { number: { format: integer, unit: "°" } } }
+        mistakes:
+          - value: "b"
+            message: Du hast den Winkel des Strahls als Drehung des Spiegels genommen. Der Strahl dreht sich weiter als der Spiegel.
+          - value: "b * 2"
+            message: Du hast verdoppelt. Es geht um die Drehung des Spiegels, nicht des Strahls.
+        hint: Wie viel Grad dreht sich der Strahl, wenn du den Spiegel um 1° drehst?
+        steps:
+          - Der Strahl dreht sich doppelt so weit wie der Spiegel. Der Spiegel dreht sich also nur halb so weit, {{b}}° geteilt durch 2.
+          - "Das sind {{answer}}°."
+      - type: vue-component
+        id: spiegel-ziel
+        component: LichtAufgabe
+        props:
+          art: spiegel-drehen
+        examples:
+          accepted:
+            - { answer: -9, seed: 1 }
+            - { answer: -10, seed: 1 }
+            - { answer: -5, seed: 2 }
+          rejected:
+            - { answer: 0, seed: 1 }
+            - { answer: -40, seed: 2 }
+      - type: single-choice
+        id: lot-senkrecht
+        text: Ein Strahl trifft genau senkrecht auf einen Spiegel, also entlang des Lots. Wohin läuft der zurückgeworfene Strahl, und warum?
+        options:
+          - text: Zur Seite, denn senkrechte Strahlen werden am Spiegel abgelenkt.
+            correct: false
+            info: Zur Seite geht ein Strahl nur, wenn er schräg zum Lot auftrifft. Hier ist der Winkel zum Lot 0°.
+          - text: Durch den Spiegel hindurch, denn er trifft dort das Lot genau.
+            correct: false
+            info: Das Lot ist nur eine Hilfslinie. Der Spiegel wirft das Licht zurück.
+          - text: Zurück zur Lampe, denn Einfalls- und Ausfallswinkel sind 0°.
+            correct: true
+            info: Der Einfallswinkel ist 0°, also ist auch der Ausfallswinkel 0°. Der Strahl läuft auf dem Lot zurück.
+          - text: Zurück zur Lampe, denn der Spiegel dreht jeden Strahl einmal um.
+            correct: false
+            info: Der Weg stimmt, die Begründung nicht. Der Spiegel dreht nicht jeden Strahl um, jeder Strahl folgt dem Reflexionsgesetz.
+        explanation: Bei senkrechtem Einfall sind Einfalls- und Ausfallswinkel 0°. Der Strahl läuft auf demselben Weg zurück.
+      - type: generated
+        id: drehung-zweimal
+        given:
+          a: { oneOf: [10, 15, 20, 25, 30] }
+          c: { oneOf: [5, 10, 15] }
+        where: ["a != c"]
+        task:
+          text: "Ein Spiegel wird erst um {{a}}° nach rechts und dann um {{c}}° nach links gedreht. Um wie viel Grad hat sich der zurückgeworfene Strahl insgesamt nach rechts gedreht? Eine negative Zahl heißt: nach links."
+        answer: { value: "2 * (a - c)", compare: { number: { format: integer, unit: "°" } } }
+        mistakes:
+          - value: "a - c"
+            message: Du hast die Drehung des Spiegels angegeben. Der Strahl dreht sich weiter als der Spiegel.
+          - value: "2 * (a + c)"
+            message: Du hast beide Drehungen zusammengezählt. Eine Drehung nach links macht die Drehung nach rechts zum Teil wieder rückgängig.
+        hint: Rechne erst die Gesamtdrehung des Spiegels aus, dann die des Strahls.
+        steps:
+          - Der Spiegel dreht sich am Ende um {{a}}° minus {{c}}° nach rechts.
+          - Der Strahl dreht sich doppelt so weit, also um {{answer}}°.
+      - type: vue-component
+        id: spiegel-marke
+        component: LichtAufgabe
+        props:
+          art: spiegel-dreht
+        examples:
+          accepted:
+            - { answer: 9, seed: 1 }
+            - { answer: 10, seed: 2 }
+          rejected:
+            - { answer: 7, seed: 1 }
+            - { answer: 9, seed: 2 }
+      - type: vue-component
+        id: zwei-spiegel
+        component: LichtAufgabe
+        props:
+          art: spiegelkette
+        examples:
+          accepted:
+            - { answer: 2, seed: 1 }
+            - { answer: 3, seed: 2 }
+          rejected:
+            - { answer: 3, seed: 1 }
+            - { answer: 4, seed: 2 }

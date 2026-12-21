@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Schatten
+description: "Schatten mit der geraden Ausbreitung des Lichts erklären: Kernschatten, Halbschatten und wie der Schatten von Lampe und Schirm abhängt."
+competencies: [schatten]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du Schatten mit der geraden Ausbreitung des Lichts erklären und ihre Form vorhersagen. Du weißt schon, dass Licht geradeaus geht ([Geradlinige Lichtausbreitung](/strahlen/geradlinige-lichtausbreitung/)).
+
+          Eine kleine Lampe leuchtet auf einen Gegenstand aus Pappe. Auf dem Schirm dahinter entsteht ein Schatten. Die Linien sind die Strahlen, die am Rand des Gegenstands vorbeigehen. Schiebe die Lampe näher an den Gegenstand. Was geschieht mit dem Schatten?
+      - type: vue-component
+        id: schatten-eine-lampe
+        component: Schattenbox
+        props:
+          name: Eine kleine Lampe, ein Gegenstand aus Pappe und ein Schirm. Zwei Strahlen gehen am Rand des Gegenstands vorbei, dazwischen liegt der Schatten am Schirm.
+          art: schatten
+          lampeX: 4
+          lampeY: 6
+          gegenstandX: 10
+          gegenstandVon: 5
+          gegenstandBis: 7
+          schirmX: 16
+          stellbar: [abstand]
+          zeigen: [grenzen, bereiche, namen]
+        nojs: |
+          Eine Lampe steht bei 4 cm in 6 cm Höhe. Der Gegenstand steht bei 10 cm von 5 bis 7 cm Höhe, der Schirm bei 16 cm. Zwei Strahlen gehen am oberen und unteren Rand des Gegenstands vorbei und treffen den Schirm von 1 bis 11 cm Höhe. Dort ist der Schatten.
+          Rückt die Lampe näher an den Gegenstand, wird der Schatten größer.
+      - type: text
+        text: |
+          Jetzt leuchten zwei Lampen. Wohin keine Lampe Licht schickt, ist es ganz dunkel: der **Kernschatten** (schwarz). Wohin nur eine Lampe Licht schickt, ist es halb dunkel: der **Halbschatten** (schraffiert). Verschiebe die zweite Lampe und die Abstände und beobachte, wie sich die Streifen am Schirm ändern.
+      - type: vue-component
+        id: schatten-zwei-lampen
+        component: Schattenbox
+        props:
+          name: Zwei Lampen untereinander, ein Gegenstand aus Pappe und ein Schirm. Am Schirm sind der Kernschatten (voll) und der Halbschatten (schraffiert) eingezeichnet.
+          art: schatten
+          lampeX: 4
+          lampeY: 5
+          lampe2Y: 8
+          gegenstandX: 10
+          gegenstandVon: 5
+          gegenstandBis: 7
+          schirmX: 16
+          stellbar: [abstand, lampe2]
+          zeigen: [grenzen, bereiche, namen]
+        nojs: |
+          Zwei Lampen stehen bei 4 cm in 5 cm und 8 cm Höhe. Der Gegenstand steht bei 10 cm von 5 bis 7 cm Höhe, der Schirm bei 16 cm. Am Schirm gibt es einen Streifen Kernschatten, in den kein Licht von einer der beiden Lampen kommt. Darüber und darunter liegt je ein Streifen Halbschatten, in den das Licht von einer Lampe kommt.
+          Stehen die Lampen weiter auseinander oder näher am Gegenstand, wird der Halbschatten breiter.
+  - type: section
+    id: erklaerung
+    title: Warum es Schatten gibt
+    blocks:
+      - type: text
+        text: |
+          Ein **Schatten** liegt dort, wohin das Licht nicht kommt, weil ein Gegenstand im Weg steht. Licht geht geradeaus. Darum kannst du die Ränder des Schattens mit Strahlen zeichnen, die am Rand des Gegenstands vorbeigehen. Der Schatten ist kein Ding, das wandert. Er ist die Stelle, wo Licht fehlt.
+
+          Bei zwei Lampen gibt es drei Bereiche. Im **Kernschatten** erreicht keine Lampe den Punkt. Im **Halbschatten** erreicht ihn eine Lampe, aber nicht die andere. Dort, wo beide Lampen hinkommen, ist es hell. Prüfe das für jeden Punkt: Zeichne eine gerade Linie von jeder Lampe zum Punkt. Berührt sie den Gegenstand?
+      - type: definition
+        term: Kernschatten
+        explanation: Im Kernschatten erreicht kein Licht der Lampen den Punkt.
+      - type: definition
+        term: Halbschatten
+        explanation: Im Halbschatten erreicht das Licht einiger Lampen den Punkt, das anderer nicht.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Je näher die Lampen am Gegenstand und je weiter sie auseinander stehen, desto breiter ist der Halbschatten. Je näher der Schirm am Gegenstand ist, desto schärfer ist der Schatten. Bei einer kleinen Lampe gilt: Die Schattenhöhe ist das Vielfache der Gegenstandshöhe, um das der Schirm weiter von der Lampe entfernt ist als der Gegenstand. Schattenhöhe zu Höhe verhält sich wie Abstand Lampe–Schirm zu Abstand Lampe–Gegenstand.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: punkte-ordnen
+        component: SchattenAufgabe
+        props:
+          art: punkte
+          frage: Ordne jeden Punkt am Schirm ein. Prüfe, wie viele der beiden Lampen ihn erreichen. Halte dazu ein Lineal an den Bildschirm.
+        examples:
+          accepted:
+            - { answer: "kern-halb-halb", seed: 1 }
+            - { answer: "hell-halb-halb", seed: 2 }
+          rejected:
+            - { answer: "hell-halb-halb", seed: 1 }
+            - { answer: "kern-halb-halb", seed: 2 }
+      - type: single-choice
+        id: hand-schatten
+        text: Der Schatten deiner Hand auf dem Tisch soll möglichst scharf sein. Die Lampe über dem Tisch besteht aus zwei Leuchten. Was machst du?
+        options:
+          - text: Hand dicht über den Tisch, die Leuchten weit auseinander.
+            correct: false
+            info: Weit auseinander stehende Leuchten machen den Halbschatten breiter, auch wenn die Hand dicht am Tisch ist.
+          - text: Hand weit über den Tisch, die Leuchten nah beieinander.
+            correct: false
+            info: Je weiter der Schirm vom Gegenstand entfernt ist, desto breiter wird der Halbschatten, auch bei eng stehenden Leuchten.
+          - text: Hand dicht über den Tisch, die Leuchten nah beieinander.
+            correct: true
+            info: Beides macht den Halbschatten schmal, und der Rand wirkt scharf.
+          - text: Hand weit über den Tisch, die Leuchten weit auseinander.
+            correct: false
+            info: Beides macht den Halbschatten breiter, der Rand wird unscharf.
+        explanation: Der Halbschatten ist schmal, wenn die Lampen dicht beieinander stehen und der Schirm nah am Gegenstand ist.
+        links:
+          - title: Schatten (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Schatten"
+      - type: vue-component
+        id: aenderung-vorhersage
+        component: SchattenAufgabe
+        props:
+          art: aenderung
+          frage: Sage vorher, wie sich Kernschatten und Halbschatten am Schirm ändern. Nach „Prüfen“ läuft es ab.
+        examples:
+          accepted:
+            - { answer: kg, seed: 1 }
+            - { answer: gk, seed: 2 }
+          rejected:
+            - { answer: gk, seed: 1 }
+            - { answer: kg, seed: 2 }
+      - type: single-choice
+        id: kern-hinter-gegenstand
+        text: "Max sagt: „Direkt hinter dem Gegenstand liegt auf dem Schirm immer der Kernschatten.“ Stimmt das bei zwei Lampen, wenn der Schirm weit hinter dem Gegenstand steht?"
+        options:
+          - text: Ja, denn der Gegenstand steht im Weg beider Lampen genau.
+            correct: false
+            info: Er steht im Weg, aber ob er beide Lichtwege am Punkt verdeckt, hängt von Abstand und Größe ab.
+          - text: Ja, denn direkt dahinter kommt von keiner Lampe Licht an.
+            correct: false
+            info: Das gilt nur, wenn beide Strahlen zum Punkt den Gegenstand treffen. Das prüfst du für jeden Punkt einzeln.
+          - text: Nein, mit zwei Lampen gibt es nie einen Kernschatten.
+            correct: false
+            info: Es gibt ihn, wenn die Lampen nah genug beieinander und der Gegenstand breit genug ist.
+          - text: Nein, das hängt vom Abstand ab, auch Halbschatten geht.
+            correct: true
+            info: Ist der Schirm weit weg oder stehen die Lampen weit auseinander, fehlt der Kernschatten ganz oder ist klein.
+        explanation: Für jeden Punkt zählt, welche Lampen ihn erreichen. Beide Strahlen müssen am Gegenstand enden, damit Kernschatten entsteht.
+      - type: generated
+        id: schattengroesse
+        given:
+          h: { oneOf: [3, 4, 5, 6, 8, 9, 10, 12] }
+          a: { oneOf: [10, 15, 20, 30] }
+          b: { oneOf: [10, 15, 20, 30, 40] }
+        where:
+          - "decimals(h * (a + b) / a) == 0"
+          - "a != b"
+          - "h != a"
+        task:
+          text: "Eine kleine Lampe steht {{a}} cm vor einem Gegenstand, der {{h}} cm hoch ist. Der Schirm steht {{b}} cm hinter dem Gegenstand. Wie hoch ist der Schatten auf dem Schirm?"
+        answer: { value: "h * (a + b) / a", compare: { number: { format: integer, unit: "cm" } } }
+        mistakes:
+          - value: "h"
+            message: "Der Schatten ist nicht so hoch wie der Gegenstand. Die Strahlen gehen auseinander, darum ist der Schatten größer."
+          - value: "h * b / a"
+            message: "Du hast nur das Stück gerechnet, um das der Schatten über den Gegenstand hinausgeht. Der Schatten ist so hoch wie der Gegenstand plus dieses Stück."
+          - value: "h + b"
+            message: "Der Schatten wächst nicht um die Strecke zum Schirm. Er wächst im Verhältnis: Der Schirm ist weiter von der Lampe weg als der Gegenstand."
+        hint: "Der Schirm ist ({{a}} + {{b}}) cm von der Lampe entfernt, der Gegenstand {{a}} cm. Im selben Verhältnis ist der Schatten höher als der Gegenstand."
+        steps:
+          - 'Verhältnis der Abstände von der Lampe: $\frac{{{a}} + {{b}}}{{{a}}}$.'
+          - 'Höhe des Schattens: $\frac{{{a}} + {{b}}}{{{a}}} \cdot {{h}} = {{answer}}$ cm.'

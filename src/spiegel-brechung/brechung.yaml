@@ -1,0 +1,178 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Brechung
+description: "Erklären und zeichnen, wie Licht beim Übergang in einen anderen durchsichtigen Stoff gebrochen wird: mit Luft, Wasser und Glas."
+competencies: [brechung]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären und zeichnen, wie Licht beim Übergang in einen anderen durchsichtigen Stoff gebrochen wird. Du kennst schon das [Lot und die Winkel am Spiegel](/spiegel-brechung/reflexion/).
+
+          Ein Strahl kommt aus der Luft und trifft Glas. Ein Teil des Lichts geht ins Glas hinein. Ändere den Einfallswinkel und den Stoff. Wähle danach „Der Strahl kommt aus dem Stoff“. Beobachte den Knick des Strahls an der Grenze. Stell auch 0° ein. Bei großen Winkeln im Stoff kommt der Strahl nicht mehr heraus: [Totalreflexion und Lichtleiter](/spiegel-brechung/totalreflexion-lichtleiter/) zeigt, warum.
+      - type: vue-component
+        id: brechung-ausprobieren
+        component: Lichtbox
+        props:
+          name: Eine Lampe sendet einen Strahl auf die Grenze zwischen Luft und einem durchsichtigen Stoff. Der Strahl knickt an der Grenze ab.
+          art: glas
+          stoff: glas
+          einfall: 40
+          stellbar: [einfall, stoff, richtung]
+        nojs: |
+          Ein Strahl trifft unter 40° zum Lot aus der Luft auf Glas. Im Glas läuft er unter 25° zum Lot weiter: Er wird zum Lot hin gebrochen. Kommt der Strahl aus dem Glas und trifft die Luft unter 25° zum Lot, läuft er in der Luft unter 40° weiter: Er wird vom Lot weg gebrochen. Bei 0° läuft der Strahl ohne Knick weiter. Bei Wasser sind die Knicke kleiner, bei Diamant größer. Bei einem großen Winkel im Stoff kommt der Strahl nicht mehr heraus und wird ganz zurückgeworfen.
+  - type: section
+    id: erklaerung
+    title: Der Strahl knickt an der Grenze
+    blocks:
+      - type: text
+        text: |
+          Geht Licht von einem durchsichtigen Stoff (wie Luft, Wasser oder Glas) in einen anderen, ändert der Strahl an der Grenze seine Richtung. Das heißt **Brechung**. Die Winkel zählen wieder vom Lot. Die Stoffe brechen das Licht verschieden stark: Luft am wenigsten, dann Wasser, dann Glas, am stärksten Diamant.
+      - type: definition
+        term: Brechung
+        explanation: Beim Übergang in einen Stoff, der das Licht stärker bricht, knickt der Strahl zum Lot hin. Der Brechungswinkel ist kleiner als der Einfallswinkel. Beim Übergang in einen Stoff, der schwächer bricht, knickt er vom Lot weg.
+      - type: table
+        caption: So knickt der Strahl
+        header: ["Übergang", "Brechungswinkel"]
+        rows:
+          - ["Luft zu Glas", "kleiner: zum Lot hin"]
+          - ["Glas zu Luft", "größer: vom Lot weg"]
+          - ["Senkrecht (0°)", "gleich: kein Knick"]
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Im Stoff mit der stärkeren Brechung läuft der Strahl näher am Lot: Er knickt beim Eintritt zum Lot hin. Trifft er senkrecht auf, bleibt er auf dem Lot.
+  - type: section
+    id: glasblock
+    title: Der Glasblock
+    blocks:
+      - type: text
+        text: |
+          Ein Block hat zwei parallele Flächen. Der Strahl knickt beim Eintritt zum Lot hin und beim Austritt wieder vom Lot weg, um genau denselben Winkel. Er kommt parallel zum einfallenden Strahl wieder heraus, aber ein Stück zur Seite versetzt. Die gepunktete Linie zeigt den Weg ohne Block. Die Verschiebung messen wir in Kästchen des Rasters.
+      - type: vue-component
+        id: glasblock-ausprobieren
+        component: Lichtbox
+        props:
+          name: Ein Strahl läuft schräg durch einen Glasblock mit zwei senkrechten Flächen und kommt parallel verschoben wieder heraus. Eine gepunktete Linie zeigt den Weg ohne Block.
+          art: glas
+          block: true
+          stoff: glas
+          einfall: 25
+          stellbar: [einfall, stoff]
+        nojs: |
+          Ein Strahl trifft unter 25° zum Lot auf einen Glasblock. Er knickt beim Eintritt zum Lot hin und beim Austritt vom Lot weg. Der austretende Strahl ist parallel zum einfallenden Strahl, aber verschoben. Mit größerem Einfallswinkel und mit Diamant wird die Verschiebung größer.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: weg-an-der-grenze
+        component: LichtAufgabe
+        props:
+          art: weg-waehlen
+        examples:
+          accepted:
+            - { answer: C, seed: 1 }
+            - { answer: D, seed: 2 }
+          rejected:
+            - { answer: D, seed: 1 }
+            - { answer: C, seed: 2 }
+      - type: generated
+        id: brechungswinkel-vergleich
+        given:
+          e: { pick: 1, from: { data: licht-uebergaenge } }
+        task:
+          text: "Ein Lichtstrahl trifft unter {{e.einfall}}° zum Lot auf die Grenze von {{e.von}} zu {{e.nach}}. Ist der Brechungswinkel kleiner, größer oder gleich dem Einfallswinkel?"
+        answer: { value: "e.antwort", compare: { choice: [kleiner, größer, gleich] } }
+        mistakes:
+          - value: "e.f1"
+            message: "{{e.m1}}"
+          - value: "e.f2"
+            message: "{{e.m2}}"
+        hint: Schau auf die Reihenfolge der Stoffe und auf den Winkel.
+        steps:
+          - "Von {{e.von}} zu {{e.nach}} bei {{e.einfall}}°: {{e.satz}}"
+      - type: generated
+        id: messreihe-pruefen
+        given:
+          e: { pick: 1, from: { data: licht-messreihen } }
+        task:
+          text: |
+            Mia misst, wie ein Strahl von {{e.von}} nach {{e.nach}} gebrochen wird. Ihre Tabelle hat vier Zeilen:
+
+            - Zeile 1: Einfallswinkel {{e.a1}}°, Brechungswinkel {{e.b1}}°
+            - Zeile 2: Einfallswinkel {{e.a2}}°, Brechungswinkel {{e.b2}}°
+            - Zeile 3: Einfallswinkel {{e.a3}}°, Brechungswinkel {{e.b3}}°
+            - Zeile 4: Einfallswinkel {{e.a4}}°, Brechungswinkel {{e.b4}}°
+
+            In wie vielen Zeilen kann der Strahl nicht so gebrochen worden sein? Schreibe 0, wenn alle Zeilen stimmen.
+        answer: { value: "e.falsch", compare: { number: { format: integer } } }
+        mistakes:
+          - value: "e.f1"
+            message: &zeilen Prüfe jede Zeile einzeln. Muss der Brechungswinkel hier größer oder kleiner als der Einfallswinkel sein? Zähle dann nur die Zeilen, in denen er auf der anderen Seite liegt.
+          - value: "e.f2"
+            message: *zeilen
+          - value: "e.f3"
+            message: *zeilen
+          - value: "e.f4"
+            message: *zeilen
+        hint: Entscheide zuerst, ob der Brechungswinkel hier größer oder kleiner als der Einfallswinkel sein muss. Prüfe dann jede Zeile.
+        steps:
+          - "Beim Übergang von {{e.von}} nach {{e.nach}} muss der Brechungswinkel {{e.regel}} als der Einfallswinkel sein."
+          - "{{e.satz}}"
+      - type: single-choice
+        id: stab-im-wasser
+        text: Ein Stab steht schräg im Wasser. Du schaust von schräg oben auf ihn. Der Teil unter Wasser wirkt angehoben, der Stab sieht an der Oberfläche geknickt aus. Welchen Weg nimmt das Licht vom Stab zu deinem Auge?
+        options:
+          - text: Es knickt beim Austritt aus dem Wasser zum Lot hin und wird steil.
+            correct: false
+            info: Zum Lot hin knickt das Licht beim Übergang von der Luft ins Wasser. Hier geht es aus dem Wasser in die Luft.
+          - text: Es läuft ohne Knick zum Auge, nur das Wasser hebt den Stab etwas an.
+            correct: false
+            info: Das Wasser hebt den Stab nicht an. Das Licht ändert an der Wasseroberfläche seine Richtung.
+          - text: Es knickt beim Austritt aus dem Wasser vom Lot weg und wird flach.
+            correct: true
+            info: Das Licht geht aus dem Wasser in die Luft. Luft bricht schwächer, also knickt es vom Lot weg.
+          - text: Es wird an der Oberfläche zurückgeworfen und läuft dann zum Auge hin.
+            correct: false
+            info: Zurückgeworfen wird Licht an einem Spiegel. Hier geht der größte Teil durch die Oberfläche hindurch.
+        explanation: Das Licht des Stabteils unter Wasser geht aus dem Wasser in die Luft und knickt dabei vom Lot weg. Das Auge verlängert die Strahlen gerade zurück und sieht den Stabteil höher, als er ist.
+        links:
+          - title: Brechung (Physik) (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Brechung_(Physik)"
+      - type: vue-component
+        id: weg-durch-block
+        component: LichtAufgabe
+        props:
+          art: glasblock
+        examples:
+          accepted:
+            - { answer: A, seed: 1 }
+            - { answer: B, seed: 2 }
+          rejected:
+            - { answer: D, seed: 1 }
+            - { answer: C, seed: 2 }
+      - type: single-choice
+        id: muenze-im-becher
+        text: Eine Münze liegt am Boden eines leeren Bechers. Der Rand verdeckt sie knapp, du siehst sie nicht. Du bleibst an derselben Stelle, und jemand gießt Wasser in den Becher. Jetzt siehst du die Münze. Welchen Weg nimmt das Licht von der Münze zu deinem Auge?
+        options:
+          - text: Es läuft geradeaus, das Wasser hebt die Münze über den Rand.
+            correct: false
+            info: Die Münze bleibt am Boden. Das Wasser ändert den Weg des Lichts, nicht den Ort der Münze.
+          - text: Es knickt an der Oberfläche vom Lot weg und geht über den Rand.
+            correct: true
+            info: Das Licht geht aus dem Wasser in die Luft und knickt vom Lot weg. So kommt es an der Kante vorbei in dein Auge.
+          - text: Es knickt an der Oberfläche zum Lot hin und geht über den Rand.
+            correct: false
+            info: Zum Lot hin knickt Licht beim Übergang in das Wasser. Hier verlässt es das Wasser.
+          - text: Es läuft geradeaus, das Wasser macht das Licht der Münze heller.
+            correct: false
+            info: Wasser macht das Licht nicht heller. Es lenkt die Strahlen um.
+        explanation: Das Licht knickt beim Austritt aus dem Wasser vom Lot weg und trifft dein Auge. Die Münze wirkt höher, als sie liegt.
+        links:
+          - title: Brechung (Physik) (Wikipedia)
+            url: "https://de.wikipedia.org/wiki/Brechung_(Physik)"

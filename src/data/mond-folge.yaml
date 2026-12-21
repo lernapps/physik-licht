@@ -1,0 +1,282 @@
+# Heute ist die Phase `start`. Nach `tage` Tagen (mehr als ein Umlauf) ist `ziel`.
+# `woche`: Fehler „eine Marke je Woche“. `vier`: Fehler „ein Monat sind vier Wochen“ (3,5 Tage je Marke).
+- start: Neumond
+  tage: 34
+  ziel: zunehmende Sichel
+  woche: abnehmender Dreiviertelmond
+  vier: zunehmender Halbmond
+- start: zunehmende Sichel
+  tage: 34
+  ziel: zunehmender Halbmond
+  woche: abnehmender Halbmond
+  vier: zunehmender Dreiviertelmond
+- start: zunehmender Halbmond
+  tage: 34
+  ziel: zunehmender Dreiviertelmond
+  woche: abnehmende Sichel
+  vier: Vollmond
+- start: zunehmender Dreiviertelmond
+  tage: 34
+  ziel: Vollmond
+  woche: Neumond
+  vier: abnehmender Dreiviertelmond
+- start: Vollmond
+  tage: 34
+  ziel: abnehmender Dreiviertelmond
+  woche: zunehmende Sichel
+  vier: abnehmender Halbmond
+- start: abnehmender Dreiviertelmond
+  tage: 34
+  ziel: abnehmender Halbmond
+  woche: zunehmender Halbmond
+  vier: abnehmende Sichel
+- start: abnehmender Halbmond
+  tage: 34
+  ziel: abnehmende Sichel
+  woche: zunehmender Dreiviertelmond
+  vier: Neumond
+- start: abnehmende Sichel
+  tage: 34
+  ziel: Neumond
+  woche: Vollmond
+  vier: zunehmende Sichel
+- start: Neumond
+  tage: 44
+  ziel: Vollmond
+  woche: abnehmender Halbmond
+  vier: abnehmender Dreiviertelmond
+- start: zunehmende Sichel
+  tage: 44
+  ziel: abnehmender Dreiviertelmond
+  woche: abnehmende Sichel
+  vier: abnehmender Halbmond
+- start: zunehmender Halbmond
+  tage: 44
+  ziel: abnehmender Halbmond
+  woche: Neumond
+  vier: abnehmende Sichel
+- start: zunehmender Dreiviertelmond
+  tage: 44
+  ziel: abnehmende Sichel
+  woche: zunehmende Sichel
+  vier: Neumond
+- start: Vollmond
+  tage: 44
+  ziel: Neumond
+  woche: zunehmender Halbmond
+  vier: zunehmende Sichel
+- start: abnehmender Dreiviertelmond
+  tage: 44
+  ziel: zunehmende Sichel
+  woche: zunehmender Dreiviertelmond
+  vier: zunehmender Halbmond
+- start: abnehmender Halbmond
+  tage: 44
+  ziel: zunehmender Halbmond
+  woche: Vollmond
+  vier: zunehmender Dreiviertelmond
+- start: abnehmende Sichel
+  tage: 44
+  ziel: zunehmender Dreiviertelmond
+  woche: abnehmender Dreiviertelmond
+  vier: Vollmond
+- start: Neumond
+  tage: 52
+  ziel: abnehmender Halbmond
+  woche: abnehmende Sichel
+  vier: abnehmende Sichel
+- start: zunehmende Sichel
+  tage: 52
+  ziel: abnehmende Sichel
+  woche: Neumond
+  vier: Neumond
+- start: zunehmender Halbmond
+  tage: 52
+  ziel: Neumond
+  woche: zunehmende Sichel
+  vier: zunehmende Sichel
+- start: zunehmender Dreiviertelmond
+  tage: 52
+  ziel: zunehmende Sichel
+  woche: zunehmender Halbmond
+  vier: zunehmender Halbmond
+- start: Vollmond
+  tage: 52
+  ziel: zunehmender Halbmond
+  woche: zunehmender Dreiviertelmond
+  vier: zunehmender Dreiviertelmond
+- start: abnehmender Dreiviertelmond
+  tage: 52
+  ziel: zunehmender Dreiviertelmond
+  woche: Vollmond
+  vier: Vollmond
+- start: abnehmender Halbmond
+  tage: 52
+  ziel: Vollmond
+  woche: abnehmender Dreiviertelmond
+  vier: abnehmender Dreiviertelmond
+- start: abnehmende Sichel
+  tage: 52
+  ziel: abnehmender Dreiviertelmond
+  woche: abnehmender Halbmond
+  vier: abnehmender Halbmond
+- start: Neumond
+  tage: 60
+  ziel: Neumond
+  woche: zunehmende Sichel
+  vier: zunehmende Sichel
+- start: zunehmende Sichel
+  tage: 60
+  ziel: zunehmende Sichel
+  woche: zunehmender Halbmond
+  vier: zunehmender Halbmond
+- start: zunehmender Halbmond
+  tage: 60
+  ziel: zunehmender Halbmond
+  woche: zunehmender Dreiviertelmond
+  vier: zunehmender Dreiviertelmond
+- start: zunehmender Dreiviertelmond
+  tage: 60
+  ziel: zunehmender Dreiviertelmond
+  woche: Vollmond
+  vier: Vollmond
+- start: Vollmond
+  tage: 60
+  ziel: Vollmond
+  woche: abnehmender Dreiviertelmond
+  vier: abnehmender Dreiviertelmond
+- start: abnehmender Dreiviertelmond
+  tage: 60
+  ziel: abnehmender Dreiviertelmond
+  woche: abnehmender Halbmond
+  vier: abnehmender Halbmond
+- start: abnehmender Halbmond
+  tage: 60
+  ziel: abnehmender Halbmond
+  woche: abnehmende Sichel
+  vier: abnehmende Sichel
+- start: abnehmende Sichel
+  tage: 60
+  ziel: abnehmende Sichel
+  woche: Neumond
+  vier: Neumond
+- start: Neumond
+  tage: 66
+  ziel: zunehmender Halbmond
+  woche: zunehmende Sichel
+  vier: zunehmender Dreiviertelmond
+- start: zunehmende Sichel
+  tage: 66
+  ziel: zunehmender Dreiviertelmond
+  woche: zunehmender Halbmond
+  vier: Vollmond
+- start: zunehmender Halbmond
+  tage: 66
+  ziel: Vollmond
+  woche: zunehmender Dreiviertelmond
+  vier: abnehmender Dreiviertelmond
+- start: zunehmender Dreiviertelmond
+  tage: 66
+  ziel: abnehmender Dreiviertelmond
+  woche: Vollmond
+  vier: abnehmender Halbmond
+- start: Vollmond
+  tage: 66
+  ziel: abnehmender Halbmond
+  woche: abnehmender Dreiviertelmond
+  vier: abnehmende Sichel
+- start: abnehmender Dreiviertelmond
+  tage: 66
+  ziel: abnehmende Sichel
+  woche: abnehmender Halbmond
+  vier: Neumond
+- start: abnehmender Halbmond
+  tage: 66
+  ziel: Neumond
+  woche: abnehmende Sichel
+  vier: zunehmende Sichel
+- start: abnehmende Sichel
+  tage: 66
+  ziel: zunehmende Sichel
+  woche: Neumond
+  vier: zunehmender Halbmond
+- start: Neumond
+  tage: 74
+  ziel: Vollmond
+  woche: zunehmender Dreiviertelmond
+  vier: abnehmender Dreiviertelmond
+- start: zunehmende Sichel
+  tage: 74
+  ziel: abnehmender Dreiviertelmond
+  woche: Vollmond
+  vier: abnehmender Halbmond
+- start: zunehmender Halbmond
+  tage: 74
+  ziel: abnehmender Halbmond
+  woche: abnehmender Dreiviertelmond
+  vier: abnehmende Sichel
+- start: zunehmender Dreiviertelmond
+  tage: 74
+  ziel: abnehmende Sichel
+  woche: abnehmender Halbmond
+  vier: Neumond
+- start: Vollmond
+  tage: 74
+  ziel: Neumond
+  woche: abnehmende Sichel
+  vier: zunehmende Sichel
+- start: abnehmender Dreiviertelmond
+  tage: 74
+  ziel: zunehmende Sichel
+  woche: Neumond
+  vier: zunehmender Halbmond
+- start: abnehmender Halbmond
+  tage: 74
+  ziel: zunehmender Halbmond
+  woche: zunehmende Sichel
+  vier: zunehmender Dreiviertelmond
+- start: abnehmende Sichel
+  tage: 74
+  ziel: zunehmender Dreiviertelmond
+  woche: zunehmender Halbmond
+  vier: Vollmond
+- start: Neumond
+  tage: 78
+  ziel: abnehmender Dreiviertelmond
+  woche: zunehmender Dreiviertelmond
+  vier: abnehmender Halbmond
+- start: zunehmende Sichel
+  tage: 78
+  ziel: abnehmender Halbmond
+  woche: Vollmond
+  vier: abnehmende Sichel
+- start: zunehmender Halbmond
+  tage: 78
+  ziel: abnehmende Sichel
+  woche: abnehmender Dreiviertelmond
+  vier: Neumond
+- start: zunehmender Dreiviertelmond
+  tage: 78
+  ziel: Neumond
+  woche: abnehmender Halbmond
+  vier: zunehmende Sichel
+- start: Vollmond
+  tage: 78
+  ziel: zunehmende Sichel
+  woche: abnehmende Sichel
+  vier: zunehmender Halbmond
+- start: abnehmender Dreiviertelmond
+  tage: 78
+  ziel: zunehmender Halbmond
+  woche: Neumond
+  vier: zunehmender Dreiviertelmond
+- start: abnehmender Halbmond
+  tage: 78
+  ziel: zunehmender Dreiviertelmond
+  woche: zunehmende Sichel
+  vier: Vollmond
+- start: abnehmende Sichel
+  tage: 78
+  ziel: Vollmond
+  woche: zunehmender Halbmond
+  vier: abnehmender Dreiviertelmond
