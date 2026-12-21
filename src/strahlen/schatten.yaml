@@ -70,7 +70,7 @@ blocks:
         blocks:
           - type: text
             text: |
-              Je näher die Lampen am Gegenstand und je weiter sie auseinander stehen, desto breiter ist der Halbschatten. Je näher der Schirm am Gegenstand ist, desto schärfer ist der Schatten. Bei einer kleinen Lampe ist der Schatten so viel höher als der Gegenstand, wie der Schirm weiter von der Lampe entfernt ist als der Gegenstand: Schattenhöhe zu Höhe wie Abstand Lampe–Schirm zu Abstand Lampe–Gegenstand.
+              Je näher die Lampen am Gegenstand und je weiter sie auseinander stehen, desto breiter ist der Halbschatten. Je näher der Schirm am Gegenstand ist, desto schärfer ist der Schatten. Bei einer kleinen Lampe gilt: Die Schattenhöhe ist das Vielfache der Gegenstandshöhe, um das der Schirm weiter von der Lampe entfernt ist als der Gegenstand. Schattenhöhe zu Höhe verhält sich wie Abstand Lampe–Schirm zu Abstand Lampe–Gegenstand.
   - type: section
     id: uebung
     title: Übung
@@ -123,7 +123,7 @@ blocks:
             - { answer: kg, seed: 2 }
       - type: single-choice
         id: kern-hinter-gegenstand
-        text: "Max sagt: „Direkt hinter dem Gegenstand liegt auf dem Schirm immer der Kernschatten.“ Stimmt das bei zwei Lampen?"
+        text: "Max sagt: „Direkt hinter dem Gegenstand liegt auf dem Schirm immer der Kernschatten.“ Stimmt das bei zwei Lampen, wenn der Schirm weit hinter dem Gegenstand steht?"
         options:
           - text: Ja, denn der Gegenstand steht im Weg beider Lampen genau.
             correct: false

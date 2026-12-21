@@ -1,0 +1,50 @@
+# Laientest und Fachprüfung
+
+Prüfer: frische Sub-Agenten, die die App nicht geschrieben haben und den Quellcode nicht lesen. Der Laie kennt den Alltag (Klasse 5 bis 6 für Kapitel 1 und 2, Klasse 7 bis 8 für Kapitel 3 bis 5) und sonst nichts. Methode: erst nur den Abschnitt „Übung“ lösen (5 Seeds je Generator und je Aufgabenkomponente, nur mit Alltagsregeln), dann die Seite lesen und alle Bedienelemente nutzen, dann die Übung wiederholen. Prüfung bei 360 px und 1280 px. Rohberichte (nicht im Repo): `/tmp/physik-licht-laientest/A.md` (Kapitel 1 und 2), `B.md` (Kapitel 3 bis 5), `/tmp/physik-licht-fach/bericht.md`. Die Tabellen „Funde und Entscheidungen“ je Kapitel stehen in `.vibe/bericht-<kapitel>.md`.
+
+## Runde 1 (nach dem Bau aller 13 Seiten)
+
+Funde (Aufgabe ohne die Seite im ersten Versuch gelöst): 29 in Kapitel 1 und 2, 37 in Kapitel 3 bis 5, dazu Anzeigefehler.
+
+Anzeigefehler, alle behoben:
+
+- Schrift in den Figuren von Kapitel 1 gemessen mit 10,1 px bei 360 px; jetzt 11,4 px.
+- Beschriftungen von Augen oder Strahlen verdeckt (Streuung, Schatten, Finsternisse, Linsenbox „Schirm“ und „F“), Marke B fehlte in Streuung Übung 3, Rahmen sprangen um 28 px.
+- Fehltext „vom Lot weg gebrochen“ bei 0° und Wort „Totalreflexion“ in der Einstiegsfigur vor der Erklärung (Brechung).
+- Prisma-Übungen zeichneten alle Strahlen durchgezogen, obwohl die Legende gestrichelt und gepunktet nannte; der Filter zeigte nicht, was er durchlässt.
+- Rundung bei Mondtagen (44,2 und 51,7 statt 44,3 und 51,6): jetzt zählt jede Rechnung mit den Zahlen der Seite.
+- Reglerstartwert gleich Lösung (Blenden-Regler, Linse nachstellen): der Regler beginnt nie auf der Lösung.
+- Doppelte Aufgaben bei verschiedenen Seeds (z. B. `faser-hoechstwinkel`, `koerper-im-licht`): behoben.
+
+Gelöste Funde nach Art (Einzelheiten je Aufgabe in den Berichten): Alltagswissen („Strohhalm im Wasser“, „Münze im Becher“, Beamer, Lupe) wurde zu Vorhersage mit Begründung umgebaut; Optionen wurden angeglichen (die richtige nie deutlich die längste, wechselnde Plätze), Rückmeldungen nennen den Fehler und den Weg und streichen keine Optionen mehr, Verteilungen über die Seeds wurden korrigiert (die ersten Aufgaben haben nicht mehr dieselbe Antwort), Fachwörter vor der Erklärung wurden im Einstieg geklärt.
+
+## Funde, die bewusst bleiben (einzeln begründet)
+
+Die Aufgabe ist selbst der Baustein, und ein Laie löst sie nur durch das Verfahren, das die Seite lehrt, oder die Zeichnung trägt die Regel.
+
+| Aufgabe | Grund |
+|---|---|
+| Geradlinig: `fleck-marke`, Blenden-Regler, `fleck-hoehe`, `loch-drei`; Schatten `punkte`; Streuung `blickpunkte`, `nebel` | Baustein „Lichtstrahlen zeichnen“: Strahl mit dem Lineal verlängern. Marken liegen mindestens 2 cm auseinander, Augenmaß trifft nicht; die Fehlvorstellungen (Höhe der Lampe, waagerecht) bleiben als Optionen; naiver Löser 82 bis 100 % falsch. |
+| Lichtquellen `weg`, `augen` (Sehen) | Grundregel „Sehen = Licht ins Auge“ ist Alltagswissen der Klasse 5; die Aufgabe prüft sie an Grenzfällen (Mond, Spiegel, Pappe im Weg). |
+| Streuung Übung 6 (Zuordnung) | Zuordnung ist der Baustein, jede Fläche hat eine eigene Rolle. |
+| Mondphasen Übung 1 (Marke), Finsternisse Übung 1, 3, 5 | Baustein ist die Zuordnung Scheibe zu Marke und das Ablesen der Seitenansicht; welche der zwei gespiegelten Marken gilt, sagt nur die Regel der Seite (gegen den Uhrzeigersinn, zunehmend rechts hell). Naiver Löser 81 bis 100 % falsch. |
+| Reflexion `spiegel-ziel` | „Das Lot halbiert die Strahlen“ ist selbst die Regel; wer genau abliest, findet sie. Das Ziel liegt zwischen den Marken, über 40 % der Mitten treffen nicht. |
+| Brechung `weg-an-der-grenze`, `weg-durch-block` | Baustein ist die Richtung des Knicks nach der Regel der Seite. |
+| Sammellinse `schirm-vorhersagen`, Auge u4 | Konstruktion mit dem Parallelstrahl durch F ist der Baustein; der Strahl hinter der Linse erscheint erst nach „Prüfen“. |
+| Auge `bildpunkt-lage` | Verteilung vor/auf/hinter über die Seeds, naiver Löser 81 % falsch. |
+| Farben `vorgang-zuordnen`, `karte-im-spektrum`, `filter-faerbt`, `fernbedienung`, `prisma-rotes-licht`, `anteile-am-auge` | Zuordnung der Fremdwörter, Muster lesen und zur Farbe zusammensetzen, Kontrollfragen zu Fehlvorstellungen; die Antwort 1 überwiegt bei `anteile-am-auge`, weil Filter im Modell höchstens zwei Anteile durchlassen. |
+| Einstiegsfiguren Auge und Linse zeigen „scharf“ live | Absicht: Der Einstieg ist zum Ausprobieren. In der Übung erscheint das Ergebnis erst nach „Prüfen“. |
+| Tutor-Auswahlfeld ragt bei 360 px 7 px über den Rand; Bedienelemente der Vorlage (Optionsfelder, „Feedback“-Knopf) unter 44 px | Teil der Laufzeit `@lernapps/app-templates`, nicht dieser Seiten. |
+| Schatten `aenderung-vorhersage`: nur zwei der vier Antworten kommen vor | Der Gegenstand ist immer kleiner als der Lampenabstand; ein Versuch mit größeren Gegenständen ließ den naiven Löser unter 70 % fallen. Für eine zweite Version vorgemerkt. |
+
+## Fachprüfung (Sub-Agent mit der Prüfliste des Owners)
+
+Alle Zahlenaufgaben und Seeds nachgerechnet: keine Musterlösung ist falsch. Prüfliste: Strahlenmodell als Modell mit Grenze (erfüllt, Rückblick auf der letzten Seite); Mondphasen nicht durch den Erdschatten (nur als falsche Option; der Merksatz mit der negierten Aussage ist umformuliert); Handykamera mit Vorbehalt Infrarotfilter (erfüllt); Wellenmodell nirgends sonst (erfüllt, nur das Wort Wellenlänge im Rückblick); Absorption, Emission, Transmission und geradlinige Lichtausbreitung werden hier gelehrt (erfüllt).
+
+Behoben: 29,5 Tage als Phasenzyklus statt Umlauf; „Dreiviertelmond“ ist fast ganz hell (85 %), nicht „drei Viertel“; „Viertelmond“ nur für den zunehmenden Halbmond; Finsternis „in der Nähe“ der Knoten; Brechung: der Strahl knickt zum Lot hin; Begründung „Zwei Parallelen kreuzen sich nicht“ ersetzt; Schattenhöhe als Vielfaches; „wirklich“ durch „nach dem Modell“; Brücke zur Wellenlänge nennt den richtigen Titel „Unsichtbare Strahlung und Klima“ und verspricht nicht, dass dort die Brechung erklärt wird; Frage „Kernschatten hinter dem Gegenstand“ nennt den weit entfernten Schirm.
+
+Bleibt (Modellvereinfachungen und Umfang): das reduzierte Auge mit 24 mm Länge ohne Hornhaut; Weitsichtigkeit nur im entspannten Auge; Gelb als Rot plus Grün (Bildschirmgelb) und drei Anteile statt Spektralfarben; kein virtuelles Bild der Lupe (g kleiner f: „kein Bild auf dem Schirm“); keine ringförmige Sonnenfinsternis. Das sind Kürzungen für die Klassenstufe und stehen als Modell. Die schwächsten Seiten nach der Schätzung des Prüfers (Übungen jenseits des Wiederholens: Finsternisse 40 %, Lichtquellen und Auge etwa 50 %) bleiben für eine zweite Version vorgemerkt; Ideen stehen im Rohbericht.
+
+## Nicht geprüft
+
+Safari und Firefox, Bildschirmleser und Tastaturbedienung von Hand, Lehrplan und Schulbuch eines Bundeslands.

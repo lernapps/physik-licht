@@ -123,7 +123,7 @@ blocks:
           - text: Beide Strahlen müssen hinter der Linse zur Achse hin geknickt werden.
             correct: false
             info: Der Mittelpunktstrahl geht ohne Knick durch die Mitte der Linse. Nur der Parallelstrahl wird abgelenkt.
-        explanation: Zwei Parallelen kreuzen sich nicht. Erst die Ablenkung des Parallelstrahls zum rechten Brennpunkt führt zum Kreuzungspunkt, dem Bild der Spitze.
+        explanation: Der Mittelpunktstrahl und der Parallelstrahl laufen hinter der Linse zuerst auseinander, solange der Parallelstrahl nicht abgelenkt wird. Erst die Ablenkung des Parallelstrahls zum rechten Brennpunkt führt zum Kreuzungspunkt, dem Bild der Spitze.
         links:
           - title: Linse (Optik) (Wikipedia)
             url: "https://de.wikipedia.org/wiki/Linse_(Optik)"

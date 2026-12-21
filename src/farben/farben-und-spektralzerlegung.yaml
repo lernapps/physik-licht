@@ -148,7 +148,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          In diesem Explainer hast du Licht als Strahlen gezeichnet. Das ist ein **Modell**. Es erklärt Schatten, Spiegel, Linsen und Filter gut. Auch die drei Anteile sind ein Modell: Echtes Licht hat ein durchgehendes Farbband. Warum Blau stärker gebrochen wird als Rot, sagt das Strahlenmodell nicht. Dafür brauchst du die Wellenlänge. Sie lernst du im Explainer „Strahlung und Klima“ (lernapps/physik-strahlung-klima).
+          In diesem Explainer hast du Licht als Strahlen gezeichnet. Das ist ein **Modell**. Es erklärt Schatten, Spiegel, Linsen und Filter gut. Auch die drei Anteile sind ein Modell: Echtes Licht hat ein durchgehendes Farbband. Warum Blau stärker gebrochen wird als Rot, sagt das Strahlenmodell nicht. Es sagt auch nicht, was die Farben des Lichts unterscheidet. Die Größe, die sie unterscheidet, heißt Wellenlänge. Du lernst sie im Explainer „Unsichtbare Strahlung und Klima“ kennen (lernapps/physik-strahlung-klima).
       - type: single-choice
         id: modell-grenze
         text: Welche Frage beantwortet das Strahlenmodell nicht?
@@ -158,7 +158,7 @@ blocks:
             info: Der rote Körper wirft nur Rot zurück. Das folgt aus den Anteilen, dafür reicht das Modell.
           - text: Warum wird Blau im Glas stärker gebrochen als Rot?
             correct: true
-            info: Das Modell nimmt die Brechzahl je Anteil als gegeben hin. Den Grund liefert erst die Wellenlänge.
+            info: Das Modell nimmt die Brechzahl je Anteil als gegeben hin. Den Grund sagt das Strahlenmodell nicht; es braucht eine Größe, die die Farben unterscheidet.
           - text: Welche Farbe zeigt der Schirm hinter zwei Filtern?
             correct: false
             info: Das zeigt, was durch beide Filter geht. Dafür reicht das Modell.

@@ -138,7 +138,7 @@ blocks:
             - { answer: rot, seed: 2 }
       - type: single-choice
         id: malkasten-filter
-        text: "Ben legt einen Gelbfilter und einen Blaufilter hintereinander. Er sagt: „Gelb und Blau mischen sich zu Grün, der Schirm wird grün.“ Was zeigt der Schirm wirklich?"
+        text: "Ben legt einen Gelbfilter und einen Blaufilter hintereinander. Er sagt: „Gelb und Blau mischen sich zu Grün, der Schirm wird grün.“ Was zeigt der Schirm nach dem Modell der drei Anteile?"
         options:
           - text: Weiß, denn jeder Anteil geht durch einen der Filter.
             correct: false

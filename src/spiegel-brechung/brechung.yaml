@@ -45,7 +45,7 @@ blocks:
         blocks:
           - type: text
             text: |
-              Der Strahl knickt immer zum Stoff mit der stärkeren Brechung hin. Trifft er senkrecht auf, bleibt er auf dem Lot.
+              Im Stoff mit der stärkeren Brechung läuft der Strahl näher am Lot: Er knickt beim Eintritt zum Lot hin. Trifft er senkrecht auf, bleibt er auf dem Lot.
   - type: section
     id: glasblock
     title: Der Glasblock

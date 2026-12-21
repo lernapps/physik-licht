@@ -30,7 +30,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Der Mond läuft in etwa **29,5 Tagen** einmal um die Erde, gegen den Uhrzeigersinn. Zwischen zwei Marken vergehen etwa 3,7 Tage. Von seiner hellen Hälfte sieht die Erde mal mehr, mal weniger. Diese wechselnden Bilder heißen **Mondphasen**.
+          Der Mond läuft gegen den Uhrzeigersinn um die Erde. Von einem Neumond bis zum nächsten vergehen etwa **29,5 Tage**. Zwischen zwei Marken vergehen etwa 3,7 Tage. Von seiner hellen Hälfte sieht die Erde mal mehr, mal weniger. Diese wechselnden Bilder heißen **Mondphasen**.
       - type: definition
         term: Mondphase
         explanation: Die Gestalt der hellen Fläche des Monds, die die Erde sieht. Sie hängt von der Stellung des Monds zu Erde und Sonne ab.
@@ -48,7 +48,7 @@ blocks:
           - ["abnehmende Sichel", "schmal, links hell", "25,8"]
       - type: text
         text: |
-          Bei einem **Dreiviertelmond** sind etwa drei Viertel der Scheibe hell. Nach 29,5 Tagen steht der Mond wieder an derselben Stelle und zeigt dieselbe Phase.
+          Bei einem **Dreiviertelmond** ist die Scheibe fast ganz hell. Nach 29,5 Tagen wiederholen sich die Phasen: Es ist wieder Neumond.
       - type: note
         title: Merke
         blocks:
@@ -58,9 +58,9 @@ blocks:
 
               In Deutschland ist der **zunehmende** Mond rechts hell, der **abnehmende** links.
 
-              Ein halber Mond heißt auch „Viertelmond“: Er hat dann ein **Viertel der Bahn** geschafft. Beim Dreiviertelmond sind drei Viertel der Scheibe hell.
+              Ein halber Mond heißt auch „Viertelmond“, weil der zunehmende Halbmond ein **Viertel der Bahn** geschafft hat; der abnehmende hat drei Viertel geschafft. Beim Dreiviertelmond ist fast die ganze Scheibe hell.
 
-              Der Erdschatten macht die Phasen **nicht**. Er trifft den Mond nur bei einer Mondfinsternis ([Finsternisse](/sonne-erde-mond/finsternisse/)).
+              Die Sonne beleuchtet immer die Hälfte des Monds, die ihr zugewandt ist. Wie viel davon die Erde sieht, hängt von der Stellung ab. Der Schatten der Erde trifft den Mond nur bei einer Mondfinsternis ([Finsternisse](/sonne-erde-mond/finsternisse/)).
   - type: section
     id: uebung
     title: Übung
