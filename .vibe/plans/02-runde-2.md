@@ -4,7 +4,7 @@
 # Archetype, as in the app's first plan. Allowed values: explainer, interactive, quiz.
 archetype: explainer
 # Current phase. Allowed values: explore, plan, code, commit.
-phase: explore
+phase: plan
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
@@ -96,8 +96,9 @@ Drin: die Funde aus Issue #2, Einführung jeder Komponente mit Geschichte, gleic
 - [x] Write under "Notes" the didactic approach per competency and the scope (in, out, data range).
 - [x] The increment needs a kind of content the guide does not cover (a new page structure, screen, component or kind
       of exercise): load skills `lernapps-explainer-design` and `lernapps-exercise-patterns`. Else skip this task.
-- [ ] **Checkpoint:** research. Show in plain words: the new competencies by chapter, the didactic approach, the
+- [x] **Checkpoint:** research. Show in plain words: the new competencies by chapter, the didactic approach, the
       scope, every "(guess)", the sources and what is unchecked. Stop and wait. Changes: change them, then ask again.
+      Creator: Ja, weiter zum Plan. loch-drei darf wegfallen, wenn keine Tutorregel und kein Seitentext die ID nennt und ein alter Stand die Seite nicht bricht. Kleine Pools mit Begründung, naiver Löser trotzdem ≥ 70 % falsch. Linienarten-Legende im Leitfaden festlegen. Radiogruppen-Bug mit Test beheben. Nachträge: Übungs-IDs bleiben, jede Falle lehrt die Seite vorher, mehrere naive Löser je Generator, keine konstante Antwort und nicht die größte Zahl über 30 %, Aufgaben mit 2 Antworten möglichst vermeiden (Orchestrator)
 
 ### Answers
 
@@ -114,24 +115,38 @@ Drin: die Funde aus Issue #2, Einführung jeder Komponente mit Geschichte, gleic
 
 ### Tasks
 
-- [ ] Load skill `lernapps-content-growth`. Add the tasks of Code as slices, one per competency, in the guide's
+- [x] Load skill `lernapps-content-growth`. Add the tasks of Code as slices, one per competency, in the guide's
       order, one call each: `npx --no -- lernapps plan add --at slices "<task>"`. Say in each which sub-agent may
       write it in parallel, if any.
-- [ ] Write "Content method": the guide's patterns, figures and components per slice. Anything new: map it as skill
+- [x] Write "Content method": the guide's patterns, figures and components per slice. Anything new: map it as skill
       `lernapps-explainer-design` says, and say why the guide's patterns do not fit.
-- [ ] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
-- [ ] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
+- [x] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
+- [x] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
       what is new. At most 2 questions.
 - [ ] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
       them, then ask again.
 
 ### Content method
 
-<!-- One line each: the guide's patterns, figures and components used, and where; anything new, what it does and
-cannot. Something new goes into the guide in the slice that adds it. -->
-<!-- An explainer: per figure, model and component its learning action in two to four sentences
-(`explainer-representation-explained`); per page its prerequisites the app does not practise, and which get a recap
-page, which a link. -->
+Linien und Flächen, in jeder Komponente gleich (kommt als Legende in den Leitfaden):
+- Lichtstrahl: durchgezogen. Mehrere Strahlen in einer Zeichnung tragen am Ende ihren Namen (A–D, R/G/B, „Lampe 1“); ein zweites Muster nur, wenn die Legende unter der Zeichnung es nennt, und nie gestrichelt oder gepunktet.
+- Lot: gestrichelt, beschriftet „Lot“. Gestrichelt heißt nur Lot.
+- Achse und Bezugsebene (Linsenachse, Faserachse, Erdbahnebene): strichpunktiert, beschriftet.
+- Vorher, ohne, eigene Antwort (Spiegel vorher, Weg ohne Block/Prisma, Ort danach, dein Strahl): gepunktet, beschriftet.
+- Bahn, Ränder, Gegenstände: dünn durchgezogen ohne Pfeil; Gegenstände (Pappe, Blende, Abdeckung) grau gefüllt und beschriftet.
+- Flächen: unbeleuchtet (Kernschatten, Nachtseite, dunkle Mondhälfte) schraffiert; Halbschatten gepunktet; hell weiß.
+
+Muster je Slice:
+- Geschichte vor dem ersten Einsatz jeder Komponente, 2–4 Sätze, aus dem Alltag der Stufe („Stell dir vor …“), danach was man sieht und was man bedient. Aufgabenkomponenten: ein Satz Geschichte vor der ersten Aufgabe der Seite, auf der sie zuerst vorkommt, plus „So antwortest du“.
+- Bruchstelle (Kapitel 1, neu in Schattenbox): Zwei schräge Striche (≈) auf Tisch und Strahl; links und rechts maßstäblich, dazwischen fehlt ein Stück, die Maße stehen an der Zeichnung (Bemaßungspfeil „40 cm“). Grund: Der Lineal-Trick ersetzt sonst die Regel der Seite. Die Seite führt sie in der Erklärung mit einer Schattenbox ein (Lernaktion: Schirm wegrücken, bis er hinter die Bruchstelle springt; Merke: auf dem doppelten Weg doppelte Höhenänderung). Kann: Werte zeigen, Strahl nach „Prüfen“ durch die Lücke weiterführen. Kann nicht: Ablesen mit dem Lineal über die Lücke.
+- Umkehraufgabe (`fleck-hoehe`, SchattenAufgabe art `lampe`): Regler für die Höhe der Lampe, Ziel ist eine Marke am fernen Schirm.
+- Konstruktionsaufgabe Bildhöhe (`bildhoehe`, LinsenAufgabe art `bildhoehe`): Zeichnung wie `schirm`, ohne Schirm; Auswahl der Bildhöhe aus vier Kästchen-Werten (richtig, so groß wie der Gegenstand, Bild im Brennpunkt, Weiten vertauscht).
+- Generated mit Seitenwissen: `schattengroesse` (zwei Lampen, Breite des Kernschattens), `baum-netzhaut` (Augenlänge nur auf der Seite), `faser-hoechstwinkel` (Stoff aus der Tabelle, zwei Strahlen, drei Antworten: beide / nur der flachere / keiner), `quelle-oder-beleuchtet` (drei Dinge, Anzahl der Lichtquellen 0–3). Je Generator mehrere naive Löser (Alltag, Dreisatz mit Textzahlen, konstante Antwort, größte Zahl), jeder ≥ 70 % falsch.
+- Seitenwissen vorher: Was eine Aufgabe neu braucht, steht vorher auf der Seite (Bruchstelle und Merke Kap. 1, Kernschatten-Breite mit zwei Lampen als Beispiel in der Erklärung Schatten, Augenlänge 24 mm auf der Seite Auge).
+- Alte gespeicherte Stände: Test, dass eine Seite mit altem Stand (alte Art, `loch-drei`) lädt; Browser-Check mit altem localStorage.
+- Radiogruppen: Name aus `useId()`, Test mit zwei Komponenten auf einer Seite.
+
+Je Seite Voraussetzungen: unverändert (kein Recap).
 
 ## Code
 
@@ -152,7 +167,15 @@ page, which a link. -->
       skill `lernapps-explainer` names for this app's content.
 - [ ] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
-<!-- tasks: slices: one per competency, as written in Plan -->
+- [ ] Leitfaden zuerst: Linienarten-Legende, Tabelle je Komponente (Name, Bedienung, Begriffe, Beschriftung, Seite der Einführung), Muster Geschichte und Übungs-Umbau in .agents/skills/app-content/SKILL.md (ich selbst, kein Sub-Agent)
+- [ ] Musterseite strahlen/geradlinige-lichtausbreitung: Geschichte für Schattenbox und SchattenAufgabe, Bruchstelle in der Zeichnung, fleck-marke und loecher-ausrichten mit fernem Schirm/Blende und Pool ≥ 67, fleck-hoehe als Umkehraufgabe (ID bleibt), loch-drei raus, Schirm-Beschriftung, naive Löser, Test alter gespeicherter Stand (ich selbst)
+- [ ] strahlen/lichtquellen-und-sehen, schatten, streuung: quelle-oder-beleuchtet mit drei Dingen, schattengroesse mit zwei Lampen (Kernschatten), Pools weg und aenderung ≥ 67, Beschriftungen (Gegenstand, Schirm statt Wand/Pappe), Linienarten, „Abstand Lampe“ (ich selbst, nach der Musterseite)
+- [ ] sonne-erde-mond: Geschichte für Mondbahn, MondAufgabe, Mondschatten; Mond und Sonne beschriften, Prozent und ungenutzte Knöpfe einbinden oder entfernen, eine Unterschrift der Mondscheibe, Linienarten Seitenansicht, Pools marke und scheibe (Sub-Agent A möglich, eigener Worktree)
+- [ ] spiegel-brechung: Geschichte für Lichtbox und LichtAufgabe; Radiogruppen-Bug mit Test; faser-hoechstwinkel mit Grenzwinkel-Tabelle (ID bleibt); Lot im Glasblock und in der Faser-Aufgabe; Achse und Lot unterscheidbar; Faser nur aus Glas; Pools ausfall, spiegel-dreht, spiegelkette, lichtleiter (Sub-Agent B möglich)
+- [ ] linsen-auge: Geschichte für Linsenbox und LinsenAufgabe; bildhoehe als Konstruktionsaufgabe ohne Schirm (ID bleibt); baum-netzhaut ohne 24 mm im Text, Augenlänge auf der Seite; Legende nur mit Genutztem; Kästchen statt Knöpfe; Regler-Namen gleich (Sub-Agent C möglich)
+- [ ] farben: Geschichte für Farbbox und FarbAufgabe; Filter im Einstieg nennen; türkis/magenta erklären oder vermeiden; Felder statt Streifen, Körper statt Gegenstand, schwarz/dunkel; Bezugslinie im Prisma unterscheidbar; Pools prisma, spektrumkoerper (Sub-Agent D möglich)
+- [ ] Fremder Laientest (lernapps-learner-check) und Fachprüfung je Kapitel nach dessen erster überarbeiteter Seite; Funde in .vibe/laientest.md „Runde 2“ beheben
+<!-- tasks: slices (8 added): one per competency, as written in Plan -->
 - [ ] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
 - [ ] A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
 - [ ] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
