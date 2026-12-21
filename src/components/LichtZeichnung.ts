@@ -36,6 +36,7 @@ export type Stil =
   | "duenn"
   | "alt"
   | "lot"
+  | "achse"
   | "flaeche"
   | "schraffur"
   | "gitter"
@@ -248,6 +249,10 @@ export interface SpiegelParam {
   ring?: number;
   /** Ein eingezeichneter Winkel mit Zahl: zwischen Strahl und Spiegelfläche, Strahl und Lot oder den beiden Strahlen. */
   markiere?: { art: "flaeche" | "einfall" | "zwischen"; text: string };
+  /** Das Lot auch neben dem Spiegel von vorher zeigen. */
+  lotZeigen?: boolean;
+  /** Am Ziel steht seine Gradzahl. */
+  zielZahl?: boolean;
 }
 
 /** Winkel der Marke Nummer n (1 bis 17), vom Lot. */
@@ -319,14 +324,16 @@ export function spiegelBild(p: SpiegelParam): Zeichnung {
   teile.push({ t: "pfad", d: hatch, stil: "schraffur" });
   // Lot (bei der Drehung vorher/nachher gibt es kein Lot: die Marken genügen)
   const lotEnde = ab(mal(lotRichtung(p.lot), 4.1));
-  if (p.alt === undefined || p.lotZahl) teile.push(strecke(ab(mal(lotRichtung(p.lot), -1.2)), lotEnde, "lot"));
+  if (p.alt === undefined || p.lotZahl || p.lotZeigen)
+    teile.push(strecke(ab(mal(lotRichtung(p.lot), -1.2)), lotEnde, "lot"));
   if (p.lotZahl) {
     const z = Math.round(p.lot);
     const seite = z === 0 ? "gerade" : z < 0 ? `${-z}° links` : `${z}° rechts`;
     const unten = ab(mal(lotRichtung(p.lot), -1.2));
     teile.push(wort(unten.x, unten.y + 16, `Lot ${seite}`, "middle", true));
   }
-  if (!p.lotZahl && p.alt === undefined) teile.push(wort(lotEnde.x + 5, lotEnde.y - 2, "Lot", "start"));
+  if (!p.lotZahl && (p.alt === undefined || p.lotZeigen))
+    teile.push(wort(lotEnde.x + 5, lotEnde.y - 2, "Lot", "start"));
   // Lampe und einfallender Strahl
   const lampeBild = ab(r.lampe);
   teile.push(strecke(lampeBild, o, "strahl"), ...lampeZeichen(lampeBild));
@@ -334,10 +341,16 @@ export function spiegelBild(p: SpiegelParam): Zeichnung {
   if (p.ziel !== undefined) {
     const q = aufKreis(o, SP.ziel, p.ziel);
     const t = aufKreis(o, SP.ziel - 20, p.ziel);
-    teile.push(
-      { t: "kreis", x: f(q.x), y: f(q.y), r: ZIEL_RADIUS, stil: "ziel" },
-      wort(t.x, t.y + 4, "Ziel", "middle", true),
-    );
+    teile.push({ t: "kreis", x: f(q.x), y: f(q.y), r: ZIEL_RADIUS, stil: "ziel" });
+    if (p.zielZahl) {
+      // Name und Gradzahl stehen innen vor dem Ring, zur Mitte hin, damit sie die Skala nicht überdecken
+      const w = aufKreis(o, SP.ziel - 22, p.ziel);
+      const anker = p.ziel < -25 ? "start" : p.ziel > 25 ? "end" : "middle";
+      teile.push(
+        wort(w.x, w.y + 4, "Ziel", anker, true),
+        wort(w.x, w.y + 18, `${Math.abs(p.ziel)}° ${p.ziel < 0 ? "links" : "rechts"}`, anker, true),
+      );
+    } else teile.push(wort(t.x, t.y + 4, "Ziel", "middle", true));
   }
   // zurückgeworfener Strahl
   const aus = p.aus ?? "ganz";
@@ -588,7 +601,7 @@ export function faecherBild(p: FaecherParam): Zeichnung {
     legende.push(`${buchstabe}: ${w}°`);
     if (aus !== "nein") {
       const weg = aus === "ganz" ? r.punkte.slice(1) : lageBei(r.punkte.slice(1), aus);
-      teile.push({ t: "pfad", d: polylinie(weg.map(ab)), stil: r.total ? "strahl" : "s2" });
+      teile.push({ t: "pfad", d: polylinie(weg.map(ab)), stil: "strahl" });
     }
   });
   legende.forEach((text, i) => teile.push(wort(100 + i * 62, FAECHER_HOEHE - 8, text, "middle", true)));
@@ -718,6 +731,13 @@ export function blockBild(p: BlockBildParam): Zeichnung {
       teile.push({ t: "pfad", d: polylinie(weg.map(ab)), stil: "strahl" });
     }
   }
+  // das Lot an der Eintrittsfläche (waagerecht, denn die Fläche steht senkrecht), beim ganzen Strahl auch am Austritt
+  const lotAn = (q: V): void => {
+    teile.push(strecke(v(q.x - 34, q.y), v(q.x + 34, q.y), "lot"));
+  };
+  lotAn(eintritt);
+  teile.push(wort(x1 - 34, eintritt.y + (p.vorzeichen < 0 ? 16 : -8), "Lot", "start"));
+  if (p.wege === undefined && (p.aus ?? "nein") !== "nein" && r.punkte.length >= 3) lotAn(ab(r.punkte[2] as V));
   if (p.winkelZahlen) teile.push(wort(x1 - 6, eintritt.y - 8, `${p.winkel}°`, "end"));
   return { hoehe: BL.hoehe, teile };
 }
@@ -806,14 +826,19 @@ export function ketteBild(p: KetteBildParam): Zeichnung {
     teile.push(strecke(aufKreis(mitte, KE.radius - 6, w), aufKreis(mitte, KE.radius + 2, w), "skala"));
     teile.push(wort(q.x, q.y + 4, String(n)));
   }
-  // der zweite Spiegel in seiner 45°-Lage, gestrichelt, und sein Strahl auf die Marke 6
+  // der zweite Spiegel in seiner 45°-Lage und sein Strahl von vorher, gepunktet
   teile.push(strecke(ab(r.vorher.a), ab(r.vorher.b), "alt"));
   teile.push(strecke(mitte, aufKreis(mitte, KE.radius, 90), "alt"));
   const a1 = p.aufwaerts ? 45 : -45;
   const w1 = 90 - a1;
   const w2 = 90 - (a1 + p.drehung);
   teile.push(...winkelzeichen(mitte, 32, w1, w2, `${Math.abs(p.drehung)}°`));
-  r.spiegel.forEach((m) => teile.push(strecke(ab(m.a), ab(m.b), "flaeche")));
+  r.spiegel.forEach((m, i) => {
+    teile.push(strecke(ab(m.a), ab(m.b), "flaeche"));
+    // der Name links neben dem Spiegel; beim ersten unter dem Strahl der Lampe
+    const q = ab(m.mitte);
+    teile.push(wort(q.x - 34, q.y + (i === 0 ? 26 : 4), `Spiegel ${i + 1}`, "end", true));
+  });
   const lampeBild = ab(r.lampe);
   teile.push(strecke(lampeBild, ab(r.punkte[1] as V), "strahl"), ...lampeZeichen(lampeBild));
   teile.push(strecke(ab(r.punkte[1] as V), ab(r.punkte[2] as V), "strahl"));
@@ -827,7 +852,7 @@ export function ketteBild(p: KetteBildParam): Zeichnung {
     const q = aufKreis(mitte, KE.radius, 90 - ketteMarkenWinkel(p.gewaehlt));
     teile.push({ t: "kreis", x: f(q.x), y: f(q.y), r: 5, stil: "marke" });
   }
-  teile.push(wort(6, KE.hoehe - 8, "gestrichelt: Spiegel 2 vorher", "start"));
+  teile.push(wort(6, KE.hoehe - 8, "gepunktet: Spiegel 2 und Strahl vorher", "start"));
   return { hoehe: KE.hoehe, teile };
 }
 
@@ -855,9 +880,16 @@ export interface LeiterRechnung {
   /** Wie oft er an einer Wand zurückgeworfen wird. */
   reflexionen: number;
 }
-export function leiterRechnung(p: LeiterParam): LeiterRechnung {
+/** Der Name des Lichtleiters: eine Faser aus Glas, ein dünner Wasserstrahl, ein Stab aus Diamant. */
+export const LEITERNAME: Record<Stoff, string> = {
+  luft: "Luft",
+  glas: "Faser aus Glas",
+  wasser: "Wasserstrahl",
+  diamant: "Stab aus Diamant",
+};
+
+export function leiterRechnung(p: LeiterParam, h: number = LL.halb): LeiterRechnung {
   const n = STOFF[p.stoff];
-  const h = LL.halb;
   const elemente: Element[] = [
     { art: "grenze", a: v(LL.x0, h), b: v(LL.x1, h), links: 1, rechts: n },
     { art: "grenze", a: v(LL.x0, -h), b: v(LL.x1, -h), links: n, rechts: 1 },
@@ -885,9 +917,9 @@ export function leiterBild(p: LeiterParam): Zeichnung {
     strecke(v(x, LL.mitteY - Z), v(x, LL.mitteY + Z), "duenn"),
     strecke(v(LL.x1 * Z, LL.mitteY - Z), v(LL.x1 * Z, LL.mitteY + Z), "duenn"),
   );
-  teile.push(strecke(v(x, LL.mitteY), v(LL.x1 * Z, LL.mitteY), "lot"));
-  teile.push(wort(160, 16, `Faser aus ${STOFFNAME[p.stoff]}`, "middle", true));
-  teile.push(wort(160, LL.hoehe - 8, "gestrichelt: Achse der Faser", "middle"));
+  teile.push(strecke(v(x, LL.mitteY), v(LL.x1 * Z, LL.mitteY), "achse"));
+  teile.push(wort(LL.x1 * Z - 4, LL.mitteY + Z + 16, "Achse: strichpunktiert", "end"));
+  teile.push(wort(160, 16, LEITERNAME[p.stoff], "middle", true));
   const aus = p.aus ?? "ganz";
   if (aus !== "nein") {
     const stueck = amRand(
@@ -912,4 +944,207 @@ export function leiterBild(p: LeiterParam): Zeichnung {
     teile.push(wort(m.x + 34, m.y + s * 11 + 4, `${p.achse}°`, "start"));
   }
   return { hoehe: LL.hoehe, teile };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Drei Schichten: ein Strahl geht durch zwei Grenzen; vier mögliche Wege (zum Lot hin oder vom Lot weg an jeder Grenze)
+
+/** Bildpunkte: Grenze 1 bei y = `g1`, Grenze 2 bei y = `g1 + dicke`; der Strahl trifft Grenze 1 bei x = `x`. */
+export const SCH = { hoehe: 262, x: 90, g1: 96, dicke: 3.5, unten: 4, lampe: 3.6, rechts: 310 } as const;
+export type Knick = "zum" | "vom";
+export type SchichtWeg = `${Knick}-${Knick}`;
+export const SCHICHT_WEGE: SchichtWeg[] = ["zum-zum", "zum-vom", "vom-zum", "vom-vom"];
+
+export interface SchichtRechnung {
+  /** Die echten Winkel zum Lot in den drei Stoffen; `null`, wenn der Strahl an Grenze 2 total zurückgeworfen wird. */
+  winkel: [number, number, number] | null;
+  /** Der echte Weg: zum Lot hin oder vom Lot weg an jeder Grenze. */
+  richtig: SchichtWeg;
+  /** Die vier Wege in Rasterzeichen ab dem Punkt an Grenze 1 (y nach oben). */
+  wege: Record<SchichtWeg, V[]>;
+  lampe: V;
+}
+
+/** Die Rechnung zu drei Stoffen von oben nach unten und dem Einfallswinkel an Grenze 1. */
+export function schichtRechnung(stoffe: readonly [Stoff, Stoff, Stoff], e1: number): SchichtRechnung {
+  const [a, b, c] = stoffe.map((s) => STOFF[s]) as [number, number, number];
+  const e2 = brechungswinkel(e1, a, b) as number;
+  const e3 = brechungswinkel(e2, b, c);
+  const k1: Knick = b > a ? "zum" : "vom";
+  const k2: Knick = c > b ? "zum" : "vom";
+  const d1 = Math.abs(e1 - e2);
+  const d2 = Math.abs(e2 - (e3 ?? e2));
+  const breite = (SCH.rechts - SCH.x) / Z;
+  const weg = (w1: number, w2: number): V[] => {
+    const p2 = v(SCH.dicke * Math.tan(rad(w1)), -SCH.dicke);
+    const p3 = plus(p2, v(SCH.unten * Math.tan(rad(w2)), -SCH.unten));
+    return amRand(
+      [v(0, 0), p2, p3].map((q) => v(q.x, q.y + SCH.dicke + SCH.unten)),
+      breite,
+      99,
+    ).map((q) => v(q.x, q.y - SCH.dicke - SCH.unten));
+  };
+  const nach = (w: number, k: Knick, d: number): number => (k === "zum" ? w - d : w + d);
+  const wege = {} as Record<SchichtWeg, V[]>;
+  for (const w of SCHICHT_WEGE) {
+    const [x1, x2] = w.split("-") as [Knick, Knick];
+    const w1 = x1 === k1 ? e2 : nach(e1, x1, d1);
+    const w2 = x1 === k1 && x2 === k2 && e3 !== null ? e3 : nach(w1, x2, d2);
+    wege[w] = weg(w1, w2);
+  }
+  return {
+    winkel: e3 === null ? null : [e1, e2, e3],
+    richtig: `${k1}-${k2}`,
+    wege,
+    lampe: mal(lotRichtung(-e1), SCH.lampe),
+  };
+}
+
+/** Ob die Wege gut zu unterscheiden sind: Knicke von mindestens 6°, Enden mindestens 22 Bildpunkte auseinander. */
+export function schichtBrauchbar(stoffe: readonly [Stoff, Stoff, Stoff], e1: number): boolean {
+  const r = schichtRechnung(stoffe, e1);
+  if (r.winkel === null) return false;
+  const [w1, w2, w3] = r.winkel;
+  if (Math.abs(w1 - w2) < 5 || Math.abs(w2 - w3) < 5 || w3 > 78) return false;
+  const ab = bildpunkt(v(SCH.x, SCH.g1));
+  const enden = SCHICHT_WEGE.map((w) => ab(r.wege[w][r.wege[w].length - 1] as V));
+  return enden.every((p, i) => enden.every((q, j) => j <= i || laenge(minus(p, q)) >= 19));
+}
+
+export interface SchichtParam {
+  stoffe: [Stoff, Stoff, Stoff];
+  einfall: number;
+  /** Die Wege in der Reihenfolge der Buchstaben A bis D. */
+  reihenfolge: SchichtWeg[];
+  /** Nach richtiger Antwort: wie weit der Strahl gekommen ist (ms seit „Prüfen“). */
+  richtig?: number | undefined;
+  gewaehlt?: string | undefined;
+}
+
+export function schichtBild(p: SchichtParam): Zeichnung {
+  const o = v(SCH.x, SCH.g1);
+  const ab = bildpunkt(o);
+  const r = schichtRechnung(p.stoffe, p.einfall);
+  const g2 = SCH.g1 + SCH.dicke * Z;
+  const teile: Teil[] = [gitter(SCH.hoehe)];
+  const flaechen: [number, number][] = [
+    [0, SCH.g1],
+    [SCH.g1, g2],
+    [g2, SCH.hoehe],
+  ];
+  p.stoffe.forEach((s, i) => {
+    const [y0, y1] = flaechen[i] as [number, number];
+    if (s !== "luft") teile.push({ t: "rechteck", x: 0, y: y0, b: BREITE, h: y1 - y0, stil: stoffStil(s) });
+  });
+  teile.push(strecke(v(0, SCH.g1), v(BREITE, SCH.g1), "flaeche"), strecke(v(0, g2), v(BREITE, g2), "flaeche"));
+  teile.push(
+    wort(6, 16, STOFFNAME[p.stoffe[0]], "start", true),
+    wort(6, (SCH.g1 + g2) / 2 + 4, STOFFNAME[p.stoffe[1]], "start", true),
+    wort(6, SCH.hoehe - 8, STOFFNAME[p.stoffe[2]], "start", true),
+  );
+  // das Lot an Grenze 1, und kurze Lote an Grenze 2 dort, wo die beiden Wege ankommen
+  teile.push(strecke(v(o.x, o.y - 70), v(o.x, o.y + 40), "lot"), wort(o.x + 5, o.y - 58, "Lot", "start"));
+  const lampeBild = ab(r.lampe);
+  teile.push(strecke(lampeBild, o, "strahl"), ...lampeZeichen(lampeBild));
+  teile.push(...winkelzeichen(o, 30, 0, -p.einfall, `${p.einfall}°`));
+  const zweite = new Set<string>();
+  p.reihenfolge.forEach((w, i) => {
+    const punkte = r.wege[w];
+    const q = punkte[1] as V;
+    if (q.y <= -SCH.dicke + 1e-6 && !zweite.has(w.split("-")[0] as string)) {
+      zweite.add(w.split("-")[0] as string);
+      const b = ab(q);
+      teile.push(strecke(v(b.x, b.y - 22), v(b.x, b.y + 22), "lot"));
+    }
+    teile.push({ t: "pfad", d: polylinie(punkte.map(ab)), stil: "s1" });
+    const ende = ab(punkte[punkte.length - 1] as V);
+    const buchstabe = BUCHSTABE(i);
+    teile.push({ t: "kreis", x: f(ende.x), y: f(ende.y), r: 8, stil: p.gewaehlt === buchstabe ? "marke" : "ring" });
+    teile.push(wort(ende.x, ende.y + 4, buchstabe, "middle", true));
+  });
+  if (p.richtig !== undefined) {
+    const punkte = r.wege[r.richtig];
+    teile.push({ t: "pfad", d: polylinie(lageBei(punkte, p.richtig).map(ab)), stil: "strahl" });
+  }
+  return { hoehe: SCH.hoehe, teile };
+}
+const BUCHSTABE = (i: number): string => String.fromCharCode(65 + i);
+
+// ---------------------------------------------------------------------------------------------------------------
+// Derselbe Strahl in drei Stoffen: drei kleine Grenzflächen übereinander
+
+export const GD = { mitte: v(160, 58), hoehe: 116, lampe: 2.4, ende: 2.5, lot: 50 } as const;
+
+export function dreiBild(stoffe: readonly Stoff[], einfall: number, aus: "ganz" | "nein" | number): Zeichnung {
+  return {
+    hoehe: stoffe.length * (GD.hoehe + 6) - 6,
+    teile: stoffe.flatMap((s, i) =>
+      grenzeTeile({ oben: "luft", unten: s, von: "unten", einfall, aus, winkel: true }, GD, i * (GD.hoehe + 6)),
+    ),
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Vier Strahlen in einem Lichtleiter: welche bleiben drin?
+
+/** Die Faser ist hier höher gezeichnet, damit die vier Treffpunkte an der Wand auseinander liegen. */
+export const FA = { hoehe: 206, mitteY: 92, halb: 2.4, x0: 1, x1: 15 } as const;
+
+/** Wo ein Strahl mit dem Winkel `achse` zur Achse die Wand trifft, in Rasterzeichen ab dem Anfang der Faser. */
+export const faserTreffer = (achse: number): number => FA.halb / Math.tan(rad(achse));
+
+export interface FaserParam {
+  stoff: Stoff;
+  /** Winkel zur Achse der Strahlen A bis D, und ob jeder nach oben (1) oder unten (−1) läuft. */
+  winkel: number[];
+  seiten: (1 | -1)[];
+  aus?: "nein" | number;
+  gewaehlt?: string[];
+}
+
+export function faserBild(p: FaserParam): Zeichnung {
+  const ab = bildpunkt(v(0, FA.mitteY));
+  const teile: Teil[] = [gitter(FA.hoehe)];
+  const x0 = FA.x0 * Z;
+  const x1 = FA.x1 * Z;
+  const oben = FA.mitteY - FA.halb * Z;
+  const unten = FA.mitteY + FA.halb * Z;
+  teile.push({ t: "rechteck", x: x0, y: oben, b: x1 - x0, h: unten - oben, stil: stoffStil(p.stoff) });
+  teile.push(
+    strecke(v(x0, oben), v(x1, oben), "flaeche"),
+    strecke(v(x0, unten), v(x1, unten), "flaeche"),
+    strecke(v(x0, oben), v(x0, unten), "duenn"),
+    strecke(v(x1, oben), v(x1, unten), "duenn"),
+    strecke(v(x0, FA.mitteY), v(x1, FA.mitteY), "achse"),
+    wort(160, 14, LEITERNAME[p.stoff], "middle", true),
+  );
+  const aus = p.aus ?? "nein";
+  const legende: string[] = [];
+  p.winkel.forEach((w, i) => {
+    const s = p.seiten[i] ?? 1;
+    const x = FA.x0 + faserTreffer(w);
+    const treffer = ab(v(x, s * FA.halb));
+    const start = ab(v(FA.x0, 0));
+    if (aus === "nein") teile.push(strecke(start, treffer, "strahl"));
+    else {
+      const r = leiterRechnung({ stoff: p.stoff, achse: w, vorzeichen: s }, FA.halb);
+      const stueck = amRand(
+        r.punkte.map((q) => v(q.x, q.y + FA.mitteY / Z)),
+        BREITE / Z,
+        FA.hoehe / Z,
+      ).map((q) => v(q.x, q.y - FA.mitteY / Z));
+      teile.push({ t: "pfad", d: polylinie(lageBei(stueck, aus).map(ab)), stil: "strahl" });
+    }
+    // das Lot an der Wand, nach innen, und der Buchstabe außen an der Wand
+    teile.push(strecke(treffer, v(treffer.x, treffer.y + s * 26), "lot"));
+    const b = BUCHSTABE(i);
+    const ring = v(treffer.x, treffer.y - s * 16);
+    teile.push({ t: "kreis", x: f(ring.x), y: f(ring.y), r: 8, stil: p.gewaehlt?.includes(b) ? "marke" : "ring" });
+    teile.push(wort(ring.x, ring.y + 4, b, "middle", true));
+    legende.push(`${b}: ${w}°`);
+  });
+  teile.push(wort(x1, unten + 38, "Achse: strichpunktiert, Lot: gestrichelt", "end"));
+  teile.push(wort(6, FA.hoehe - 8, "zur Achse:", "start", true));
+  legende.forEach((text, i) => teile.push(wort(112 + i * 56, FA.hoehe - 8, text, "middle", true)));
+  return { hoehe: FA.hoehe, teile };
 }

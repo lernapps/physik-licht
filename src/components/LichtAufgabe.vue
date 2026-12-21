@@ -2,9 +2,9 @@
 // Aufgaben an der Lichtbox. Die Logik steht in LichtAufgabe.ts. Die Komponente ist nur die Eingabe der Aufgabe: sie zeigt
 // die Zeichnung und sendet die Antwort mit `answer`; „Prüfen“, die Rückmeldung und „Neue Aufgabe“ kommen vom Explainer.
 // Nach „Prüfen“ läuft der Strahl in Echtzeit (die Uhr ist `performance.now()`) und bleibt am Ende stehen.
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import LichtZeichnung from "./LichtZeichnung.vue";
-import { beschreibung, bild, generate } from "./LichtAufgabe.ts";
+import { beschreibung, bild, generate, params } from "./LichtAufgabe.ts";
 import type { Answer } from "./LichtAufgabe.ts";
 
 const props = defineProps<{
@@ -27,6 +27,10 @@ const props = defineProps<{
 const emit = defineEmits<{ answer: [Answer | undefined] }>();
 
 const task = computed(() => generate(props.seed, props));
+// Eigene Namen je Aufgabe: zwei Aufgaben auf einer Seite teilen keine Gruppe und kein Feld
+const id = useId();
+/** Die Angaben der Zeichnung als Text für Bildschirmleser: dieselben Werte, die Sehende ablesen, ohne die Lösung. */
+const angaben = computed(() => String(params(task.value, props, "de")["angaben"] ?? ""));
 const antwort = ref<Answer | undefined>(undefined);
 const text = ref("");
 const gewaehlt = ref<string[]>([]);
@@ -91,7 +95,8 @@ function setze(n: number): void {
 const wertText = computed(() => {
   if (typeof antwort.value !== "number") return "noch nichts eingestellt";
   const n = antwort.value;
-  if (task.value.art === "spiegel-drehen") return n === 0 ? "gerade" : `${Math.abs(n)}° ${n < 0 ? "links" : "rechts"}`;
+  if (task.value.art === "spiegel-drehen")
+    return n === 0 ? "nicht gedreht" : `${Math.abs(n)}° ${n < 0 ? "links" : "rechts"}`;
   return `${n}${regler.value.einheit}`;
 });
 
@@ -117,15 +122,16 @@ function eingabe(e: Event): void {
 <template>
   <div class="licht-aufgabe">
     <p>{{ task.frage }}</p>
+    <p class="nur-vorlesen">{{ angaben }}</p>
     <LichtZeichnung :zeichnung="zeichnung" :beschreibung="beschreibung(task)" />
     <div v-if="task.eingabe === 'regler'" class="regler">
-      <label for="la-regler">
+      <label :for="`${id}-regler`">
         {{ regler.name }}: <b>{{ wertText }}</b>
       </label>
       <div class="stell">
         <button type="button" :aria-label="`${regler.name}: einen Schritt kleiner`" @click="setze(wert - 1)">−</button>
         <input
-          id="la-regler"
+          :id="`${id}-regler`"
           type="range"
           :min="regler.min"
           :max="regler.max"
@@ -143,12 +149,12 @@ function eingabe(e: Event): void {
     <fieldset v-else-if="task.eingabe === 'wahl'" class="wahl">
       <legend>Deine Antwort</legend>
       <label v-for="o in task.optionen" :key="o.wert">
-        <input type="radio" name="licht-wahl" :checked="antwort === o.wert" @change="auswahl(o.wert)" />
+        <input type="radio" :name="`${id}-wahl`" :checked="antwort === o.wert" @change="auswahl(o.wert)" />
         <span>{{ o.text }}</span>
       </label>
     </fieldset>
     <fieldset v-else class="wahl">
-      <legend>Deine Antwort: Diese Strahlen werden total zurückgeworfen</legend>
+      <legend>{{ task.legende ?? "Deine Antwort" }}</legend>
       <label v-for="o in task.optionen" :key="o.wert">
         <input
           type="checkbox"
@@ -162,6 +168,15 @@ function eingabe(e: Event): void {
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .licht-aufgabe {
   display: grid;
   gap: 0.75rem;

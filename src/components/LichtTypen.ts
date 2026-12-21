@@ -1,4 +1,5 @@
-// Gemeinsame Typen der Aufgaben der Lichtbox (LichtAufgabe.ts und die Dateien je Kapitel).
+// Gemeinsame Typen und Hilfen der Aufgaben der Lichtbox (LichtAufgabe.ts, LichtSpiegel.ts, LichtBrechung.ts, LichtTotal.ts).
+import { mische, zufall } from "./Licht.ts";
 import type { Zeichnung } from "./LichtZeichnung.ts";
 
 export type Art =
@@ -29,6 +30,8 @@ export interface Task {
   daten: Record<string, number | string>;
   /** Der Fall der Aufgabe, für den Test. */
   fall: string;
+  /** Bei Mehrfachwahl: was die angekreuzten Felder bedeuten. */
+  legende?: string;
 }
 
 /** Wie eine Art der Aufgaben arbeitet. Anzeige und Prüfung rechnen mit derselben Szene (`daten`). */
@@ -39,6 +42,8 @@ export interface ArtDef {
   grund(task: Task, answer: Answer): string;
   /** Die Antwort nach einer Alltagsregel, ohne die Seite. */
   naiv(task: Task): Answer;
+  /** Die Antworten aller naiven Löser (Alltagsregeln, ohne die Seite); der erste ist `naiv`. */
+  naivAlle?(task: Task): Answer[];
   /** Eine falsche Antwort, die nie besteht. */
   falsch(task: Task): Answer;
   /**
@@ -57,3 +62,31 @@ export interface ArtDef {
 
 export const ganz = (ms: number | undefined): "nein" | number => (ms === undefined ? "nein" : ms);
 export const BUCHSTABEN = ["A", "B", "C", "D", "E", "F"];
+
+/**
+ * Eine feste Reihenfolge aller Aufgaben einer Liste: gemischt, dann reihum nach der Lösung. So bekommen die Seeds
+ * 1 bis 67 verschiedene Aufgaben, und keine Lösung kommt viel öfter vor als die anderen.
+ */
+export function reihum<T>(liste: readonly T[], loesung: (x: T) => string | number, salz: number): T[] {
+  const gruppen = new Map<string, T[]>();
+  for (const x of mische(zufall(salz), [...liste])) {
+    const k = String(loesung(x));
+    gruppen.set(k, [...(gruppen.get(k) ?? []), x]);
+  }
+  const reihen = mische(zufall(salz + 1), [...gruppen.values()]);
+  const aus: T[] = [];
+  for (let i = 0; aus.length < liste.length; i++) for (const r of reihen) if (i < r.length) aus.push(r[i] as T);
+  // in Fenstern von zwei Runden mischen: die Lösungen bleiben gleich verteilt, folgen aber keinem Takt
+  const fenster = 2 * reihen.length;
+  const n = zufall(salz + 2);
+  const gemischt: T[] = [];
+  for (let i = 0; i < aus.length; i += fenster) gemischt.push(...mische(n, aus.slice(i, i + fenster)));
+  return gemischt;
+}
+/** Das Element zur Nummer: Nummer 1 ist das erste, danach reihum. */
+export const nimm = <T>(liste: readonly T[], seed: number): T => liste[(seed - 1) % liste.length] as T;
+/** Eine Liste nur einmal ausrechnen. */
+export function einmal<T>(f: () => T): () => T {
+  let wert: T | undefined;
+  return () => (wert ??= f());
+}

@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, wann Licht ganz zurückgeworfen wird (Totalreflexion) und wie ein Lichtleiter funktioniert. Du kennst schon die [Brechung](/spiegel-brechung/brechung/) und das [Reflexionsgesetz](/spiegel-brechung/reflexion/).
 
-          Ein Strahl läuft im Glas auf die Grenze zur Luft zu. Mach den Einfallswinkel langsam größer. Achte darauf, wann der Strahl die Luft nicht mehr erreicht. Probiere es auch mit Wasser und Diamant.
+          Ein Strahl läuft im Glas auf die Grenze zur Luft zu. Mach den Einfallswinkel mit dem Regler langsam größer. Achte darauf, wann der Strahl die Luft nicht mehr erreicht. Wähle dann bei „Stoff“ Wasser und Diamant und probiere es noch einmal.
       - type: vue-component
         id: total-ausprobieren
         component: Lichtbox
@@ -43,22 +43,27 @@ blocks:
           - ["Diamant", "24°"]
       - type: text
         text: |
-          Ein **Lichtleiter** ist eine dünne Faser aus Glas. Die gestrichelte Linie in der Mitte ist die **Achse** der Faser. Das Lot an der Wand steht senkrecht auf der Wand. Ein Strahl, der flach zur Achse läuft, trifft die Wand unter einem großen Winkel zum Lot. Er wird total zurückgeworfen und läuft im Zickzack bis zum Ende, auch um Kurven. Am Ende tritt er aus. Der Winkel zum Lot ist 90° minus der Winkel zur Achse. Der „Strahl“ ist dabei ein Bild für den Weg des Lichts.
+          Ein **Lichtleiter** ist eine dünne Faser aus Glas. Die strichpunktierte Linie in der Mitte ist die **Achse** der Faser. Das Lot (gestrichelt) steht senkrecht auf der Wand. Ein Strahl, der flach zur Achse läuft, trifft die Wand unter einem großen Winkel zum Lot. Er wird total zurückgeworfen und läuft im Zickzack bis zum Ende, auch um Kurven. Am Ende tritt er aus. Der Winkel zum Lot ist 90° minus der Winkel zur Achse. Der „Strahl“ ist dabei ein Bild für den Weg des Lichts. Stelle den Winkel zur Achse mit dem Regler ein.
       - type: vue-component
         id: leiter-ausprobieren
         component: Lichtbox
         props:
-          name: Ein Strahl läuft von links in eine Glasfaser. Er trifft die Wand der Faser und wird zurückgeworfen oder tritt aus.
+          name: Ein Strahl läuft von links in eine Glasfaser. Er trifft die Wand der Faser und wird zurückgeworfen oder tritt aus. Die Achse ist strichpunktiert, das Lot an der Wand gestrichelt.
           art: lichtleiter
-          stoff: glas
           achse: 30
-          stellbar: [einfall, stoff]
+          stellbar: [einfall]
         nojs: |
           Ein Strahl läuft in eine Glasfaser, unter 30° zur Achse der Faser. An der Wand ist der Winkel zum Lot 60° (das Lot steht senkrecht auf der Wand). Er ist größer als der Grenzwinkel von 42°, darum wird der Strahl zurückgeworfen und bleibt in der Faser. Bei 56° zur Achse ist der Winkel zum Lot nur 34°, und der Strahl tritt aus der Faser aus.
+      - type: text
+        text: |
+          Licht bleibt so in jedem dünnen Stab aus einem Stoff der Tabelle, auch in einem dünnen Wasserstrahl: Das nutzen Leuchtbrunnen. Es zählt immer der Grenzwinkel des Stoffs.
   - type: section
     id: uebung
     title: Übung
     blocks:
+      - type: text
+        text: |
+          In den Aufgaben mit Zeichnung kreuzt du Strahlen an oder wählst eine Antwort und drückst „Prüfen“. Ist deine Antwort richtig, laufen die Strahlen.
       - type: vue-component
         id: strahlen-total
         component: LichtAufgabe
@@ -66,11 +71,11 @@ blocks:
           art: total-strahlen
         examples:
           accepted:
-            - { answer: "C", seed: 2 }
-            - { answer: "C,D", seed: 1 }
-          rejected:
-            - { answer: "A,C", seed: 2 }
             - { answer: "D", seed: 1 }
+            - { answer: "A,B,C", seed: 2 }
+          rejected:
+            - { answer: "B,D", seed: 1 }
+            - { answer: "A", seed: 2 }
       - type: generated
         id: total-ja-nein
         given:
@@ -97,29 +102,22 @@ blocks:
           art: lichtleiter
         examples:
           accepted:
-            - { answer: 40, seed: 2 }
-            - { answer: 41, seed: 2 }
-            - { answer: bleibt, seed: 3 }
-            - { answer: austritt, seed: 1 }
+            - { answer: "A,B", seed: 1 }
+            - { answer: "C,D", seed: 2 }
           rejected:
-            - { answer: 30, seed: 2 }
-            - { answer: austritt, seed: 3 }
-            - { answer: bleibt, seed: 1 }
+            - { answer: "C", seed: 1 }
+            - { answer: "A,B", seed: 2 }
       - type: generated
         id: faser-hoechstwinkel
         given:
-          g: { int: [24, 50] }
-        where: ["g != 45"]
+          e: { pick: 1, from: { data: licht-faserpaare } }
         task:
-          text: "Eine Faser besteht aus einem Stoff, dessen Grenzwinkel gegen Luft {{g}}° ist. Wie groß darf der Winkel zwischen Strahl und Achse der Faser höchstens sein, damit der Strahl in der Faser bleibt?"
-        answer: { value: "90 - g", compare: { number: { format: integer, unit: "°" } } }
-        mistakes:
-          - value: "g"
-            message: Du hast den Grenzwinkel gleich als Winkel zur Achse genommen. Der Grenzwinkel gehört zum Lot, die Achse liegt parallel zur Wand.
-        hint: Zeichne das Lot an der Wand ein. Es steht senkrecht auf der Wand, die Achse läuft parallel zur Wand.
+          text: "Licht läuft in {{e.wo}}. Strahl A läuft unter {{e.a}}° zur Achse, Strahl B unter {{e.b}}° zur Achse. Welche Strahlen bleiben im Lichtleiter?"
+        answer: { value: "e.antwort", compare: { choice: [nur A, nur B, beide, keiner] } }
+        hint: "Rechne für jeden Strahl den Winkel zum Lot an der Wand aus. Vergleiche ihn mit dem Grenzwinkel des Stoffs in der Tabelle „Grenzwinkel gegen Luft (gerundet)“."
         steps:
-          - Zum Lot gehört der Winkel 90° minus Winkel zur Achse. Er muss mindestens so groß wie der Grenzwinkel sein.
-          - "Also ist der Winkel zur Achse höchstens 90° minus {{g}}°, das sind {{answer}}°."
+          - "Der Stoff ist {{e.stoff}}, sein Grenzwinkel ist {{e.grenz}}°. Strahl A: {{e.sa}}."
+          - "Strahl B: {{e.sb}}. Also: {{answer}}."
       - type: vue-component
         id: zwei-stoffe
         component: LichtAufgabe
@@ -127,11 +125,11 @@ blocks:
           art: stoffvergleich
         examples:
           accepted:
-            - { answer: beide, seed: 1 }
-            - { answer: keiner, seed: 2 }
+            - { answer: B, seed: 1 }
+            - { answer: D, seed: 3 }
           rejected:
-            - { answer: keiner, seed: 1 }
-            - { answer: beide, seed: 2 }
+            - { answer: C, seed: 1 }
+            - { answer: B, seed: 3 }
       - type: single-choice
         id: lena-45
         text: "Ein Strahl im Wasser trifft unter 47° zum Lot auf die Luft. Lena sagt: Ab 45° wird immer alles zurückgeworfen, also Totalreflexion. Was stimmt?"

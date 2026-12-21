@@ -41,6 +41,8 @@ export const solution = (task: Task): Answer => task.richtig;
 export const wrong = (task: Task): Answer => art(task).falsch(task);
 /** Die Antwort nach einer Alltagsregel, ohne die Seite. */
 export const naiv = (task: Task): Answer => art(task).naiv(task);
+/** Die Antworten aller naiven Löser dieser Art (Alltagsregeln ohne die Seite); der erste ist `naiv`. */
+export const naivAlle = (task: Task): Answer[] => art(task).naivAlle?.(task) ?? [naiv(task)];
 
 export function reason(task: Task, answer: Answer, _props?: Props, _lang?: string): string | undefined {
   return check(task, answer) ? undefined : art(task).grund(task, answer);

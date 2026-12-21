@@ -11,7 +11,9 @@ blocks:
         text: |
           Nach dieser Seite kannst du das Reflexionsgesetz anwenden und den Weg des Lichts an einem Spiegel zeichnen. Du weißt schon, dass Licht [geradeaus läuft](/strahlen/geradlinige-lichtausbreitung/).
 
-          Eine Lampe leuchtet auf einen kleinen Spiegel. Die gestrichelte Linie durch den Spiegel heißt **Lot**: Sie steht im Auftreffpunkt senkrecht auf dem Spiegel. Die Skala hat bei 0 oben ihre Mitte. Drehe den Spiegel mit dem Regler. Sobald du ihn drehst, zeigt eine zweite gestrichelte Linie mit dem Wort „vorher“ den Spiegel von vorher. Schau auf die beiden Winkel am Lot. Dreh den Spiegel einmal um 10°: Wie weit wandert der Strahl?
+          Stell dir vor, die Sonne scheint ins Klassenzimmer. Du hältst einen kleinen Taschenspiegel in die Sonne, und an der Tafel erscheint ein heller Fleck. Kippst du den Spiegel ein wenig, saust der Fleck weit über die Tafel. Wie weit genau?
+
+          Hier siehst du das von oben: Die Lampe links ist die Sonne, in der Mitte liegt der Spiegel, und die Skala in Grad ist die Tafel. Die Skala zählt von 0 oben nach links und rechts. Die gestrichelte Linie durch den Spiegel heißt **Lot**: Sie steht im Auftreffpunkt senkrecht auf dem Spiegel. Unter dem Spiegel steht, wohin das Lot zeigt. Drehe den Spiegel mit dem Regler „Spiegel drehen“ oder mit − und +. Dann zeigen gepunktete Linien mit dem Wort „vorher“ den Spiegel und den Strahl von vorher. Was glaubst du: Wie weit wandert der Strahl, wenn du den Spiegel um 10° drehst? Probiere es aus und schau auf die beiden Winkel am Lot.
       - type: vue-component
         id: spiegel-ausprobieren
         component: Lichtbox
@@ -70,6 +72,9 @@ blocks:
         links:
           - title: Reflexion (Physik) (Wikipedia)
             url: "https://de.wikipedia.org/wiki/Reflexion_(Physik)"
+      - type: text
+        text: |
+          Stell dir einen Escape-Raum vor: Ein Laserstrahl soll über Spiegel in ein Ziel treffen, dann geht die Tür auf. Dafür musst du Winkel am Spiegel sicher kennen. So antwortest du in den nächsten Aufgaben: Lies die Zahlen in der Zeichnung ab. Tippe eine Zahl ein oder stelle den Regler mit − und + ein und drücke „Prüfen“. Ist deine Antwort richtig, läuft der Strahl.
       - type: vue-component
         id: winkel-ablesen
         component: LichtAufgabe
@@ -77,14 +82,14 @@ blocks:
           art: ausfall
         examples:
           accepted:
-            - { answer: 55, seed: 1 }
-            - { answer: 56, seed: 1 }
-            - { answer: 120, seed: 2 }
-            - { answer: 60, seed: 3 }
+            - { answer: 110, seed: 1 }
+            - { answer: 111, seed: 1 }
+            - { answer: 35, seed: 2 }
+            - { answer: 40, seed: 3 }
           rejected:
-            - { answer: 35, seed: 1 }
-            - { answer: 60, seed: 2 }
-            - { answer: 120, seed: 3 }
+            - { answer: 70, seed: 1 }
+            - { answer: 70, seed: 2 }
+            - { answer: 50, seed: 3 }
       - type: generated
         id: spiegel-drehen-rechnen
         given:
@@ -108,12 +113,12 @@ blocks:
           art: spiegel-drehen
         examples:
           accepted:
-            - { answer: -9, seed: 1 }
-            - { answer: -10, seed: 1 }
-            - { answer: -5, seed: 2 }
+            - { answer: -29, seed: 1 }
+            - { answer: -28, seed: 1 }
+            - { answer: 19, seed: 2 }
           rejected:
-            - { answer: 0, seed: 1 }
-            - { answer: -40, seed: 2 }
+            - { answer: -58, seed: 1 }
+            - { answer: -19, seed: 2 }
       - type: single-choice
         id: lot-senkrecht
         text: Ein Strahl trifft genau senkrecht auf einen Spiegel, also entlang des Lots. Wohin läuft der zurückgeworfene Strahl, und warum?
@@ -156,11 +161,11 @@ blocks:
           art: spiegel-dreht
         examples:
           accepted:
-            - { answer: 9, seed: 1 }
-            - { answer: 10, seed: 2 }
+            - { answer: 16, seed: 1 }
+            - { answer: 11, seed: 2 }
           rejected:
-            - { answer: 7, seed: 1 }
-            - { answer: 9, seed: 2 }
+            - { answer: 14, seed: 1 }
+            - { answer: 13, seed: 2 }
       - type: vue-component
         id: zwei-spiegel
         component: LichtAufgabe
@@ -168,8 +173,8 @@ blocks:
           art: spiegelkette
         examples:
           accepted:
-            - { answer: 2, seed: 1 }
-            - { answer: 3, seed: 2 }
-          rejected:
-            - { answer: 3, seed: 1 }
+            - { answer: 10, seed: 1 }
             - { answer: 4, seed: 2 }
+          rejected:
+            - { answer: 8, seed: 1 }
+            - { answer: 5, seed: 2 }

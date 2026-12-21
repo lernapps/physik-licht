@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären und zeichnen, wie Licht beim Übergang in einen anderen durchsichtigen Stoff gebrochen wird. Du kennst schon das [Lot und die Winkel am Spiegel](/spiegel-brechung/reflexion/).
 
-          Ein Strahl kommt aus der Luft und trifft Glas. Ein Teil des Lichts geht ins Glas hinein. Ändere den Einfallswinkel und den Stoff. Wähle danach „Der Strahl kommt aus dem Stoff“. Beobachte den Knick des Strahls an der Grenze. Stell auch 0° ein. Bei großen Winkeln im Stoff kommt der Strahl nicht mehr heraus: [Totalreflexion und Lichtleiter](/spiegel-brechung/totalreflexion-lichtleiter/) zeigt, warum.
+          Ein Strahl kommt aus der Luft und trifft Glas. Ein Teil des Lichts geht ins Glas hinein. Den Winkel zwischen Lot und Strahl vor der Grenze kennst du als **Einfallswinkel**. Den Winkel zwischen Lot und Strahl nach der Grenze nennen wir **Brechungswinkel**. Ändere den Einfallswinkel mit dem Regler und den Stoff mit der Auswahl „Stoff“. Wähle danach bei „Der Strahl kommt aus“ den Stoff. Beobachte den Knick des Strahls an der Grenze. Stell auch 0° ein. Bei großen Winkeln im Stoff kommt der Strahl nicht mehr heraus: [Totalreflexion und Lichtleiter](/spiegel-brechung/totalreflexion-lichtleiter/) zeigt, warum.
       - type: vue-component
         id: brechung-ausprobieren
         component: Lichtbox
@@ -52,12 +52,12 @@ blocks:
     blocks:
       - type: text
         text: |
-          Ein Block hat zwei parallele Flächen. Der Strahl knickt beim Eintritt zum Lot hin und beim Austritt wieder vom Lot weg, um genau denselben Winkel. Er kommt parallel zum einfallenden Strahl wieder heraus, aber ein Stück zur Seite versetzt. Die gepunktete Linie zeigt den Weg ohne Block. Die Verschiebung messen wir in Kästchen des Rasters.
+          Ein Block hat zwei parallele Flächen. An jeder Fläche steht das Lot waagerecht (gestrichelt). Der Strahl knickt beim Eintritt zum Lot hin und beim Austritt wieder vom Lot weg, um genau denselben Winkel. Er kommt parallel zum einfallenden Strahl wieder heraus, aber ein Stück zur Seite versetzt. Die gepunktete Linie zeigt den Weg ohne Block. Die Verschiebung messen wir in Kästchen des Rasters. Stelle den Einfallswinkel und den Stoff ein.
       - type: vue-component
         id: glasblock-ausprobieren
         component: Lichtbox
         props:
-          name: Ein Strahl läuft schräg durch einen Glasblock mit zwei senkrechten Flächen und kommt parallel verschoben wieder heraus. Eine gepunktete Linie zeigt den Weg ohne Block.
+          name: Ein Strahl läuft schräg durch einen Glasblock mit zwei senkrechten Flächen und kommt parallel verschoben wieder heraus. An beiden Flächen ist das Lot gestrichelt. Eine gepunktete Linie zeigt den Weg ohne Block.
           art: glas
           block: true
           stoff: glas
@@ -69,6 +69,9 @@ blocks:
     id: uebung
     title: Übung
     blocks:
+      - type: text
+        text: |
+          In den Aufgaben mit Zeichnung wählst du einen Weg A bis D und drückst „Prüfen“. Ist deine Antwort richtig, läuft der Strahl.
       - type: vue-component
         id: weg-an-der-grenze
         component: LichtAufgabe
@@ -76,11 +79,11 @@ blocks:
           art: weg-waehlen
         examples:
           accepted:
-            - { answer: C, seed: 1 }
-            - { answer: D, seed: 2 }
+            - { answer: B, seed: 1 }
+            - { answer: A, seed: 2 }
           rejected:
-            - { answer: D, seed: 1 }
-            - { answer: C, seed: 2 }
+            - { answer: A, seed: 1 }
+            - { answer: D, seed: 2 }
       - type: generated
         id: brechungswinkel-vergleich
         given:
@@ -128,21 +131,21 @@ blocks:
           - "{{e.satz}}"
       - type: single-choice
         id: stab-im-wasser
-        text: Ein Stab steht schräg im Wasser. Du schaust von schräg oben auf ihn. Der Teil unter Wasser wirkt angehoben, der Stab sieht an der Oberfläche geknickt aus. Welchen Weg nimmt das Licht vom Stab zu deinem Auge?
+        text: Ein Diamantring liegt in einem Glas Wasser. Licht geht schräg aus dem Wasser in den Diamanten. Wie läuft es im Diamanten weiter, und warum?
         options:
-          - text: Es knickt beim Austritt aus dem Wasser zum Lot hin und wird steil.
+          - text: Vom Lot weg, denn das Licht verlässt dabei das Wasser.
             correct: false
-            info: Zum Lot hin knickt das Licht beim Übergang von der Luft ins Wasser. Hier geht es aus dem Wasser in die Luft.
-          - text: Es läuft ohne Knick zum Auge, nur das Wasser hebt den Stab etwas an.
-            correct: false
-            info: Das Wasser hebt den Stab nicht an. Das Licht ändert an der Wasseroberfläche seine Richtung.
-          - text: Es knickt beim Austritt aus dem Wasser vom Lot weg und wird flach.
+            info: Wohin der Strahl knickt, hängt nicht davon ab, ob er Wasser verlässt. Es zählt, ob der neue Stoff stärker oder schwächer bricht.
+          - text: Zum Lot hin, denn Diamant bricht stärker als Wasser.
             correct: true
-            info: Das Licht geht aus dem Wasser in die Luft. Luft bricht schwächer, also knickt es vom Lot weg.
-          - text: Es wird an der Oberfläche zurückgeworfen und läuft dann zum Auge hin.
+            info: In der Reihenfolge Luft, Wasser, Glas, Diamant steht Diamant hinter Wasser. In den Stoff, der stärker bricht, knickt der Strahl zum Lot hin.
+          - text: Vom Lot weg, denn Diamant bricht schwächer als Wasser.
             correct: false
-            info: Zurückgeworfen wird Licht an einem Spiegel. Hier geht der größte Teil durch die Oberfläche hindurch.
-        explanation: Das Licht des Stabteils unter Wasser geht aus dem Wasser in die Luft und knickt dabei vom Lot weg. Das Auge verlängert die Strahlen gerade zurück und sieht den Stabteil höher, als er ist.
+            info: Diamant bricht das Licht am stärksten von allen Stoffen auf dieser Seite, auch stärker als Wasser.
+          - text: Geradeaus, denn beide Stoffe sind durchsichtig.
+            correct: false
+            info: Auch zwischen zwei durchsichtigen Stoffen knickt der Strahl, wenn sie das Licht verschieden stark brechen.
+        explanation: Diamant bricht das Licht stärker als Wasser. Beim Übergang in den Stoff mit der stärkeren Brechung knickt der Strahl zum Lot hin, der Brechungswinkel ist kleiner.
         links:
           - title: Brechung (Physik) (Wikipedia)
             url: "https://de.wikipedia.org/wiki/Brechung_(Physik)"
@@ -153,28 +156,28 @@ blocks:
           art: glasblock
         examples:
           accepted:
-            - { answer: A, seed: 1 }
-            - { answer: B, seed: 2 }
+            - { answer: B, seed: 1 }
+            - { answer: A, seed: 2 }
           rejected:
-            - { answer: D, seed: 1 }
-            - { answer: C, seed: 2 }
+            - { answer: C, seed: 1 }
+            - { answer: D, seed: 2 }
       - type: single-choice
         id: muenze-im-becher
-        text: Eine Münze liegt am Boden eines leeren Bechers. Der Rand verdeckt sie knapp, du siehst sie nicht. Du bleibst an derselben Stelle, und jemand gießt Wasser in den Becher. Jetzt siehst du die Münze. Welchen Weg nimmt das Licht von der Münze zu deinem Auge?
+        text: Eine Münze liegt in einem Becken unter einer dicken Glasplatte, darüber steht Wasser. Ihr Licht geht aus dem Glas ins Wasser, unter 30° zum Lot. Wie läuft es im Wasser weiter?
         options:
-          - text: Es läuft geradeaus, das Wasser hebt die Münze über den Rand.
+          - text: Unter weniger als 30° zum Lot, denn Wasser bricht stärker als Glas.
             correct: false
-            info: Die Münze bleibt am Boden. Das Wasser ändert den Weg des Lichts, nicht den Ort der Münze.
-          - text: Es knickt an der Oberfläche vom Lot weg und geht über den Rand.
+            info: Es ist umgekehrt. In der Reihenfolge Luft, Wasser, Glas, Diamant bricht Glas stärker als Wasser.
+          - text: Unter weniger als 30° zum Lot, denn ins Wasser knickt Licht zum Lot hin.
+            correct: false
+            info: Zum Lot hin knickt Licht, wenn es aus der Luft ins Wasser geht. Hier kommt es aus dem Glas, und Glas bricht stärker als Wasser.
+          - text: Unter genau 30° zum Lot, denn beide Stoffe sind durchsichtig.
+            correct: false
+            info: Glas und Wasser brechen das Licht verschieden stark. Darum knickt der Strahl an der Grenze.
+          - text: Unter mehr als 30° zum Lot, denn Wasser bricht schwächer als Glas.
             correct: true
-            info: Das Licht geht aus dem Wasser in die Luft und knickt vom Lot weg. So kommt es an der Kante vorbei in dein Auge.
-          - text: Es knickt an der Oberfläche zum Lot hin und geht über den Rand.
-            correct: false
-            info: Zum Lot hin knickt Licht beim Übergang in das Wasser. Hier verlässt es das Wasser.
-          - text: Es läuft geradeaus, das Wasser macht das Licht der Münze heller.
-            correct: false
-            info: Wasser macht das Licht nicht heller. Es lenkt die Strahlen um.
-        explanation: Das Licht knickt beim Austritt aus dem Wasser vom Lot weg und trifft dein Auge. Die Münze wirkt höher, als sie liegt.
+            info: Der Strahl geht in den Stoff, der schwächer bricht. Er knickt vom Lot weg, der Brechungswinkel ist größer als 30°.
+        explanation: Glas bricht das Licht stärker als Wasser. Geht der Strahl aus dem Glas ins Wasser, knickt er vom Lot weg.
         links:
           - title: Brechung (Physik) (Wikipedia)
             url: "https://de.wikipedia.org/wiki/Brechung_(Physik)"

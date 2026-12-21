@@ -17,7 +17,21 @@ const naiv: Record<string, Naiv> = {
       2 * Number(ab(w["a"] as Wert)) + Number(ab(w["b"] as Wert))
     ] as string;
   },
-  // „Der Grenzwinkel gilt für den Winkel zur Achse“
-  "faser-hoechstwinkel": (w) => Number(w["g"]),
+  // „Der Grenzwinkel gilt für den Winkel zur Achse“: ein Strahl bleibt, wenn sein Winkel zur Achse größer ist
+  "faser-hoechstwinkel": (w) => faser(w, (x, g) => x > g),
+  // Weitere naive Löser desselben Blocks. test/naiv.test.ts prüft nur den Eintrag mit der Block-ID; die Daten in
+  // licht-faserpaare.yaml sind so ausgesucht, dass auch diese beiden nie stimmen (nachgerechnet beim Erzeugen der Daten):
+  // „ab 45° bleibt alles drin“ (am Winkel zur Achse) und „flach bleibt drin“ (unter 45° zur Achse)
+  "faser-hoechstwinkel/ab-45": (w) => faser(w, (x) => x > 45),
+  "faser-hoechstwinkel/flach": (w) => faser(w, (x) => x < 45),
 };
+
+/** Die Antwort „nur A / nur B / beide / keiner“, wenn ein Strahl nach der Regel `bleibt` im Lichtleiter bleibt. */
+function faser(w: Record<string, Wert>, bleibt: (achse: number, grenz: number) => boolean): string {
+  const e = w["e"] as Record<string, Wert>;
+  const g = Number(e["grenz"]);
+  const a = bleibt(Number(e["a"]), g);
+  const b = bleibt(Number(e["b"]), g);
+  return a && b ? "beide" : a ? "nur A" : b ? "nur B" : "keiner";
+}
 export default naiv;
