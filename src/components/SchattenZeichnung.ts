@@ -439,7 +439,12 @@ function schatten(p: BoxProps, t: number): Zeichnung {
       if (Math.abs(ziel.x - l.x) + Math.abs(ziel.y - l.y) < 0.01) return;
       teile.push(linie(l, ziel, "hilfs"));
       teile.push({ art: "ellipse", c: ziel, rx: 0.7, ry: 0.7, fuellung: "strich" });
-      teile.push(text(mitte(v(ziel.x - 1.1, ziel.y)), "danach", "end"));
+      setze(teile, HOCH, 3, "danach", [
+        [v(ziel.x + 1.0, ziel.y + 0.6), "start"],
+        [v(ziel.x + 1.0, ziel.y - 1.6), "start"],
+        [v(ziel.x, ziel.y + 1.2), "middle"],
+        [v(ziel.x, ziel.y - 2.2), "middle"],
+      ]);
     });
     if (p.nachSchirmX) {
       teile.push(linie(v(p.nachSchirmX, 0), v(p.nachSchirmX, HOCH - 0.2), "hilfs"));
