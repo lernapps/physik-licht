@@ -11,9 +11,9 @@ blocks:
         text: |
           Nach dieser Seite kannst du das Reflexionsgesetz anwenden und den Weg des Lichts an einem Spiegel zeichnen. Du weißt schon, dass Licht [geradeaus läuft](/strahlen/geradlinige-lichtausbreitung/).
 
-          Stell dir vor, die Sonne scheint ins Klassenzimmer. Du hältst einen kleinen Taschenspiegel in die Sonne, und an der Tafel erscheint ein heller Fleck. Kippst du den Spiegel ein wenig, saust der Fleck weit über die Tafel. Wie weit genau?
+          Stell dir vor, die Sonne scheint ins Klassenzimmer. Du hältst einen kleinen Taschenspiegel in die Sonne, und an der Tafel erscheint ein heller Fleck. Kippst du den Spiegel ein wenig, saust der Fleck weit über die Tafel.
 
-          Hier siehst du das von oben: Die Lampe links ist die Sonne, in der Mitte liegt der Spiegel, und die Skala in Grad ist die Tafel. Die Skala zählt von 0 oben nach links und rechts. Die gestrichelte Linie durch den Spiegel heißt **Lot**: Sie steht im Auftreffpunkt senkrecht auf dem Spiegel. Unter dem Spiegel steht, wohin das Lot zeigt. Drehe den Spiegel mit dem Regler „Spiegel drehen“ oder mit − und +. Dann zeigen gepunktete Linien mit dem Wort „vorher“ den Spiegel und den Strahl von vorher. Was glaubst du: Wie weit wandert der Strahl, wenn du den Spiegel um 10° drehst? Probiere es aus und schau auf die beiden Winkel am Lot.
+          Hier siehst du das von oben: Die Lampe ist die Sonne, die Skala in Grad ist die Tafel. Die gestrichelte Linie durch den Spiegel heißt **Lot**: Sie steht im Auftreffpunkt senkrecht auf dem Spiegel. Drehe den Spiegel mit dem Regler „Spiegel drehen“. Gepunktet siehst du Spiegel und Strahl „vorher“. Was glaubst du: Wie weit wandert der Strahl, wenn du den Spiegel um 10° drehst? Probiere es aus.
       - type: vue-component
         id: spiegel-ausprobieren
         component: Lichtbox
@@ -74,7 +74,7 @@ blocks:
             url: "https://de.wikipedia.org/wiki/Reflexion_(Physik)"
       - type: text
         text: |
-          Stell dir einen Escape-Raum vor: Ein Laserstrahl soll über Spiegel in ein Ziel treffen, dann geht die Tür auf. Dafür musst du Winkel am Spiegel sicher kennen. So antwortest du in den nächsten Aufgaben: Lies die Zahlen in der Zeichnung ab. Tippe eine Zahl ein oder stelle den Regler mit − und + ein und drücke „Prüfen“. Ist deine Antwort richtig, läuft der Strahl.
+          Stell dir einen Escape-Raum vor: Ein Laserstrahl soll über Spiegel ins Ziel, dann geht die Tür auf. So antwortest du in den nächsten Aufgaben: Lies die Zahlen in der Zeichnung ab. Tippe eine Zahl ein oder stelle den Regler ein und drücke „Prüfen“. Ist deine Antwort richtig, läuft der Strahl.
       - type: vue-component
         id: winkel-ablesen
         component: LichtAufgabe
@@ -113,12 +113,12 @@ blocks:
           art: spiegel-drehen
         examples:
           accepted:
-            - { answer: -29, seed: 1 }
-            - { answer: -28, seed: 1 }
-            - { answer: 19, seed: 2 }
+            - { answer: 27, seed: 1 }
+            - { answer: 28, seed: 1 }
+            - { answer: -30, seed: 2 }
           rejected:
-            - { answer: -58, seed: 1 }
-            - { answer: -19, seed: 2 }
+            - { answer: 54, seed: 1 }
+            - { answer: 30, seed: 2 }
       - type: single-choice
         id: lot-senkrecht
         text: Ein Strahl trifft genau senkrecht auf einen Spiegel, also entlang des Lots. Wohin läuft der zurückgeworfene Strahl, und warum?

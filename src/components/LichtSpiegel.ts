@@ -42,7 +42,11 @@ const drehenListe = einmal(() => {
           Math.abs(lot0 + d) <= 35 &&
           Math.abs(lampe - lot0 - d) < 70 &&
           // die Zahl am Ziel steht nicht auf dem Lot und nicht auf der Lampe
-          Math.abs(ziel - lot0 - d) >= 12;
+          Math.abs(ziel - lot0 - d) >= 12 &&
+          // vor der Antwort steht das Lot bei lot0: sein Wort „Lot“ und der Ring liegen auseinander
+          Math.abs(ziel - lot0) >= 16 &&
+          // das Wort „Lot“ und die Lampe liegen auseinander
+          Math.abs(lampe - lot0) >= 25;
         if (ok) liste.push({ lampe, lot0, drehung: d, ziel });
       }
   return reihum(liste, (f) => f.drehung, 31);

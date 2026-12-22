@@ -26,7 +26,7 @@ const stoff = (task: Task, k: string): Stoff => text(task, k) as Stoff;
 const STOFFE: Stoff[] = ["luft", "wasser", "glas", "diamant"];
 /** Der Platz der richtigen Antwort: je 20 Aufgaben fünfmal A, B, C und D, in gemischter Folge. */
 const PLAETZE = einmal(() => mische(zufall(5), [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]));
-const WINKEL = [15, 18, 20, 22, 25, 28, 30, 32, 35, 38, 40, 42, 45, 48, 50, 55];
+const WINKEL = Array.from({ length: 45 }, (_, i) => 12 + i);
 interface SchichtFall {
   stoffe: [Stoff, Stoff, Stoff];
   einfall: number;
