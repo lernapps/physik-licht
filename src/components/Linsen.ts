@@ -7,7 +7,7 @@ import type { Element, V, Weg } from "./Licht.ts";
 
 export type Deck = "keine" | "oben" | "unten";
 /** Was die Linsenbox zeigt und was Lernende stellen dürfen (Props von Linsenbox.vue). */
-export type Zeige = "zweif" | "bild" | "strahlen" | "rand" | "f" | "bildpunkt";
+export type Zeige = "zweif" | "bild" | "strahlen" | "f" | "bildpunkt" | "konstruktion" | "hoehe";
 export type Stell = "g" | "f" | "schirm" | "deck" | "fe" | "gAuge" | "brille";
 
 /** Halbe Höhe der Sammellinse und Höhe des Gegenstandpfeils in Kästchen. */
@@ -82,7 +82,12 @@ export interface LinsenAnordnung {
   /** Welche Hälfte der Linse abgedeckt ist, welche Hälfte des Pfeils. */
   deckLinse: Deck;
   deckGegenstand: Deck;
+  /** Höhe des Gegenstandspfeils in Kästchen (ohne Angabe: GEGENSTAND). */
+  G?: number;
 }
+
+/** Die Höhe des Pfeils einer Anordnung. */
+export const hoeheVon = (a: { G?: number | undefined }): number => a.G ?? GEGENSTAND;
 
 export interface Abbildung {
   /** Ob ein reelles Bild entsteht (g > f). */
@@ -112,12 +117,13 @@ export type Hilfsstrahl = "parallel" | "mitte" | "brenn";
 
 /** Der Weg eines Hilfsstrahls von der Pfeilspitze: Parallelstrahl, Mittelpunktstrahl, Brennpunktstrahl. */
 export function hilfsstrahl(a: LinsenAnordnung, welcher: Hilfsstrahl): Weg {
-  const spitze = v(-a.g, GEGENSTAND);
+  const h = hoeheVon(a);
+  const spitze = v(-a.g, h);
   const richtungen: Record<Hilfsstrahl, V> = {
     parallel: v(1, 0),
-    mitte: v(a.g, -GEGENSTAND),
+    mitte: v(a.g, -h),
     // durch den linken Brennpunkt: zu ihm hin (g > f) oder von ihm weg (g < f)
-    brenn: a.g > a.f ? v(a.g - a.f, -GEGENSTAND) : v(a.f - a.g, GEGENSTAND),
+    brenn: a.g > a.f ? v(a.g - a.f, -h) : v(a.f - a.g, h),
   };
   return verfolge(spitze, richtungen[welcher], linsenElemente(a, false), 30);
 }
@@ -142,12 +148,16 @@ export const helligkeitLinse = (a: LinsenAnordnung): number => {
 };
 
 /** Der sichtbare Teil des Pfeils von y0 bis y1 (Höhe über der Achse). */
-export const sichtbarerPfeil = (a: LinsenAnordnung): [number, number] =>
-  a.deckGegenstand === "oben"
-    ? [0, GEGENSTAND / 2]
-    : a.deckGegenstand === "unten"
-      ? [GEGENSTAND / 2, GEGENSTAND]
-      : [0, GEGENSTAND];
+export const sichtbarerPfeil = (a: LinsenAnordnung): [number, number] => {
+  const h = hoeheVon(a);
+  return a.deckGegenstand === "oben" ? [0, h / 2] : a.deckGegenstand === "unten" ? [h / 2, h] : [0, h];
+};
+
+/** Wo das Bild der Pfeilspitze liegt (nur für g > f): Bildweite und Höhe (unter der Achse negativ). */
+export function bildSpitze(a: LinsenAnordnung): V {
+  const b = abbildung(a.g, a.f).b;
+  return v(b, (-hoeheVon(a) * b) / a.g);
+}
 
 export interface SchirmBild {
   /** Die Höhen des scharfen Bildes für Anfang und Ende des sichtbaren Pfeils (Mittelpunktstrahl), y nach oben. */
