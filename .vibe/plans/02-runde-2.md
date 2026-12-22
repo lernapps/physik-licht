@@ -4,11 +4,11 @@
 # Archetype, as in the app's first plan. Allowed values: explainer, interactive, quiz.
 archetype: explainer
 # Current phase. Allowed values: explore, plan, code, commit.
-phase: code
+phase: commit
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
-failedChecks: {}
+failedChecks: { checks-pass: 1 }
 ---
 
 # Increment: runde-2
@@ -35,6 +35,7 @@ Die Übungen verlangen die Seite: Die Dreisatz-Aufgaben lesen ihre Werte aus ein
 - Checkpoints beantwortet der Orchestrator (spricht für den Owner); Antworten mit „(Orchestrator)“.
 - Keine neuen Bausteine, keine neuen Seiten; Seiten-IDs, URLs und Tutorregeln bleiben.
 - Kein `scope`: keine offene Aufgabe, kein Material des Owners (wie in Version 1).
+- Fachprüfung durch einen Sub-Agenten nur für Kapitel 1 (Musterseite); für Kapitel 2–5 je ein fremder Laientest, mehr Sub-Agenten untersagte der Orchestrator (Sparsamkeit). (Vorgabe)
 - Übungs-IDs bleiben, auch wo die Art wechselt (`fleck-hoehe`, `bildhoehe`); nur `loch-drei` fällt weg (keine Tutorregel, kein Seitentext nennt es).
 
 ## Notes
@@ -175,19 +176,20 @@ Musterseite: alter Link `?loch-drei=5&fleck-hoehe=999` und gespeicherter Stand m
 - [x] Leitfaden zuerst: Linienarten-Legende, Tabelle je Komponente (Name, Bedienung, Begriffe, Beschriftung, Seite der Einführung), Muster Geschichte und Übungs-Umbau in .agents/skills/app-content/SKILL.md (ich selbst, kein Sub-Agent)
 - [x] Musterseite strahlen/geradlinige-lichtausbreitung: Geschichte für Schattenbox und SchattenAufgabe, Bruchstelle in der Zeichnung, fleck-marke und loecher-ausrichten mit fernem Schirm/Blende und Pool ≥ 67, fleck-hoehe als Umkehraufgabe (ID bleibt), loch-drei raus, Schirm-Beschriftung, naive Löser, Test alter gespeicherter Stand (ich selbst)
 - [x] strahlen/lichtquellen-und-sehen, schatten, streuung: quelle-oder-beleuchtet mit drei Dingen, schattengroesse mit zwei Lampen (Kernschatten), Pools weg und aenderung ≥ 67, Beschriftungen (Gegenstand, Schirm statt Wand/Pappe), Linienarten, „Abstand Lampe“ (ich selbst, nach der Musterseite)
-- [ ] sonne-erde-mond: Geschichte für Mondbahn, MondAufgabe, Mondschatten; Mond und Sonne beschriften, Prozent und ungenutzte Knöpfe einbinden oder entfernen, eine Unterschrift der Mondscheibe, Linienarten Seitenansicht, Pools marke und scheibe (Sub-Agent A möglich, eigener Worktree)
-- [ ] spiegel-brechung: Geschichte für Lichtbox und LichtAufgabe; Radiogruppen-Bug mit Test; faser-hoechstwinkel mit Grenzwinkel-Tabelle (ID bleibt); Lot im Glasblock und in der Faser-Aufgabe; Achse und Lot unterscheidbar; Faser nur aus Glas; Pools ausfall, spiegel-dreht, spiegelkette, lichtleiter (Sub-Agent B möglich)
-- [ ] linsen-auge: Geschichte für Linsenbox und LinsenAufgabe; bildhoehe als Konstruktionsaufgabe ohne Schirm (ID bleibt); baum-netzhaut ohne 24 mm im Text, Augenlänge auf der Seite; Legende nur mit Genutztem; Kästchen statt Knöpfe; Regler-Namen gleich (Sub-Agent C möglich)
-- [ ] farben: Geschichte für Farbbox und FarbAufgabe; Filter im Einstieg nennen; türkis/magenta erklären oder vermeiden; Felder statt Streifen, Körper statt Gegenstand, schwarz/dunkel; Bezugslinie im Prisma unterscheidbar; Pools prisma, spektrumkoerper (Sub-Agent D möglich)
-- [ ] Fremder Laientest (lernapps-learner-check) und Fachprüfung je Kapitel nach dessen erster überarbeiteter Seite; Funde in .vibe/laientest.md „Runde 2“ beheben
+- [x] sonne-erde-mond: Geschichte für Mondbahn, MondAufgabe, Mondschatten; Mond und Sonne beschriften, Prozent und ungenutzte Knöpfe einbinden oder entfernen, eine Unterschrift der Mondscheibe, Linienarten Seitenansicht, Pools marke und scheibe (Sub-Agent A möglich, eigener Worktree)
+- [x] spiegel-brechung: Geschichte für Lichtbox und LichtAufgabe; Radiogruppen-Bug mit Test; faser-hoechstwinkel mit Grenzwinkel-Tabelle (ID bleibt); Lot im Glasblock und in der Faser-Aufgabe; Achse und Lot unterscheidbar; Faser nur aus Glas; Pools ausfall, spiegel-dreht, spiegelkette, lichtleiter (Sub-Agent B möglich)
+- [x] linsen-auge: Geschichte für Linsenbox und LinsenAufgabe; bildhoehe als Konstruktionsaufgabe ohne Schirm (ID bleibt); baum-netzhaut ohne 24 mm im Text, Augenlänge auf der Seite; Legende nur mit Genutztem; Kästchen statt Knöpfe; Regler-Namen gleich (Sub-Agent C möglich)
+- [x] farben: Geschichte für Farbbox und FarbAufgabe; Filter im Einstieg nennen; türkis/magenta erklären oder vermeiden; Felder statt Streifen, Körper statt Gegenstand, schwarz/dunkel; Bezugslinie im Prisma unterscheidbar; Pools prisma, spektrumkoerper (Sub-Agent D möglich)
+- [x] Fremder Laientest (lernapps-learner-check) und Fachprüfung je Kapitel nach dessen erster überarbeiteter Seite; Funde in .vibe/laientest.md „Runde 2“ beheben
 <!-- tasks: slices (8 added): one per competency, as written in Plan -->
-- [ ] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
-- [ ] A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
-- [ ] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
+- [x] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
+- [x] A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
+- [x] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
       the others may follow it, and wait.
-- [ ] Update the content guide so that it describes the app as it is now (`app-content-matches`).
-- [ ] Run `npx --no -- lernapps check` until it passes.
-- [ ] Look at every changed screen, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
+      Creator: Musterseite: Ja, die anderen Seiten und Kapitel folgen diesem Muster. Bruchstelle gut, Einführung mit Beispiel und Regler direkt danach so auch bei den anderen Komponenten; den Rahmensatz vor mehreren Übungen beibehalten. Nächster Checkpoint erst bei Veröffentlichen (Orchestrator)
+- [x] Update the content guide so that it describes the app as it is now (`app-content-matches`).
+- [x] Run `npx --no -- lernapps check` until it passes.
+- [x] Look at every changed screen, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
 
 ## Commit
 
@@ -198,7 +200,7 @@ Musterseite: alter Link `?loch-drei=5&fleck-hoehe=999` und gespeicherter Stand m
 
 ### Tasks
 
-- [ ] If pages or exercises changed, load skill `lernapps-explainer-self-assessment` and update the self-assessment
+- [x] (skipped: Die App hat keine Selbsteinschätzung (Entscheidung Version 1); Runde 2 lässt sie laut Umfang draußen) If pages or exercises changed, load skill `lernapps-explainer-self-assessment` and update the self-assessment
       as it says. Commit.
 - [ ] Load skill `lernapps-github`. Push the branch, open the preview pull request and see its checks to green, as it
       says.
