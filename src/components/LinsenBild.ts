@@ -3,7 +3,17 @@
 // Gepunktet ist nur „ohne Netzhaut weiter“: der Weg, den das Licht ohne Netzhaut nähme.
 import { v } from "./Licht.ts";
 import type { V } from "./Licht.ts";
-import { X_RECHTS, augenBild, augenStrahlen, bahnLaenge, bildSpitze, hilfsstrahl, hoeheVon, linie } from "./Linsen.ts";
+import {
+  HALB,
+  X_RECHTS,
+  augenBild,
+  augenStrahlen,
+  bahnLaenge,
+  bildSpitze,
+  hilfsstrahl,
+  hoeheVon,
+  linie,
+} from "./Linsen.ts";
 import type { AugenAnordnung, Hilfsstrahl, LinsenAnordnung } from "./Linsen.ts";
 
 export type Stil = "parallel" | "mitte" | "brenn" | "einfall" | "frei" | "augeEin";
@@ -24,7 +34,7 @@ export const EINFALL_NAMEN = ["A", "B"] as const;
 export interface LinsenOptionen {
   /** Die drei Hilfsstrahlen ganz, als Ergebnis. */
   strahlen: boolean;
-  /** Hilfen zum Stellen: der Parallelstrahl bis zur Linse, der Mittelpunktstrahl ganz. */
+  /** Hilfen zum Konstruieren: Parallel- und Mittelpunktstrahl ganz; wo sie sich kreuzen, liegt die Spitze des Bildes. */
   parallelHilfe: boolean;
   mitteHilfe: boolean;
   /** Strahlen A, B, die nur bis zur Linse gezeigt werden; nach „Prüfen“ ganz. */
@@ -41,13 +51,14 @@ export function linsenLinien(a: LinsenAnordnung, o: LinsenOptionen): Linie[] {
     const p = bildSpitze(a);
     aus.push({ punkte: [v(-a.g, h), v(0, h), p], stil: "parallel", animiert: true, name: HILFS_NAME.parallel });
     aus.push({ punkte: [v(-a.g, h), p], stil: "mitte", animiert: true, name: HILFS_NAME.mitte });
-  } else if (o.strahlen)
+  } else if (o.strahlen) {
     for (const w of ["parallel", "mitte", "brenn"] as const)
-      aus.push({ punkte: linie(hilfsstrahl(a, w)), stil: w, animiert: true, name: HILFS_NAME[w] });
-  else {
+      if (w !== "brenn" || trifftLinse(a))
+        aus.push({ punkte: linie(hilfsstrahl(a, w)), stil: w, animiert: true, name: HILFS_NAME[w] });
+  } else {
     if (o.parallelHilfe)
       aus.push({
-        punkte: hilfsstrahl(a, "parallel").punkte.slice(0, 2),
+        punkte: linie(hilfsstrahl(a, "parallel")),
         stil: "parallel",
         animiert: false,
         name: HILFS_NAME.parallel,
@@ -66,6 +77,10 @@ export function linsenLinien(a: LinsenAnordnung, o: LinsenOptionen): Linie[] {
   });
   return aus;
 }
+
+/** Ob der Brennpunktstrahl von der Spitze die Linse trifft (sonst zeichnet die Box ihn nicht). */
+export const trifftLinse = (a: LinsenAnordnung): boolean =>
+  a.g > a.f + 1e-9 && (hoeheVon(a) * a.f) / (a.g - a.f) < HALB - 0.1;
 
 export interface AugenOptionen {
   strahlen: boolean;
@@ -102,8 +117,9 @@ export function augenLinien(a: AugenAnordnung, o: AugenOptionen): { linien: Lini
     }
   }
   if (o.parallelHilfe && nahe)
+    // bis zur Linse waagerecht, dann durch den Brennpunkt F der Augenlinse bis zur Netzhaut
     aus.push({
-      punkte: [v(-a.g, a.quelleY), v(0, a.quelleY)],
+      punkte: [v(-a.g, a.quelleY), v(0, a.quelleY), v(a.L, a.quelleY * (1 - a.L / a.fe))],
       stil: "parallel",
       animiert: false,
       name: HILFS_NAME.parallel,

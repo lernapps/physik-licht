@@ -5,7 +5,7 @@
 // falschen Antwort bleibt alles bedienbar: ein zweiter Versuch geht.
 import { computed, ref, useId, watch } from "vue";
 import Linsenbox from "./Linsenbox.vue";
-import { anzeigen, generate, params } from "./LinsenAufgabe.ts";
+import { anzeigen, check, generate, params } from "./LinsenAufgabe.ts";
 import type { Answer } from "./LinsenAufgabe.ts";
 
 const props = defineProps<{
@@ -37,6 +37,8 @@ watch(
   },
 );
 const boxen = computed(() => anzeigen(task.value, antwort.value, props.checked));
+/** Das Licht läuft nur nach einer richtigen Antwort; nach einer falschen verrät die Zeichnung nichts. */
+const richtig = computed(() => props.checked && antwort.value !== undefined && check(task.value, antwort.value));
 const wirdGestellt = computed(() => task.value.eingabe === "regler");
 
 function stell(key: string, wert: number | string): void {
@@ -69,7 +71,7 @@ function wahlTeil(i: number, w: string): void {
       <Linsenbox
         :name="`Seitenansicht mit optischer Achse, Kästchen als Skala${task.titel[i] ? ': ' + task.titel[i] : ''}`"
         v-bind="a"
-        :ergebnis="checked"
+        :ergebnis="richtig"
         @stell="stell"
       />
     </div>
