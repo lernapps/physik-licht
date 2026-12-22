@@ -9,46 +9,70 @@ blocks:
     blocks:
       - type: text
         text: |
-          Nach dieser Seite kannst du Absorption, Emission und Transmission unterscheiden und an Beispielen erklären. Du kennst schon das [Zurückwerfen von Licht](/strahlen/streuung/).
+          Nach dieser Seite kannst du Absorption, Emission und Transmission unterscheiden und damit Farben erklären.
 
-          Hier teilen wir das Licht in drei **Anteile**: Rot (R), Grün (G) und Blau (B). Weißes Licht hat alle drei, gelbes Licht hat Rot und Grün. Unter jedem Strahl stehen drei Felder: Ein gefülltes Feld heißt, der Anteil ist da. Stelle den Körper auf „rot“. Wähle dann nacheinander weißes, grünes und rotes Licht. Wie sieht der Körper jeweils aus? Danach lass das Licht laufen. Es läuft hier langsam, damit du ihm folgen kannst.
+          Stell dir vor, du sitzt im Theater. Auf der Bühne steht eine Schauspielerin im weißen Kleid. Dann geht ein roter Scheinwerfer an, und das Kleid sieht rot aus. Ist das Kleid jetzt rot?
+
+          Ein Scheinwerfer ist eine weiße Lampe mit einer farbigen Scheibe davor. Die Scheibe heißt **Filter**. Wir teilen das Licht in drei **Anteile**: Rot (R), Grün (G) und Blau (B). In der Zeichnung läuft das Licht von oben nach unten: Lampe, Filter, Körper, Auge. Neben jeder Stufe stehen drei Felder R, G, B. Ein gefülltes Feld heißt: Der Anteil ist da. Die Zeile „verschluckt“ zeigt, was Filter und Körper schlucken.
+
+          Drücke „Licht laufen lassen“. Stelle dann mit der Auswahl „Körper“ einen roten Körper ein und mit „Filter“ einen grünen Filter. Was sieht das Auge jetzt? Probiere auch die Auswahl „Lampe“.
       - type: vue-component
         id: kette-ausprobieren
         component: Farbbox
         props:
-          name: Eine Lampe leuchtet durch einen Filter auf einen Körper, das Auge sieht ihn an.
+          name: Ein Scheinwerfer, eine Lampe mit Filter, leuchtet auf einen Körper, das Auge sieht ihn an.
           art: kette
           lampe: RGB
-          filter: [RGB]
-          koerper: R
+          filter: [R]
+          koerper: RGB
           sicht: auge
           stellbar: [lampe, filter, koerper]
           verschluckt: true
         nojs: |
-          Eine Lampe sendet Licht durch einen klaren Filter auf einen roten Körper. Das Licht hat drei Anteile: Rot (R), Grün (G) und Blau (B). Der Körper wirft nur Rot zurück und verschluckt Grün und Blau. Das Auge sieht deshalb rot.
-          Mit grünem Licht wirft der rote Körper nichts zurück: Das Auge sieht dunkel. Mit rotem Licht sieht es rot. Du kannst Lampe, Filter und Körper ändern.
+          Eine weiße Lampe sendet Rot, Grün und Blau. Davor steht ein roter Filter: Er lässt nur Rot durch und verschluckt Grün und Blau. Das rote Licht fällt auf einen weißen Körper, das Kleid. Er wirft Rot zurück, das Auge sieht rot.
+          Mit einem grünen Filter und einem roten Körper kommt nur Grün beim Körper an. Der rote Körper wirft nur Rot zurück und verschluckt Grün: Das Auge sieht dunkel. Du kannst Lampe, Filter und Körper ändern.
   - type: section
     id: erklaerung
     title: Drei Vorgänge
     blocks:
       - type: text
         text: |
-          Jeder Anteil, der auf einen Gegenstand trifft, geht einen von drei Wegen: durch den Gegenstand hindurch, zurück oder in ihn hinein. Dazu kommt: Manche Gegenstände senden selbst Licht.
+          Licht mit zwei oder drei Anteilen sehen wir als eine eigene Farbe. Die Tabelle zeigt alle Farben dieser Seite. Gelbes Licht ist hier Rot und Grün, so wie auf einem Bildschirm. Im Malkasten ist das anders.
+      - type: table
+        caption: Farben aus Anteilen
+        header: [Farbe, Anteile]
+        rowHeaders: true
+        rows:
+          - [weiß, "Rot, Grün und Blau"]
+          - [gelb, Rot und Grün]
+          - [türkis, Grün und Blau]
+          - [magenta (ein Pink-Lila), Rot und Blau]
+          - [rot / grün / blau, nur dieser eine Anteil]
+          - [dunkel, kein Anteil]
+      - type: text
+        text: |
+          Jeder Anteil, der auf einen Gegenstand trifft, geht einen von drei Wegen: durch den Gegenstand hindurch, zurück oder in ihn hinein. Dazu kommt: Manche Gegenstände senden selbst Licht. Ein klarer Filter lässt alle drei Anteile durch.
       - type: definition
         term: Transmission
-        explanation: Das Licht geht durch den Gegenstand hindurch. Ein Filter lässt nur manche Anteile durch.
+        explanation: Das Licht geht durch den Gegenstand hindurch. Ein Filter lässt nur die Anteile seiner Farbe durch.
+      - type: definition
+        term: Reflexion
+        explanation: Der Gegenstand wirft das Licht zurück. Du kennst sie vom [Spiegel](/spiegel-brechung/reflexion/). Ein farbiger Körper wirft nur die Anteile seiner Farbe zurück.
       - type: definition
         term: Absorption
         explanation: Der Gegenstand verschluckt das Licht. Es geht weder durch noch zurück. Der Gegenstand wird dabei warm.
       - type: definition
         term: Emission
-        explanation: Ein Gegenstand sendet selbst Licht aus, auch wenn keines auf ihn fällt. Beispiele sind eine Kerze, ein Bildschirm und ein Glühwürmchen.
+        explanation: Ein Gegenstand sendet selbst Licht aus, auch wenn keines auf ihn fällt. Beispiele sind eine Kerze, ein Bildschirm, ein Leuchtschild über dem Notausgang und ein Glühwürmchen.
       - type: note
         title: Merke
         blocks:
           - type: text
             text: |
               Ein Filter färbt nicht. Er lässt nur Anteile durch, die schon da sind. Ein Körper wirft nur Anteile zurück, die im Licht stecken und die er zurückwirft. Alle anderen verschluckt er. Licht mischt sich dabei nicht wie Farbe im Malkasten: Gelb und Blau ergeben hier nicht Grün.
+      - type: text
+        text: |
+          Ein Beispiel: Gelbes Licht fällt auf einen magentafarbenen Körper. Gelb ist Rot und Grün, magenta ist Rot und Blau. Gemeinsam haben beide nur Rot. Der Körper wirft Rot zurück (Reflexion) und verschluckt Grün (Absorption). Blau kommt gar nicht an. Das Auge sieht rot. Prüfe es oben an der Farbbox: Lampe gelb, Filter klar, Körper magenta.
       - type: note
         title: Versuch mit Vorbehalt
         blocks:
@@ -59,19 +83,22 @@ blocks:
     id: uebung
     title: Übung
     blocks:
+      - type: text
+        text: |
+          Die Bühnentechnik plant das Licht für ein neues Stück. Sie will vorher wissen, was mit jedem Anteil geschieht. So antwortest du in den nächsten Aufgaben: In der Zeichnung stehen zuerst nur die Farben von Lampe, Filter und Körper. Zerlege sie mit der Tabelle „Farben aus Anteilen“. Wähle unter „Deine Antwort“ und drücke „Prüfen“. Dann läuft das Licht, und die Felder zeigen die Anteile.
       - type: vue-component
         id: vorgang-zuordnen
         component: FarbAufgabe
         props:
           art: anteil
-          frage: Was geschieht am Gegenstand mit diesem Anteil des Lichts? Die Streifen zeigen, was Lampe und Gegenstand tun.
+          frage: Die Lampe beleuchtet einen Filter, einen Körper oder ein Leuchtschild.
         examples:
           accepted:
-            - { answer: Transmission, seed: 1 }
-            - { answer: Absorption, seed: 2 }
+            - { answer: "Transmission|Absorption", seed: 1 }
+            - { answer: "Absorption|Reflexion", seed: 2 }
           rejected:
-            - { answer: Emission, seed: 1 }
-            - { answer: Zurückwerfen, seed: 2 }
+            - { answer: "Transmission|Transmission", seed: 1 }
+            - { answer: "Reflexion|Absorption", seed: 2 }
       - type: single-choice
         id: filter-faerbt
         text: "Mia sagt: „Ein Rotfilter färbt weißes Licht rot. Das rote Licht kommt aus dem Filter.“ Welche Erklärung ist richtig?"
@@ -97,14 +124,14 @@ blocks:
         component: FarbAufgabe
         props:
           art: koerper
-          frage: Welche Farbe sieht das Auge?
+          frage: Eine farbige Lampe oder ein Scheinwerfer beleuchtet einen Körper. Welche Farbe sieht das Auge?
         examples:
           accepted:
-            - { answer: gelb, seed: 1 }
-            - { answer: dunkel, seed: 2 }
+            - { answer: "rot", seed: 1 }
+            - { answer: "dunkel", seed: 2 }
           rejected:
-            - { answer: grün, seed: 1 }
-            - { answer: weiß, seed: 2 }
+            - { answer: "gelb", seed: 1 }
+            - { answer: "magenta", seed: 2 }
       - type: generated
         id: anteile-am-auge
         given:
@@ -116,15 +143,15 @@ blocks:
           - "l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b >= 1 or k.r + k.g + k.b >= 2"
           - '["keiner", "nur Blau", "nur Grün", "Grün und Blau", "nur Rot", "Rot und Blau", "Rot und Grün", "alle drei"][4 * l.r * f.r * k.r + 2 * l.g * f.g * k.g + l.b * f.b * k.b] != ["keiner", "nur Blau", "nur Grün", "Grün und Blau", "nur Rot", "Rot und Blau", "Rot und Grün", "alle drei"][4 * k.r + 2 * k.g + k.b]'
         task:
-          text: "Eine Lampe sendet {{l.text}}. Das Licht geht durch einen Filter, der {{f.text}} durchlässt. Danach trifft es einen Körper, der {{k.text}} zurückwirft. Welche Anteile (R, G, B) kommen ins Auge?"
+          text: "Ein Scheinwerfer im Theater: Die Lampe sendet {{l.name}}, der Filter davor ist {{f.farbe}}. Das Licht fällt auf einen Körper, der im weißen Licht {{k.farbe}} aussieht. Welche Anteile (R, G, B) kommen ins Auge?"
         answer:
           value: '["keiner", "nur Blau", "nur Grün", "Grün und Blau", "nur Rot", "Rot und Blau", "Rot und Grün", "alle drei"][4 * l.r * f.r * k.r + 2 * l.g * f.g * k.g + l.b * f.b * k.b]'
           compare:
             { choice: [keiner, nur Rot, nur Grün, nur Blau, Rot und Grün, Grün und Blau, Rot und Blau, alle drei] }
         mistakes:
           - value: '["keiner", "nur Blau", "nur Grün", "Grün und Blau", "nur Rot", "Rot und Blau", "Rot und Grün", "alle drei"][4 * k.r + 2 * k.g + k.b]'
-            message: Du hast genommen, was der Körper zurückwerfen kann. Er wirft aber nur zurück, was bei ihm ankommt. Prüfe, was Lampe und Filter durchlassen.
-        hint: Gehe die Anteile R, G und B einzeln durch. Ein Anteil kommt nur an, wenn Lampe, Filter und Körper ihn alle haben.
+            message: Du hast genommen, was der Körper zurückwerfen kann. Er wirft aber nur zurück, was bei ihm ankommt. Zerlege auch die Farben von Lampe und Filter mit der Tabelle.
+        hint: Zerlege jede Farbe mit der Tabelle „Farben aus Anteilen“. Ein Anteil kommt nur ins Auge, wenn Lampe, Filter und Körper ihn alle haben.
         steps:
           - Die Lampe sendet {{l.text}}, der Filter lässt {{f.text}} durch, der Körper wirft {{k.text}} zurück. Ins Auge kommt nur, was in allen dreien vorkommt.
           - "Das ist: {{answer}}."
@@ -133,14 +160,14 @@ blocks:
         component: FarbAufgabe
         props:
           art: kette
-          frage: Welche Farbe zeigt der weiße Schirm?
+          frage: Das Licht geht durch mehrere Filter. Welche Farbe zeigt der weiße Schirm?
         examples:
           accepted:
-            - { answer: grün, seed: 1 }
-            - { answer: dunkel, seed: 2 }
+            - { answer: "grün", seed: 1 }
+            - { answer: "dunkel", seed: 2 }
           rejected:
-            - { answer: blau, seed: 1 }
-            - { answer: rot, seed: 2 }
+            - { answer: "gelb", seed: 1 }
+            - { answer: "grün", seed: 2 }
       - type: single-choice
         id: malkasten-filter
         text: "Ben legt einen Gelbfilter und einen Blaufilter hintereinander. Er sagt: „Gelb und Blau mischen sich zu Grün, der Schirm wird grün.“ Was zeigt der Schirm nach dem Modell der drei Anteile?"

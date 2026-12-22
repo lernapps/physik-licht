@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, wie weißes Licht in Spektralfarben zerlegt wird und warum Gegenstände farbig aussehen. Du kennst die [Brechung](/spiegel-brechung/brechung/) und die drei Anteile Rot (R), Grün (G) und Blau (B) von der [letzten Seite](/farben/absorption-emission-transmission/).
 
-          Ein **Prisma** ist ein Glaskörper mit dreieckigem Querschnitt. Die gestrichelte Linie zeigt, wo das Licht ohne Prisma ankäme. Drehe das Prisma: Spitze oben, Spitze unten. Im Regenbogen liegt Rot oben. Gilt das auch hier? Stelle dann die Lampe auf rot. Im Bild sind die Unterschiede zwischen den Anteilen stark vergrößert.
+          Ein **Prisma** ist ein Glaskörper mit dreieckigem Querschnitt. Die gepunktete Linie „ohne Prisma“ zeigt, wo das Licht ohne Prisma ankäme. Jeder Strahl trägt am Ende seinen Namen: R, G oder B. Drehe das Prisma mit der Auswahl „Prisma“: Spitze oben, Spitze unten. Im Regenbogen liegt Rot oben. Gilt das auch hier? Stelle dann mit „Lampe“ rotes und danach gelbes Licht ein. Mit „Filter“ stellst du einen Filter zwischen Prisma und Schirm: Er hält die Strahlen auf, die er nicht durchlässt. Die Farbnamen stehen in der Tabelle „Farben aus Anteilen“ auf der letzten Seite. Im Bild sind die Unterschiede zwischen den Anteilen stark vergrößert.
       - type: vue-component
         id: prisma-ausprobieren
         component: Farbbox
@@ -24,8 +24,8 @@ blocks:
           sicht: schirm
           stellbar: [spitze, filter, lampe]
         nojs: |
-          Weißes Licht fällt waagerecht auf ein Prisma mit der Spitze nach oben. Das Prisma lenkt alle drei Anteile nach unten ab, weg von der gestrichelten Linie, die den Weg ohne Prisma zeigt. Rot wird am wenigsten abgelenkt und liegt oben auf dem Schirm, Grün liegt in der Mitte, Blau wird am stärksten abgelenkt und liegt unten.
-          Zeigt die Spitze nach unten, wird das Licht nach oben abgelenkt und die Reihenfolge ist umgekehrt: Rot liegt unten, Blau oben. Mit rotem Licht allein gibt es nur einen roten Strahl. Ein Filter vor dem Schirm hält Strahlen auf.
+          Weißes Licht fällt waagerecht auf ein Prisma mit der Spitze nach oben. Das Prisma lenkt alle drei Anteile nach unten ab, weg von der gepunkteten Linie, die den Weg ohne Prisma zeigt. Rot wird am wenigsten abgelenkt und liegt oben auf dem Schirm, Grün liegt in der Mitte, Blau wird am stärksten abgelenkt und liegt unten.
+          Zeigt die Spitze nach unten, wird das Licht nach oben abgelenkt und die Reihenfolge ist umgekehrt: Rot liegt unten, Blau oben. Mit rotem Licht allein gibt es nur einen roten Strahl, mit gelbem Licht einen roten und einen grünen. Ein Filter vor dem Schirm hält die Strahlen auf, die er nicht durchlässt.
   - type: section
     id: erklaerung
     title: Das Spektrum
@@ -41,27 +41,32 @@ blocks:
         blocks:
           - type: text
             text: |
-              Das Prisma färbt das Licht nicht. Die Anteile stecken schon im weißen Licht. Blau wird am stärksten abgelenkt, Rot am schwächsten. Nicht die Lage auf dem Schirm zählt, sondern die Ablenkung: Rot liegt immer der gestrichelten Linie am nächsten. Im Regenbogen liegt Rot oben, beim Prisma nur mit der Spitze oben.
+              Das Prisma färbt das Licht nicht. Die Anteile stecken schon im weißen Licht. Blau wird am stärksten abgelenkt, Rot am schwächsten. Nicht die Lage auf dem Schirm zählt, sondern die Ablenkung: Rot liegt immer der gepunkteten Linie „ohne Prisma“ am nächsten. Im Regenbogen liegt Rot oben, beim Prisma nur mit der Spitze oben.
       - type: text
         text: |
-          Ein Filter vor dem Schirm lässt nur seine Anteile durch: An den anderen Stellen bleibt es dunkel. Eine Karte im Spektrum bleibt nur dort hell, wo sie Licht zurückwirft. Daran erkennst du ihre Farbe im weißen Licht.
+          Ein Beispiel: Gelbes Licht fällt auf ein Prisma mit der Spitze unten. Gelb ist Rot und Grün, Blau fehlt. Die Basis liegt oben, das Prisma lenkt beide Anteile nach oben ab, Grün stärker als Rot. Auf dem Schirm liegt also oben Grün, darunter Rot.
+
+          Ein Filter vor dem Schirm lässt nur die Anteile seiner Farbe durch: An den anderen Stellen bleibt es dunkel. Eine Karte im Spektrum ist nur dort hell, wo ein Anteil ankommt, den sie zurückwirft. Im weißen Licht erkennst du an den hellen Flecken ihre Farbe.
   - type: section
     id: uebung
     title: Übung
     blocks:
+      - type: text
+        text: |
+          So antwortest du: In den Aufgaben stehen die Namen R, G und B erst nach „Prüfen“ an den Strahlen. Lampe, Filter und Karte zeigen zuerst nur ihre Farbe. Ordne die Strahlen mit dem Kasten „Merke“ den Anteilen zu und wähle unter „Deine Antwort“.
       - type: vue-component
         id: prisma-reihenfolge
         component: FarbAufgabe
         props:
           art: prisma
-          frage: Ein Prisma lenkt weißes Licht ab. Die Zeichnung zeigt drei Strahlen auf dem Weg zum Schirm.
+          frage: Ein Prisma lenkt das Licht der Lampe ab. Die Zeichnung zeigt die Strahlen auf dem Weg zum Schirm, noch ohne Namen.
         examples:
           accepted:
-            - { answer: oben, seed: 1 }
-            - { answer: blau, seed: 2 }
+            - { answer: "B-G", seed: 1 }
+            - { answer: "B-G-R", seed: 2 }
           rejected:
-            - { answer: Mitte, seed: 1 }
-            - { answer: grün, seed: 2 }
+            - { answer: "G-B", seed: 1 }
+            - { answer: "R-G-B", seed: 2 }
       - type: single-choice
         id: prisma-rotes-licht
         text: Ben meint, das Prisma färbe weißes Licht ein. Du schickst nur rotes Licht durch das Prisma. Was zeigt der Schirm, und warum?
@@ -104,14 +109,14 @@ blocks:
         component: FarbAufgabe
         props:
           art: spektrumfilter
-          frage: Weißes Licht geht durch ein Prisma und dann durch einen Filter. Die Felder am Filter zeigen, welche Anteile er durchlässt.
+          frage: Das Licht der Lampe geht durch ein Prisma und dann durch einen Filter auf einen Schirm.
         examples:
           accepted:
-            - { answer: oben, seed: 1 }
-            - { answer: oben, seed: 2 }
+            - { answer: "keine", seed: 1 }
+            - { answer: "oben", seed: 2 }
           rejected:
-            - { answer: Mitte, seed: 1 }
-            - { answer: unten, seed: 2 }
+            - { answer: "Mitte", seed: 1 }
+            - { answer: "unten", seed: 2 }
       - type: single-choice
         id: karte-fehler
         text: "Jonas stellt ein Prisma mit der Spitze nach unten auf. Auf der Karte ist nur der obere Fleck hell. Er sagt: „Oben liegt Rot, also ist die Karte rot.“ Wo steckt sein Fehler?"
@@ -134,14 +139,14 @@ blocks:
         component: FarbAufgabe
         props:
           art: spektrumkoerper
-          frage: Das Farbband fällt auf eine Karte. Welche Farbe hat die Karte im weißen Licht?
+          frage: Das Farbband eines Prismas fällt auf eine Karte.
         examples:
           accepted:
-            - { answer: gelb, seed: 1 }
-            - { answer: blau, seed: 2 }
+            - { answer: "Mitte", seed: 1 }
+            - { answer: "gelb", seed: 2 }
           rejected:
-            - { answer: blau, seed: 1 }
-            - { answer: rot, seed: 2 }
+            - { answer: "oben+Mitte", seed: 1 }
+            - { answer: "blau", seed: 2 }
   - type: section
     id: rueckblick
     title: Rückblick auf das Strahlenmodell

@@ -37,6 +37,8 @@ export const FARBNAME: Record<string, string> = {
   RGB: "weiß",
 };
 export const farbname = (l: string): string => FARBNAME[norm(l)] ?? "?";
+/** Der Name in einer Zeile der Anzeige vor „Prüfen“: die Farbe, bei keinem Anteil „nichts“. */
+export const zeilenName = (l: string): string => (norm(l) === "" ? "nichts" : farbname(l));
 export const ANTEILNAME: Record<Anteil, string> = { R: "Rot", G: "Grün", B: "Blau" };
 /** „Rot und Grün“, „Rot, Grün und Blau“, „kein Anteil“. */
 export function anteileText(l: string): string {
@@ -55,7 +57,7 @@ export const LICHTER = ["RGB", "RG", "GB", "RB", "R", "G", "B"] as const;
 export const FILTER = ["R", "G", "B", "RG", "GB", "RB"] as const;
 export const KOERPER = ["R", "G", "B", "RG", "GB", "RB", "RGB", ""] as const;
 
-/** Die Auswahlfelder der Farbbox. Der Wert „-“ steht für „aus“ oder „kein Körper“, „+“ für den schwarzen Körper. */
+/** Die Auswahlfelder der Farbbox. Der Wert „-“ steht für „aus“ oder „kein Körper“. */
 export const LICHT_OPTIONEN = [...LICHTER, ""].map((l) => ({
   wert: l === "" ? "-" : l,
   text: l === "" ? "aus (kein Licht)" : `${farbname(l)} (${anteileText(l)})`,
@@ -66,10 +68,7 @@ export const FILTER_OPTIONEN = ["RGB", ...FILTER].map((l) => ({
 }));
 export const KOERPER_OPTIONEN = [
   { wert: "-", text: "kein Körper" },
-  ...KOERPER.map((k) => ({
-    wert: k === "" ? "+" : k,
-    text: k === "" ? "schwarz (wirft nichts zurück)" : `${farbname(k)} (wirft ${anteileText(k)} zurück)`,
-  })),
+  ...KOERPER.filter((k) => k !== "").map((k) => ({ wert: k, text: `${farbname(k)} (wirft ${anteileText(k)} zurück)` })),
 ];
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -387,9 +386,6 @@ export function amSchirm(
   return { an, hell: karte === undefined ? an : schnitt(an, karte) };
 }
 
-/** Die Muster der Anteile, für Linien (Strichmuster) und Felder (Füllung). */
-export const STRICH: Record<Anteil, string> = { R: "", G: "7 3", B: "1.5 3" };
-
 /** Was die Prisma-Anzeige zeichnet: die Wege bis zum Filter oder Schirm, die Flecken auf dem Schirm und die Lage von Filter und Schirm. */
 export interface PrismaAnsicht {
   strahlen: { a: Anteil; punkte: V[] }[];
@@ -407,6 +403,8 @@ export function prismaAnsicht(
   filter: string | undefined,
   karte: string | undefined,
   verdeckt: boolean,
+  /** Vor „Prüfen“ sind auch die Flecken auf Schirm oder Karte verdeckt (die Aufgabe nennt nur die Namen). */
+  namen = false,
 ): PrismaAnsicht {
   const am = amSchirm(lampe, filter, karte);
   const strahlen = ANTEILE.filter((a) => lampe.includes(a)).map((a) => {
@@ -418,7 +416,7 @@ export function prismaAnsicht(
   const hell = {} as PrismaAnsicht["hell"];
   const text = {} as PrismaAnsicht["text"];
   for (const a of ANTEILE) {
-    hell[a] = verdeckt && filter !== undefined ? undefined : am.hell.includes(a);
+    hell[a] = verdeckt && (filter !== undefined || namen) ? undefined : am.hell.includes(a);
     const zustand = hell[a] === undefined ? "" : hell[a] ? (karte === undefined ? "" : "hell") : "dunkel";
     text[a] = [verdeckt ? "" : a, zustand].filter(Boolean).join(" ");
   }
@@ -441,10 +439,16 @@ export function beschreibeBox(
   lampe: string,
   spitze: Spitze,
   ende: { sicht: "auge" | "schirm" | "keins"; licht: string } | undefined,
+  /** Vor „Prüfen“ in einer Aufgabe mit Namen: nur die Farbe der Lampe, nicht ihre Anteile. */
+  nurNamen = false,
 ): string {
   const s = [name];
   if (art === "kette") {
-    s.push(`Die Lampe sendet ${lampe === "" ? "kein Licht" : `${anteileText(lampe)} (${farbname(lampe)})`}.`);
+    s.push(
+      nurNamen
+        ? `Die Lampe leuchtet ${zeilenName(lampe)}.`
+        : `Die Lampe sendet ${lampe === "" ? "kein Licht" : `${anteileText(lampe)} (${farbname(lampe)})`}.`,
+    );
     if (ende) {
       const wer = ende.sicht === "auge" ? "sieht das Auge" : ende.sicht === "schirm" ? "zeigt der Schirm" : "kommt an";
       s.push(`Am Ende ${wer}: ${farbname(ende.licht)}.`);
@@ -456,10 +460,26 @@ export function beschreibeBox(
 }
 
 /** Der Satz unter der Zeichnung, der die Zeichen erklärt. */
-export const legende = (art: "kette" | "prisma", mitKarte: boolean, mitFilter = false): string =>
-  art === "kette"
-    ? "Die Felder R, G und B stehen für Rot, Grün und Blau. Ein gefülltes Feld heißt: Der Anteil ist da."
-    : `Strahlen: Rot durchgezogen (R), Grün gestrichelt (G), Blau gepunktet (B). Ein gefüllter Kreis heißt: ${mitKarte ? "Der Fleck auf der Karte ist hell." : "Licht kommt an."}${mitFilter ? " Am Filter zeigt ein gefülltes Feld: Dieser Anteil geht durch." : ""}`;
+export const legende = (
+  art: "kette" | "prisma",
+  mitKarte: boolean,
+  mitFilter = false,
+  verdeckt = false,
+  namen = false,
+): string => {
+  const felder = "Die Felder R, G und B stehen für Rot, Grün und Blau. Ein gefülltes Feld heißt: Der Anteil ist da.";
+  if (art === "kette")
+    return verdeckt && namen
+      ? `Vor „Prüfen“ stehen nur die Farben da. Danach zeigen Felder die Anteile. ${felder}`
+      : felder;
+  const strahlen = verdeckt
+    ? "Die Namen R, G und B stehen erst nach „Prüfen“ an den Strahlen."
+    : "Am Ende jedes Strahls steht sein Name: R (Rot), G (Grün) oder B (Blau).";
+  const kreis = ` Ein gefüllter Kreis heißt: ${mitKarte ? "Der Fleck auf der Karte ist hell." : "Licht kommt an."}`;
+  const filter =
+    mitFilter && !(verdeckt && namen) ? " Am Filter zeigt ein gefülltes Feld: Dieser Anteil geht durch." : "";
+  return `${strahlen} Gepunktet: der Weg ohne Prisma.${kreis}${filter}`;
+};
 
 /**
  * Was aus dem Malkasten folgt, wenn man Filterfarben wie Malfarben mischt: Gelb und Blau ergeben Grün.
