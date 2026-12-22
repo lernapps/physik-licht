@@ -171,7 +171,7 @@ const dreht2: ArtDef = {
   grund(task, answer) {
     if (answer === dreht2.naiv(task))
       return "Du hast die Marke so viele Grad weitergelegt, wie der Spiegel gedreht wurde. Vergleiche den Winkel zum Lot vorher und nachher, und überlege, wie sich Einfalls- und Ausfallswinkel ändern.";
-    return "Deine Marke passt nicht. Zeichne das Lot vorher und nachher ein und lies ab, wie sich der Einfallswinkel ändert. Achte auch darauf, nach welcher Seite sich der Strahl bewegt.";
+    return "Deine Marke passt nicht. Vergleiche das gezeichnete Lot mit dem Lot von vorher (senkrecht auf dem gepunkteten Spiegel) und überlege, wie sich der Einfallswinkel ändert. Achte auch darauf, nach welcher Seite sich der Strahl bewegt.";
   },
   naiv(task) {
     const { lot0, lampe } = dreht(task);
@@ -191,6 +191,8 @@ const dreht2: ArtDef = {
       lot: lot1,
       lampe,
       alt: lot0,
+      lotZeigen: true,
+      drehText: true,
       skala: "nummer",
       ring: markeNach(lot0, lampe),
       marke: typeof answer === "number" ? answer : undefined,
@@ -203,7 +205,7 @@ const dreht2: ArtDef = {
     return `Der Spiegel dreht sich um ${Math.abs(d)}° ${d > 0 ? "im Uhrzeigersinn" : "gegen den Uhrzeigersinn"}. Vorher traf der Strahl Marke ${markeNach(lot0, lampe)}, die Lampe steht bei ${Math.abs(lampe)}° ${lampe < 0 ? "links" : "rechts"}.`;
   },
   beschreibung: () =>
-    "Ein Spiegel in der Mitte einer Skala mit 17 nummerierten Marken. Der Spiegel von vorher ist gepunktet, der Spiegel von jetzt durchgezogen, dazwischen steht der Winkel der Drehung. Ein Ring liegt um die Marke von vorher.",
+    "Ein Spiegel in der Mitte einer Skala mit 17 nummerierten Marken. Der Spiegel von vorher ist gepunktet, der Spiegel von jetzt durchgezogen, dazwischen ein Bogen; unten links steht die Drehung mit ihrer Richtung. Das Lot des Spiegels von jetzt ist gestrichelt. Ein Ring liegt um die Marke von vorher.",
   about: {
     task: "Ein Spiegel dreht sich um einen Winkel α; die Lampe bleibt. Eine Skala hat nummerierte Marken, eine Marke ist 10° von der nächsten entfernt. Das Kind wählt die Marke, auf die der Strahl jetzt trifft; danach läuft der Strahl in Echtzeit.",
     mistake: "Der Strahl dreht sich um α, wenn der Spiegel sich um α dreht (richtig: um 2α).",
@@ -211,9 +213,11 @@ const dreht2: ArtDef = {
 };
 
 // ---------------------------------------------------------------------------------------------------------------
-// 3. Winkel ablesen: zur Fläche, zum Lot, zwischen den Strahlen
+// 3. Winkel ablesen: gefragt ist immer ein Winkel zum Lot (Einfalls- oder Ausfallswinkel); eingezeichnet ist ein Winkel
+// zur Spiegelfläche oder zwischen den Strahlen. Der Winkel zwischen den Strahlen wird nicht gefragt: Den findet man mit
+// Geometrie allein, ohne das Lot.
 
-const AUSFALL_FAELLE = ["flaeche", "zwischen", "halb"] as const;
+const AUSFALL_FAELLE = ["flaeche", "flaecheAus", "halb"] as const;
 type AusfallFall = (typeof AUSFALL_FAELLE)[number];
 // ohne 30° und 45°: dort wäre die eingezeichnete Zahl schon die Lösung
 const EINFALL = [10, 15, 20, 25, 35, 40, 50, 55, 60, 65, 70, 75];
@@ -231,8 +235,8 @@ const ausfall: ArtDef = {
     const text = {
       flaeche:
         "Eingezeichnet ist der Winkel zwischen dem einfallenden Strahl und der Spiegelfläche. Wie groß ist der Ausfallswinkel? Gib ihn in Grad an.",
-      zwischen:
-        "Eingezeichnet ist der Winkel zwischen dem einfallenden Strahl und der Spiegelfläche. Wie groß ist der Winkel zwischen dem einfallenden und dem zurückgeworfenen Strahl? Gib ihn in Grad an.",
+      flaecheAus:
+        "Eingezeichnet ist der Winkel zwischen dem zurückgeworfenen Strahl und der Spiegelfläche. Wie groß ist der Einfallswinkel? Gib ihn in Grad an.",
       halb: "Eingezeichnet ist der Winkel zwischen dem einfallenden und dem zurückgeworfenen Strahl. Wie groß ist der Einfallswinkel? Gib ihn in Grad an.",
     }[fall];
     return {
@@ -240,39 +244,41 @@ const ausfall: ArtDef = {
       frage: text,
       eingabe: "zahl",
       optionen: [],
-      richtig: { flaeche: e, zwischen: 2 * e, halb: e }[fall],
+      richtig: e,
       einheit: "°",
-      daten: { e, links, gegeben: { flaeche: 90 - e, zwischen: 90 - e, halb: 2 * e }[fall], fall },
+      daten: { e, links, gegeben: { flaeche: 90 - e, flaecheAus: 90 - e, halb: 2 * e }[fall], fall },
       fall,
     };
   },
   pruefe: (task, answer) => typeof answer === "number" && Math.abs(answer - Number(task.richtig)) <= 1,
   grund(task, answer) {
     const gegeben = num(task, "gegeben");
-    if (answer === gegeben || (task.daten["fall"] === "zwischen" && answer === 2 * gegeben)) {
+    if (answer === gegeben) {
       return {
         flaeche:
           "Das ist die eingezeichnete Zahl selbst. Sie gehört zu einem anderen Winkel als dem gefragten. Schau, wo das Lot steht und von wo aus Einfalls- und Ausfallswinkel zählen.",
-        zwischen:
-          "Das gehört zu der eingezeichneten Zahl, nicht zu dem gefragten Winkel. Schau, von wo aus Einfalls- und Ausfallswinkel zählen, und wo der zurückgeworfene Strahl liegt.",
+        flaecheAus:
+          "Das ist die eingezeichnete Zahl selbst. Sie gehört zum zurückgeworfenen Strahl und zählt von der Spiegelfläche. Schau, wo das Lot steht und von wo aus der Einfallswinkel zählt.",
         halb: "Das ist die eingezeichnete Zahl selbst. Sie ist der Winkel zwischen den beiden Strahlen, der Einfallswinkel ist ein Teil davon. Schau, wo das Lot zwischen den Strahlen steht.",
       }[String(task.daten["fall"]) as "flaeche"];
     }
-    return "Das passt nicht. Schau, wo das Lot steht: Einfalls- und Ausfallswinkel zählen vom Lot. Vergleiche, welche Winkel gleich groß sind und welcher Winkel aus zwei gleichen Teilen besteht.";
+    if (task.daten["fall"] === "halb" && answer === 90 - Number(task.richtig))
+      return "Du hast von der Spiegelfläche aus gemessen. Der Einfallswinkel zählt vom Lot, und das Lot steht genau zwischen den beiden Strahlen.";
+    return "Das passt nicht. Schau, wo das Lot steht: Einfalls- und Ausfallswinkel zählen vom Lot, das Lot steht senkrecht auf dem Spiegel. Vergleiche, welche Winkel gleich groß sind.";
   },
-  naiv: (task) => (task.daten["fall"] === "zwischen" ? 2 * num(task, "gegeben") : num(task, "gegeben")),
+  naiv: (task) => num(task, "gegeben"),
   // „die eingezeichnete Zahl ist der Winkel“; „der Winkel zählt von der Fläche, nicht vom Lot“
   naivAlle: (task) => [ausfall.naiv(task), 90 - Number(task.richtig)],
   falsch: (task) => Number(task.richtig) + 10,
   bild(task) {
     const e = num(task, "e");
-    const art = String(task.daten["fall"]) as "flaeche" | "zwischen" | "halb";
+    const art = String(task.daten["fall"]) as AusfallFall;
     const lampe = num(task, "links") * e;
     return spiegelBild({
       lot: 0,
       lampe,
       markiere: {
-        art: art === "halb" ? "zwischen" : "flaeche",
+        art: art === "halb" ? "zwischen" : art,
         text: `${num(task, "gegeben")}°`,
       },
     });
@@ -282,14 +288,14 @@ const ausfall: ArtDef = {
     const g = num(task, "gegeben");
     return fall === "halb"
       ? `Der einfallende und der zurückgeworfene Strahl bilden ${g}°.`
-      : `Der Strahl bildet mit der Spiegelfläche ${g}°.`;
+      : `Der ${fall === "flaeche" ? "einfallende" : "zurückgeworfene"} Strahl bildet mit der Spiegelfläche ${g}°.`;
   },
   beschreibung: () =>
     "Ein waagerechter Spiegel, ein einfallender und ein zurückgeworfener Strahl und das Lot als gestrichelte Senkrechte. Ein Winkel ist mit seiner Gradzahl eingezeichnet.",
   about: {
-    task: "Ein Strahl fällt auf einen Spiegel; einfallender und zurückgeworfener Strahl und das Lot sind gezeichnet, ein Winkel steht mit Zahl daran: zur Fläche oder zwischen den Strahlen. Das Kind gibt einen anderen Winkel in Grad an: Einfalls- oder Ausfallswinkel zum Lot oder den Winkel zwischen den Strahlen.",
+    task: "Ein Strahl fällt auf einen Spiegel; einfallender und zurückgeworfener Strahl und das Lot sind gezeichnet, ein Winkel steht mit Zahl daran: zwischen einem Strahl und der Spiegelfläche oder zwischen den Strahlen. Das Kind gibt den Einfalls- oder den Ausfallswinkel in Grad an.",
     mistake:
-      "Die eingezeichnete Zahl als gesuchten Winkel genommen: Winkel zur Fläche statt zum Lot, ein Strahlwinkel statt zwei.",
+      "Die eingezeichnete Zahl als gesuchten Winkel genommen: Winkel zur Fläche statt zum Lot, der Winkel zwischen den Strahlen statt der Hälfte.",
   },
 };
 
@@ -321,7 +327,7 @@ const spiegelkette: ArtDef = {
     return {
       art: "spiegelkette",
       frage:
-        "Ein Strahl läuft von der Lampe über Spiegel 1 und Spiegel 2. Spiegel 1 steht in 45°. Spiegel 2 stand vorher auch in 45° und wurde gedreht. Gepunktet: Spiegel 2 und sein Strahl vorher. Die Marken am Bogen liegen 10° auseinander. Auf welche Marke trifft der Strahl jetzt?",
+        "Ein Strahl läuft von der Lampe über Spiegel 1 und Spiegel 2. Spiegel 1 steht schräg, 45° gegen den Strahl der Lampe, und lenkt ihn um 90° auf Spiegel 2. Spiegel 2 stand vorher genauso schräg und wurde gedreht. Gepunktet: Spiegel 2 und sein Strahl vorher. Die Marken am Bogen liegen 10° auseinander. Auf welche Marke trifft der Strahl jetzt?",
       eingabe: "regler",
       regler: { min: 1, max: KETTE_MARKEN, name: "Marke", einheit: "" },
       optionen: [],

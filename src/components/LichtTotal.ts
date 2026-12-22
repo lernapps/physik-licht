@@ -1,6 +1,6 @@
 // Aufgaben zur Totalreflexion: welche Strahlen im Stoff werden total zurückgeworfen, welche Strahlen bleiben im
 // Lichtleiter, derselbe Strahl in drei Stoffen. Die Szene steht in `task.daten`; Zeichnung und Prüfung rechnen mit `grenzeRechnung`,
-// `leiterRechnung` und `verfolge`. Die Grenzwinkel stehen als gerundete Werte auf der Seite (Glas 42°, Wasser 49°, Diamant 24°).
+// `leiterRechnung` und `verfolge`. Die Grenzwinkel stehen als gerundete Werte auf der Seite (Glas 42°, Wasser 49°, Diamant 25°).
 import { STOFFNAME, mische, wahl, zufall } from "./Licht.ts";
 import type { Stoff } from "./Licht.ts";
 import { LEITERNAME, dreiBild, faecherBild, faserBild, faserTreffer, grenzeRechnung } from "./LichtZeichnung.ts";
@@ -8,7 +8,7 @@ import { BUCHSTABEN, einmal, nimm, reihum } from "./LichtTypen.ts";
 import type { Answer, ArtDef, Task } from "./LichtTypen.ts";
 
 /** Die Grenzwinkel gegen Luft, so gerundet, wie die Seite sie nennt. */
-export const GRENZ: Record<"glas" | "wasser" | "diamant", number> = { glas: 42, wasser: 49, diamant: 24 };
+export const GRENZ: Record<"glas" | "wasser" | "diamant", number> = { glas: 42, wasser: 49, diamant: 25 };
 
 const text = (task: Task, k: string): string => String(task.daten[k]);
 const num = (task: Task, k: string): number => Number(task.daten[k]);
@@ -38,7 +38,7 @@ const FAECHER: Record<
   },
 };
 /** Kleinster Abstand zweier Strahlen in Grad, damit ihre Beschriftungen sich nicht überdecken. */
-export const FAECHER_ABSTAND = 8;
+export const FAECHER_ABSTAND = 10;
 // Glas seltener: für Glas gibt „42° gilt für jeden Stoff“ die richtige Antwort
 const STOFF_FOLGE = ["wasser", "diamant", "glas", "wasser", "diamant"] as const;
 const faecherListe = einmal(() => {
@@ -73,7 +73,7 @@ const strahlen: ArtDef = {
     winkel.forEach((w, i) => (daten[`w${i}`] = w));
     return {
       art: "total-strahlen",
-      frage: `Vier Strahlen im ${STOFFNAME[stoff]} treffen von innen auf die Grenze zur Luft. Der Winkel zum Lot steht an jedem Strahl. Welche Strahlen werden total zurückgeworfen?`,
+      frage: `Vier Strahlen im ${STOFFNAME[stoff]} treffen von innen auf die Grenze zur Luft. Der Winkel zum Lot jedes Strahls steht unter der Zeichnung. Welche Strahlen werden total zurückgeworfen?`,
       eingabe: "mehrfach",
       legende: "Deine Antwort: Diese Strahlen werden total zurückgeworfen",
       optionen: winkel.map((_, i) => ({ wert: BUCHSTABEN[i] as string, text: `Strahl ${BUCHSTABEN[i]}` })),
@@ -94,7 +94,7 @@ const strahlen: ArtDef = {
     if (!zuviel && fehlt)
       return "Die Strahlen, die du angekreuzt hast, stimmen. Dir fehlt aber mindestens einer. Vergleiche den Winkel jedes Strahls mit dem Grenzwinkel dieses Stoffs.";
     if (zuviel)
-      return "Ein Strahl mit kleinem Winkel zum Lot trifft fast senkrecht auf die Grenze und tritt aus. Totalreflexion gibt es erst bei Winkeln über dem Grenzwinkel dieses Stoffs.";
+      return "Ein Strahl mit kleinem Winkel zum Lot trifft fast senkrecht auf die Grenze und tritt aus. Totalreflexion gibt es erst ab dem Grenzwinkel dieses Stoffs.";
     return "Dir fehlt mindestens ein Strahl. Vergleiche den Winkel jedes Strahls mit dem Grenzwinkel dieses Stoffs.";
   },
   naiv(task) {
@@ -343,7 +343,7 @@ const vergleich: ArtDef = {
     const a = menge(answer).join(",");
     if (a === "diamant")
       return "Du hast nur auf den Stoff geschaut, der das Licht am stärksten bricht. Ob es zur Totalreflexion kommt, hängt auch vom Winkel ab. Vergleiche jeden Winkel mit dem Grenzwinkel seines Stoffs.";
-    return "Vergleiche den Winkel zum Lot in jedem Stoff mit dem Grenzwinkel dieses Stoffs (Tabelle „Grenzwinkel gegen Luft“). Totalreflexion gibt es nur, wenn der Winkel größer ist als der Grenzwinkel.";
+    return "Vergleiche den Winkel zum Lot in jedem Stoff mit dem Grenzwinkel dieses Stoffs (Tabelle „Grenzwinkel gegen Luft“). Totalreflexion gibt es nur, wenn der Winkel so groß wie der Grenzwinkel ist oder größer.";
   },
   naiv: () => "diamant",
   naivAlle: (task) => DREI_NAIV(Object.fromEntries(DREI.map((x) => [x, num(task, x)]))),

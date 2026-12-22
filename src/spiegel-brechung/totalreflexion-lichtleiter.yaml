@@ -33,17 +33,17 @@ blocks:
           Kommt der Strahl aus Glas, Wasser oder Diamant und trifft die Grenze zur Luft, knickt er vom Lot weg. Je größer der Einfallswinkel, desto flacher läuft er in der Luft. Ab einem **Grenzwinkel** tritt gar kein Licht mehr aus. Alles Licht wird zurückgeworfen: **Totalreflexion**. Der Strahl verhält sich dann wie an einem Spiegel.
       - type: definition
         term: Totalreflexion
-        explanation: Trifft ein Strahl im Stoff unter einem Winkel zum Lot auf die Grenze zur Luft, der größer als der Grenzwinkel ist, wird er ganz zurückgeworfen. Das gibt es nur auf dem Weg in einen Stoff, der schwächer bricht.
+        explanation: Trifft ein Strahl im Stoff unter einem Winkel zum Lot auf die Grenze zur Luft, der so groß wie der Grenzwinkel ist oder größer, wird er ganz zurückgeworfen. Das gibt es nur auf dem Weg in einen Stoff, der schwächer bricht.
       - type: table
         caption: Grenzwinkel gegen Luft (gerundet)
         header: ["Stoff", "Grenzwinkel"]
         rows:
           - ["Wasser", "49°"]
           - ["Glas", "42°"]
-          - ["Diamant", "24°"]
+          - ["Diamant", "25°"]
       - type: text
         text: |
-          Ein **Lichtleiter** ist eine dünne Faser aus Glas. Die strichpunktierte Linie in der Mitte ist die **Achse** der Faser. Das Lot (gestrichelt) steht senkrecht auf der Wand. Ein Strahl, der flach zur Achse läuft, trifft die Wand unter einem großen Winkel zum Lot. Er wird total zurückgeworfen und läuft im Zickzack bis zum Ende, auch um Kurven. Am Ende tritt er aus. Der Winkel zum Lot ist 90° minus der Winkel zur Achse. Der „Strahl“ ist dabei ein Bild für den Weg des Lichts. Stelle den Winkel zur Achse mit dem Regler ein.
+          Ein **Lichtleiter** ist eine dünne Faser aus Glas. Die strichpunktierte Linie in der Mitte ist die **Achse** der Faser. Das Lot (gestrichelt) steht senkrecht auf der Wand. Ein Strahl, der flach zur Achse läuft, trifft die Wand unter einem großen Winkel zum Lot. Er wird total zurückgeworfen und läuft im Zickzack bis zum Ende. Dort tritt er aus. Der Winkel zum Lot ist 90° minus der Winkel zur Achse. Der „Strahl“ ist dabei ein Bild für den Weg des Lichts. Stelle den Winkel zur Achse mit dem Regler ein.
       - type: vue-component
         id: leiter-ausprobieren
         component: Lichtbox
@@ -56,7 +56,7 @@ blocks:
           Ein Strahl läuft in eine Glasfaser, unter 30° zur Achse der Faser. An der Wand ist der Winkel zum Lot 60° (das Lot steht senkrecht auf der Wand). Er ist größer als der Grenzwinkel von 42°, darum wird der Strahl zurückgeworfen und bleibt in der Faser. Bei 56° zur Achse ist der Winkel zum Lot nur 34°, und der Strahl tritt aus der Faser aus.
       - type: text
         text: |
-          Licht bleibt so in jedem dünnen Stab aus einem Stoff der Tabelle, auch in einem dünnen Wasserstrahl: Das nutzen Leuchtbrunnen. Es zählt immer der Grenzwinkel des Stoffs.
+          In den Übungen leiten auch ein dünner Wasserstrahl und ein dünner Stab aus Diamant das Licht. Das klappt genauso, nur mit dem Grenzwinkel ihres Stoffs aus der Tabelle. (Leuchtbrunnen nutzen das: Lampen im Becken schicken Licht in die Wasserstrahlen, und die Strahlen leuchten.)
   - type: section
     id: uebung
     title: Übung
@@ -71,11 +71,11 @@ blocks:
           art: total-strahlen
         examples:
           accepted:
-            - { answer: "D", seed: 1 }
-            - { answer: "A,B,C", seed: 2 }
+            - { answer: "B", seed: 1 }
+            - { answer: "B,C,D", seed: 2 }
           rejected:
-            - { answer: "B,D", seed: 1 }
-            - { answer: "A", seed: 2 }
+            - { answer: "B,C", seed: 1 }
+            - { answer: "C,D", seed: 2 }
       - type: generated
         id: total-ja-nein
         given:
@@ -91,7 +91,7 @@ blocks:
         hint: Vergleiche bei jedem Strahl den Winkel mit dem Grenzwinkel seines Stoffs in der Tabelle.
         steps:
           - "Der Grenzwinkel von {{a.stoff}} ist {{a.grenz}}°, Strahl A trifft unter {{a.winkel}}° auf. Der Grenzwinkel von {{b.stoff}} ist {{b.grenz}}°, Strahl B trifft unter {{b.winkel}}° auf."
-          - "Total zurückgeworfen wird nur ein Strahl über dem Grenzwinkel: {{answer}}."
+          - "Total zurückgeworfen wird nur ein Strahl ab dem Grenzwinkel: {{answer}}."
       - type: vue-component
         id: licht-in-faser
         component: LichtAufgabe
@@ -111,7 +111,14 @@ blocks:
         task:
           text: "Licht läuft in {{e.wo}}. Strahl A läuft unter {{e.a}}° zur Achse, Strahl B unter {{e.b}}° zur Achse. Welche Strahlen bleiben im Lichtleiter?"
         answer: { value: "e.antwort", compare: { choice: [nur A, nur B, beide, keiner] } }
-        hint: "Rechne für jeden Strahl den Winkel zum Lot an der Wand aus. Vergleiche ihn mit dem Grenzwinkel des Stoffs in der Tabelle „Grenzwinkel gegen Luft (gerundet)“."
+        mistakes:
+          - value: '["keiner", "nur B", "nur A", "beide"][2 * (1 - e.ta) + e.tb]'
+            message: "Bei Strahl A stimmt es nicht. Der Grenzwinkel gilt zum Lot, nicht zur Achse: Winkel zum Lot = 90° minus Winkel zur Achse. Vergleiche diesen Winkel mit dem Grenzwinkel des Stoffs in der Tabelle."
+          - value: '["keiner", "nur B", "nur A", "beide"][2 * e.ta + 1 - e.tb]'
+            message: "Bei Strahl B stimmt es nicht. Der Grenzwinkel gilt zum Lot, nicht zur Achse: Winkel zum Lot = 90° minus Winkel zur Achse. Vergleiche diesen Winkel mit dem Grenzwinkel des Stoffs in der Tabelle."
+          - value: '["keiner", "nur B", "nur A", "beide"][2 * (1 - e.ta) + 1 - e.tb]'
+            message: "Bei beiden Strahlen stimmt es nicht. Hast du den Winkel zur Achse mit dem Grenzwinkel verglichen? Der Grenzwinkel gilt zum Lot, und das Lot steht senkrecht auf der Wand."
+        hint: "Das Lot steht senkrecht auf der Wand, die Achse läuft parallel zur Wand. Rechne darum für jeden Strahl: Winkel zum Lot = 90° minus Winkel zur Achse. Ist dieser Winkel so groß wie der Grenzwinkel des Stoffs oder größer (Tabelle „Grenzwinkel gegen Luft (gerundet)“), wird der Strahl total zurückgeworfen und bleibt drin."
         steps:
           - "Der Stoff ist {{e.stoff}}, sein Grenzwinkel ist {{e.grenz}}°. Strahl A: {{e.sa}}."
           - "Strahl B: {{e.sb}}. Also: {{answer}}."
@@ -143,7 +150,7 @@ blocks:
           - text: Er wird total zurückgeworfen, denn Wasser hat ab 47° Totalreflexion.
             correct: false
             info: Bei Wasser beginnt die Totalreflexion erst bei 49°. Den Grenzwinkel liest du in der Tabelle ab.
-        explanation: Totalreflexion gibt es erst über dem Grenzwinkel des Stoffs, bei Wasser über 49°.
+        explanation: Totalreflexion gibt es erst ab dem Grenzwinkel des Stoffs, bei Wasser ab 49°.
         links:
           - title: Totalreflexion (Wikipedia)
             url: "https://de.wikipedia.org/wiki/Totalreflexion"
@@ -159,7 +166,7 @@ blocks:
             info: Wie hart ein Stein ist, ändert den Weg des Lichts im Stein nicht. Wichtig ist, wie stark er das Licht bricht.
           - text: Sein Grenzwinkel ist groß, darum tritt das Licht gleich wieder aus.
             correct: false
-            info: Der Grenzwinkel von Diamant ist mit 24° kleiner als der von Glas mit 42°, nicht größer.
+            info: Der Grenzwinkel von Diamant ist mit 25° kleiner als der von Glas mit 42°, nicht größer.
           - text: Sein Grenzwinkel ist klein, darum wirft der Stein viel Licht zurück.
             correct: true
             info: Beim Diamant genügen schon kleine Winkel für Totalreflexion. Das Licht läuft oft im Stein hin und her und tritt an wenigen Stellen aus.

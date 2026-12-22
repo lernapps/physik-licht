@@ -11,9 +11,9 @@ blocks:
         text: |
           Nach dieser Seite kannst du das Reflexionsgesetz anwenden und den Weg des Lichts an einem Spiegel zeichnen. Du weißt schon, dass Licht [geradeaus läuft](/strahlen/geradlinige-lichtausbreitung/).
 
-          Stell dir vor, die Sonne scheint ins Klassenzimmer. Du hältst einen kleinen Taschenspiegel in die Sonne, und an der Tafel erscheint ein heller Fleck. Kippst du den Spiegel ein wenig, saust der Fleck weit über die Tafel.
+          Stell dir vor, die Sonne scheint ins Klassenzimmer. Du hältst einen kleinen Taschenspiegel in die Sonne, und an der Tafel erscheint ein heller Fleck.
 
-          Hier siehst du das von oben: Die Lampe ist die Sonne, die Skala in Grad ist die Tafel. Die gestrichelte Linie durch den Spiegel heißt **Lot**: Sie steht im Auftreffpunkt senkrecht auf dem Spiegel. Drehe den Spiegel mit dem Regler „Spiegel drehen“. Gepunktet siehst du Spiegel und Strahl „vorher“. Was glaubst du: Wie weit wandert der Strahl, wenn du den Spiegel um 10° drehst? Probiere es aus.
+          Hier siehst du das von oben: Die Lampe ist die Sonne, die Skala in Grad ist die Tafel. Die gestrichelte Linie durch den Spiegel heißt **Lot**: Sie steht im Auftreffpunkt senkrecht auf dem Spiegel. Drehe den Spiegel mit dem Regler „Spiegel drehen“: + dreht ihn im Uhrzeigersinn, − dagegen. Gepunktet siehst du Spiegel und Strahl „vorher“. Unter der Zeichnung stehen die Winkel zum Lot. Was glaubst du: Wie weit wandert der Strahl, wenn du den Spiegel um 10° drehst?
       - type: vue-component
         id: spiegel-ausprobieren
         component: Lichtbox
@@ -54,20 +54,20 @@ blocks:
     blocks:
       - type: single-choice
         id: tim-fehler
-        text: "Tim zeichnet einen Strahl, der unter 30° auf die Spiegelfläche trifft. Er schreibt: Einfallswinkel 30°, Ausfallswinkel 30°. Was ist falsch?"
+        text: "Tim zeichnet einen Strahl, der unter 30° zur Spiegelfläche auf den Spiegel trifft. Er schreibt: Einfallswinkel 30°, Ausfallswinkel 30°. Was ist richtig?"
         options:
-          - text: Der Ausfallswinkel müsste doppelt so groß wie der Einfallswinkel sein.
+          - text: Einfallswinkel 30°, Ausfallswinkel 30°, denn beide zählen von der Fläche.
             correct: false
-            info: Einfalls- und Ausfallswinkel sind gleich groß. Doppelt so groß ist erst der Winkel zwischen den beiden Strahlen.
-          - text: Die Winkel müssen vom Lot aus gemessen werden, nicht vom Spiegel.
+            info: Tim hat die 30° zwischen Strahl und Spiegelfläche gemessen. Einfalls- und Ausfallswinkel zählen aber vom Lot.
+          - text: Einfallswinkel 30°, Ausfallswinkel 60°, denn nur der zweite zählt vom Lot.
+            correct: false
+            info: Beide Winkel zählen vom selben Lot. Darum sind sie beim glatten Spiegel gleich groß.
+          - text: Einfallswinkel 60°, Ausfallswinkel 30°, denn nur der erste zählt vom Lot.
+            correct: false
+            info: Beide Winkel zählen vom selben Lot. Darum sind sie beim glatten Spiegel gleich groß.
+          - text: Einfallswinkel 60°, Ausfallswinkel 60°, denn beide zählen vom Lot.
             correct: true
-            info: Die 30° liegen zwischen Strahl und Spiegelfläche. Das Lot steht senkrecht auf der Fläche.
-          - text: Die Winkel müssen vom Spiegel aus gemessen werden, nicht vom Lot.
-            correct: false
-            info: Es ist umgekehrt. Einfalls- und Ausfallswinkel zählen immer vom Lot, das senkrecht auf dem Spiegel steht.
-          - text: Der Ausfallswinkel ist immer etwas kleiner als der Einfallswinkel.
-            correct: false
-            info: Beide Winkel sind beim glatten Spiegel gleich groß.
+            info: Das Lot steht senkrecht auf der Fläche. Vom Lot aus sind es 90° − 30° = 60°, für beide Strahlen.
         explanation: Einfalls- und Ausfallswinkel zählen immer zum Lot. Aus dem Winkel zur Spiegelfläche folgt der Winkel zum Lot.
         links:
           - title: Reflexion (Physik) (Wikipedia)
@@ -82,12 +82,12 @@ blocks:
           art: ausfall
         examples:
           accepted:
-            - { answer: 110, seed: 1 }
-            - { answer: 111, seed: 1 }
+            - { answer: 55, seed: 1 }
+            - { answer: 56, seed: 1 }
             - { answer: 35, seed: 2 }
             - { answer: 40, seed: 3 }
           rejected:
-            - { answer: 70, seed: 1 }
+            - { answer: 35, seed: 1 }
             - { answer: 70, seed: 2 }
             - { answer: 50, seed: 3 }
       - type: generated
@@ -143,14 +143,18 @@ blocks:
           c: { oneOf: [5, 10, 15] }
         where: ["a != c"]
         task:
-          text: "Ein Spiegel wird erst um {{a}}° nach rechts und dann um {{c}}° nach links gedreht. Um wie viel Grad hat sich der zurückgeworfene Strahl insgesamt nach rechts gedreht? Eine negative Zahl heißt: nach links."
+          text: "Ein Spiegel wird erst um {{a}}° im Uhrzeigersinn und dann um {{c}}° gegen den Uhrzeigersinn gedreht. Um wie viel Grad hat sich der zurückgeworfene Strahl insgesamt im Uhrzeigersinn gedreht? Eine negative Zahl heißt: gegen den Uhrzeigersinn."
         answer: { value: "2 * (a - c)", compare: { number: { format: integer, unit: "°" } } }
         mistakes:
           - value: "a - c"
             message: Du hast die Drehung des Spiegels angegeben. Der Strahl dreht sich weiter als der Spiegel.
           - value: "2 * (a + c)"
-            message: Du hast beide Drehungen zusammengezählt. Eine Drehung nach links macht die Drehung nach rechts zum Teil wieder rückgängig.
-        hint: Rechne erst die Gesamtdrehung des Spiegels aus, dann die des Strahls.
+            message: Du hast beide Drehungen zusammengezählt. Eine Drehung gegen den Uhrzeigersinn macht die Drehung im Uhrzeigersinn zum Teil wieder rückgängig.
+          - value: "2 * (c - a)"
+            message: "Die Größe stimmt, die Richtung nicht. Welche Drehung des Spiegels war größer: die im Uhrzeigersinn oder die dagegen? In diese Richtung dreht sich am Ende auch der Strahl. Gegen den Uhrzeigersinn schreibst du mit Minus."
+          - value: "c - a"
+            message: Du hast die Drehung des Spiegels angegeben, und die Richtung stimmt auch nicht. Der Strahl dreht sich doppelt so weit wie der Spiegel, in dieselbe Richtung.
+        hint: "Rechne erst aus, wie weit und in welche Richtung sich der Spiegel am Ende gedreht hat. Dann denk an die Regel im Kasten „Merke“: Der Strahl dreht sich doppelt so weit, in dieselbe Richtung."
         steps:
           - Der Spiegel dreht sich am Ende um {{a}}° minus {{c}}° nach rechts.
           - Der Strahl dreht sich doppelt so weit, also um {{answer}}°.

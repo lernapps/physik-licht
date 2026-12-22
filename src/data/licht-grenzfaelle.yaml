@@ -84,7 +84,7 @@
   }
 - {
     stoff: Diamant,
-    grenz: 24,
+    grenz: 25,
     winkel: 28,
     antwort: totalreflektiert,
     t: 1,
@@ -93,7 +93,7 @@
   }
 - {
     stoff: Diamant,
-    grenz: 24,
+    grenz: 25,
     winkel: 32,
     antwort: totalreflektiert,
     t: 1,
@@ -102,7 +102,7 @@
   }
 - {
     stoff: Diamant,
-    grenz: 24,
+    grenz: 25,
     winkel: 36,
     antwort: totalreflektiert,
     t: 1,
@@ -111,7 +111,7 @@
   }
 - {
     stoff: Diamant,
-    grenz: 24,
+    grenz: 25,
     winkel: 40,
     antwort: totalreflektiert,
     t: 1,
@@ -120,7 +120,7 @@
   }
 - {
     stoff: Diamant,
-    grenz: 24,
+    grenz: 25,
     winkel: 20,
     antwort: tritt aus,
     t: 0,
