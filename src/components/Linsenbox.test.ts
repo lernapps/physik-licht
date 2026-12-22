@@ -23,9 +23,13 @@ test("ohne Ergebnis zeigt die Box keinen Strahl; Hilfen und der Einfallstrahl st
   });
   expect(hilfen.map((l) => l.stil)).toEqual(["parallel", "mitte", "einfall"]);
   expect(hilfen.every((l) => !l.animiert)).toBe(true);
-  // der Parallelstrahl endet an der Linse, damit der Weg dahinter nicht verraten wird
-  expect(hilfen[0]!.punkte).toHaveLength(2);
-  expect(hilfen[0]!.punkte[1]!.x).toBeCloseTo(0, 9);
+  // die Hilfe ist die Konstruktion der Seite: der Parallelstrahl läuft hinter der Linse durch den rechten F weiter
+  const p = hilfen[0]!.punkte;
+  expect(p[1]!.x).toBeCloseTo(0, 9);
+  const [q, e] = [p[1]!, p[2]!];
+  expect(q.y + ((3 - q.x) / (e.x - q.x)) * (e.y - q.y)).toBeCloseTo(0, 9);
+  // der Einfallstrahl A endet vor „Prüfen“ an der Linse
+  expect(hilfen[2]!.punkte).toHaveLength(2);
 });
 
 test("mit Ergebnis laufen alle drei Hilfsstrahlen und treffen sich beim Bild", () => {

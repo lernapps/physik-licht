@@ -569,7 +569,8 @@ function augenPaare(faelle: readonly AugenFall[], salz: number): [AugenFall, Aug
   for (const a of faelle) for (const b of faelle) if (a !== b) liste.push([a, b]);
   return reihum(liste, ([a, b]) => `${a.lage},${b.lage}`, salz);
 }
-const BILDPUNKT = einmal(() => augenPaare(AUGEN_FAELLE(), 81));
+/** Mindestens ein Auge sieht einen nahen Gegenstand: dort liegt der Bildpunkt nicht bei F (nicht nur ablesen). */
+const BILDPUNKT = einmal(() => augenPaare(AUGEN_FAELLE(), 81).filter(([a, b]) => a.g > 0 || b.g > 0));
 
 const LAGE_OPTIONEN: Option[] = [
   { wert: "vor", text: "vor der Netzhaut" },
@@ -671,7 +672,7 @@ const NAH = einmal(() => {
   for (const L of [4, 4.5, 5, 5.5, 6, 6.5, 7])
     for (const g of GS.filter((x) => x >= 3)) {
       const scharf = halbe(9).filter((fe) => fe >= 1.5 && augeScharf(L, fe, g));
-      if (scharf.length !== 1 || scharf[0] === L) continue;
+      if (scharf.length !== 1 || scharf[0] === L || (scharf[0] as number) < 2.5) continue;
       liste.push({ L, g, fe: scharf[0] as number });
     }
   return reihum(liste, (c) => c.fe, 101);
@@ -679,10 +680,11 @@ const NAH = einmal(() => {
 
 function nah(seed: number): Task {
   const { L, g, fe } = nimm(NAH(), seed);
+  // der Regler startet am oberen Ende: weder die Lösung noch die Einstellung für die Ferne (die man selbst wählen kann)
   const a: Anzeige = {
     art: "auge",
     g,
-    f: L,
+    f: 9,
     L,
     quelleY: NAH_Y,
     zeigen: ["f"],
@@ -911,14 +913,6 @@ export const lageDerAnzeige = (a: Anzeige, brille = 0): "vor" | "auf" | "hinter"
 // ---------------------------------------------------------------------------------------------------------------
 // Rückmeldung: nennt den Fehler und den Gedanken der Seite, nie das Ergebnis
 
-const STRAHL_ART: Record<Hilfsstrahl, string> = {
-  parallel: "Er kommt parallel zur Achse. Lies im Abschnitt „Das Bild konstruieren“ nach, wohin so ein Strahl läuft.",
-  mitte:
-    "Er trifft die Linse genau in der Mitte. Lies im Abschnitt „Das Bild konstruieren“ nach, was dort mit ihm geschieht.",
-  brenn:
-    "Er geht vor der Linse durch den linken Brennpunkt F. Lies im Abschnitt „Das Bild konstruieren“ nach, wohin so ein Strahl läuft.",
-};
-
 export function reason(task: Task, answer: Answer, _props?: Props, _lang?: string): string | undefined {
   if (check(task, answer)) return undefined;
   const d = task.daten;
@@ -930,34 +924,31 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
         return "So weit hinten wie der Gegenstand vorn liegt das Bild nur, wenn der Gegenstand auf 2F steht. Setze den Parallelstrahl hinter der Linse fort und suche, wo er den Mittelpunktstrahl kreuzt.";
       return "Prüfe, ob sich Parallel- und Mittelpunktstrahl hinter der Linse wirklich an dieser Stelle kreuzen. Setze dazu den Parallelstrahl hinter der Linse fort: durch welchen Punkt der Achse läuft er?";
     case "bild":
-      if (typeof answer === "string" && answer.endsWith("-auf"))
+      if (d["zone"] !== "vor" && typeof answer === "string" && answer.endsWith("-auf"))
         return "Setze den Parallel- und den Mittelpunktstrahl von der Spitze hinter der Linse fort. Liegt ihr Kreuzungspunkt über oder unter der Achse?";
       return "Prüfe, wo der Gegenstand im Vergleich zu F und zu 2F steht. Die Tabelle „Wo der Gegenstand steht und wie das Bild aussieht“ sagt, wie das Bild dann aussieht.";
-    case "strahl": {
-      const e = String(d["einfall"]).split(",") as Hilfsstrahl[];
-      const a = teileVon(answer);
-      const r = teileVon(task.richtig);
-      const falsch = [0, 1].filter((i) => a[i] !== r[i]);
-      return falsch.map((i) => `Strahl ${i === 0 ? "A" : "B"}: ${STRAHL_ART[e[i] as Hilfsstrahl]}`).join(" ");
-    }
+    case "strahl":
+      // nennt nicht, welcher Teil falsch ist: sonst ginge der zweite Versuch durch Ausschließen
+      return "Mindestens ein Weg stimmt nicht. Sieh bei jedem Strahl nach, wie er auf die Linse trifft: parallel zur Achse, genau auf die Mitte oder durch den linken F. Für jede dieser Arten steht der Weg hinter der Linse im Abschnitt „Das Bild konstruieren“.";
     case "abdecken": {
       const a = String(answer);
-      const linse = d["deckLinse"] !== "keine";
-      const gegenstand = d["deckGegenstand"] !== "keine";
+      const dl = d["deckLinse"] as Deck;
+      const dg = d["deckGegenstand"] as Deck;
+      const dunkel = a.endsWith("dunkel");
+      const teil = a.startsWith("oben") ? "oben" : a.startsWith("unten") ? "unten" : "keine";
       const teile: string[] = [];
-      if (linse && !a.endsWith("dunkel"))
+      if (dl !== "keine" && !dunkel)
         teile.push(
-          "Ein Teil der Linse ist abgedeckt: Von jedem Punkt des Gegenstands kommen weniger Strahlen an. Lies im Abschnitt „Linse abdecken“ nach, was das für das Bild heißt.",
+          "Ein Teil der Linse ist abgedeckt: Von jedem Punkt des Gegenstands kommen weniger Strahlen an. Lies im Abschnitt „Linse abdecken“ nach, was das für die Helligkeit heißt.",
         );
-      if (!linse && a.endsWith("dunkel"))
-        teile.push("Die Linse ist ganz frei: Durch sie kommt so viel Licht wie vorher.");
-      if (!gegenstand && a !== "dunkel" && a !== "hell")
+      if (dl === "keine" && dunkel) teile.push("Die Linse ist ganz frei: Durch sie kommt so viel Licht wie vorher.");
+      if (dg === "keine" && teil !== "keine")
         teile.push(
           "Der Gegenstand ist ganz frei. Jeder Punkt von ihm schickt Strahlen durch den offenen Teil der Linse.",
         );
-      if (gegenstand && (a === "dunkel" || a === "hell"))
+      if (dg !== "keine" && teil === "keine")
         teile.push("Ein Teil des Gegenstands ist abgedeckt: Von dort kommt gar kein Licht.");
-      if (gegenstand && (a.startsWith("oben") || a.startsWith("unten")))
+      if (dg !== "keine" && teil !== "keine" && teil !== kehr(dg))
         teile.push(
           "Prüfe, wo der abgedeckte Teil im Bild liegt: Die Tabelle der Seite sagt, wie das Bild auf dem Schirm steht.",
         );
@@ -965,32 +956,10 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
     }
     case "naeher":
       return "Der Schirm wird neu eingestellt. Lies in der Zeichnung ab, wo der Gegenstand jetzt im Vergleich zu F und 2F steht, und suche in der Tabelle „Wo der Gegenstand steht und wie das Bild aussieht“, wo dann der Schirm steht.";
-    case "bildpunkt": {
-      const a = teileVon(answer);
-      const r = teileVon(task.richtig);
-      return [0, 1]
-        .filter((i) => a[i] !== r[i])
-        .map((i) => {
-          const fern = Number(d[`g${i + 1}`]) === 0;
-          return `Auge ${i === 0 ? "A" : "B"}: ${
-            fern
-              ? "Ein ferner Gegenstand schickt parallele Strahlen. Wo treffen sich parallele Strahlen hinter der Linse? Vergleiche diese Stelle mit der Netzhaut."
-              : "Ein naher Gegenstand schickt auseinanderlaufende Strahlen. Ihr Bildpunkt liegt weiter hinten als der Brennpunkt F. Vergleiche mit der Netzhaut."
-          }`;
-        })
-        .join(" ");
-    }
-    case "brille": {
-      const a = teileVon(answer);
-      const r = teileVon(task.richtig);
-      return [0, 1]
-        .filter((i) => a[i] !== r[i])
-        .map(
-          (i) =>
-            `Auge ${i === 0 ? "A" : "B"}: Prüfe zuerst, wo der Bildpunkt ohne Brille liegt: Parallele Strahlen treffen sich im Brennpunkt F. Muss er nach vorn, nach hinten oder gar nicht rücken? Der Kasten „Merke“ sagt, welche Linse ihn wohin schiebt.`,
-        )
-        .join(" ");
-    }
+    case "bildpunkt":
+      return "Mindestens ein Auge stimmt nicht. Ein ferner Gegenstand schickt parallele Strahlen: Sie treffen sich im Brennpunkt F. Bei einem nahen Gegenstand liegt der Bildpunkt weiter hinten als F. Vergleiche bei jedem Auge diese Stelle mit der Netzhaut.";
+    case "brille":
+      return "Mindestens eine Brille stimmt nicht. Prüfe bei jedem Auge zuerst, wo der Bildpunkt ohne Brille liegt: Parallele Strahlen treffen sich im Brennpunkt F. Muss er nach vorn, nach hinten oder gar nicht rücken? Der Kasten „Merke“ sagt, welche Linse ihn wohin schiebt.";
     case "nah":
       if (typeof answer === "number" && Math.abs(answer - Number(d["L"])) < 0.25)
         return "So ist die Augenlinse für ferne Gegenstände eingestellt. Der Pfeil ist nah: Seine Strahlen laufen auseinander, die Linse muss stärker brechen.";

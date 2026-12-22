@@ -8,7 +8,7 @@ import type { Element, V, Weg } from "./Licht.ts";
 export type Deck = "keine" | "oben" | "unten";
 /** Was die Linsenbox zeigt und was Lernende stellen dürfen (Props von Linsenbox.vue). */
 export type Zeige = "zweif" | "bild" | "strahlen" | "f" | "bildpunkt" | "konstruktion" | "hoehe";
-export type Stell = "g" | "f" | "schirm" | "deck" | "fe" | "gAuge" | "brille";
+export type Stell = "g" | "f" | "schirm" | "deck" | "deckG" | "fe" | "gAuge" | "brille";
 
 /** Halbe Höhe der Sammellinse und Höhe des Gegenstandpfeils in Kästchen. */
 export const HALB = 3.5;

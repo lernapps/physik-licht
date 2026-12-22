@@ -75,6 +75,7 @@ const gW = ref(props.g);
 const fW = ref(props.f);
 const sW = ref(props.schirm ?? 1);
 const deckW = ref<Deck>(props.deckLinse ?? "keine");
+const deckGW = ref<Deck>(props.deckGegenstand ?? "keine");
 const gA = ref(props.g <= 0 ? 14 : props.g);
 const brilleW = ref<"keine" | "sammel" | "zerstreu">(
   props.brille ? (props.brille > 0 ? "sammel" : "zerstreu") : "keine",
@@ -83,12 +84,13 @@ const hParallel = ref(false);
 const hMitte = ref(false);
 const staerke = computed(() => Math.abs(props.brille || props.brilleStaerke || 12));
 watch(
-  () => [props.g, props.f, props.schirm, props.deckLinse, props.brille],
+  () => [props.g, props.f, props.schirm, props.deckLinse, props.deckGegenstand, props.brille],
   () => {
     gW.value = props.g;
     fW.value = props.f;
     sW.value = props.schirm ?? 1;
     deckW.value = props.deckLinse ?? "keine";
+    deckGW.value = props.deckGegenstand ?? "keine";
     gA.value = props.g <= 0 ? 14 : props.g;
     brilleW.value = props.brille ? (props.brille > 0 ? "sammel" : "zerstreu") : "keine";
   },
@@ -99,7 +101,7 @@ const linse = computed(() => ({
   f: fW.value,
   s: props.schirm === undefined ? null : sW.value,
   deckLinse: deckW.value,
-  deckGegenstand: props.deckGegenstand ?? "keine",
+  deckGegenstand: deckGW.value,
   G: H.value,
 }));
 const brilleF = computed(() =>
@@ -173,7 +175,7 @@ const alleLinien = computed<Linie[]>(() =>
         einfallVoll: sieht.value,
         konstruktion: sieht.value && zg("konstruktion"),
       })
-  ).map((l) => ({ ...l, punkte: imRahmen(l.punkte, X_RECHTS, Y_UNTEN, Y_OBEN) })),
+  ).map((l) => ({ ...l, punkte: imRahmen(l.punkte, l.name ? X_RECHTS - 0.9 : X_RECHTS, Y_UNTEN, Y_OBEN) })),
 );
 const gesamt = computed(() => gesamtWeg(alleLinien.value));
 const lage = computed(() => lageBei(ms.value, gesamt.value));
@@ -205,9 +207,9 @@ function ende(p: readonly V[]): { spitze: string; nx: number; ny: number } | nul
   const Y = sy(b.y);
   const f = (z: number) => z.toFixed(1);
   const spitze = `M${f(X - 7 * ux - 4 * uy)} ${f(Y - 7 * uy + 4 * ux)} L${f(X)} ${f(Y)} L${f(X - 7 * ux + 4 * uy)} ${f(Y - 7 * uy - 4 * ux)}`;
-  // der Name steht links neben der Laufrichtung, ein Stück vor der Spitze
-  const nx = Math.min(W - 8, Math.max(8, X - 20 * ux + 10 * uy));
-  const ny = Math.min(HM - 30, Math.max(14, Y - 20 * uy - 10 * ux + 4));
+  // der Name steht hinter der Spitze, in Laufrichtung (rechts ist dafür Platz gelassen)
+  const nx = Math.min(W - 6, Math.max(8, X + 8 * ux + 3));
+  const ny = Math.min(HM - 30, Math.max(14, Y + 8 * uy + 5));
   return { spitze, nx, ny };
 }
 const sichtLinien = computed(() => {
@@ -224,7 +226,7 @@ const sichtLinien = computed(() => {
     for (let j = 0; j < i; j++) {
       const a = namen[j]!;
       const b = namen[i]!;
-      if (Math.abs(a.nx - b.nx) < 14 && b.ny - a.ny < 14) {
+      if (Math.abs(a.nx - b.nx) < 16 && b.ny - a.ny < 14) {
         if (a.ny - 14 >= 14) a.ny -= 14;
         else b.ny = a.ny + 14;
       }
@@ -251,7 +253,12 @@ const legende = computed(() =>
 );
 /** Das Bild der Spitze, wenn es konstruiert wird (Aufgabe Bildhöhe): erst, wenn das Licht dort ist. */
 const konstruiertesBild = computed(() =>
-  !istAuge.value && zg("konstruktion") && sieht.value && fertig.value && gW.value > fW.value
+  !istAuge.value &&
+  (zg("konstruktion") || (zg("strahlen") && props.schirm === undefined)) &&
+  sieht.value &&
+  fertig.value &&
+  gW.value > fW.value &&
+  bildSpitze(linse.value).x <= X_RECHTS
     ? bildSpitze(linse.value)
     : null,
 );
@@ -324,7 +331,7 @@ const regler = computed<Regler[]>(() => {
   if (st("g")) mk("g", "Gegenstandsweite g", 2, 12, gW.value);
   if (st("f")) mk("f", "Brennweite f", 1.5, 4, fW.value);
   if (st("schirm")) mk("schirm", "Schirm", 1, 9, sW.value);
-  if (st("fe")) mk("fe", "Brennweite f", 1.5, 9, fW.value);
+  if (st("fe")) mk("fe", "Brennweite f", 2, 9, fW.value);
   if (st("gAuge"))
     mk("gAuge", "Gegenstandsweite g", 3, 14, gA.value, gA.value >= 14 ? "sehr weit weg" : `${zahl(gA.value)} Kästchen`);
   return liste;
@@ -337,6 +344,10 @@ function setze(key: Stell, wert: number): void {
   else gA.value = w;
   emit("stell", key, w);
 }
+const wahlDeckG = (d: Deck) => {
+  deckGW.value = d;
+  emit("stell", "deckG", d);
+};
 const wahlDeck = (d: Deck) => {
   deckW.value = d;
   emit("stell", "deck", d);
@@ -370,7 +381,6 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
         <line v-for="t in raster" :key="'ry' + t" :x1="sx(xl)" :y1="sy(t)" :x2="sx(X_RECHTS)" :y2="sy(t)" />
       </g>
       <line :x1="sx(xl)" :y1="sy(0)" :x2="sx(X_RECHTS)" :y2="sy(0)" class="achse" />
-      <text x="10" :y="istAuge ? sy(-2.8) : sy(0) + 16" class="klein halo">Achse</text>
       <g>
         <line
           v-for="t in ticks"
@@ -438,17 +448,17 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
           <path :d="symbol(0, HALB, true)" class="linse" />
           <rect
             v-if="deckW === 'oben'"
-            :x="sx(0) - 6"
+            :x="sx(0) - 8"
             :y="sy(HALB)"
-            width="12"
+            width="16"
             :height="sy(0) - sy(HALB)"
             class="deckel"
           />
           <rect
             v-if="deckW === 'unten'"
-            :x="sx(0) - 6"
+            :x="sx(0) - 8"
             :y="sy(0)"
-            width="12"
+            width="16"
             :height="sy(0) - sy(HALB)"
             class="deckel"
           />
@@ -459,7 +469,7 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
             :cx="sx((-1.2 + netzhaut + 0.7) / 2)"
             :cy="sy(0)"
             :rx="((netzhaut + 1.9) / 2) * k"
-            :ry="4.2 * k"
+            :ry="3.8 * k"
             class="augapfel"
           />
           <line :x1="sx(netzhaut)" :y1="sy(3.6)" :x2="sx(netzhaut)" :y2="sy(-3.6)" class="netzhaut" />
@@ -469,11 +479,17 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
         <!-- Gegenstand -->
         <template v-if="!istAuge || Number.isFinite(auge.g)">
           <path :d="pfeil(-(istAuge ? auge.g : gW), 0, istAuge ? auge.quelleY : H)" class="gegenstand" />
-          <text v-if="!istAuge && zg('hoehe')" :x="Math.max(4, sx(-gW) - 4)" :y="sy(H) - 6" class="klein halo">
+          <text
+            v-if="!istAuge && zg('hoehe')"
+            :x="sx(-gW) > 56 ? sx(-gW) - 6 : sx(-gW) + 6"
+            :y="sy(H / 2) + 5"
+            :text-anchor="sx(-gW) > 56 ? 'end' : 'start'"
+            class="klein halo"
+          >
             G = {{ zahl(H) }}
           </text>
           <rect
-            v-if="!istAuge && deckGegenstand === 'oben'"
+            v-if="!istAuge && deckGW === 'oben'"
             :x="sx(-gW) - 6"
             :y="sy(H)"
             width="12"
@@ -481,7 +497,7 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
             class="deckel"
           />
           <rect
-            v-if="!istAuge && deckGegenstand === 'unten'"
+            v-if="!istAuge && deckGW === 'unten'"
             :x="sx(-gW) - 6"
             :y="sy(H / 2)"
             width="12"
@@ -511,9 +527,9 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
         <g v-if="konstruiertesBild">
           <path :d="pfeil(konstruiertesBild.x, 0, konstruiertesBild.y)" class="gegenstand" />
           <text
-            :x="sx(konstruiertesBild.x) + 7"
-            :y="sy(konstruiertesBild.y / 2) + 5"
-            text-anchor="start"
+            :x="sx(konstruiertesBild.x)"
+            :y="Math.min(HM - 30, Math.max(sy(konstruiertesBild.y) + 15, sy(0) + 36))"
+            text-anchor="middle"
             class="klein halo"
           >
             Bild
@@ -531,9 +547,9 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
           <text
             v-for="s in istAuge ? [1] : [-1, 1]"
             :key="'ft' + s"
-            :x="sx(s * fW)"
+            :x="sx(s * fW) + (istAuge && Math.abs(fW - netzhaut) < 1 ? -5 : 0)"
             :y="sy(0) + 20"
-            text-anchor="middle"
+            :text-anchor="istAuge && Math.abs(fW - netzhaut) < 1 ? 'end' : 'middle'"
             class="klein halo"
           >
             F
@@ -552,7 +568,9 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
           </text>
         </g>
 
-        <text v-if="istAuge" :x="sx(netzhaut)" :y="sy(3.6) + 12" text-anchor="middle" class="klein halo">Netzhaut</text>
+        <text v-if="istAuge" :x="sx(netzhaut) - 6" :y="sy(3.6) + 12" text-anchor="end" class="klein halo">
+          Netzhaut
+        </text>
         <text
           v-if="istAuge && auge.brille !== 0"
           :x="sx(BRILLE_X)"
@@ -583,10 +601,10 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
         <rect x="10" :y="HM + 26" width="140" height="92" class="kasten" />
         <rect x="170" :y="HM + 26" width="140" height="92" class="kasten" />
         <circle cx="80" :cy="BILD_Y" r="2" class="punkt-voll" />
-        <circle v-if="!(bildDa && !abb.real)" cx="240" :cy="BILD_Y" r="2" class="punkt-voll" />
+        <circle v-if="bildDa && abb.real" cx="240" :cy="BILD_Y" r="2" class="punkt-voll" />
         <path :d="`M80 ${BILD_Y} V${hoehePx(H)} m-4 7 l4 -7 l4 7`" class="gegenstand" />
         <rect
-          v-if="deckGegenstand === 'oben'"
+          v-if="deckGW === 'oben'"
           x="73"
           :y="hoehePx(H)"
           width="14"
@@ -594,7 +612,7 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
           class="deckel"
         />
         <rect
-          v-if="deckGegenstand === 'unten'"
+          v-if="deckGW === 'unten'"
           x="73"
           :y="hoehePx(H / 2)"
           width="14"
@@ -631,7 +649,13 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
       </g>
     </svg>
 
-    <ul v-if="legende.length" class="legende" aria-label="Legende der Strahlen">
+    <ul class="legende" aria-label="Legende der Linien">
+      <li>
+        <svg viewBox="0 0 30 8" width="30" height="8" aria-hidden="true">
+          <line x1="1" y1="4" x2="29" y2="4" class="achse" />
+        </svg>
+        <span>Achse</span>
+      </li>
       <li v-for="e in legende" :key="e.stil">
         <svg viewBox="0 0 30 8" width="30" height="8" aria-hidden="true">
           <line x1="1" y1="4" x2="29" y2="4" :class="['strahl', e.stil]" />
@@ -640,7 +664,7 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
       </li>
     </ul>
 
-    <div v-if="regler.length || st('deck') || st('brille') || (hilfe ?? []).length" class="regler">
+    <div v-if="regler.length || st('deck') || st('deckG') || st('brille') || (hilfe ?? []).length" class="regler">
       <div v-for="r in regler" :key="r.key" class="reihe">
         <span class="kopf"
           >{{ r.label }}: <b>{{ r.text }}</b></span
@@ -665,6 +689,12 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
           <input type="radio" :name="gruppe + 'd'" :checked="deckW === d" @change="wahlDeck(d)" /><span>{{ t }}</span>
         </label>
       </fieldset>
+      <fieldset v-if="st('deckG')" class="wahl">
+        <legend>Gegenstand abdecken</legend>
+        <label v-for="[d, t] in DECKEN" :key="d">
+          <input type="radio" :name="gruppe + 'g'" :checked="deckGW === d" @change="wahlDeckG(d)" /><span>{{ t }}</span>
+        </label>
+      </fieldset>
       <fieldset v-if="st('brille')" class="wahl">
         <legend>Brille</legend>
         <label v-for="[b, t] in BRILLEN" :key="b">
@@ -675,7 +705,7 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
       </fieldset>
       <div v-if="(hilfe ?? []).length" class="wahl hilfen">
         <label v-if="(hilfe ?? []).includes('parallel')"
-          ><input v-model="hParallel" type="checkbox" /><span>Parallelstrahl bis zur Linse zeigen</span></label
+          ><input v-model="hParallel" type="checkbox" /><span>Parallelstrahl zeigen</span></label
         >
         <label v-if="(hilfe ?? []).includes('mitte')"
           ><input v-model="hMitte" type="checkbox" /><span>Mittelpunktstrahl zeigen</span></label
@@ -758,7 +788,7 @@ svg {
 .deckel {
   /* grau gefüllt: Gegenstand im Licht, hier die Abdeckung */
   fill: currentColor;
-  fill-opacity: 0.5;
+  fill-opacity: 0.65;
   stroke: currentColor;
   stroke-width: 1.5;
 }
@@ -784,8 +814,9 @@ svg {
 }
 /* gepunktet: vorher oder danach (Legende des Leitfadens) */
 .geist {
-  stroke-dasharray: 1.5 3;
-  opacity: 0.7;
+  stroke-dasharray: 2 3;
+  stroke-linecap: round;
+  stroke-width: 3;
 }
 .schirm {
   stroke: currentColor;
