@@ -173,7 +173,8 @@ const SCHIRM = einmal(() => {
         if (b < 2 || b > 9 || Math.abs(b - g) < 1 || Math.abs(b - f) < 1 || Math.abs(b - 2 * f) < 0.5) continue;
         if ((G * b) / g > 3.4 || (G * f) / (g - f) > 3.2) continue;
         const scharf = halbe(9).filter((s) => s >= 1 && scharfBei(g, f, G, s));
-        if (scharf.length !== 1) continue;
+        // die Bildweite liegt nah an einer Reglerstellung: zwei Nachbarstellungen sind nie gleich gut vertretbar
+        if (scharf.length !== 1 || Math.abs(b - (scharf[0] as number)) > 0.15) continue;
         liste.push({ f, g, G, b, s: scharf[0] as number });
       }
   return reihum(liste, (c) => c.s, 31);
@@ -669,10 +670,12 @@ interface NahFall {
 }
 const NAH = einmal(() => {
   const liste: NahFall[] = [];
-  for (const L of [4, 4.5, 5, 5.5, 6, 6.5, 7])
+  for (const L of [3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8])
     for (const g of GS.filter((x) => x >= 3)) {
       const scharf = halbe(9).filter((fe) => fe >= 1.5 && augeScharf(L, fe, g));
       if (scharf.length !== 1 || scharf[0] === L || (scharf[0] as number) < 2.5) continue;
+      // die genaue Brennweite liegt nah an der Reglerstellung, die Nachbarstellungen sind klar falsch
+      if (Math.abs((g * L) / (g + L) - (scharf[0] as number)) > 0.15) continue;
       liste.push({ L, g, fe: scharf[0] as number });
     }
   return reihum(liste, (c) => c.fe, 101);
@@ -1020,7 +1023,7 @@ const lang = (task: Task): string => {
     case "brille":
       return `${auge(d, 1)} ${auge(d, 2)}`;
     case "nah":
-      return `Netzhaut ${n("L")} Kästchen hinter der Linse, Pfeil ${n("g")} Kästchen vor der Linse. Die Brennweite steht zuerst auf ${n("L")} Kästchen.`;
+      return `Netzhaut ${n("L")} Kästchen hinter der Linse, Pfeil ${n("g")} Kästchen vor der Linse. Die Brennweite steht zuerst auf 9 Kästchen.`;
     default:
       return `${gf}. F ist auf beiden Seiten der Linse markiert.`;
   }

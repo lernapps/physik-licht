@@ -131,7 +131,7 @@ blocks:
             info: Rot wird am wenigsten abgelenkt. Blau wird am stärksten abgelenkt.
           - text: Unten, denn Rot wird am stärksten zur Basis abgelenkt.
             correct: false
-            info: Wer am stärksten zur Basis abgelenkt wird, liegt am weitesten oben. Das ist Blau, nicht Rot.
+            info: Prüfe, welcher Anteil am stärksten zur Basis abgelenkt wird und wo die Basis bei diesem Prisma liegt.
         explanation: Das Prisma lenkt zur Basis hin ab, am wenigsten den roten Anteil. Steht die Spitze unten, liegt Rot darum unten.
       - type: vue-component
         id: filter-im-spektrum
@@ -187,15 +187,15 @@ blocks:
         id: modell-grenze
         text: Welche Frage beantwortet das Strahlenmodell nicht?
         options:
-          - text: Welche Farbe hat ein roter Körper im grünen Licht?
+          - text: Wohin läuft ein Strahl, der schräg auf einen Spiegel trifft?
             correct: false
-            info: Der rote Körper wirft nur Rot zurück. Das folgt aus den Anteilen, dafür reicht das Modell.
+            info: Das sagt das Reflexionsgesetz für Strahlen. Dafür reicht das Modell.
           - text: Warum wird Blau im Glas stärker gebrochen als Rot?
             correct: true
             info: Das Modell nimmt die Brechzahl je Anteil als gegeben hin. Den Grund sagt das Strahlenmodell nicht; es braucht eine Größe, die die Farben unterscheidet.
-          - text: Welche Farbe zeigt der Schirm hinter zwei Filtern?
+          - text: Knickt ein Strahl beim Eintritt ins Wasser zum Lot hin?
             correct: false
-            info: Das zeigt, was durch beide Filter geht. Dafür reicht das Modell.
+            info: Das sagt die Regel der Brechung für Strahlen. Dafür reicht das Modell.
           - text: Wo liegt der Schatten hinter einem Gegenstand?
             correct: false
             info: Das zeigen Strahlen, die am Gegenstand vorbeilaufen. Dafür reicht das Modell.

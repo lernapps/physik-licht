@@ -174,10 +174,10 @@ blocks:
           frage: "Stelle den Schirm mit dem Regler „Schirm“ dorthin, wo das Bild scharf wird. Lies g und f an den Kästchen ab. Kreuze die Hilfsstrahlen an: Wo sie sich kreuzen, liegt der Bildpunkt."
         examples:
           accepted:
-            - { answer: 7.5, seed: 1 }
-            - { answer: 3.5, seed: 3 }
+            - { answer: 5.5, seed: 1 }
+            - { answer: 6, seed: 3 }
           rejected:
-            - { answer: 5, seed: 1 }
+            - { answer: 3.5, seed: 1 }
             - { answer: 8, seed: 3 }
       - type: vue-component
         id: halbe-linse

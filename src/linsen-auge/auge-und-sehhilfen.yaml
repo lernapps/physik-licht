@@ -147,11 +147,11 @@ blocks:
           frage: Stelle den Regler „Brennweite f“ so ein, dass das Bild des Pfeils auf der Netzhaut liegt. Die Hilfsstrahlen zum Ankreuzen zeigen, wo.
         examples:
           accepted:
-            - { answer: 3, seed: 1 }
-            - { answer: 3, seed: 3 }
+            - { answer: 3.5, seed: 1 }
+            - { answer: 4.5, seed: 3 }
           rejected:
             - { answer: 5.5, seed: 1 }
-            - { answer: 5, seed: 3 }
+            - { answer: 6.5, seed: 3 }
       - type: single-choice
         id: buch-und-berg
         text: Du liest ein Buch und schaust dann aus dem Fenster auf einen fernen Berg. Was macht deine Augenlinse, und warum?

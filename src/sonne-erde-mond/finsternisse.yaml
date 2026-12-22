@@ -23,7 +23,7 @@ blocks:
           stellbar: [stellung, monate]
           zeigen: [ergebnis]
         nojs: |
-          Die Mondbahn ist etwa 5° gegen die Erdbahnebene geneigt. Bei Neumond oder Vollmond stehen Sonne, Mond und Erde von oben in einer Reihe, aber von der Seite liegt der Mond meist über oder unter der Erdbahnebene. Nur wenn er höchstens 1,5° darüber oder darunter steht (im Finsternis-Streifen), gibt es eine Finsternis.
+          Die Mondbahn ist etwa 5° gegen die Erdbahnebene geneigt. Bei Neumond oder Vollmond stehen Sonne, Mond und Erde von oben in einer Reihe, aber von der Seite liegt der Mond meist über oder unter der Erdbahnebene. Nur wenn er höchstens 1,5° darüber oder darunter steht (im Finsternis-Streifen), gibt es eine Finsternis. Ganz in den Kernschatten der Erde taucht der Vollmond nur bis etwa 1°; darüber streift er nur den Halbschatten und wird kaum dunkler.
           Im Monat 0 liegt der Mond bei Neumond im Streifen: Sonnenfinsternis. 1 bis 5 Monate später liegt er bei Neumond darüber oder darunter. Nach 6 und nach 12 Monaten liegt er bei Neumond wieder im Streifen. Bei Vollmond gibt es eine Mondfinsternis nach 0, 5 und 11 Monaten.
   - type: section
     id: erklaerung
@@ -96,10 +96,10 @@ blocks:
           frage: Die Zeichnung zeigt vier Stellungen von der Seite, mit der Höhe des Monds über oder unter der Erdbahnebene. Was gibt es bei jeder Stellung? Wähle für jede eine Antwort.
         examples:
           accepted:
-            - { answer: "M-S-K-K", seed: 1 }
+            - { answer: "S-M-K-K", seed: 1 }
             - { answer: "K-S-K-K", seed: 2 }
           rejected:
-            - { answer: "M-S-S-S", seed: 1 }
+            - { answer: "M-S-K-K", seed: 1 }
             - { answer: "S-S-S-M", seed: 2 }
       - type: single-choice
         id: jeder-neumond

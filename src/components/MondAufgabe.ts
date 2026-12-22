@@ -239,6 +239,8 @@ function tage(seed: number): Task {
 export const BUCHSTABEN = ["A", "B", "C", "D"];
 /** Höhen in der Linie (unter 1,5°) und außerhalb, nah an der Grenze: Augenmaß reicht nicht, die Zahl in der Zeichnung entscheidet. */
 const INNEN = [1, 1.2, 1.3];
+/** Bei Vollmond liegen die Höhen in der Linie unter 1°: dann steht der Mond im Kernschatten der Erde. */
+const INNEN_VOLL = [0.5, 0.8, 1];
 const AUSSEN_NAH = [1.7, 1.8, 2];
 const AUSSEN = [1.8, 2, 2.5, 3];
 /** Wie viele Stellungen eine Finsternis ergeben, reihum über die Seeds. */
@@ -261,8 +263,10 @@ function finsternisAufgabe(seed: number): Task {
     const roh: Omit<Stellung, "name">[] = [];
     for (let i = 0; i < 4; i++) {
       const innen = i < k;
-      const betrag = innen ? wahl(INNEN) : i === k ? wahl(AUSSEN_NAH) : wahl(AUSSEN);
-      roh.push({ lage: next() < 0.5 ? "neu" : "voll", hoehe: (next() < 0.5 ? -1 : 1) * betrag });
+      const lage = next() < 0.5 ? "neu" : "voll";
+      // eine Mondfinsternis im Kernschatten der Erde gibt es nur bis etwa 1°; darüber streift der Mond nur den Halbschatten
+      const betrag = innen ? wahl(lage === "voll" ? INNEN_VOLL : INNEN) : i === k ? wahl(AUSSEN_NAH) : wahl(AUSSEN);
+      roh.push({ lage, hoehe: (next() < 0.5 ? -1 : 1) * betrag });
     }
     // Liegen zwei oder mehr in der Linie, ist mindestens ein Neumond und ein Vollmond dabei.
     const lagen = new Set(roh.slice(0, k).map((r) => r.lage));

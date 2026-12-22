@@ -166,7 +166,7 @@ blocks:
             info: Wie hart ein Stein ist, ändert den Weg des Lichts im Stein nicht. Wichtig ist, wie stark er das Licht bricht.
           - text: Sein Grenzwinkel ist groß, darum tritt das Licht gleich wieder aus.
             correct: false
-            info: Der Grenzwinkel von Diamant ist mit 24° kleiner als der von Glas mit 42°, nicht größer.
+            info: Vergleiche in der Tabelle den Grenzwinkel von Diamant mit dem von Glas.
           - text: Sein Grenzwinkel ist klein, darum wirft der Stein viel Licht zurück.
             correct: true
             info: Beim Diamant genügen schon kleine Winkel für Totalreflexion. Das Licht läuft oft im Stein hin und her und tritt an wenigen Stellen aus.

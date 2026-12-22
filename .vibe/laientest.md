@@ -124,3 +124,18 @@ Behoben sofort (Kapitel 3, von mir): Gradzeichen, Minuszeichen U+2212 und „+�
 | Textmenge | Hinweise „über 350 Wörter“ auf mehreren Seiten | Geschichte, Bedienung und durchgerechnetes Beispiel sind verlangt; nur Hinweis |
 
 Nicht mehr geprüft: ein zweiter fremder Laientest nach diesen Korrekturen (Vorgabe: höchstens einer je Kapitel). Die Korrekturen sind durch Tests (naive Löser, feste Antwort, Pools, Vorlesetext gegen Zeichnung) und Bildschirmfotos bei 360 px abgesichert.
+
+### Fachprüfung Kapitel 2 bis 5 (ein frischer Sub-Agent, je Übung mindestens 6 Aufgaben nachgerechnet)
+
+Breit geprüft (Nr. 1–40 bzw. 1–60): `schattengroesse`, `brechungswinkel-vergleich`, `weg-an-der-grenze`, `total-ja-nein`, `faser-hoechstwinkel`, `bildhoehe`, `schirm-vorhersagen`. Ergebnis: **keine falsche Lösung**. Tabellenwerte der Grenzwinkel (49°, 42°, 24°) und die genauen Werte (48,6°, 41,8°, 24,4°) geben in keiner Aufgabe verschiedene Antworten; Diamant steht wieder mit 24° in der Tabelle (Modell n = 2,42).
+
+Behoben:
+- Vorlesetext von `linse-nachstellen` nannte den Startwert falsch (5,5 statt 9 Kästchen).
+- Mondfinsternis bei 1,2° über der Ebene: Der Vollmond streift dort nur den Halbschatten. Bei Vollmond liegen die Höhen „in der Linie“ jetzt bis 1°, die Seite sagt das in einem Satz.
+- Mehrdeutige Rundung bei `schirm-vorhersagen` (z. B. b = 4,29: 4 und 4,5 beide vertretbar) und `linse-nachstellen`: nur Fälle, deren genauer Wert höchstens 0,15 Kästchen neben der Reglerstellung liegt.
+- `finsternisse-zaehlen`: keine Vielfachen von 6 Monaten mehr (dort war „etwa alle 6 Monate“ mehrdeutig); Antworten 0 bis 4, keine über 30 %.
+- Rückmeldungen, die die Lösung verrieten (`lot-senkrecht` D, `tim-fehler` B und C, `diamant-funkelt` C, `regenbogen-prisma` D, `stab-im-wasser` C, `muenze-im-becher` A): nennen jetzt den Gedanken, nicht die Gegenantwort.
+- `modell-grenze`: zwei Optionen gehörten zum Modell der drei Anteile; jetzt reine Strahlenfragen.
+- „Reflexion wie ein Spiegel“ für farbige Körper und „eine Malfarbe verschluckt nur“ präzisiert.
+
+Anteil der Übungen über das Wiederholen hinaus: je Seite 6/7 bis 8/8. Bleibt: Das Auge rechnet im Modell mit 24 mm Bildweite (Linse vorne), echte Netzhautbilder sind kleiner; die Seite nennt es Modell.

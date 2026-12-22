@@ -61,10 +61,10 @@ blocks:
             info: Tim hat die 30° zwischen Strahl und Spiegelfläche gemessen. Einfalls- und Ausfallswinkel zählen aber vom Lot.
           - text: Einfallswinkel 30°, Ausfallswinkel 60°, denn nur der zweite zählt vom Lot.
             correct: false
-            info: Beide Winkel zählen vom selben Lot. Darum sind sie beim glatten Spiegel gleich groß.
+            info: Prüfe, von welcher Linie aus der Einfallswinkel zählt und von welcher der Ausfallswinkel.
           - text: Einfallswinkel 60°, Ausfallswinkel 30°, denn nur der erste zählt vom Lot.
             correct: false
-            info: Beide Winkel zählen vom selben Lot. Darum sind sie beim glatten Spiegel gleich groß.
+            info: Prüfe, von welcher Linie aus der Einfallswinkel zählt und von welcher der Ausfallswinkel.
           - text: Einfallswinkel 60°, Ausfallswinkel 60°, denn beide zählen vom Lot.
             correct: true
             info: Das Lot steht senkrecht auf der Fläche. Vom Lot aus sind es 90° − 30° = 60°, für beide Strahlen.
@@ -134,7 +134,7 @@ blocks:
             info: Der Einfallswinkel ist 0°, also ist auch der Ausfallswinkel 0°. Der Strahl läuft auf dem Lot zurück.
           - text: Zurück zur Lampe, denn der Spiegel dreht jeden Strahl einmal um.
             correct: false
-            info: Der Weg stimmt, die Begründung nicht. Der Spiegel dreht nicht jeden Strahl um, jeder Strahl folgt dem Reflexionsgesetz.
+            info: Der Spiegel dreht nicht jeden Strahl um. Ein schräger Strahl läuft auf der anderen Seite des Lots weiter; jeder Strahl folgt dem Reflexionsgesetz.
         explanation: Bei senkrechtem Einfall sind Einfalls- und Ausfallswinkel 0°. Der Strahl läuft auf demselben Weg zurück.
       - type: generated
         id: drehung-zweimal

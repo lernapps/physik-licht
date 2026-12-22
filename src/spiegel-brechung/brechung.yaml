@@ -140,7 +140,7 @@ blocks:
             info: In der Reihenfolge Luft, Wasser, Glas, Diamant steht Diamant hinter Wasser. In den Stoff, der stärker bricht, knickt der Strahl zum Lot hin.
           - text: Vom Lot weg, denn Diamant bricht schwächer als Wasser.
             correct: false
-            info: Diamant bricht das Licht am stärksten von allen Stoffen auf dieser Seite, auch stärker als Wasser.
+            info: Prüfe in der Reihenfolge der Stoffe auf dieser Seite, wo Diamant und wo Wasser steht.
           - text: Geradeaus, denn beide Stoffe sind durchsichtig.
             correct: false
             info: Auch zwischen zwei durchsichtigen Stoffen knickt der Strahl, wenn sie das Licht verschieden stark brechen.
@@ -166,7 +166,7 @@ blocks:
         options:
           - text: Unter weniger als 30° zum Lot, denn Wasser bricht stärker als Glas.
             correct: false
-            info: Es ist umgekehrt. In der Reihenfolge Luft, Wasser, Glas, Diamant bricht Glas stärker als Wasser.
+            info: Prüfe in der Reihenfolge Luft, Wasser, Glas, Diamant, welcher der beiden Stoffe das Licht stärker bricht.
           - text: Unter weniger als 30° zum Lot, denn ins Wasser knickt Licht zum Lot hin.
             correct: false
             info: Zum Lot hin knickt Licht, wenn es aus der Luft ins Wasser geht. Hier kommt es aus dem Glas, und Glas bricht stärker als Wasser.
