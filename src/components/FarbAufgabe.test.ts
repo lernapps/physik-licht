@@ -96,15 +96,16 @@ for (const art of ARTEN) {
 // ergeben. Wo das Modell weniger hergibt, steht die Zahl hier mit Grund.
 const sicht = (t: Task) => [t.szene, t.spitzeNach, t.zusatz];
 const POOL: Record<Art, number> = {
-  anteil: 67,
+  // Fälle mit Farben, die man ohne die Tabelle falsch zerlegt (gelb), sind wenige; sonst trifft das Wortgefühl zu oft
+  anteil: 26,
   // 13 Lichter mal 7 Körper; mehr Fälle lassen die Grenzen für die Alltagsantworten nicht zu (Körperfarbe, Lichtfarbe)
   koerper: 48,
   kette: 67,
   // vier Lampen mit mindestens zwei Anteilen mal vier Lagen des Prismas; die ungedrehte Lage „Spitze oben“ ist selten
-  prisma: 15,
+  prisma: 8,
   // nur Fälle, die Regenbogen und gezeichnete Lage nicht lösen, und jede Stelle höchstens bei 28 %: das Modell hat drei
   // Stellen, davon ist die Mitte immer grün
-  spektrumfilter: 27,
+  spektrumfilter: 20,
   spektrumkoerper: 34,
 };
 for (const art of ARTEN)
@@ -162,14 +163,14 @@ test("prisma: die Lösung folgt aus der Rechnung des Prismas in der Lage nach de
   }
 });
 
-test("prisma und Filter: die meisten Aufgaben fragen nach dem gedrehten Prisma, die Zeichnung zeigt es erst nach „Prüfen“", () => {
+test("prisma und Filter: die Zeichnung zeigt die Lage, nach der die Aufgabe fragt; meist liegt die Spitze unten", () => {
   for (const art of ["prisma", "spektrumfilter"] as Art[]) {
-    const gedreht = alle(art).filter((t) => t.spitzeNach !== undefined);
-    expect(gedreht.length / seeds.length).toBeGreaterThan(0.6);
-    for (const t of gedreht) {
-      expect(t.spitzeNach).not.toBe(t.szene.spitze);
-      expect(t.zusatz).toContain(`nach ${t.spitzeNach}`);
+    const aufgaben = alle(art);
+    for (const t of aufgaben) {
+      expect(t.spitzeNach).toBeUndefined();
+      expect(t.zusatz).not.toContain("gedreht");
     }
+    expect(aufgaben.filter((t) => t.szene.spitze === "unten").length / seeds.length).toBeGreaterThan(0.6);
   }
 });
 
@@ -198,10 +199,9 @@ test("spektrumkoerper: rückwärts ist die Karte so gefärbt wie ihre hellen Fle
 });
 
 test("Malkasten: Gelb und Blau ergeben „Grün“ nur als falsche Option, und die Rückmeldung nennt den Fehler", () => {
-  const mal = alle("kette").filter(
-    (t) => String(t.daten["filter"]).split("+").includes("RG") && String(t.daten["filter"]).split("+").includes("B"),
-  );
-  expect(mal.length).toBeGreaterThan(1);
+  const mal = alle("kette").filter((t) => ["RG+B", "B+RG"].includes(String(t.daten["filter"])));
+  // Malkasten-Denken soll hier oft falsch liegen: Gelb und Blau kommt vor
+  expect(mal.length).toBeGreaterThan(0);
   for (const t of mal) {
     expect(t.optionen.some((o) => o.wert === "grün")).toBe(true);
     expect(t.richtig).toBe("dunkel");

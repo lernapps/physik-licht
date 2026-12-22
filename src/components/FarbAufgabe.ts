@@ -60,7 +60,7 @@ export interface Task {
   naivMehr: Answer[];
   daten: Record<string, string | number>;
   fall: string;
-  /** Nach „Prüfen“ zeigt die Zeichnung diese Lage des Prismas (die Aufgabe fragt nach der gedrehten Lage). */
+  /** Nicht mehr gesetzt: Die Zeichnung zeigt immer die gefragte Lage des Prismas. */
   spitzeNach?: Spitze;
 }
 
@@ -165,16 +165,17 @@ const einmal = <T>(f: () => T): (() => T) => {
 
 const STELLEN: Stelle[] = ["oben", "Mitte", "unten"];
 const andere = (s: Spitze): Spitze => (s === "oben" ? "unten" : "oben");
-/** Die Lagen vorher → nachher: D gedreht von oben nach unten, O gedreht von unten nach oben, U und P ungedreht. */
+/**
+ * Die Lagen des Prismas: U Spitze unten, P Spitze oben. Die Zeichnung zeigt immer die Lage, nach der die Aufgabe fragt
+ * (Laientest Runde 2: ein gedrehtes Prisma, das erst nach „Prüfen“ gedreht erscheint, führte beim Ablesen in die Irre).
+ */
 const LAGEN: Record<string, { vorher: Spitze; nachher: Spitze }> = {
-  D: { vorher: "oben", nachher: "unten" },
-  O: { vorher: "unten", nachher: "oben" },
   U: { vorher: "unten", nachher: "unten" },
   P: { vorher: "oben", nachher: "oben" },
 };
-/** 20 Aufgaben: 12 D, 3 O, 4 U, 1 P. Mit der Spitze oben enden 4 von 20 (Regenbogen-Reihenfolge), ungedreht sind 5. */
-const LAGE_FOLGE = "DUDODDUDPDDODUDDODUD";
-const dreh = (spitze: Spitze): string => `Das Prisma wird gedreht: Die Spitze zeigt dann nach ${spitze}. `;
+/** 20 Aufgaben: 16 mit der Spitze unten, 4 mit der Spitze oben (dort stimmt die Regenbogen-Reihenfolge). */
+const LAGE_FOLGE = "UUUPUUUUPUUUUPUUUUPU";
+const dreh = (_spitze: Spitze): string => "";
 /** Die Stellen, an denen die Anteile `l` auf dem Schirm liegen, bei dieser Lage des Prismas, von oben nach unten. */
 const stellenVon = (spitze: Spitze, l: string): Stelle[] => {
   const sz = prismaSzene(spitze);
@@ -253,6 +254,16 @@ function vorgang(ding: Ding, lampe: string, x: string, a: Anteil): Vorgang | und
 }
 const vorgangWert = (v: readonly [Vorgang, Vorgang]): string => v.join("|");
 
+/**
+ * Ohne die Tabelle: Wer „gelb“ für eine eigene Farbe hält, findet darin weder Rot noch Grün; türkis und magenta kennt man
+ * aus dem Malkasten als Grün und Blau, Rot und Blau. So antwortet man nach Wortgefühl, Anteil für Anteil.
+ */
+const LAIE: Record<string, string> = { R: "R", G: "G", B: "B", RG: "", GB: "GB", RB: "RB", RGB: "RGB" };
+function laienVorgang(f: VorgangFall): string {
+  const x = LAIE[norm(f.x)] ?? "";
+  return vorgangWert(f.paar.map((a) => (x.includes(a) ? EIGENER[f.ding] : "Absorption")) as [Vorgang, Vorgang]);
+}
+
 const VORGANG_FAELLE = einmal(() => {
   const liste: VorgangFall[] = [];
   const dinge: [Ding, readonly string[], readonly string[]][] = [
@@ -268,10 +279,10 @@ const VORGANG_FAELLE = einmal(() => {
           const v2 = vorgang(ding, lampe, x, paar[1]);
           if (v1 && v2) liste.push({ ding, lampe, x, paar, loesung: [v1, v2] });
         }
-  // Schlüssel: „beide wie das Ding“ (TT, RR, EE) zählt als eine Gruppe, damit die Alltagsantwort selten richtig ist
-  return reihum(
+  // Merkmale: die Lösung und die Alltagsantworten (alles wie das Ding; Farbe nach Wortgefühl ohne die Tabelle)
+  return auswahl(
     liste,
-    (f) => (f.loesung[0] === f.loesung[1] && f.loesung[0] !== "Absorption" ? "gleich" : vorgangWert(f.loesung)),
+    (f) => merkmaleVon(vorgangWert(f.loesung), [vorgangWert([EIGENER[f.ding], EIGENER[f.ding]]), laienVorgang(f)]),
     31,
   );
 });
@@ -321,11 +332,14 @@ function anteil(seed: number): Task {
     art: "anteil",
     szene: s,
     namen: true,
-    zusatz: `Was geschieht am ${DING_NAME[f.ding]} mit dem Anteil ${name[a1]} und mit dem Anteil ${name[a2]}?`,
+    zusatz:
+      f.ding === "S"
+        ? `Ein Anteil kann von der Lampe kommen oder vom Leuchtschild selbst. Welcher Vorgang gehört am Leuchtschild zum Anteil ${name[a1]}, welcher zum Anteil ${name[a2]}?`
+        : `Was geschieht am ${DING_NAME[f.ding]} mit dem Anteil ${name[a1]} und mit dem Anteil ${name[a2]}?`,
     optionen,
     richtig,
     naivWert: vorgangWert([eigen, eigen]),
-    naivMehr: [],
+    naivMehr: [laienVorgang(f)],
     daten: { ding: f.ding, lampe: f.lampe, x: f.x, paar: f.paar.join("") },
     fall: richtig,
   };
@@ -411,31 +425,51 @@ const ende = ([l, f]: KettenFall): string => kette({ lampe: l, filter: [...f], s
 const letzterFilter = ([, f]: KettenFall): string => norm(f[f.length - 1] as string);
 const ersterFilter = ([, f]: KettenFall): string => norm(f[0] as string);
 const mischung = ([, f]: KettenFall): string => f.reduce((a, x) => vereine(a, x), "");
-const KETTEN_FAELLE = einmal(() => {
-  const alle = [...ketten([WEISS], [2, 3]), ...ketten(["RG", "GB", "RB"], [2])];
-  const n = (c: KettenFall) => [letzterFilter(c), ersterFilter(c), mischung(c)].includes(ende(c));
-  const klassen: Record<string, KettenFall[]> = {
-    M: alle.filter((c) => malkastenGruen(c[1])),
-    D: alle.filter((c) => ende(c) === "" && !malkastenGruen(c[1])),
-    // eine Farbe, die weder der letzte noch der erste Filter hat und die nicht die Mischung ist
-    T: alle.filter((c) => ende(c) !== "" && !n(c)),
-    G: alle.filter((c) => ende(c) !== "" && n(c)),
-  };
-  for (const [k, l] of Object.entries(klassen)) klassen[k] = reihum(l, (c) => farbname(ende(c)), 50 + k.charCodeAt(0));
-  return klassen;
-});
-// 20 Aufgaben: 11 T, 4 D, 1 M (dunkel), 4 G
-const KETTEN_FOLGE = "TDTGTMTDTGTTDTGTTDGT";
+/** Mischen wie im Malkasten (Farbnamen paarweise), soweit es dort eine Farbe dieser Seite ergibt. */
+const MAL: Record<string, string> = {
+  "gelb+blau": "grün",
+  "gelb+türkis": "grün",
+  "gelb+magenta": "rot",
+  "türkis+magenta": "blau",
+  "rot+blau": "magenta",
+  "blau+grün": "türkis",
+  "grün+gelb": "grün",
+  "grün+türkis": "grün",
+  "blau+türkis": "blau",
+};
+const malMisch = (a: string, b: string): string | undefined => (a === b ? a : (MAL[`${a}+${b}`] ?? MAL[`${b}+${a}`]));
+/** Die Filterfarben der Reihe nach im Malkasten gemischt; `undefined`, wo der Malkasten keine Farbe dieser Seite gibt. */
+const malkasten = ([, f]: KettenFall): string | undefined =>
+  f
+    .slice(1)
+    .reduce<string | undefined>(
+      (m, x) => (m === undefined ? undefined : malMisch(m, farbname(x))),
+      farbname(f[0] as string),
+    );
+const kettenNaiv = (c: KettenFall): string[] => [
+  farbname(letzterFilter(c)),
+  farbname(mischung(c)),
+  farbname(ersterFilter(c)),
+  malkasten(c) ?? "–",
+];
+const KETTEN_FAELLE = einmal(() =>
+  auswahl(
+    [...ketten([WEISS], [2, 3]), ...ketten(["RG", "GB", "RB"], [2])],
+    (c) => merkmaleVon(farbname(ende(c)), kettenNaiv(c)),
+    51,
+  ),
+);
 
 function filterkette(seed: number): Task {
   const next = zufall(seed);
-  const [klasse, fall] = takt(seed, KETTEN_FOLGE, KETTEN_FAELLE());
+  const fall = nimm(KETTEN_FAELLE(), seed);
   const [lampe, filter] = fall;
   const richtig = farbname(ende(fall));
   const letzter = farbname(letzterFilter(fall));
   const erster = farbname(ersterFilter(fall));
   const misch = farbname(mischung(fall));
-  const fehler = klasse === "M" ? ["grün", letzter, misch, erster] : [letzter, misch, erster, "dunkel"];
+  const mal = malkasten(fall);
+  const fehler = [...(mal !== undefined ? [mal] : []), letzter, misch, erster, "dunkel"];
   return {
     art: "kette",
     szene: szene({
@@ -450,7 +484,7 @@ function filterkette(seed: number): Task {
     optionen: farbwahl(next, richtig, fehler),
     richtig,
     naivWert: letzter,
-    naivMehr: [misch, erster],
+    naivMehr: [misch, erster, mal ?? "–"],
     daten: { lampe, filter: filter.join("+") },
     fall: ende(fall) === "" ? "dunkel" : "licht",
   };
@@ -501,7 +535,7 @@ function prisma(seed: number): Task {
   const { vorher, nachher } = LAGEN[lage] as { vorher: Spitze; nachher: Spitze };
   const richtig = reihe(nachher, lampe);
   const regenbogen = reihe("oben", lampe);
-  const gezeigt = reihe(vorher, lampe);
+  const gezeigt = reihe(andere(nachher), lampe);
   const fehlerDrei = lampe.length === 2 ? [`${lampe[0]}-${ohne(WEISS, lampe)}`] : [];
   return {
     art: "prisma",
@@ -517,7 +551,7 @@ function prisma(seed: number): Task {
     optionen: prismaOptionen(next, lampe, richtig, [regenbogen, gezeigt, reihe(andere(nachher), lampe), ...fehlerDrei]),
     richtig,
     naivWert: regenbogen,
-    naivMehr: [gezeigt],
+    naivMehr: [],
     daten: { spitze: vorher, nachher, lampe, lage },
     fall: nachher === "oben" ? "standard" : "gedreht",
     ...(vorher !== nachher && { spitzeNach: nachher }),
@@ -534,12 +568,13 @@ interface StellenFall {
 }
 const SPEKTRUM_LAMPEN = ["RGB", "RG", "GB", "RB", "R", "G", "B"];
 /** Die Lösung und die Antworten ohne die Seite: Regenbogen-Reihenfolge, Lage wie gezeichnet, die Lampe nicht beachtet. */
-function filterWerte(f: StellenFall): { richtig: string; naiv: string[]; ohneLampe: string } {
+function filterWerte(f: StellenFall): { richtig: string; naiv: string[]; ohneLampe: string; gezeigt: string } {
   const { vorher, nachher } = LAGEN[f.lage] as { vorher: Spitze; nachher: Spitze };
   const an = schnitt(f.lampe, f.x);
   return {
     richtig: stellenWert(stellenVon(nachher, an)),
-    naiv: [stellenWert(stellenVon("oben", an)), stellenWert(stellenVon(vorher, an))],
+    naiv: [stellenWert(stellenVon("oben", an))],
+    gezeigt: stellenWert(stellenVon(vorher, an)),
     ohneLampe: stellenWert(stellenVon(nachher, f.x)),
   };
 }
@@ -561,7 +596,8 @@ function spektrumfilter(seed: number): Task {
   const { vorher, nachher } = LAGEN[lage] as { vorher: Spitze; nachher: Spitze };
   const w = filterWerte(f);
   const { richtig, ohneLampe } = w;
-  const [regenbogen, gezeigt] = w.naiv as [string, string];
+  const [regenbogen] = w.naiv as [string];
+  const gezeigt = stellenWert(stellenVon(andere(nachher), schnitt(f.lampe, f.x)));
   return {
     art: "spektrumfilter",
     szene: szene({
@@ -577,7 +613,7 @@ function spektrumfilter(seed: number): Task {
     optionen: stellenwahl(next, richtig, [regenbogen, ohneLampe, gezeigt]),
     richtig,
     naivWert: regenbogen,
-    naivMehr: [gezeigt],
+    naivMehr: [],
     daten: { spitze: vorher, nachher, lampe: f.lampe, filter: f.x, lage, ohneLampe },
     fall: nachher === "oben" ? "standard" : "gedreht",
     ...(vorher !== nachher && { spitzeNach: nachher }),
@@ -735,11 +771,9 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
     }
     case "prisma":
       if (falsch)
-        return d["lage"] === "D" || d["lage"] === "U"
-          ? "So liegen die Farben im Regenbogen. Beim Prisma zählt die Ablenkung: Es lenkt zur Basis hin ab, Rot am wenigsten. Wo liegt die Basis, wenn die Spitze nach unten zeigt?"
-          : `Das Prisma zerlegt nur, was im Licht steckt. ${TABELLE}`;
-      if (answer === naivAlle(task)[1])
-        return "So liegen die Farben, wie das Prisma gezeichnet ist. Nach dem Drehen liegt die Basis auf der anderen Seite. Zu ihr hin lenkt das Prisma ab, Rot am wenigsten.";
+        return "So liegen die Farben im Regenbogen. Beim Prisma zählt die Ablenkung: Es lenkt zur Basis hin ab, Rot am wenigsten. Wo liegt die Basis, wenn die Spitze nach unten zeigt?";
+      if (answer === reihe(andere(d["nachher"] as Spitze), String(d["lampe"])))
+        return "Die Reihenfolge stimmt, aber sie steht auf dem Kopf. Wo liegt die Basis des Prismas? Zu ihr hin lenkt es ab, Rot am wenigsten, Blau am stärksten.";
       return `Das Prisma zerlegt nur, was im Licht steckt, und lenkt zur Basis hin ab: Blau am stärksten, Rot am wenigsten. ${TABELLE}`;
     case "spektrumfilter":
       if (falsch)
@@ -854,7 +888,7 @@ const ABOUT: Record<Art, { task: string; mistake: string }> = {
       "„Filter färben das Licht“: es wählt die Farbe des letzten Filters. Oder es mischt wie im Malkasten (Gelb und Blau ergeben Grün).",
   },
   prisma: {
-    task: "Farbiges oder weißes Licht fällt auf ein Prisma, meist wird es gedreht; die Strahlen tragen erst nach „Prüfen“ Namen. Das Kind wählt die Reihenfolge der Farben auf dem Schirm.",
+    task: "Farbiges oder weißes Licht fällt auf ein Prisma, meist mit der Spitze unten; die Strahlen tragen erst nach „Prüfen“ Namen. Das Kind wählt die Reihenfolge der Farben auf dem Schirm.",
     mistake: "Es nimmt die Reihenfolge des Regenbogens („Rot oben“) und beachtet nicht, wie das Prisma steht.",
   },
   spektrumfilter: {
