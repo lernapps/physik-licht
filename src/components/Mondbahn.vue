@@ -1,13 +1,15 @@
 <script setup lang="ts">
 // Die Mondbahn: Draufsicht auf Sonne, Erde und Mond, daneben der Mond, wie die Erde ihn sieht, und die Seitenansicht der
-// geneigten Bahn für Finsternisse. Hell ist das leere Feld, dunkel ist schraffiert. Die Rechnung steht in Mond.ts, dieselbe,
-// mit der MondAufgabe prüft. Was Lernende stellen dürfen, steht in `stellbar`.
+// geneigten Bahn für Finsternisse. Linien und Flächen nach der Legende des Inhaltsleitfadens: Sonnenlicht durchgezogen mit
+// Pfeil, Bahn dünn durchgezogen, Erdbahnebene strichpunktiert, Nachtseite dunkel gefüllt, der Finsternis-Streifen hell
+// gefüllt. Die Rechnung steht in Mond.ts, dieselbe, mit der MondAufgabe prüft. Was Lernende stellen dürfen, steht in
+// `stellbar`.
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import Mondscheibe from "./Mondscheibe.vue";
 import {
+  GRENZE,
   MARKEN,
   SCHRITT,
-  anteil,
   bahnPunkt,
   dauerVon,
   finsternis,
@@ -21,30 +23,31 @@ import {
 import { rad } from "./Licht.ts";
 
 type Stell = "winkel" | "stellung" | "monate";
-type Zeige = "marken" | "scheibe" | "angaben" | "sichtlinie" | "ergebnis";
+type Zeige = "marken" | "scheibe" | "angaben" | "ergebnis";
 
 const props = defineProps<{
   /** Was die Zeichnung zeigt, für Bildschirmleser. */
   name: string;
   /** phasen: Draufsicht mit der Scheibe; finsternis: Draufsicht und Seitenansicht der geneigten Bahn. */
   ansicht: "phasen" | "finsternis";
-  /** Die Stellung des Monds in Grad: 0 Neumond, 90 erstes Viertel, 180 Vollmond. */
+  /** Die Stellung des Monds in Grad, von der Sonne aus gezählt: 0 Neumond, 90 erstes Viertel, 180 Vollmond. */
   winkel?: number;
+  /**
+   * Aus welcher Richtung die Sonne scheint, in Grad gegen den Uhrzeigersinn von links (0: links, 90: unten, 180: rechts,
+   * 270: oben). Die Marken bleiben, wo sie sind: Marke 1 liegt immer links.
+   */
+  sonne?: number;
   /** Monate nach einer Finsternis am Knoten (Seitenansicht). */
   monate?: number;
   /** Was Lernende ändern dürfen. winkel: Regler und Knöpfe; stellung: Neumond oder Vollmond; monate: Regler. */
   stellbar?: Stell[];
   /** Was sichtbar ist. */
   zeigen?: Zeige[];
-  /** Die Beschriftung der acht Marken (Aufgaben nummerieren sie verschoben). Leer: keine Beschriftung. */
-  markenNamen?: string[];
   /** Der Mond fehlt in der Zeichnung (Aufgaben lassen ihn weg, bis die Antwort da ist). */
   ohneMond?: boolean;
-  /** Eine Zeile unter der Draufsicht, zum Beispiel „in 11 Tagen“. */
+  /** Eine Zeile unter der Draufsicht, zum Beispiel „Gesucht: in 11 Tagen“. */
   etikett?: string;
-  /** Die Unterschrift der Mondscheibe. */
-  scheibenText?: string;
-  /** Die Marken sind antippbar; `gewaehlt` ist die gewählte Marke (0 bis 7). */
+  /** Die Marken sind antippbar; `gewaehlt` ist die gewählte Marke (0 bis 7, 0 ist Marke 1). */
   waehlbar?: boolean;
   gewaehlt?: number;
   /** Zählt hoch, wenn der Mond in Echtzeit von Neumond bis `winkel` laufen soll, zum Beispiel nach „Prüfen“. */
@@ -124,35 +127,72 @@ function stellung(neu: number): void {
   w.value = neu;
 }
 
-// ---- Draufsicht
-const W = 320;
-const CX = 190;
-const CY = 100;
+// ---- Draufsicht: die Erde in (0, 0), die viewBox umfasst alles
 const R = 68;
-const mond = computed(() => bahnPunkt(wn.value, R));
-const marken = Array.from({ length: MARKEN }, (_, i) => {
-  const p = bahnPunkt(markenWinkel(i), R);
-  const t = bahnPunkt(markenWinkel(i), R + 19);
-  return { i, x: CX + p.x, y: CY + p.y, tx: CX + t.x, ty: CY + t.y + 4 };
+const SONNE_ABSTAND = 160;
+const s = computed(() => norm(props.sonne ?? 0));
+const P = (a: number, r: number) => bahnPunkt(a, r);
+const sonneP = computed(() => P(s.value, SONNE_ABSTAND));
+const mond = computed(() => P(s.value + wn.value, R));
+/** Der Name „Mond“ steht über dem Mond, in der unteren Hälfte darunter: Die Nummern der Marken stehen innen. */
+const mondName = computed(() => {
+  const m = mond.value;
+  return { x: m.x, y: m.y > 0.3 * R ? m.y + 24 : m.y - 14 };
 });
-const strahlen = [-48, -24, 0, 24, 48].map((dy) => CY + dy);
+const marken = Array.from({ length: MARKEN }, (_, i) => {
+  const p = P(markenWinkel(i), R);
+  const t = P(markenWinkel(i), R - 19);
+  return { i, x: p.x, y: p.y, tx: t.x, ty: t.y + 5 };
+});
+/** Fünf parallele Strahlen von der Sonne zur Erde; sie enden vor den Nummern der Marken. */
+const strahlen = computed(() => {
+  const d = { x: -sonneP.value.x / SONNE_ABSTAND, y: -sonneP.value.y / SONNE_ABSTAND };
+  const q = { x: -d.y, y: d.x };
+  return [-44, -22, 0, 22, 44].map((o) => ({
+    x1: -d.x * (SONNE_ABSTAND - 20) + q.x * o,
+    y1: -d.y * (SONNE_ABSTAND - 20) + q.y * o,
+    x2: -d.x * (R + 34) + q.x * o,
+    y2: -d.y * (R + 34) + q.y * o,
+  }));
+});
+/** Der Name „Sonne“: unter der Sonne, wenn sie links oder rechts steht, rechts daneben, wenn sie oben oder unten steht, sonst außen. */
+const sonneName = computed(() => {
+  const p = sonneP.value;
+  if (Math.abs(p.x) > 0.9 * SONNE_ABSTAND) return { x: p.x, y: p.y + 32, anker: "middle", x0: p.x - 24, x1: p.x + 24 };
+  if (Math.abs(p.y) > 0.9 * SONNE_ABSTAND) return { x: p.x + 20, y: p.y + 5, anker: "start", x0: p.x, x1: p.x + 70 };
+  const a = P(s.value, SONNE_ABSTAND + 40);
+  return { x: a.x, y: a.y + 5, anker: "middle", x0: a.x - 24, x1: a.x + 24 };
+});
+const box = computed(() => {
+  const xs = [-R - 30, R + 30, sonneP.value.x - 20, sonneP.value.x + 20, sonneName.value.x0, sonneName.value.x1];
+  const ys = [-R - 30, R + 36, sonneP.value.y - 20, sonneP.value.y + 20, sonneName.value.y - 14, sonneName.value.y + 6];
+  const x0 = Math.min(...xs);
+  const y0 = Math.min(...ys);
+  const x1 = Math.max(...xs);
+  const y1 = Math.max(...ys) + (props.etikett ? 20 : 0);
+  return { x0, y0, b: x1 - x0, h: y1 - y0 };
+});
+/** Drehung der Tagseite: Die helle Hälfte zeigt zur Sonne (SVG dreht im Uhrzeigersinn, die Winkel hier dagegen). */
+const drehung = computed(() => -s.value);
 const phase = computed(() => phasenName(wn.value));
-const prozent = computed(() => Math.round(anteil(wn.value) * 100));
 
-// ---- Seitenansicht: die Höhe ist fünfmal so groß gezeichnet wie in Wirklichkeit
-const HOEHENFAKTOR = 5;
-const SY = 70;
-const hoeheMm = (grad: number) => HOEHENFAKTOR * R * Math.sin(rad(grad));
+// ---- Seitenansicht: die Höhe ist siebenmal so groß gezeichnet wie in Wirklichkeit
+const HOEHENFAKTOR = 7;
+const SW = 350;
+const SX = 234;
+const SR = 64;
+const SY = 72;
+const hoeheMm = (grad: number) => HOEHENFAKTOR * SR * Math.sin(rad(grad));
 const lage = computed(() => {
   const g = hoeheGrad(wn.value, monate.value);
-  return { x: CX - R * Math.cos(rad(wn.value)), y: SY - hoeheMm(g), grad: g };
+  return { x: SX - SR * Math.cos(rad(wn.value)), y: SY - hoeheMm(g), grad: g };
 });
-const bandBreite = hoeheMm(1.5);
+const bandBreite = hoeheMm(GRENZE);
 const schleife = computed(() => {
   // die Bahn von der Seite: eine flache Schleife; ihre Lage hängt vom Monat ab
   const punkte: string[] = [];
   for (let a = 0; a <= 360; a += 10)
-    punkte.push(`${(CX - R * Math.cos(rad(a))).toFixed(1)} ${(SY - hoeheMm(hoeheGrad(a, monate.value))).toFixed(1)}`);
+    punkte.push(`${(SX - SR * Math.cos(rad(a))).toFixed(1)} ${(SY - hoeheMm(hoeheGrad(a, monate.value))).toFixed(1)}`);
   return "M" + punkte.join("L");
 });
 const ergebnis = computed(() => finsternis(wn.value, monate.value));
@@ -173,111 +213,116 @@ const ergebnisText = computed(() => {
 
 const beschreibung = computed(() =>
   props.ansicht === "phasen"
-    ? `${props.name}. Der Mond steht ${tageSeit(wn.value).toFixed(1).replace(".", ",")} Tage nach Neumond auf der Bahn, ${phase.value}.`
+    ? `${props.name}. ${props.ohneMond ? "" : `Der Mond steht ${tageSeit(wn.value).toFixed(1).replace(".", ",")} Tage nach Neumond auf der Bahn, ${phase.value}.`}`
     : `${props.name}. ${ergebnisText.value}`,
+);
+const seitenText = computed(
+  () =>
+    `Seitenansicht: links die Sonne, rechts die Erde, die Erdbahnebene als Linie, darum der Finsternis-Streifen. ${ergebnisText.value}`,
 );
 </script>
 
 <template>
   <div class="mondbahn">
     <div class="zeile">
-      <svg :viewBox="`0 0 ${W} 200`" role="img" :aria-label="beschreibung" class="bild draufsicht">
+      <svg
+        :viewBox="`${box.x0} ${box.y0} ${box.b} ${box.h}`"
+        role="img"
+        :aria-label="beschreibung"
+        class="bild draufsicht"
+      >
         <defs>
-          <pattern :id="'sch' + id" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="4" class="linie" />
-          </pattern>
           <marker :id="'pf' + id" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
             <path d="M0 0L8 4L0 8Z" fill="currentColor" />
           </marker>
         </defs>
         <!-- Sonne mit Strahlen -->
-        <circle cx="24" :cy="CY" r="15" class="hellflaeche" />
-        <text x="24" :y="CY + 31" text-anchor="middle" class="klein">Sonne</text>
+        <circle :cx="sonneP.x" :cy="sonneP.y" r="15" class="hellflaeche" />
+        <text :x="sonneName.x" :y="sonneName.y" :text-anchor="sonneName.anker" class="klein">Sonne</text>
         <line
-          v-for="y in strahlen"
-          :key="y"
-          x1="46"
-          :x2="CX - R - 28"
-          :y1="y"
-          :y2="y"
+          v-for="(l, i) in strahlen"
+          :key="i"
+          :x1="l.x1"
+          :y1="l.y1"
+          :x2="l.x2"
+          :y2="l.y2"
           class="strahl"
           :marker-end="`url(#pf${id})`"
         />
-        <!-- Bahn und Marken -->
-        <circle :cx="CX" :cy="CY" :r="R" class="bahn" />
+        <!-- Bahn und Marken: Marke 1 liegt immer links, die Nummern laufen gegen den Uhrzeigersinn -->
+        <circle cx="0" cy="0" :r="R" class="bahn" />
         <g v-if="zg('marken')">
           <g v-for="m in marken" :key="m.i">
             <circle :cx="m.x" :cy="m.y" r="3" class="marke" />
             <circle v-if="gewaehlt === m.i" :cx="m.x" :cy="m.y" r="8" class="gewaehlt" />
-            <text v-if="markenNamen && markenNamen[m.i]" :x="m.tx" :y="m.ty" text-anchor="middle" class="klein">
-              {{ markenNamen[m.i] }}
-            </text>
+            <text :x="m.tx" :y="m.ty" text-anchor="middle" class="klein">{{ m.i + 1 }}</text>
           </g>
         </g>
         <g v-if="waehlbar">
           <circle
             v-for="m in marken"
             :key="'k' + m.i"
-            :cx="m.tx"
-            :cy="m.ty - 4"
+            :cx="m.x"
+            :cy="m.y"
             r="14"
             class="tippflaeche"
             @click="emit('marke', m.i)"
           />
         </g>
-        <!-- Erde: die Seite zur Sonne ist hell, die Nachtseite schraffiert -->
-        <circle :cx="CX" :cy="CY" r="15" :fill="`url(#sch${id})`" class="kugel" />
-        <path :d="`M${CX} ${CY - 15}A15 15 0 0 0 ${CX} ${CY + 15}Z`" class="hellflaeche" />
-        <text :x="CX" :y="CY + 33" text-anchor="middle" class="klein">Erde</text>
-        <!-- Sichtlinie und Mond -->
-        <line
-          v-if="zg('sichtlinie') && !ohneMond"
-          :x1="CX"
-          :y1="CY"
-          :x2="CX + mond.x"
-          :y2="CY + mond.y"
-          class="sicht"
-        />
-        <g v-if="!ohneMond" :transform="`translate(${CX + mond.x} ${CY + mond.y})`">
-          <circle r="9" :fill="`url(#sch${id})`" class="kugel" />
+        <!-- Erde: die Seite zur Sonne ist hell, die Nachtseite dunkel -->
+        <g :transform="`rotate(${drehung})`">
+          <circle r="15" class="dunkel" />
+          <path d="M0 -15A15 15 0 0 0 0 15Z" class="hellflaeche" />
+        </g>
+        <text x="0" y="33" text-anchor="middle" class="klein">Erde</text>
+        <!-- Mond -->
+        <g v-if="!ohneMond" :transform="`translate(${mond.x} ${mond.y}) rotate(${drehung})`">
+          <circle r="9" class="dunkel" />
           <path d="M0 -9A9 9 0 0 0 0 9Z" class="hellflaeche" />
         </g>
-        <text v-if="etikett" :x="W - 6" y="194" text-anchor="end" class="klein">{{ etikett }}</text>
+        <text v-if="!ohneMond" :x="mondName.x" :y="mondName.y" text-anchor="middle" class="klein">Mond</text>
+        <text v-if="etikett" :x="box.x0 + box.b - 6" :y="box.y0 + box.h - 6" text-anchor="end" class="klein">
+          {{ etikett }}
+        </text>
       </svg>
       <figure v-if="zg('scheibe')" class="scheibenbox">
         <Mondscheibe :winkel="wn" :groesse="96" />
-        <figcaption class="klein-text">{{ scheibenText || "So sieht die Erde den Mond" }}</figcaption>
+        <figcaption class="klein-text">So sieht die Erde den Mond</figcaption>
       </figure>
     </div>
 
-    <svg v-if="ansicht === 'finsternis'" :viewBox="`0 0 ${W} 140`" role="img" aria-hidden="true" class="bild seitlich">
-      <defs>
-        <pattern :id="'sch2' + id" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="4" class="linie" />
-        </pattern>
-      </defs>
-      <circle cx="24" :cy="SY" r="15" class="hellflaeche" />
-      <text x="24" :y="SY + 31" text-anchor="middle" class="klein">Sonne</text>
-      <line x1="44" :x2="W - 6" :y1="SY" :y2="SY" class="ebene" />
-      <line x1="44" :x2="W - 6" :y1="SY - bandBreite" :y2="SY - bandBreite" class="band" />
-      <line x1="44" :x2="W - 6" :y1="SY + bandBreite" :y2="SY + bandBreite" class="band" />
-      <path :d="schleife" class="bahn flach" />
-      <circle :cx="CX" :cy="SY" r="15" :fill="`url(#sch2${id})`" class="kugel" />
-      <path :d="`M${CX} ${SY - 15}A15 15 0 0 0 ${CX} ${SY + 15}Z`" class="hellflaeche" />
-      <text :x="CX" :y="SY + 50" text-anchor="middle" class="klein">Erde</text>
+    <svg
+      v-if="ansicht === 'finsternis'"
+      :viewBox="`0 0 ${SW} 150`"
+      role="img"
+      :aria-label="seitenText"
+      class="bild seitlich"
+    >
+      <rect x="40" :y="SY - bandBreite" :width="SW - 46" :height="2 * bandBreite" class="streifen" />
+      <line x1="40" :x2="SW - 6" :y1="SY" :y2="SY" class="ebene" />
+      <text x="44" :y="SY - bandBreite - 6" class="klein">Erdbahnebene</text>
+      <text x="44" :y="SY + bandBreite + 16" class="klein">Finsternis-Streifen</text>
+      <circle cx="20" :cy="SY" r="14" class="hellflaeche" />
+      <text x="20" :y="SY + 32" text-anchor="middle" class="klein">Sonne</text>
+      <path :d="schleife" class="bahn" />
+      <circle :cx="SX" :cy="SY" r="15" class="dunkel" />
+      <path :d="`M${SX} ${SY - 15}A15 15 0 0 0 ${SX} ${SY + 15}Z`" class="hellflaeche" />
+      <text :x="SX" :y="SY + 62" text-anchor="middle" class="klein">Erde</text>
       <g :transform="`translate(${lage.x} ${lage.y})`">
-        <circle r="9" :fill="`url(#sch2${id})`" class="kugel" />
+        <circle r="9" class="dunkel" />
         <path d="M0 -9A9 9 0 0 0 0 9Z" class="hellflaeche" />
       </g>
+      <text :x="lage.x" :y="lage.y > SY ? lage.y + 24 : lage.y - 14" text-anchor="middle" class="klein">Mond</text>
     </svg>
     <p v-if="ansicht === 'finsternis'" class="klein-text">
-      Unten die Seitenansicht. Die gestrichelte Linie ist die Erdbahnebene: die flache Fläche, in der die Erde um die
-      Sonne läuft. Zwischen den gepunkteten Linien liegt der Mond „in der Linie“. Nach oben und unten ist alles fünfmal
-      so weit gezeichnet wie in Wirklichkeit, sonst sähe man den Unterschied kaum.
+      Unten die Seitenansicht. Die strichpunktierte Linie ist die Erdbahnebene: die flache Fläche, in der die Erde um
+      die Sonne läuft. Die dünne Linie ist die Bahn des Monds. Liegt der Mond im hellen Finsternis-Streifen, ist er
+      höchstens 1,5° über oder unter der Erdbahnebene. Nach oben und unten ist alles siebenmal so weit gezeichnet wie in
+      Wirklichkeit, sonst sähe man den Unterschied kaum.
     </p>
 
     <p v-if="zg('angaben') && ansicht === 'phasen'" class="angabe">
-      {{ phase }} · {{ prozent }} % der Scheibe hell · {{ tageSeit(wn).toFixed(1).replace(".", ",") }} Tage nach Neumond
+      {{ phase }} · {{ tageSeit(wn).toFixed(1).replace(".", ",") }} Tage nach Neumond
     </p>
     <p v-if="zg('ergebnis') && ansicht === 'finsternis'" class="angabe ergebnis">{{ ergebnisText }}</p>
 
@@ -347,22 +392,25 @@ const beschreibung = computed(() =>
 .klein {
   font-size: 14px;
   fill: currentColor;
+  paint-order: stroke;
+  stroke: var(--page-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 .klein-text {
   margin: 0;
   font-size: 0.875rem;
   color: var(--page-muted);
 }
-.linie {
-  stroke: currentColor;
-  stroke-width: 1;
-}
 .hellflaeche {
   fill: var(--page-surface);
   stroke: currentColor;
   stroke-width: 1.5;
 }
-.kugel {
+/* kein Licht: Nachtseite, dunkle Mondhälfte (Legende: dunkel gefüllt) */
+.dunkel {
+  fill: currentColor;
+  fill-opacity: 0.75;
   stroke: currentColor;
   stroke-width: 1.5;
 }
@@ -370,15 +418,11 @@ const beschreibung = computed(() =>
   stroke: currentColor;
   stroke-width: 1.2;
 }
+/* Bahn: dünn durchgezogen, ohne Pfeil */
 .bahn {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1;
-  stroke-dasharray: 5 4;
-}
-.bahn.flach {
-  opacity: 0.7;
-  stroke-dasharray: 2 3;
+  stroke-width: 0.8;
 }
 .marke {
   fill: currentColor;
@@ -392,20 +436,17 @@ const beschreibung = computed(() =>
   fill: transparent;
   cursor: pointer;
 }
-.sicht {
-  stroke: currentColor;
-  stroke-width: 1;
-  stroke-dasharray: 1 3;
-}
+/* Bezugsebene: strichpunktiert */
 .ebene {
   stroke: currentColor;
   stroke-width: 1.2;
-  stroke-dasharray: 6 4;
+  stroke-dasharray: 10 3 2 3;
 }
-.band {
-  stroke: currentColor;
-  stroke-width: 1;
-  stroke-dasharray: 1 3;
+/* der Finsternis-Streifen: hell gefüllt */
+.streifen {
+  fill: currentColor;
+  fill-opacity: 0.16;
+  stroke: none;
 }
 .angabe {
   margin: 0;
