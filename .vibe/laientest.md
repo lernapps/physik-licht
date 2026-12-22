@@ -105,3 +105,22 @@ Je Kapitel ein frischer Sub-Agent (Klasse 7 bzw. 8), erst die Übung ohne die Se
 Gemessen statt geschätzt: Die Prüfer meldeten 7–9 px Schrift in den Zeichnungen. Gemessen bei 360 px (berechnete Schriftgröße mal Maßstab des SVG): auf allen Seiten mindestens 11 px, einzig „Sonne“ auf `finsternisse` 10,2 px (wird behoben).
 
 Behoben sofort (Kapitel 3, von mir): Gradzeichen, Minuszeichen U+2212 und „+“ in der Zahleingabe; Rückmeldungen zu unvollständiger Auswahl, „genau umgekehrt“ entfernt, „lenkt um 90°“; Alpha erklärt; „Bei welchem Strahl gibt es Totalreflexion?“. Die übrigen Funde gehen an die Kapitel-Agenten zurück; Ergebnis und bewusste Reste stehen unten.
+
+### Nach den Korrekturen: was bewusst bleibt (je Aufgabe begründet)
+
+| Aufgabe | Rest | Grund |
+|---|---|---|
+| Kap. 1 `lampe-hoeher`, `toms-zeichnung` u. a. Einzelfragen | Nachdenken über Geraden führt ans Ziel | Gerade Ausbreitung ist der Baustein; die Optionen sind Fehlvorstellungen der Stufe, die Bruchstelle braucht die Merke-Regel |
+| Kap. 2 `marke-stellen`, `scheibe-vorhersagen` | 64 statt 67 Aufgaben; Neu- und Vollmond aus dem Alltag | 8 Phasen × 8 Sonnenrichtungen; rechts hell und gegen den Uhrzeigersinn braucht die Seite (naiver Löser „gespiegelt“ 73 % falsch) |
+| Kap. 2 `mondort-zaehlen` | „Mond sieht man nachts“ hilft | Der Gedanke der Seite selbst; die Aufgabe prüft die Fehlvorstellung „schmaler Streifen wie bei der Sonnenfinsternis“, die Nachtseite ist nicht gezeichnet |
+| Kap. 3 `tim-fehler` | Wer nur „Einfallswinkel = Ausfallswinkel“ kennt, rät 50 % | Vier gleich gebaute Winkelpaare; zwischen den zwei gleichen entscheidet nur „vom Lot“ |
+| Kap. 3 `winkel-ablesen`, Fall „Winkel zwischen den Strahlen“ | Halbieren trifft | Nur wer vom Lot misst; wer von der Fläche misst, bekommt eine eigene Rückmeldung |
+| Kap. 3 Grenzwinkel Diamant | in der Tabelle 25° statt 24° | Modell n = 2,4 gibt 24,6°; „ab dem Grenzwinkel“ soll in Zeichnung und Tabelle gleich gelten (Literatur: etwa 24,4°) |
+| Kap. 4 `brille-waehlen`, Frage Jan | Wortbedeutung Sammel/Zerstreuung hilft teilweise | Die Lage des Bildpunkts liest man nur über F gegen Netzhaut ab; naive Löser ≥ 70 % falsch |
+| Kap. 4 `bildhoehe` | 43 verschiedene Zeichnungen (67 Aufgaben über die Höhenauswahl) | Kästchengitter: g und f ganz oder halb, Bild im Bild |
+| Kap. 5 `prisma-reihenfolge` 8, `spektrumfilter` 20, `vorgang-zuordnen` 26, `koerper-im-licht` 48, `karte-im-spektrum` 34 verschiedene Aufgaben | unter 67 | Modell mit drei Stellen (Grün immer in der Mitte), vier Lampen, zwei Lagen; mehr Fälle bringen Regenbogen- oder Wortgefühl-Löser über 30 % |
+| Kap. 5 Prisma | „immer umgekehrt zum Regenbogen“ trifft oft | Folgt daraus, dass „Rot oben“ höchstens 30 % treffen darf; der Gedanke der Seite (Ablenkung zur Basis) entscheidet über die Lage |
+| Generierte Zahlenfelder (`tage-bis-phase`, `baum-netzhaut`) | Einheit rutscht bei 360 px unter das Feld | Layout der Vorlage (`generated`, `unit`), an den Orchestrator gemeldet |
+| Textmenge | Hinweise „über 350 Wörter“ auf mehreren Seiten | Geschichte, Bedienung und durchgerechnetes Beispiel sind verlangt; nur Hinweis |
+
+Nicht mehr geprüft: ein zweiter fremder Laientest nach diesen Korrekturen (Vorgabe: höchstens einer je Kapitel). Die Korrekturen sind durch Tests (naive Löser, feste Antwort, Pools, Vorlesetext gegen Zeichnung) und Bildschirmfotos bei 360 px abgesichert.
