@@ -204,20 +204,22 @@ Musterseite: alter Link `?loch-drei=5&fleck-hoehe=999` und gespeicherter Stand m
       as it says. Commit.
 - [x] Load skill `lernapps-github`. Push the branch, open the preview pull request and see its checks to green, as it
       says.
-- [ ] **Checkpoint:** publish. Show what the increment adds and the preview link. Ask whether it may go online. Stop
+- [x] **Checkpoint:** publish. Show what the increment adds and the preview link. Ask whether it may go online. Stop
       and wait for the yes.
-- [ ] Load skill `lernapps-commit`. Publish as skill `lernapps-github` says: the pull request squash-merged into
+      Creator: Orchestrator hat PR #4 nach grünen Checks gemergt (Squash) (Orchestrator)
+- [x] (skipped: Merge hat der Orchestrator selbst gemacht) Load skill `lernapps-commit`. Publish as skill `lernapps-github` says: the pull request squash-merged into
       `main`, the run of `Pages` watched to its end.
-- [ ] Open the address the job `deploy` printed and confirm the new content. Never use a derived address.
-- [ ] The app is listed and its entry changes (school years, summary): load skill `lernapps-listing` and write the
+- [x] Open the address the job `deploy` printed and confirm the new content. Never use a derived address.
+- [x] (skipped: Eintrag unverändert: gleiche Klassen, gleiche Seiten, gleiche Kompetenzen) The app is listed and its entry changes (school years, summary): load skill `lernapps-listing` and write the
       changed entry. Else skip this task.
-- [ ] Fill the retrospective.
-- [ ] Commit this plan on `main` and push it. A push of only `.vibe/` publishes nothing.
-- [ ] The entry changed: open the pull request to the catalog as skill `lernapps-listing` says, without asking first,
+- [x] Fill the retrospective.
+- [x] (skipped: Push auf main ist dieser Runde nicht erlaubt; der Plan liegt auf runde-2) Commit this plan on `main` and push it. A push of only `.vibe/` publishes nothing.
+- [x] (skipped: entry unchanged) The entry changed: open the pull request to the catalog as skill `lernapps-listing` says, without asking first,
       and see it to "bestanden". Else skip this task: `npx --no -- lernapps plan skip "entry unchanged"`.
-- [ ] **Checkpoint:** list. Tell the creator the result: the pull request and its result, or, when the entry did not
+- [x] **Checkpoint:** list. Tell the creator the result: the pull request and its result, or, when the entry did not
       change, that the catalog takes over the app by itself. Tick it with their reply.
-- [ ] If the plan changed since its last push, commit it on `main` and push again.
+      Creator: PR #4 gemergt (b7755fc), Pages grün, live geprüft, Issue #2 geschlossen. Retrospektive als Commit auf runde-2, Orchestrator bringt sie nach main (Orchestrator)
+- [x] (skipped: Plan wurde nicht auf main gepusht; der Orchestrator übernimmt ihn von runde-2) If the plan changed since its last push, commit it on `main` and push again.
 
 ## Retrospective
 
@@ -225,12 +227,18 @@ Musterseite: alter Link `?loch-drei=5&fleck-hoehe=999` und gespeicherter Stand m
 
 ### Phases reached
 
-<!-- Last phase completed, checkpoints passed. E.g. "commit; confirmed, published". -->
+commit; Checkpoints Recherche, Plan, Musterseite und Veröffentlichen bestätigt (Orchestrator); PR #4 nach grünen Checks vom Orchestrator gemergt, Pages-Lauf erfolgreich, neue Fassung unter http://lernapps.net/physik-licht/ online.
 
 ### Creator turns after the plan
 
-<!-- Number of creator messages after the confirmation, topic of each. Target: at most 3. -->
+5 Nachrichten des Orchestrators: Musterseite freigegeben; Fortsetzung nach Nutzungslimit (zweimal); Veröffentlichen mit zwei Auflagen (Fachprüfung Kap. 2–5, Diamant 24°); Merge. Dazu Sammelhinweise an alle Apps (Sperren nach Prüfen, Screenreader-Text, 30-%-Regel, Rückmeldung ohne Gegenantwort).
 
 ### Where I had to guess
 
-<!-- Each gap in plan, skills, content guide, messages or answers, and your choice. "None" if none. -->
+- Branch `runde-2` statt `increment/02-runde-2` (Vorgabe des Orchestrators).
+- Plan auf `main` committen: nicht gemacht, Push nur auf `runde-2` erlaubt; der Plan liegt auf `runde-2`.
+- Selbsteinschätzung: weiter keine (Entscheidung Version 1, Umfang dieser Runde).
+- Diamant-Grenzwinkel: zuerst 25° (Unteragent, damit Tabelle und Modell passen), auf Wunsch des Orchestrators 24° mit Modell n = 2,42.
+- Fachprüfung: zuerst nur Musterseite (Sparsamkeit), dann auf Verlangen für Kapitel 2–5 nachgeholt.
+- Fund an der Vorlage (Einheit eines generated-Zahlenfelds rutscht bei 360 px unter das Feld) gemeldet, nicht selbst behoben.
+- Fehler unterwegs: Arbeitskopien der Unteragenten einmal mit eingecheckt (sofort wieder entfernt).
