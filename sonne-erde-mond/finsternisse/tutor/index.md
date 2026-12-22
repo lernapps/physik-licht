@@ -45,29 +45,33 @@ Sonnenfinsternis und Mondfinsternis erklären: die Stellung von Sonne, Mond und 
 
 Nach dieser Seite kannst du Sonnenfinsternis und Mondfinsternis erklären.
 
-Du kennst Neumond und Vollmond (Mondphasen). Bei Neumond steht der Mond zwischen Sonne und Erde. Trotzdem gibt es nicht jeden Monat eine Sonnenfinsternis. Das obere Bild zeigt Sonne, Mond und Erde von oben, das untere von der Seite. Wähle Neumond und schiebe den Regler „Monate später“ Schritt für Schritt weiter. Achte auf den Mond im unteren Bild und auf den Satz darunter. Wiederhole das mit Vollmond.
+Bei Neumond steht der Mond zwischen Sonne und Erde (Mondphasen). Trotzdem gibt es nicht jeden Monat eine Sonnenfinsternis. Das obere Bild zeigt Sonne, Mond und Erde von oben: Bei Neumond und Vollmond stehen sie dort immer in einer Reihe. Das untere Bild zeigt sie von der Seite. Der helle **Finsternis-Streifen** um die Erdbahnebene zeigt, wo der Mond liegen muss, damit ein Schatten trifft. Wähle unter „Stellung des Monds“ Neumond und schiebe den Regler „Monate später“ Schritt für Schritt weiter. Achte auf das untere Bild und den Satz darunter. Wiederhole das mit Vollmond.
 
-Interaktiv: Die Mondbahn ist etwa 5° gegen die Erdbahnebene geneigt. Bei Neumond oder Vollmond stehen Sonne, Mond und Erde von oben in einer Reihe, aber von der Seite liegt der Mond meist über oder unter der Linie von Sonne und Erde. Im Monat 0 liegt der Mond bei Neumond genau in der Linie: Sonnenfinsternis. Danach liegt er bei Neumond 1 bis 5 Monate später zu hoch oder zu tief. Nach 6 und nach 12 Monaten liegt er bei Neumond wieder in der Linie. Bei Vollmond gibt es eine Mondfinsternis nach 0, 5 und 11 Monaten.
+Interaktiv: Die Mondbahn ist etwa 5° gegen die Erdbahnebene geneigt. Bei Neumond oder Vollmond stehen Sonne, Mond und Erde von oben in einer Reihe, aber von der Seite liegt der Mond meist über oder unter der Erdbahnebene. Nur wenn er höchstens 1,5° darüber oder darunter steht (im Finsternis-Streifen), gibt es eine Finsternis. Ganz in den Kernschatten der Erde taucht der Vollmond nur bis etwa 1°; darüber streift er nur den Halbschatten und wird kaum dunkler. Im Monat 0 liegt der Mond bei Neumond im Streifen: Sonnenfinsternis. 1 bis 5 Monate später liegt er bei Neumond darüber oder darunter. Nach 6 und nach 12 Monaten liegt er bei Neumond wieder im Streifen. Bei Vollmond gibt es eine Mondfinsternis nach 0, 5 und 11 Monaten.
 
 ### Warum es Finsternisse gibt
 
 Bei einer **Sonnenfinsternis** steht der Mond bei Neumond zwischen Sonne und Erde. Sein Schatten fällt auf die Erde. Bei einer **Mondfinsternis** steht die Erde bei Vollmond zwischen Sonne und Mond. Der Mond läuft durch den Schatten der Erde.
 
-Dazu müssen die drei auch in der Höhe in einer Linie stehen. Die Erde läuft in der **Erdbahnebene** um die Sonne. Die Mondbahn liegt etwa **5°** schief dazu. Darum liegt der Mond meist darüber oder darunter, und sein Schatten geht an der Erde vorbei. Nur in der Nähe der Stellen, an denen die schiefe Mondbahn durch die Erdbahnebene geht, liegt er in der Linie. Das passiert nur in zwei Zeiten im Jahr, im Abstand von etwa einem halben Jahr.
-
-- **Finsternis**: Ein Himmelskörper liegt im Schatten eines anderen. Sonne, Mond und Erde stehen dabei in einer Linie, von oben und von der Seite.
+Die Erde läuft in der **Erdbahnebene** um die Sonne. Die Mondbahn liegt etwa **5°** schief dazu. Darum liegt der Mond meist darüber oder darunter, und der Schatten geht vorbei.
 
 **Merke: Merke**
 
-Sonnenfinsternis nur bei **Neumond**, Mondfinsternis nur bei **Vollmond**. Aber nicht bei jedem: Der Mond muss auch in der Höhe in der Linie liegen.
+Sonnenfinsternis nur bei **Neumond**, Mondfinsternis nur bei **Vollmond**. Und nur, wenn der Mond dabei höchstens **1,5°** über oder unter der Erdbahnebene steht.
+
+Die Stellen, an denen die Mondbahn durch die Erdbahnebene geht, zeigen nur etwa **alle 6 Monate** zur Sonne. Nur dann gibt es Finsternisse. In jeder dieser **Finsternis-Zeiten** gibt es mindestens eine Sonnenfinsternis, meist auch eine Mondfinsternis zwei Wochen davor oder danach.
+
+Ein Beispiel: Heute ist eine Sonnenfinsternis. Die nächste Finsternis-Zeit kommt nach 6 Monaten, die übernächste nach 12. In den nächsten 12 Monaten gibt es also mindestens zwei weitere Sonnenfinsternisse.
 
 ### Wo man die Finsternis sieht
 
-Der Mondschatten hat zwei Teile. Im **Kernschatten** verdeckt der Mond die Sonne ganz. Er ist sehr klein und wandert als schmaler Streifen über die Erde. Im größeren **Halbschatten** verdeckt der Mond nur einen Teil der Sonne. Verschiebe „Du“ und lies unter dem Bild ab, was du siehst.
+Stell dir vor, du bist mitten am Tag draußen. Plötzlich wird es für ein paar Minuten fast so dunkel wie in der Nacht: eine Sonnenfinsternis.
 
-Interaktiv: Die Erde von der Sonne aus gesehen. In einem kleinen Bereich liegt der Kernschatten des Monds. Dort ist die Sonne ganz verdeckt. Um ihn liegt der Halbschatten, etwa halb so breit wie die Erde. Dort ist die Sonne nur zum Teil verdeckt. Überall sonst auf der Tagseite sieht man keine Finsternis.
+Das Bild zeigt die Erde von der Sonne aus. Im dunklen **Kernschatten** des Monds verdeckt der Mond die Sonne ganz. Im hellgrauen **Halbschatten** verdeckt er sie nur zum Teil. Der gepunktete Kreis „danach“ zeigt, wo der Kernschatten ein paar Minuten später liegt: Er wandert geradeaus als schmaler Streifen über die Erde. Nur auf diesem Weg wird es ganz dunkel. Verschiebe „Du“ mit den Reglern „Dein Ort: nach links oder rechts“ und „Dein Ort: nach unten oder oben“.
 
-Eine Mondfinsternis sieht man dagegen von der ganzen Nachtseite der Erde, auf der der Mond über dem Horizont steht. Bewege „Du“ um die Erde.
+Interaktiv: Die Erde von der Sonne aus gesehen. In einem kleinen Bereich liegt der Kernschatten des Monds. Dort ist die Sonne ganz verdeckt. Um ihn liegt der Halbschatten, etwa halb so breit wie die Erde. Dort ist die Sonne nur zum Teil verdeckt. Der Kernschatten wandert geradeaus nach rechts über die Erde, als schmaler Streifen. Überall sonst auf der Tagseite sieht man keine Finsternis.
+
+Eine Mondfinsternis sieht man dagegen von der ganzen **Nachtseite** der Erde, der Seite weg von der Sonne: Dort steht der Mond über dem Horizont. Bewege „Du“ mit dem Regler „Dein Ort am Rand der Erde“ um die Erde.
 
 Interaktiv: Die Erde von oben, links die Sonne. Rechts hinter der Erde liegt der Mond im Erdschatten. Von jedem Ort der Nachtseite aus steht der Mond über dem Horizont, dort sieht man die Mondfinsternis. Von der Tagseite aus steht er unter dem Horizont.
 
@@ -76,6 +80,8 @@ Interaktiv: Die Erde von oben, links die Sonne. Rechts hinter der Erde liegt der
 - Aufgabe `finsternis-erkennen` (unten)
 
 - Aufgabe `jeder-neumond` (unten)
+
+- Aufgabe `finsternisse-zaehlen` (unten)
 
 - Aufgabe `sonnenort-finden` (unten)
 
@@ -87,89 +93,89 @@ Interaktiv: Die Erde von oben, links die Sonne. Rechts hinter der Erde liegt der
 
 ### Aufgabe finsternis-erkennen
 
-- Was zu tun ist: Scheibe gegeben: welche Marke? Oder: Mond an einer Marke: welche Scheibe? Oder: Scheibe von heute und Tage: welche Scheibe später? Oder: Seitenansicht der Bahn: Finsternis oder zu hoch oder zu tief? Oder: Erdscheibe mit Schatten: welcher Ort? Oder: Erde mit vier Orten: wie viele sehen den Mond?
-- Aufgabe: „Sonne, Mond und Erde stehen von oben in einer Reihe. Welche Aussage passt zur Seitenansicht? {angaben}“
-- Antwortformat: Eine Marke, eine Scheibe, ein Satz oder ein Ort wählen oder eine Zahl; danach „Prüfen“.
+- Was zu tun ist: Scheibe auf Leas Foto, Sonne aus einer Richtung: auf welche Marke gehört der Mond? Oder: Mond an einer Marke, Sonne aus einer Richtung: welche Scheibe? Oder: Scheibe von heute und Tage: welche Scheibe später? Oder: Vier Stellungen mit Höhe über der Erdbahnebene: je Sonnenfinsternis, Mondfinsternis oder keine? Oder: Kernschatten jetzt und danach: an welchen Orten wird es ab jetzt ganz dunkel? Oder: Erde mit vier Orten, Sonne aus einer Richtung: von wie vielen Orten sieht man die Mondfinsternis?
+- Aufgabe: „Die Zeichnung zeigt vier Stellungen von der Seite, mit der Höhe des Monds über oder unter der Erdbahnebene. Was gibt es bei jeder Stellung? Wähle für jede eine Antwort. {angaben}“
+- Antwortformat: Eine Marke, eine Scheibe, je Stellung eine Finsternis, Orte ankreuzen oder eine Zahl wählen; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mond.ts für die gezeigte Zeichnung ergibt.
 - Typische Fehler (die Meldung der App passt zu einem davon):
-  - F1: Erdschatten macht die Phase: Marke gegenüber.
-  - F2: Erdschatten macht die Phase: hell und dunkel vertauscht.
+  - F1: Zeile der Tabelle genommen, als stünde die Sonne links.
+  - F2: Zeile der Tabelle genommen, als stünde die Sonne links.
   - F3: Eine Marke je Woche statt 3,7 Tage.
-  - F4: Von oben „in einer Reihe“ gleich Finsternis.
-  - F5: Dunkelsten Ort statt Halbschatten oder Ort ohne Schatten.
-  - F6: Nur einen Streifen gezählt wie bei der Sonnenfinsternis.
+  - F4: Jeder Neumond eine Sonnenfinsternis, jeder Vollmond eine Mondfinsternis.
+  - F5: Alle Orte, über die der Schatten zieht, auch nur der Halbschatten.
+  - F6: Nur ein Ort, wie der schmale Streifen bei der Sonnenfinsternis.
 - Link zu Nummer n: `../?finsternis-erkennen=n&via=tutor#finsternis-erkennen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | angaben | Lösung | F4
-1 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Mondfinsternis: Mond liegt in der Linie
-2 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Mondfinsternis: Mond liegt in der Linie
-3 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-4 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-5 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-6 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-7 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Sonnenfinsternis: Mond liegt in der Linie
-8 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-9 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-10 | Von oben in einer Reihe. Seitenansicht: Mond in der Linie. | Mondfinsternis: Mond liegt in der Linie | –
-11 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Sonnenfinsternis: Mond liegt in der Linie
-12 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Sonnenfinsternis: Mond liegt in der Linie
-13 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-14 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-15 | Von oben in einer Reihe. Seitenansicht: Mond in der Linie. | Mondfinsternis: Mond liegt in der Linie | –
-16 | Von oben in einer Reihe. Seitenansicht: Mond in der Linie. | Sonnenfinsternis: Mond liegt in der Linie | –
-17 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-18 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Sonnenfinsternis: Mond liegt in der Linie
-19 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-20 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Mondfinsternis: Mond liegt in der Linie
-21 | Von oben in einer Reihe. Seitenansicht: Mond in der Linie. | Sonnenfinsternis: Mond liegt in der Linie | –
-22 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Mondfinsternis: Mond liegt in der Linie
-23 | Von oben in einer Reihe. Seitenansicht: Mond in der Linie. | Sonnenfinsternis: Mond liegt in der Linie | –
-24 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Sonnenfinsternis: Mond liegt in der Linie
-25 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Mondfinsternis: Mond liegt in der Linie
-26 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Mondfinsternis: Mond liegt in der Linie
-27 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-28 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-29 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-30 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-31 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Sonnenfinsternis: Mond liegt in der Linie
-32 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-33 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-34 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Sonnenfinsternis: Mond liegt in der Linie
-35 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Sonnenfinsternis: Mond liegt in der Linie
-36 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-37 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-38 | Von oben in einer Reihe. Seitenansicht: Mond in der Linie. | Sonnenfinsternis: Mond liegt in der Linie | –
-39 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-40 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Sonnenfinsternis: Mond liegt in der Linie
-41 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-42 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Mondfinsternis: Mond liegt in der Linie
-43 | Von oben in einer Reihe. Seitenansicht: Mond in der Linie. | Sonnenfinsternis: Mond liegt in der Linie | –
-44 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Mondfinsternis: Mond liegt in der Linie
-45 | Von oben in einer Reihe. Seitenansicht: Mond in der Linie. | Sonnenfinsternis: Mond liegt in der Linie | –
-46 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Mondfinsternis: Mond liegt in der Linie
-47 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Mondfinsternis: Mond liegt in der Linie
-48 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-49 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-50 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-51 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-52 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Sonnenfinsternis: Mond liegt in der Linie
-53 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-54 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-55 | Von oben in einer Reihe. Seitenansicht: Mond in der Linie. | Mondfinsternis: Mond liegt in der Linie | –
-56 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Sonnenfinsternis: Mond liegt in der Linie
-57 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Sonnenfinsternis: Mond liegt in der Linie
-58 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-59 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Mondfinsternis: Mond liegt in der Linie
-60 | Von oben in einer Reihe. Seitenansicht: Mond in der Linie. | Mondfinsternis: Mond liegt in der Linie | –
-61 | Von oben in einer Reihe. Seitenansicht: Mond in der Linie. | Sonnenfinsternis: Mond liegt in der Linie | –
-62 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-63 | Von oben in einer Reihe. Seitenansicht: Mond oberhalb der Linie. | Keine Finsternis: Mond liegt zu weit oben | Sonnenfinsternis: Mond liegt in der Linie
-64 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Sonnenfinsternis: Mond liegt in der Linie
-65 | Von oben in einer Reihe. Seitenansicht: Mond in der Linie. | Sonnenfinsternis: Mond liegt in der Linie | –
-66 | Von oben in einer Reihe. Seitenansicht: Mond unterhalb der Linie. | Keine Finsternis: Mond liegt zu weit unten | Mondfinsternis: Mond liegt in der Linie
-67 | Von oben in einer Reihe. Seitenansicht: Mond in der Linie. | Sonnenfinsternis: Mond liegt in der Linie | –
+1 | Stellung A: der Mond zwischen Sonne und Erde, 1,2° darüber. Stellung B: der Mond hinter der Erde, 0,5° darunter. Stellung C: der Mond hinter der Erde, 2° darüber. Stellung D: der Mond zwischen Sonne und Erde, 1,8° darunter. | A: Sonnenfinsternis, B: Mondfinsternis, C: keine Finsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+2 | Stellung A: der Mond zwischen Sonne und Erde, 1,8° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1° darunter. Stellung C: der Mond hinter der Erde, 2° darüber. Stellung D: der Mond zwischen Sonne und Erde, 2° darunter. | A: keine Finsternis, B: Sonnenfinsternis, C: keine Finsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+3 | Stellung A: der Mond hinter der Erde, 1,8° darunter. Stellung B: der Mond hinter der Erde, 0,8° darunter. Stellung C: der Mond zwischen Sonne und Erde, 1° darunter. Stellung D: der Mond hinter der Erde, 1° darüber. | A: keine Finsternis, B: Mondfinsternis, C: Sonnenfinsternis, D: Mondfinsternis | A: Mondfinsternis, B: Mondfinsternis, C: Sonnenfinsternis, D: Mondfinsternis
+4 | Stellung A: der Mond zwischen Sonne und Erde, 1,3° darunter. Stellung B: der Mond hinter der Erde, 0,5° darüber. Stellung C: der Mond hinter der Erde, 2,5° darüber. Stellung D: der Mond zwischen Sonne und Erde, 2° darüber. | A: Sonnenfinsternis, B: Mondfinsternis, C: keine Finsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+5 | Stellung A: der Mond zwischen Sonne und Erde, 1,8° darüber. Stellung B: der Mond zwischen Sonne und Erde, 1,7° darunter. Stellung C: der Mond hinter der Erde, 2,5° darüber. Stellung D: der Mond zwischen Sonne und Erde, 1,8° darunter. | A: keine Finsternis, B: keine Finsternis, C: keine Finsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+6 | Stellung A: der Mond hinter der Erde, 0,5° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1° darüber. Stellung C: der Mond hinter der Erde, 0,8° darunter. Stellung D: der Mond hinter der Erde, 1,8° darüber. | A: Mondfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Mondfinsternis
+7 | Stellung A: der Mond zwischen Sonne und Erde, 1,2° darüber. Stellung B: der Mond hinter der Erde, 0,5° darüber. Stellung C: der Mond hinter der Erde, 2° darüber. Stellung D: der Mond zwischen Sonne und Erde, 3° darüber. | A: Sonnenfinsternis, B: Mondfinsternis, C: keine Finsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+8 | Stellung A: der Mond hinter der Erde, 3° darüber. Stellung B: der Mond zwischen Sonne und Erde, 3° darunter. Stellung C: der Mond zwischen Sonne und Erde, 1° darüber. Stellung D: der Mond hinter der Erde, 1,8° darunter. | A: keine Finsternis, B: keine Finsternis, C: Sonnenfinsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Mondfinsternis
+9 | Stellung A: der Mond hinter der Erde, 0,5° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1,7° darunter. Stellung C: der Mond zwischen Sonne und Erde, 1,2° darunter. Stellung D: der Mond hinter der Erde, 0,5° darunter. | A: Mondfinsternis, B: keine Finsternis, C: Sonnenfinsternis, D: Mondfinsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Mondfinsternis
+10 | Stellung A: der Mond hinter der Erde, 1° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1,2° darunter. Stellung C: der Mond zwischen Sonne und Erde, 1,8° darunter. Stellung D: der Mond zwischen Sonne und Erde, 3° darüber. | A: Mondfinsternis, B: Sonnenfinsternis, C: keine Finsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Sonnenfinsternis
+11 | Stellung A: der Mond hinter der Erde, 1° darunter. Stellung B: der Mond hinter der Erde, 1,7° darunter. Stellung C: der Mond zwischen Sonne und Erde, 1° darunter. Stellung D: der Mond hinter der Erde, 2° darüber. | A: Mondfinsternis, B: keine Finsternis, C: Sonnenfinsternis, D: keine Finsternis | A: Mondfinsternis, B: Mondfinsternis, C: Sonnenfinsternis, D: Mondfinsternis
+12 | Stellung A: der Mond zwischen Sonne und Erde, 1,8° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1,3° darüber. Stellung C: der Mond hinter der Erde, 2° darunter. Stellung D: der Mond hinter der Erde, 1,8° darunter. | A: keine Finsternis, B: Sonnenfinsternis, C: keine Finsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Mondfinsternis
+13 | Stellung A: der Mond hinter der Erde, 2° darunter. Stellung B: der Mond hinter der Erde, 0,5° darüber. Stellung C: der Mond zwischen Sonne und Erde, 1,3° darüber. Stellung D: der Mond hinter der Erde, 0,5° darunter. | A: keine Finsternis, B: Mondfinsternis, C: Sonnenfinsternis, D: Mondfinsternis | A: Mondfinsternis, B: Mondfinsternis, C: Sonnenfinsternis, D: Mondfinsternis
+14 | Stellung A: der Mond hinter der Erde, 3° darüber. Stellung B: der Mond hinter der Erde, 1° darunter. Stellung C: der Mond hinter der Erde, 2° darunter. Stellung D: der Mond zwischen Sonne und Erde, 1,2° darüber. | A: keine Finsternis, B: Mondfinsternis, C: keine Finsternis, D: Sonnenfinsternis | A: Mondfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+15 | Stellung A: der Mond hinter der Erde, 1,8° darüber. Stellung B: der Mond zwischen Sonne und Erde, 3° darüber. Stellung C: der Mond hinter der Erde, 2° darunter. Stellung D: der Mond hinter der Erde, 1,8° darüber. | A: keine Finsternis, B: keine Finsternis, C: keine Finsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Mondfinsternis
+16 | Stellung A: der Mond hinter der Erde, 0,5° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1,3° darunter. Stellung C: der Mond zwischen Sonne und Erde, 1° darunter. Stellung D: der Mond zwischen Sonne und Erde, 1,7° darunter. | A: Mondfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Sonnenfinsternis
+17 | Stellung A: der Mond hinter der Erde, 1,8° darüber. Stellung B: der Mond zwischen Sonne und Erde, 1,8° darüber. Stellung C: der Mond hinter der Erde, 0,8° darüber. Stellung D: der Mond zwischen Sonne und Erde, 1,3° darunter. | A: keine Finsternis, B: keine Finsternis, C: Mondfinsternis, D: Sonnenfinsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+18 | Stellung A: der Mond hinter der Erde, 1,8° darüber. Stellung B: der Mond hinter der Erde, 3° darüber. Stellung C: der Mond hinter der Erde, 2° darunter. Stellung D: der Mond zwischen Sonne und Erde, 1,2° darüber. | A: keine Finsternis, B: keine Finsternis, C: keine Finsternis, D: Sonnenfinsternis | A: Mondfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+19 | Stellung A: der Mond hinter der Erde, 0,8° darüber. Stellung B: der Mond zwischen Sonne und Erde, 1,3° darunter. Stellung C: der Mond zwischen Sonne und Erde, 2° darüber. Stellung D: der Mond zwischen Sonne und Erde, 1,3° darunter. | A: Mondfinsternis, B: Sonnenfinsternis, C: keine Finsternis, D: Sonnenfinsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Sonnenfinsternis
+20 | Stellung A: der Mond zwischen Sonne und Erde, 1,3° darüber. Stellung B: der Mond hinter der Erde, 1,8° darunter. Stellung C: der Mond hinter der Erde, 1° darunter. Stellung D: der Mond hinter der Erde, 3° darunter. | A: Sonnenfinsternis, B: keine Finsternis, C: Mondfinsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Mondfinsternis
+21 | Stellung A: der Mond zwischen Sonne und Erde, 1,7° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1,2° darunter. Stellung C: der Mond hinter der Erde, 1° darüber. Stellung D: der Mond zwischen Sonne und Erde, 2,5° darunter. | A: keine Finsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+22 | Stellung A: der Mond hinter der Erde, 0,8° darunter. Stellung B: der Mond hinter der Erde, 1,8° darüber. Stellung C: der Mond hinter der Erde, 1,8° darüber. Stellung D: der Mond zwischen Sonne und Erde, 2° darunter. | A: Mondfinsternis, B: keine Finsternis, C: keine Finsternis, D: keine Finsternis | A: Mondfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+23 | Stellung A: der Mond zwischen Sonne und Erde, 1,2° darüber. Stellung B: der Mond zwischen Sonne und Erde, 1,8° darüber. Stellung C: der Mond hinter der Erde, 0,5° darüber. Stellung D: der Mond hinter der Erde, 0,5° darüber. | A: Sonnenfinsternis, B: keine Finsternis, C: Mondfinsternis, D: Mondfinsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Mondfinsternis
+24 | Stellung A: der Mond zwischen Sonne und Erde, 1,3° darunter. Stellung B: der Mond zwischen Sonne und Erde, 2,5° darüber. Stellung C: der Mond hinter der Erde, 1,8° darunter. Stellung D: der Mond hinter der Erde, 0,8° darunter. | A: Sonnenfinsternis, B: keine Finsternis, C: keine Finsternis, D: Mondfinsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Mondfinsternis
+25 | Stellung A: der Mond hinter der Erde, 1,8° darüber. Stellung B: der Mond hinter der Erde, 1,8° darunter. Stellung C: der Mond hinter der Erde, 2° darunter. Stellung D: der Mond hinter der Erde, 1,8° darüber. | A: keine Finsternis, B: keine Finsternis, C: keine Finsternis, D: keine Finsternis | A: Mondfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Mondfinsternis
+26 | Stellung A: der Mond zwischen Sonne und Erde, 1,2° darüber. Stellung B: der Mond zwischen Sonne und Erde, 2° darüber. Stellung C: der Mond zwischen Sonne und Erde, 1° darüber. Stellung D: der Mond hinter der Erde, 1° darunter. | A: Sonnenfinsternis, B: keine Finsternis, C: Sonnenfinsternis, D: Mondfinsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Mondfinsternis
+27 | Stellung A: der Mond hinter der Erde, 2° darüber. Stellung B: der Mond hinter der Erde, 2° darunter. Stellung C: der Mond hinter der Erde, 1° darüber. Stellung D: der Mond zwischen Sonne und Erde, 1,3° darüber. | A: keine Finsternis, B: keine Finsternis, C: Mondfinsternis, D: Sonnenfinsternis | A: Mondfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+28 | Stellung A: der Mond hinter der Erde, 0,8° darunter. Stellung B: der Mond zwischen Sonne und Erde, 3° darunter. Stellung C: der Mond hinter der Erde, 1,8° darüber. Stellung D: der Mond hinter der Erde, 3° darüber. | A: Mondfinsternis, B: keine Finsternis, C: keine Finsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Mondfinsternis
+29 | Stellung A: der Mond hinter der Erde, 0,8° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1,2° darunter. Stellung C: der Mond hinter der Erde, 0,8° darüber. Stellung D: der Mond zwischen Sonne und Erde, 1,7° darüber. | A: Mondfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+30 | Stellung A: der Mond zwischen Sonne und Erde, 3° darunter. Stellung B: der Mond hinter der Erde, 2° darunter. Stellung C: der Mond hinter der Erde, 0,8° darüber. Stellung D: der Mond zwischen Sonne und Erde, 1° darüber. | A: keine Finsternis, B: keine Finsternis, C: Mondfinsternis, D: Sonnenfinsternis | A: Sonnenfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+31 | Stellung A: der Mond zwischen Sonne und Erde, 1,2° darüber. Stellung B: der Mond zwischen Sonne und Erde, 2,5° darüber. Stellung C: der Mond zwischen Sonne und Erde, 1,8° darüber. Stellung D: der Mond hinter der Erde, 0,5° darüber. | A: Sonnenfinsternis, B: keine Finsternis, C: keine Finsternis, D: Mondfinsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Mondfinsternis
+32 | Stellung A: der Mond zwischen Sonne und Erde, 3° darüber. Stellung B: der Mond zwischen Sonne und Erde, 1,8° darunter. Stellung C: der Mond hinter der Erde, 0,5° darüber. Stellung D: der Mond zwischen Sonne und Erde, 3° darüber. | A: keine Finsternis, B: keine Finsternis, C: Mondfinsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+33 | Stellung A: der Mond hinter der Erde, 0,5° darunter. Stellung B: der Mond hinter der Erde, 1° darüber. Stellung C: der Mond zwischen Sonne und Erde, 2° darunter. Stellung D: der Mond zwischen Sonne und Erde, 1° darüber. | A: Mondfinsternis, B: Mondfinsternis, C: keine Finsternis, D: Sonnenfinsternis | A: Mondfinsternis, B: Mondfinsternis, C: Sonnenfinsternis, D: Sonnenfinsternis
+34 | Stellung A: der Mond zwischen Sonne und Erde, 2° darüber. Stellung B: der Mond zwischen Sonne und Erde, 2,5° darunter. Stellung C: der Mond hinter der Erde, 0,8° darunter. Stellung D: der Mond zwischen Sonne und Erde, 1,3° darunter. | A: keine Finsternis, B: keine Finsternis, C: Mondfinsternis, D: Sonnenfinsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+35 | Stellung A: der Mond hinter der Erde, 3° darüber. Stellung B: der Mond zwischen Sonne und Erde, 3° darüber. Stellung C: der Mond hinter der Erde, 1,8° darunter. Stellung D: der Mond zwischen Sonne und Erde, 3° darunter. | A: keine Finsternis, B: keine Finsternis, C: keine Finsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+36 | Stellung A: der Mond zwischen Sonne und Erde, 1,2° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1,8° darüber. Stellung C: der Mond hinter der Erde, 0,8° darüber. Stellung D: der Mond zwischen Sonne und Erde, 1,2° darüber. | A: Sonnenfinsternis, B: keine Finsternis, C: Mondfinsternis, D: Sonnenfinsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+37 | Stellung A: der Mond hinter der Erde, 1,8° darüber. Stellung B: der Mond zwischen Sonne und Erde, 1,2° darüber. Stellung C: der Mond hinter der Erde, 1,7° darunter. Stellung D: der Mond hinter der Erde, 1° darüber. | A: keine Finsternis, B: Sonnenfinsternis, C: keine Finsternis, D: Mondfinsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Mondfinsternis
+38 | Stellung A: der Mond zwischen Sonne und Erde, 1,8° darüber. Stellung B: der Mond hinter der Erde, 2,5° darüber. Stellung C: der Mond hinter der Erde, 1,7° darunter. Stellung D: der Mond hinter der Erde, 1° darunter. | A: keine Finsternis, B: keine Finsternis, C: keine Finsternis, D: Mondfinsternis | A: Sonnenfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Mondfinsternis
+39 | Stellung A: der Mond hinter der Erde, 0,8° darüber. Stellung B: der Mond hinter der Erde, 1,7° darunter. Stellung C: der Mond zwischen Sonne und Erde, 1,3° darüber. Stellung D: der Mond zwischen Sonne und Erde, 1,2° darunter. | A: Mondfinsternis, B: keine Finsternis, C: Sonnenfinsternis, D: Sonnenfinsternis | A: Mondfinsternis, B: Mondfinsternis, C: Sonnenfinsternis, D: Sonnenfinsternis
+40 | Stellung A: der Mond hinter der Erde, 2,5° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1,7° darüber. Stellung C: der Mond hinter der Erde, 0,8° darüber. Stellung D: der Mond zwischen Sonne und Erde, 1° darunter. | A: keine Finsternis, B: keine Finsternis, C: Mondfinsternis, D: Sonnenfinsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+41 | Stellung A: der Mond zwischen Sonne und Erde, 1,2° darunter. Stellung B: der Mond hinter der Erde, 0,8° darunter. Stellung C: der Mond hinter der Erde, 2° darunter. Stellung D: der Mond hinter der Erde, 2° darüber. | A: Sonnenfinsternis, B: Mondfinsternis, C: keine Finsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Mondfinsternis
+42 | Stellung A: der Mond hinter der Erde, 2,5° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1,2° darunter. Stellung C: der Mond hinter der Erde, 3° darunter. Stellung D: der Mond hinter der Erde, 1,7° darunter. | A: keine Finsternis, B: Sonnenfinsternis, C: keine Finsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Mondfinsternis
+43 | Stellung A: der Mond hinter der Erde, 1,8° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1,3° darunter. Stellung C: der Mond zwischen Sonne und Erde, 1,2° darunter. Stellung D: der Mond hinter der Erde, 0,5° darunter. | A: keine Finsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Mondfinsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Mondfinsternis
+44 | Stellung A: der Mond zwischen Sonne und Erde, 1,7° darüber. Stellung B: der Mond zwischen Sonne und Erde, 1,8° darunter. Stellung C: der Mond hinter der Erde, 0,5° darüber. Stellung D: der Mond zwischen Sonne und Erde, 1,2° darüber. | A: keine Finsternis, B: keine Finsternis, C: Mondfinsternis, D: Sonnenfinsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+45 | Stellung A: der Mond zwischen Sonne und Erde, 2° darunter. Stellung B: der Mond zwischen Sonne und Erde, 2,5° darunter. Stellung C: der Mond zwischen Sonne und Erde, 2° darunter. Stellung D: der Mond zwischen Sonne und Erde, 3° darüber. | A: keine Finsternis, B: keine Finsternis, C: keine Finsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Sonnenfinsternis
+46 | Stellung A: der Mond zwischen Sonne und Erde, 1,2° darunter. Stellung B: der Mond hinter der Erde, 0,8° darüber. Stellung C: der Mond hinter der Erde, 0,5° darüber. Stellung D: der Mond zwischen Sonne und Erde, 2° darunter. | A: Sonnenfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+47 | Stellung A: der Mond zwischen Sonne und Erde, 1,3° darüber. Stellung B: der Mond zwischen Sonne und Erde, 2° darüber. Stellung C: der Mond hinter der Erde, 0,8° darunter. Stellung D: der Mond hinter der Erde, 1,8° darunter. | A: Sonnenfinsternis, B: keine Finsternis, C: Mondfinsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Mondfinsternis
+48 | Stellung A: der Mond hinter der Erde, 1,8° darüber. Stellung B: der Mond zwischen Sonne und Erde, 1,3° darunter. Stellung C: der Mond hinter der Erde, 1,8° darüber. Stellung D: der Mond zwischen Sonne und Erde, 2° darüber. | A: keine Finsternis, B: Sonnenfinsternis, C: keine Finsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+49 | Stellung A: der Mond zwischen Sonne und Erde, 1,7° darüber. Stellung B: der Mond zwischen Sonne und Erde, 1,2° darüber. Stellung C: der Mond hinter der Erde, 0,8° darunter. Stellung D: der Mond zwischen Sonne und Erde, 1° darüber. | A: keine Finsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+50 | Stellung A: der Mond zwischen Sonne und Erde, 1,3° darüber. Stellung B: der Mond hinter der Erde, 0,8° darüber. Stellung C: der Mond hinter der Erde, 2° darunter. Stellung D: der Mond zwischen Sonne und Erde, 2,5° darunter. | A: Sonnenfinsternis, B: Mondfinsternis, C: keine Finsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+51 | Stellung A: der Mond zwischen Sonne und Erde, 1,3° darüber. Stellung B: der Mond zwischen Sonne und Erde, 2° darunter. Stellung C: der Mond hinter der Erde, 0,8° darüber. Stellung D: der Mond hinter der Erde, 1,8° darunter. | A: Sonnenfinsternis, B: keine Finsternis, C: Mondfinsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Mondfinsternis
+52 | Stellung A: der Mond hinter der Erde, 2° darunter. Stellung B: der Mond hinter der Erde, 0,8° darüber. Stellung C: der Mond zwischen Sonne und Erde, 1,7° darunter. Stellung D: der Mond hinter der Erde, 1,8° darunter. | A: keine Finsternis, B: Mondfinsternis, C: keine Finsternis, D: keine Finsternis | A: Mondfinsternis, B: Mondfinsternis, C: Sonnenfinsternis, D: Mondfinsternis
+53 | Stellung A: der Mond hinter der Erde, 1,7° darunter. Stellung B: der Mond hinter der Erde, 1° darüber. Stellung C: der Mond zwischen Sonne und Erde, 1,3° darüber. Stellung D: der Mond hinter der Erde, 0,5° darüber. | A: keine Finsternis, B: Mondfinsternis, C: Sonnenfinsternis, D: Mondfinsternis | A: Mondfinsternis, B: Mondfinsternis, C: Sonnenfinsternis, D: Mondfinsternis
+54 | Stellung A: der Mond zwischen Sonne und Erde, 1,3° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1,8° darunter. Stellung C: der Mond hinter der Erde, 0,8° darunter. Stellung D: der Mond zwischen Sonne und Erde, 3° darunter. | A: Sonnenfinsternis, B: keine Finsternis, C: Mondfinsternis, D: keine Finsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+55 | Stellung A: der Mond hinter der Erde, 1,8° darüber. Stellung B: der Mond zwischen Sonne und Erde, 2,5° darüber. Stellung C: der Mond zwischen Sonne und Erde, 2° darunter. Stellung D: der Mond zwischen Sonne und Erde, 1,8° darunter. | A: keine Finsternis, B: keine Finsternis, C: keine Finsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Sonnenfinsternis
+56 | Stellung A: der Mond zwischen Sonne und Erde, 1,3° darunter. Stellung B: der Mond hinter der Erde, 1° darüber. Stellung C: der Mond hinter der Erde, 2° darunter. Stellung D: der Mond zwischen Sonne und Erde, 1° darunter. | A: Sonnenfinsternis, B: Mondfinsternis, C: keine Finsternis, D: Sonnenfinsternis | A: Sonnenfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+57 | Stellung A: der Mond hinter der Erde, 0,8° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1,2° darüber. Stellung C: der Mond zwischen Sonne und Erde, 1,7° darüber. Stellung D: der Mond zwischen Sonne und Erde, 3° darüber. | A: Mondfinsternis, B: Sonnenfinsternis, C: keine Finsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Sonnenfinsternis
+58 | Stellung A: der Mond hinter der Erde, 1,8° darüber. Stellung B: der Mond zwischen Sonne und Erde, 2° darunter. Stellung C: der Mond zwischen Sonne und Erde, 1,2° darüber. Stellung D: der Mond zwischen Sonne und Erde, 3° darunter. | A: keine Finsternis, B: keine Finsternis, C: Sonnenfinsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Sonnenfinsternis
+59 | Stellung A: der Mond zwischen Sonne und Erde, 1,2° darüber. Stellung B: der Mond zwischen Sonne und Erde, 1,3° darunter. Stellung C: der Mond hinter der Erde, 1,7° darunter. Stellung D: der Mond hinter der Erde, 1° darüber. | A: Sonnenfinsternis, B: Sonnenfinsternis, C: keine Finsternis, D: Mondfinsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Mondfinsternis
+60 | Stellung A: der Mond hinter der Erde, 2° darüber. Stellung B: der Mond hinter der Erde, 1° darüber. Stellung C: der Mond hinter der Erde, 1,7° darunter. Stellung D: der Mond zwischen Sonne und Erde, 1,3° darunter. | A: keine Finsternis, B: Mondfinsternis, C: keine Finsternis, D: Sonnenfinsternis | A: Mondfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+61 | Stellung A: der Mond zwischen Sonne und Erde, 2° darunter. Stellung B: der Mond hinter der Erde, 1,8° darunter. Stellung C: der Mond hinter der Erde, 1° darunter. Stellung D: der Mond zwischen Sonne und Erde, 1,3° darunter. | A: keine Finsternis, B: keine Finsternis, C: Mondfinsternis, D: Sonnenfinsternis | A: Sonnenfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+62 | Stellung A: der Mond hinter der Erde, 2° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1° darunter. Stellung C: der Mond hinter der Erde, 3° darüber. Stellung D: der Mond zwischen Sonne und Erde, 2,5° darüber. | A: keine Finsternis, B: Sonnenfinsternis, C: keine Finsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+63 | Stellung A: der Mond hinter der Erde, 1° darunter. Stellung B: der Mond hinter der Erde, 1° darüber. Stellung C: der Mond zwischen Sonne und Erde, 1,8° darüber. Stellung D: der Mond zwischen Sonne und Erde, 1° darunter. | A: Mondfinsternis, B: Mondfinsternis, C: keine Finsternis, D: Sonnenfinsternis | A: Mondfinsternis, B: Mondfinsternis, C: Sonnenfinsternis, D: Sonnenfinsternis
+64 | Stellung A: der Mond hinter der Erde, 1,7° darüber. Stellung B: der Mond zwischen Sonne und Erde, 1,3° darunter. Stellung C: der Mond zwischen Sonne und Erde, 2,5° darüber. Stellung D: der Mond hinter der Erde, 1° darüber. | A: keine Finsternis, B: Sonnenfinsternis, C: keine Finsternis, D: Mondfinsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Mondfinsternis
+65 | Stellung A: der Mond hinter der Erde, 2° darüber. Stellung B: der Mond zwischen Sonne und Erde, 1,8° darunter. Stellung C: der Mond zwischen Sonne und Erde, 2° darüber. Stellung D: der Mond zwischen Sonne und Erde, 1,7° darüber. | A: keine Finsternis, B: keine Finsternis, C: keine Finsternis, D: keine Finsternis | A: Mondfinsternis, B: Sonnenfinsternis, C: Sonnenfinsternis, D: Sonnenfinsternis
+66 | Stellung A: der Mond zwischen Sonne und Erde, 1,2° darunter. Stellung B: der Mond zwischen Sonne und Erde, 1,7° darüber. Stellung C: der Mond hinter der Erde, 1° darüber. Stellung D: der Mond zwischen Sonne und Erde, 1,2° darüber. | A: Sonnenfinsternis, B: keine Finsternis, C: Mondfinsternis, D: Sonnenfinsternis | A: Sonnenfinsternis, B: Sonnenfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
+67 | Stellung A: der Mond zwischen Sonne und Erde, 2° darüber. Stellung B: der Mond hinter der Erde, 1° darunter. Stellung C: der Mond hinter der Erde, 2° darunter. Stellung D: der Mond zwischen Sonne und Erde, 1° darunter. | A: keine Finsternis, B: Mondfinsternis, C: keine Finsternis, D: Sonnenfinsternis | A: Sonnenfinsternis, B: Mondfinsternis, C: Mondfinsternis, D: Sonnenfinsternis
 ```
 
 ### Aufgabe jeder-neumond
@@ -185,91 +191,131 @@ Nr. | angaben | Lösung | F4
 - Erklärung: Die Mondbahn ist etwa 5° geneigt. Nur wenn der Neumond in der Nähe einer Stelle liegt, an der die Bahn durch die Erdbahnebene geht, gibt es eine Sonnenfinsternis.
 - Link: [../?via=tutor#jeder-neumond](../?via=tutor#jeder-neumond)
 
+### Aufgabe finsternisse-zaehlen
+
+- Aufgabe: „Heute gibt es eine Sonnenfinsternis. Wie viele weitere Sonnenfinsternisse gibt es in den nächsten {e.monate} Monaten mindestens? Gib eine ganze Zahl an.“
+- Antwortformat: eine Zahl eintippen
+- Tipp der App: „Wie oft kommt eine Finsternis-Zeit? Zähle, wie viele davon in die Monate passen.“
+- Lösungsweg:
+  - Etwa alle 6 Monate kommt eine Finsternis-Zeit, in jeder mindestens eine Sonnenfinsternis. Zähle, wie oft 6 Monate ganz in die {e.monate} Monate passen.
+  - Das sind {answer} weitere Sonnenfinsternisse.
+- Typische Fehler und was die App sagt:
+  - F1: „Du hast bei jedem Neumond eine Sonnenfinsternis gezählt. Der Mond liegt aber meist über oder unter der Erdbahnebene.“
+  - F2: „Du hast jeden Neumond und jeden Vollmond gezählt. Gefragt sind nur Sonnenfinsternisse, und nur in den Finsternis-Zeiten.“
+- Link zu Nummer n: `../?finsternisse-zaehlen=n&via=tutor#finsternisse-zaehlen`
+- Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
+
+```
+Nr. | e.monate | Lösung | F1 | F2
+1 | 29 | 4 | 29 | 58
+2 | 23 | 3 | 23 | 46
+3 | 14 | 2 | 14 | 28
+4 | 25 | 4 | 25 | 50
+5 | 19 | 3 | 19 | 38
+6 | 27 | 4 | 27 | 54
+7 | 9 | 1 | 9 | 18
+8 | 22 | 3 | 22 | 44
+9 | 26 | 4 | 26 | 52
+10 | 13 | 2 | 13 | 26
+11 | 7 | 1 | 7 | 14
+12 | 8 | 1 | 8 | 16
+13 | 11 | 1 | 11 | 22
+14 | 16 | 2 | 16 | 32
+15 | 17 | 2 | 17 | 34
+16 | 10 | 1 | 10 | 20
+17 | 15 | 2 | 15 | 30
+18 | 2 | 0 | 2 | 4
+19 | 28 | 4 | 28 | 56
+20 | 21 | 3 | 21 | 42
+21 | 4 | 0 | 4 | 8
+22 | 20 | 3 | 20 | 40
+```
+
 ### Aufgabe sonnenort-finden
 
-- Was zu tun ist: Scheibe gegeben: welche Marke? Oder: Mond an einer Marke: welche Scheibe? Oder: Scheibe von heute und Tage: welche Scheibe später? Oder: Seitenansicht der Bahn: Finsternis oder zu hoch oder zu tief? Oder: Erdscheibe mit Schatten: welcher Ort? Oder: Erde mit vier Orten: wie viele sehen den Mond?
-- Aufgabe: „Bei einer Sonnenfinsternis liegt der Schatten des Monds auf der Erde. {angaben}“
-- Antwortformat: Eine Marke, eine Scheibe, ein Satz oder ein Ort wählen oder eine Zahl; danach „Prüfen“.
+- Was zu tun ist: Scheibe auf Leas Foto, Sonne aus einer Richtung: auf welche Marke gehört der Mond? Oder: Mond an einer Marke, Sonne aus einer Richtung: welche Scheibe? Oder: Scheibe von heute und Tage: welche Scheibe später? Oder: Vier Stellungen mit Höhe über der Erdbahnebene: je Sonnenfinsternis, Mondfinsternis oder keine? Oder: Kernschatten jetzt und danach: an welchen Orten wird es ab jetzt ganz dunkel? Oder: Erde mit vier Orten, Sonne aus einer Richtung: von wie vielen Orten sieht man die Mondfinsternis?
+- Aufgabe: „Der Schatten des Monds wandert von seinem Ort jetzt über „danach“ geradeaus weiter. An welchen Orten verdeckt der Mond ab jetzt die Sonne ganz? Kreuze alle an. {angaben}“
+- Antwortformat: Eine Marke, eine Scheibe, je Stellung eine Finsternis, Orte ankreuzen oder eine Zahl wählen; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mond.ts für die gezeigte Zeichnung ergibt.
 - Typische Fehler (die Meldung der App passt zu einem davon):
-  - F1: Erdschatten macht die Phase: Marke gegenüber.
-  - F2: Erdschatten macht die Phase: hell und dunkel vertauscht.
+  - F1: Zeile der Tabelle genommen, als stünde die Sonne links.
+  - F2: Zeile der Tabelle genommen, als stünde die Sonne links.
   - F3: Eine Marke je Woche statt 3,7 Tage.
-  - F4: Von oben „in einer Reihe“ gleich Finsternis.
-  - F5: Dunkelsten Ort statt Halbschatten oder Ort ohne Schatten.
-  - F6: Nur einen Streifen gezählt wie bei der Sonnenfinsternis.
+  - F4: Jeder Neumond eine Sonnenfinsternis, jeder Vollmond eine Mondfinsternis.
+  - F5: Alle Orte, über die der Schatten zieht, auch nur der Halbschatten.
+  - F6: Nur ein Ort, wie der schmale Streifen bei der Sonnenfinsternis.
 - Link zu Nummer n: `../?sonnenort-finden=n&via=tutor#sonnenort-finden`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | angaben | Lösung | F5
-1 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort D | Ort C
-2 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort A | Ort C
-3 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne ganz verdeckt. | Ort B | –
-4 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort D | Ort B
-5 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort A | Ort B
-6 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort B | Ort C
-7 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort A | Ort C
-8 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne ganz verdeckt. | Ort D | –
-9 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort A | Ort C
-10 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort B | Ort D
-11 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort B | Ort A
-12 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort D | Ort A
-13 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne ganz verdeckt. | Ort D | –
-14 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort B | Ort C
-15 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort B | Ort D
-16 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort D | Ort C
-17 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort D | Ort B
-18 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne ganz verdeckt. | Ort B | –
-19 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort A | Ort D
-20 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort B | Ort D
-21 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort B | Ort C
-22 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort C | Ort A
-23 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne ganz verdeckt. | Ort D | –
-24 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort A | Ort D
-25 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort A | Ort D
-26 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort D | Ort B
-27 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort C | Ort A
-28 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne ganz verdeckt. | Ort B | –
-29 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort D | Ort A
-30 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort C | Ort A
-31 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort C | Ort B
-32 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort C | Ort A
-33 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne ganz verdeckt. | Ort B | –
-34 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort A | Ort B
-35 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort D | Ort C
-36 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort C | Ort D
-37 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort C | Ort B
-38 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne ganz verdeckt. | Ort C | –
-39 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort C | Ort A
-40 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort B | Ort D
-41 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort A | Ort C
-42 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort A | Ort D
-43 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne ganz verdeckt. | Ort D | –
-44 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort C | Ort A
-45 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort A | Ort C
-46 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort C | Ort B
-47 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort B | Ort A
-48 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne ganz verdeckt. | Ort B | –
-49 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort D | Ort C
-50 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort B | Ort D
-51 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort B | Ort C
-52 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort D | Ort C
-53 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne ganz verdeckt. | Ort C | –
-54 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort D | Ort A
-55 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort C | Ort D
-56 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort B | Ort D
-57 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort A | Ort B
-58 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne ganz verdeckt. | Ort A | –
-59 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort D | Ort C
-60 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort B | Ort A
-61 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort C | Ort A
-62 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort D | Ort C
-63 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne ganz verdeckt. | Ort A | –
-64 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort A | Ort B
-65 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort A | Ort C
-66 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem der Mond die Sonne nur zum Teil verdeckt. | Ort B | Ort C
-67 | Erdscheibe mit Kern- und Halbschatten, Orte A bis D. Gesucht ist der Ort, an dem man von der Finsternis nichts bemerkt. | Ort B | Ort D
+1 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -9 nach rechts, -10 nach oben; danach: 21 nach rechts, -6 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 9 nach rechts, 13 nach oben; Ort B: -1 nach rechts, 35 nach oben; Ort C: 52 nach rechts, -1 nach oben; Ort D: 32 nach rechts, 27 nach oben. | Ort C | Orte A,C,D
+2 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -18 nach rechts, -6 nach oben; danach: 8 nach rechts, 8 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 47 nach rechts, 28 nach oben; Ort B: -20 nach rechts, 16 nach oben; Ort C: 13 nach rechts, 51 nach oben; Ort D: 25 nach rechts, 15 nach oben. | Orte A,D | Orte A,B,D
+3 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 22 nach rechts, -2 nach oben; danach: -3 nach rechts, 14 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 29 nach rechts, 22 nach oben; Ort B: 30 nach rechts, -44 nach oben; Ort C: -13 nach rechts, 44 nach oben; Ort D: -45 nach rechts, 4 nach oben. | kein Ort | Orte A,C,D
+4 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 15 nach rechts, 19 nach oben; danach: 12 nach rechts, -11 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -7 nach rechts, 14 nach oben; Ort B: -50 nach rechts, -20 nach oben; Ort C: 8 nach rechts, -48 nach oben; Ort D: 40 nach rechts, -8 nach oben. | Ort C | Orte A,C,D
+5 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -21 nach rechts, -5 nach oben; danach: 7 nach rechts, 4 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 5 nach rechts, 24 nach oben; Ort B: 24 nach rechts, 7 nach oben; Ort C: 50 nach rechts, 18 nach oben; Ort D: 27 nach rechts, 44 nach oben. | Orte B,C | Orte A,B,C,D
+6 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -9 nach rechts, -4 nach oben; danach: -3 nach rechts, 26 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 25 nach rechts, 29 nach oben; Ort B: -24 nach rechts, 47 nach oben; Ort C: 4 nach rechts, 50 nach oben; Ort D: -45 nach rechts, 24 nach oben. | Ort C | Orte A,B,C
+7 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -1 nach rechts, 21 nach oben; danach: -9 nach rechts, -8 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -19 nach rechts, -40 nach oben; Ort B: 21 nach rechts, 6 nach oben; Ort C: -32 nach rechts, 26 nach oben; Ort D: -6 nach rechts, 8 nach oben. | Orte A,D | Orte A,B,C,D
+8 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 0 nach rechts, -8 nach oben; danach: -21 nach rechts, 13 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -25 nach rechts, 43 nach oben; Ort B: -46 nach rechts, 17 nach oben; Ort C: 0 nach rechts, 35 nach oben; Ort D: 21 nach rechts, 20 nach oben. | kein Ort | Orte A,B,C,D
+9 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -17 nach rechts, -16 nach oben; danach: -4 nach rechts, 12 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -28 nach rechts, 10 nach oben; Ort B: 21 nach rechts, 17 nach oben; Ort C: -23 nach rechts, 47 nach oben; Ort D: 11 nach rechts, 47 nach oben. | Ort D | Orte A,B,C,D
+10 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 11 nach rechts, -15 nach oben; danach: -12 nach rechts, 5 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -25 nach rechts, 18 nach oben; Ort B: -44 nach rechts, 34 nach oben; Ort C: -3 nach rechts, 44 nach oben; Ort D: 23 nach rechts, 6 nach oben. | Orte A,B | Orte A,B,C,D
+11 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -13 nach rechts, -1 nach oben; danach: 9 nach rechts, 20 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 25 nach rechts, 37 nach oben; Ort B: 3 nach rechts, -43 nach oben; Ort C: 5 nach rechts, -13 nach oben; Ort D: 37 nach rechts, -25 nach oben. | Ort A | Orte A,C
+12 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 2 nach rechts, -18 nach oben; danach: -9 nach rechts, 9 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 6 nach rechts, 36 nach oben; Ort B: 18 nach rechts, 8 nach oben; Ort C: -17 nach rechts, 24 nach oben; Ort D: -28 nach rechts, 48 nach oben. | Orte C,D | Orte A,B,C,D
+13 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 0 nach rechts, -8 nach oben; danach: 23 nach rechts, 12 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -40 nach rechts, 34 nach oben; Ort B: 4 nach rechts, 18 nach oben; Ort C: 28 nach rechts, 47 nach oben; Ort D: -6 nach rechts, 43 nach oben. | kein Ort | Orte B,C
+14 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -22 nach rechts, 2 nach oben; danach: 5 nach rechts, 15 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 36 nach rechts, -40 nach oben; Ort B: 37 nach rechts, 29 nach oben; Ort C: 46 nach rechts, 2 nach oben; Ort D: -31 nach rechts, 35 nach oben. | Ort B | Orte B,C,D
+15 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -9 nach rechts, 4 nach oben; danach: 21 nach rechts, 1 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 40 nach rechts, 26 nach oben; Ort B: -39 nach rechts, -35 nach oben; Ort C: 5 nach rechts, 1 nach oben; Ort D: 39 nach rechts, -1 nach oben. | Orte C,D | Orte A,C,D
+16 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -17 nach rechts, 10 nach oben; danach: 13 nach rechts, 10 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 8 nach rechts, -44 nach oben; Ort B: 40 nach rechts, 10 nach oben; Ort C: 31 nach rechts, 36 nach oben; Ort D: -37 nach rechts, -4 nach oben. | Ort B | Orte B,C,D
+17 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -14 nach rechts, 14 nach oben; danach: 4 nach rechts, -9 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 28 nach rechts, -4 nach oben; Ort B: 7 nach rechts, 25 nach oben; Ort C: -6 nach rechts, 3 nach oben; Ort D: 33 nach rechts, -44 nach oben. | Orte C,D | Orte A,B,C,D
+18 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 2 nach rechts, -13 nach oben; danach: -9 nach rechts, 15 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 5 nach rechts, 33 nach oben; Ort B: 42 nach rechts, -2 nach oben; Ort C: -37 nach rechts, 30 nach oben; Ort D: 35 nach rechts, 33 nach oben. | kein Ort | Orte A,C
+19 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 1 nach rechts, -21 nach oben; danach: -5 nach rechts, 9 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 46 nach rechts, 17 nach oben; Ort B: 14 nach rechts, 42 nach oben; Ort C: -11 nach rechts, 42 nach oben; Ort D: 21 nach rechts, 13 nach oben. | Ort C | Orte B,C,D
+20 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 19 nach rechts, 9 nach oben; danach: -11 nach rechts, 11 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -18 nach rechts, -38 nach oben; Ort B: -29 nach rechts, 12 nach oben; Ort C: 12 nach rechts, 37 nach oben; Ort D: -53 nach rechts, 13 nach oben. | Orte B,D | Orte B,C,D
+21 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -20 nach rechts, -3 nach oben; danach: 0 nach rechts, 20 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -10 nach rechts, 39 nach oben; Ort B: 25 nach rechts, 49 nach oben; Ort C: 34 nach rechts, 21 nach oben; Ort D: -47 nach rechts, 21 nach oben. | Ort B | Orte A,B,C
+22 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -6 nach rechts, 17 nach oben; danach: -19 nach rechts, -10 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -11 nach rechts, 3 nach oben; Ort B: 41 nach rechts, -35 nach oben; Ort C: -35 nach rechts, -43 nach oben; Ort D: -38 nach rechts, 8 nach oben. | Orte A,C | Orte A,C,D
+23 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -7 nach rechts, 11 nach oben; danach: 23 nach rechts, 14 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 16 nach rechts, 44 nach oben; Ort B: 39 nach rechts, 29 nach oben; Ort C: -38 nach rechts, 24 nach oben; Ort D: 25 nach rechts, -32 nach oben. | kein Ort | Orte A,B,C
+24 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -5 nach rechts, -8 nach oben; danach: 2 nach rechts, 21 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 8 nach rechts, -54 nach oben; Ort B: 7 nach rechts, 45 nach oben; Ort C: 22 nach rechts, 25 nach oben; Ort D: -27 nach rechts, 25 nach oben. | Ort B | Orte B,C,D
+25 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 19 nach rechts, -6 nach oben; danach: -5 nach rechts, 11 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -21 nach rechts, 23 nach oben; Ort B: 6 nach rechts, 35 nach oben; Ort C: 28 nach rechts, 13 nach oben; Ort D: -42 nach rechts, 36 nach oben. | Orte A,D | Orte A,B,C,D
+26 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 9 nach rechts, 18 nach oben; danach: -21 nach rechts, 19 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -40 nach rechts, 21 nach oben; Ort B: -15 nach rechts, 37 nach oben; Ort C: -4 nach rechts, -51 nach oben; Ort D: -38 nach rechts, -33 nach oben. | Ort A | Orte A,B
+27 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -19 nach rechts, 7 nach oben; danach: 11 nach rechts, 6 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 42 nach rechts, 30 nach oben; Ort B: 29 nach rechts, 5 nach oben; Ort C: 0 nach rechts, -46 nach oben; Ort D: 55 nach rechts, 2 nach oben. | Orte B,D | Orte A,B,D
+28 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 15 nach rechts, -2 nach oben; danach: -3 nach rechts, -27 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -6 nach rechts, 2 nach oben; Ort B: 45 nach rechts, -31 nach oben; Ort C: -48 nach rechts, -3 nach oben; Ort D: -32 nach rechts, -27 nach oben. | kein Ort | Orte A,D
+29 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -7 nach rechts, -17 nach oben; danach: 10 nach rechts, 8 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -40 nach rechts, 33 nach oben; Ort B: 42 nach rechts, -26 nach oben; Ort C: 29 nach rechts, 36 nach oben; Ort D: -2 nach rechts, 38 nach oben. | Ort C | Orte C,D
+30 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -21 nach rechts, -2 nach oben; danach: 9 nach rechts, -2 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 53 nach rechts, -1 nach oben; Ort B: 4 nach rechts, 54 nach oben; Ort C: -7 nach rechts, 15 nach oben; Ort D: 26 nach rechts, -1 nach oben. | Orte A,D | Orte A,C,D
+31 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -18 nach rechts, 9 nach oben; danach: 5 nach rechts, 29 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 18 nach rechts, 40 nach oben; Ort B: -13 nach rechts, -53 nach oben; Ort C: 37 nach rechts, -4 nach oben; Ort D: -19 nach rechts, 36 nach oben. | Ort A | Orte A,D
+32 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -16 nach rechts, 2 nach oben; danach: 13 nach rechts, 7 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 40 nach rechts, 11 nach oben; Ort B: 7 nach rechts, 28 nach oben; Ort C: -46 nach rechts, 22 nach oben; Ort D: -3 nach rechts, 6 nach oben. | Orte A,D | Orte A,B,C,D
+33 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -4 nach rechts, -9 nach oben; danach: 25 nach rechts, -3 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 37 nach rechts, 28 nach oben; Ort B: 12 nach rechts, 27 nach oben; Ort C: 28 nach rechts, -48 nach oben; Ort D: -50 nach rechts, 8 nach oben. | kein Ort | Orte A,B
+34 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -21 nach rechts, 0 nach oben; danach: 1 nach rechts, 20 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -34 nach rechts, -39 nach oben; Ort B: 33 nach rechts, -43 nach oben; Ort C: 24 nach rechts, 39 nach oben; Ort D: -13 nach rechts, 28 nach oben. | Ort C | Orte C,D
+35 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 8 nach rechts, -19 nach oben; danach: -7 nach rechts, 8 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -27 nach rechts, 45 nach oben; Ort B: 15 nach rechts, 35 nach oben; Ort C: -16 nach rechts, 22 nach oben; Ort D: 13 nach rechts, 11 nach oben. | Orte A,C | Orte A,B,C,D
+36 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 10 nach rechts, -6 nach oben; danach: -14 nach rechts, 12 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 18 nach rechts, 18 nach oben; Ort B: -43 nach rechts, 30 nach oben; Ort C: 15 nach rechts, -51 nach oben; Ort D: -4 nach rechts, 39 nach oben. | Ort B | Orte A,B,D
+37 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -20 nach rechts, -10 nach oben; danach: 10 nach rechts, -6 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 52 nach rechts, -1 nach oben; Ort B: -10 nach rechts, -55 nach oben; Ort C: 27 nach rechts, -5 nach oben; Ort D: -13 nach rechts, 18 nach oben. | Orte A,C | Orte A,C,D
+38 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -2 nach rechts, 9 nach oben; danach: -18 nach rechts, -16 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 7 nach rechts, -55 nach oben; Ort B: 46 nach rechts, -26 nach oben; Ort C: 28 nach rechts, -41 nach oben; Ort D: -28 nach rechts, 4 nach oben. | kein Ort | Ort D
+39 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -9 nach rechts, -1 nach oben; danach: 21 nach rechts, 0 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 28 nach rechts, 17 nach oben; Ort B: 29 nach rechts, 41 nach oben; Ort C: 49 nach rechts, 0 nach oben; Ort D: -43 nach rechts, 29 nach oben. | Ort C | Orte A,C
+40 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 7 nach rechts, 2 nach oben; danach: -23 nach rechts, 2 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -51 nach rechts, 2 nach oben; Ort B: -47 nach rechts, 26 nach oben; Ort C: -18 nach rechts, 29 nach oben; Ort D: -7 nach rechts, 3 nach oben. | Orte A,D | Orte A,B,C,D
+41 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 17 nach rechts, -12 nach oben; danach: 14 nach rechts, 18 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -19 nach rechts, 43 nach oben; Ort B: 39 nach rechts, 37 nach oben; Ort C: 13 nach rechts, 45 nach oben; Ort D: -26 nach rechts, 10 nach oben. | Ort C | Orte A,B,C
+42 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 7 nach rechts, -19 nach oben; danach: 12 nach rechts, 10 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -32 nach rechts, 25 nach oben; Ort B: 15 nach rechts, 26 nach oben; Ort C: 37 nach rechts, 17 nach oben; Ort D: 19 nach rechts, 51 nach oben. | Orte B,D | Orte B,C,D
+43 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 1 nach rechts, -8 nach oben; danach: -22 nach rechts, 11 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 26 nach rechts, 37 nach oben; Ort B: 4 nach rechts, 27 nach oben; Ort C: -28 nach rechts, -47 nach oben; Ort D: -25 nach rechts, 48 nach oben. | kein Ort | Orte B,D
+44 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -15 nach rechts, -16 nach oben; danach: -27 nach rechts, 12 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -11 nach rechts, 44 nach oben; Ort B: 45 nach rechts, -29 nach oben; Ort C: -33 nach rechts, 31 nach oben; Ort D: -5 nach rechts, 20 nach oben. | Ort C | Orte A,C,D
+45 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -20 nach rechts, 13 nach oben; danach: 8 nach rechts, 1 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 51 nach rechts, -19 nach oben; Ort B: 36 nach rechts, 8 nach oben; Ort C: -6 nach rechts, 8 nach oben; Ort D: 3 nach rechts, -56 nach oben. | Orte A,C | Orte A,B,C
+46 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -11 nach rechts, 11 nach oben; danach: 5 nach rechts, -13 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 28 nach rechts, -46 nach oben; Ort B: 40 nach rechts, 34 nach oben; Ort C: 23 nach rechts, -11 nach oben; Ort D: 44 nach rechts, 10 nach oben. | Ort A | Orte A,C
+47 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 0 nach rechts, 20 nach oben; danach: 18 nach rechts, -4 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 41 nach rechts, -37 nach oben; Ort B: 9 nach rechts, 10 nach oben; Ort C: -42 nach rechts, -29 nach oben; Ort D: 42 nach rechts, 9 nach oben. | Orte A,B | Orte A,B,D
+48 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 6 nach rechts, 0 nach oben; danach: -13 nach rechts, -22 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -44 nach rechts, -24 nach oben; Ort B: 18 nach rechts, -14 nach oben; Ort C: -54 nach rechts, 3 nach oben; Ort D: -25 nach rechts, 2 nach oben. | kein Ort | Orte A,B,D
+49 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -10 nach rechts, -11 nach oben; danach: -22 nach rechts, 16 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 48 nach rechts, 7 nach oben; Ort B: -51 nach rechts, 23 nach oben; Ort C: -29 nach rechts, 34 nach oben; Ort D: -8 nach rechts, 52 nach oben. | Ort C | Orte B,C,D
+50 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -3 nach rechts, 16 nach oben; danach: -16 nach rechts, -11 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 19 nach rechts, -3 nach oben; Ort B: -31 nach rechts, -44 nach oben; Ort C: -10 nach rechts, 3 nach oben; Ort D: -2 nach rechts, -48 nach oben. | Orte B,C | Orte A,B,C,D
+51 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -10 nach rechts, -10 nach oben; danach: -19 nach rechts, 18 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -1 nach rechts, 48 nach oben; Ort B: 28 nach rechts, 11 nach oben; Ort C: 47 nach rechts, -29 nach oben; Ort D: -25 nach rechts, 39 nach oben. | Ort D | Orte A,D
+52 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 5 nach rechts, -21 nach oben; danach: -4 nach rechts, 8 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -39 nach rechts, 28 nach oben; Ort B: -10 nach rechts, 29 nach oben; Ort C: -16 nach rechts, 53 nach oben; Ort D: 34 nach rechts, 41 nach oben. | Orte B,C | Orte A,B,C
+53 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -23 nach rechts, -1 nach oben; danach: -1 nach rechts, -22 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 37 nach rechts, 18 nach oben; Ort B: 23 nach rechts, -10 nach oben; Ort C: 39 nach rechts, -29 nach oben; Ort D: -10 nach rechts, 44 nach oben. | kein Ort | Orte B,C
+54 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -16 nach rechts, 11 nach oben; danach: -12 nach rechts, -19 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 8 nach rechts, 8 nach oben; Ort B: -46 nach rechts, -4 nach oben; Ort C: 37 nach rechts, -18 nach oben; Ort D: -6 nach rechts, -54 nach oben. | Ort D | Orte A,B,D
+55 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 12 nach rechts, 10 nach oben; danach: -4 nach rechts, -16 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -18 nach rechts, 5 nach oben; Ort B: -24 nach rechts, -49 nach oben; Ort C: 5 nach rechts, -2 nach oben; Ort D: -48 nach rechts, 0 nach oben. | Orte B,C | Orte A,B,C
+56 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 9 nach rechts, -12 nach oben; danach: -6 nach rechts, 14 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 11 nach rechts, 40 nach oben; Ort B: -18 nach rechts, 34 nach oben; Ort C: 38 nach rechts, 34 nach oben; Ort D: -46 nach rechts, 2 nach oben. | Ort B | Orte A,B
+57 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -9 nach rechts, -11 nach oben; danach: 20 nach rechts, -15 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 40 nach rechts, 8 nach oben; Ort B: 43 nach rechts, -17 nach oben; Ort C: 8 nach rechts, 38 nach oben; Ort D: 4 nach rechts, -14 nach oben. | Orte B,D | Orte A,B,D
+58 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -18 nach rechts, 3 nach oben; danach: 6 nach rechts, -16 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 49 nach rechts, 22 nach oben; Ort B: 8 nach rechts, 12 nach oben; Ort C: 21 nach rechts, 43 nach oben; Ort D: -14 nach rechts, -53 nach oben. | kein Ort | Ort B
+59 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 0 nach rechts, -12 nach oben; danach: -26 nach rechts, 3 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 42 nach rechts, 25 nach oben; Ort B: -1 nach rechts, 33 nach oben; Ort C: -28 nach rechts, 34 nach oben; Ort D: -40 nach rechts, 12 nach oben. | Ort D | Orte C,D
+60 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 20 nach rechts, -3 nach oben; danach: -9 nach rechts, 6 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -26 nach rechts, 12 nach oben; Ort B: 1 nach rechts, 28 nach oben; Ort C: -11 nach rechts, 54 nach oben; Ort D: -50 nach rechts, 18 nach oben. | Orte A,D | Orte A,B,D
+61 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -14 nach rechts, -6 nach oben; danach: 13 nach rechts, 6 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -15 nach rechts, 30 nach oben; Ort B: -40 nach rechts, 6 nach oben; Ort C: 20 nach rechts, 25 nach oben; Ort D: 49 nach rechts, 22 nach oben. | Ort D | Orte A,B,C,D
+62 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 19 nach rechts, -8 nach oben; danach: -11 nach rechts, -2 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -36 nach rechts, 32 nach oben; Ort B: -26 nach rechts, 3 nach oben; Ort C: 9 nach rechts, -49 nach oben; Ort D: -53 nach rechts, 9 nach oben. | Orte B,D | Orte A,B,D
+63 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 3 nach rechts, 11 nach oben; danach: 1 nach rechts, -19 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 43 nach rechts, 24 nach oben; Ort B: -47 nach rechts, 9 nach oben; Ort C: 22 nach rechts, -20 nach oben; Ort D: -24 nach rechts, 1 nach oben. | kein Ort | Orte C,D
+64 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: 0 nach rechts, -17 nach oben; danach: 26 nach rechts, -1 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 48 nach rechts, 12 nach oben; Ort B: 27 nach rechts, 33 nach oben; Ort C: -19 nach rechts, 44 nach oben; Ort D: 14 nach rechts, 11 nach oben. | Ort A | Orte A,B,D
+65 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -12 nach rechts, -4 nach oben; danach: 18 nach rechts, -7 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: 44 nach rechts, -9 nach oben; Ort B: -30 nach rechts, 43 nach oben; Ort C: 42 nach rechts, 15 nach oben; Ort D: 2 nach rechts, -7 nach oben. | Orte A,D | Orte A,C,D
+66 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -17 nach rechts, -4 nach oben; danach: 12 nach rechts, 5 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -12 nach rechts, 51 nach oben; Ort B: 53 nach rechts, -16 nach oben; Ort C: 50 nach rechts, 18 nach oben; Ort D: 11 nach rechts, 32 nach oben. | Ort C | Orte B,C,D
+67 | Erdscheibe mit Radius 70, die Mitte bei 0. Mitte des Kernschattens jetzt: -7 nach rechts, -21 nach oben; danach: -13 nach rechts, 9 nach oben. Radius Kernschatten 6, Halbschatten 36. Ort A: -16 nach rechts, 25 nach oben; Ort B: -22 nach rechts, 51 nach oben; Ort C: 7 nach rechts, 39 nach oben; Ort D: 12 nach rechts, 13 nach oben. | Orte A,B | Orte A,B,C,D
 ```
 
 ### Aufgabe mondfinsternis-aussagen
@@ -288,89 +334,89 @@ Nr. | angaben | Lösung | F5
 
 ### Aufgabe mondort-zaehlen
 
-- Was zu tun ist: Scheibe gegeben: welche Marke? Oder: Mond an einer Marke: welche Scheibe? Oder: Scheibe von heute und Tage: welche Scheibe später? Oder: Seitenansicht der Bahn: Finsternis oder zu hoch oder zu tief? Oder: Erdscheibe mit Schatten: welcher Ort? Oder: Erde mit vier Orten: wie viele sehen den Mond?
-- Aufgabe: „Bei einer Mondfinsternis liegt der Mond im Schatten der Erde. {angaben}“
-- Antwortformat: Eine Marke, eine Scheibe, ein Satz oder ein Ort wählen oder eine Zahl; danach „Prüfen“.
+- Was zu tun ist: Scheibe auf Leas Foto, Sonne aus einer Richtung: auf welche Marke gehört der Mond? Oder: Mond an einer Marke, Sonne aus einer Richtung: welche Scheibe? Oder: Scheibe von heute und Tage: welche Scheibe später? Oder: Vier Stellungen mit Höhe über der Erdbahnebene: je Sonnenfinsternis, Mondfinsternis oder keine? Oder: Kernschatten jetzt und danach: an welchen Orten wird es ab jetzt ganz dunkel? Oder: Erde mit vier Orten, Sonne aus einer Richtung: von wie vielen Orten sieht man die Mondfinsternis?
+- Aufgabe: „Der Mond steht ganz im Schatten der Erde. Die Nachtseite ist nicht eingezeichnet. Von wie vielen der vier Orte aus siehst du die Mondfinsternis? {angaben}“
+- Antwortformat: Eine Marke, eine Scheibe, je Stellung eine Finsternis, Orte ankreuzen oder eine Zahl wählen; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mond.ts für die gezeigte Zeichnung ergibt.
 - Typische Fehler (die Meldung der App passt zu einem davon):
-  - F1: Erdschatten macht die Phase: Marke gegenüber.
-  - F2: Erdschatten macht die Phase: hell und dunkel vertauscht.
+  - F1: Zeile der Tabelle genommen, als stünde die Sonne links.
+  - F2: Zeile der Tabelle genommen, als stünde die Sonne links.
   - F3: Eine Marke je Woche statt 3,7 Tage.
-  - F4: Von oben „in einer Reihe“ gleich Finsternis.
-  - F5: Dunkelsten Ort statt Halbschatten oder Ort ohne Schatten.
-  - F6: Nur einen Streifen gezählt wie bei der Sonnenfinsternis.
+  - F4: Jeder Neumond eine Sonnenfinsternis, jeder Vollmond eine Mondfinsternis.
+  - F5: Alle Orte, über die der Schatten zieht, auch nur der Halbschatten.
+  - F6: Nur ein Ort, wie der schmale Streifen bei der Sonnenfinsternis.
 - Link zu Nummer n: `../?mondort-zaehlen=n&via=tutor#mondort-zaehlen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | angaben | Lösung | F6
-1 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-2 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-3 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 4 Orte | 1 Orte
-4 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-5 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-6 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-7 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-8 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 4 Orte | 1 Orte
-9 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-10 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-11 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-12 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-13 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 4 Orte | 1 Orte
-14 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-15 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-16 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-17 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-18 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 4 Orte | 1 Orte
-19 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-20 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-21 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-22 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-23 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 4 Orte | 1 Orte
-24 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-25 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-26 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-27 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-28 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 4 Orte | 1 Orte
-29 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-30 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-31 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-32 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-33 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 4 Orte | 1 Orte
-34 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-35 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-36 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-37 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-38 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 4 Orte | 1 Orte
-39 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-40 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-41 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-42 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-43 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 4 Orte | 1 Orte
-44 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-45 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-46 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-47 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-48 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 4 Orte | 1 Orte
-49 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-50 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-51 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-52 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-53 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 4 Orte | 1 Orte
-54 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-55 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-56 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-57 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-58 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 4 Orte | 1 Orte
-59 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-60 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-61 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-62 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-63 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 4 Orte | 1 Orte
-64 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
-65 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-66 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 3 Orte | 1 Orte
-67 | Erde mit Orten A bis D, Mond im Erdschatten. Der Mond steht ganz im Schatten der Erde. An wie vielen der vier Orte steht er über dem Horizont? | 2 Orte | 1 Orte
+1 | Die Erde von oben. Die Sonne steht links unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts oben am Rand (235°); Ort B: unten am Rand (77°); Ort C: rechts am Rand (169°); Ort D: links am Rand (3°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 2 Orte | 1 Ort
+2 | Die Erde von oben. Die Sonne steht unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links unten am Rand (41°); Ort B: unten am Rand (106°); Ort C: unten am Rand (74°); Ort D: rechts unten am Rand (139°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 0 Orte | 1 Ort
+3 | Die Erde von oben. Die Sonne steht rechts unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts unten am Rand (118°); Ort B: oben am Rand (255°); Ort C: links oben am Rand (318°); Ort D: links am Rand (5°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 3 Orte | 1 Ort
+4 | Die Erde von oben. Die Sonne steht rechts, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links oben am Rand (300°); Ort B: rechts unten am Rand (138°); Ort C: rechts am Rand (179°); Ort D: rechts oben am Rand (222°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 1 Ort | –
+5 | Die Erde von oben. Die Sonne steht rechts oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links am Rand (340°); Ort B: links unten am Rand (66°); Ort C: links unten am Rand (25°); Ort D: unten am Rand (111°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 4 Orte | 1 Ort
+6 | Die Erde von oben. Die Sonne steht oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts unten am Rand (144°); Ort B: links unten am Rand (40°); Ort C: unten am Rand (94°); Ort D: oben am Rand (264°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 3 Orte | 1 Ort
+7 | Die Erde von oben. Die Sonne steht links oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links am Rand (359°); Ort B: links oben am Rand (316°); Ort C: rechts am Rand (186°); Ort D: oben am Rand (273°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 1 Ort | –
+8 | Die Erde von oben. Die Sonne steht links unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts oben am Rand (232°); Ort B: links am Rand (2°); Ort C: unten am Rand (77°); Ort D: oben am Rand (279°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 2 Orte | 1 Ort
+9 | Die Erde von oben. Die Sonne steht unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: oben am Rand (290°); Ort B: links oben am Rand (337°); Ort C: rechts oben am Rand (205°); Ort D: oben am Rand (249°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 4 Orte | 1 Ort
+10 | Die Erde von oben. Die Sonne steht rechts unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: unten am Rand (86°); Ort B: rechts unten am Rand (119°); Ort C: rechts unten am Rand (151°); Ort D: rechts am Rand (184°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 0 Orte | 1 Ort
+11 | Die Erde von oben. Die Sonne steht rechts, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links oben am Rand (296°); Ort B: rechts unten am Rand (153°); Ort C: links am Rand (359°); Ort D: rechts oben am Rand (209°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 2 Orte | 1 Ort
+12 | Die Erde von oben. Die Sonne steht rechts oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts oben am Rand (241°); Ort B: rechts oben am Rand (209°); Ort C: oben am Rand (274°); Ort D: rechts am Rand (176°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 0 Orte | 1 Ort
+13 | Die Erde von oben. Die Sonne steht oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts unten am Rand (151°); Ort B: links oben am Rand (293°); Ort C: unten am Rand (87°); Ort D: links unten am Rand (40°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 3 Orte | 1 Ort
+14 | Die Erde von oben. Die Sonne steht links oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links am Rand (357°); Ort B: oben am Rand (272°); Ort C: links oben am Rand (316°); Ort D: rechts am Rand (186°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 1 Ort | –
+15 | Die Erde von oben. Die Sonne steht links unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts am Rand (161°); Ort B: oben am Rand (292°); Ort C: rechts oben am Rand (247°); Ort D: rechts oben am Rand (205°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 4 Orte | 1 Ort
+16 | Die Erde von oben. Die Sonne steht unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts oben am Rand (215°); Ort B: oben am Rand (269°); Ort C: unten am Rand (82°); Ort D: links oben am Rand (320°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 3 Orte | 1 Ort
+17 | Die Erde von oben. Die Sonne steht rechts unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts unten am Rand (136°); Ort B: rechts am Rand (178°); Ort C: links am Rand (14°); Ort D: unten am Rand (92°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 1 Ort | –
+18 | Die Erde von oben. Die Sonne steht rechts, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links am Rand (354°); Ort B: links oben am Rand (309°); Ort C: rechts oben am Rand (203°); Ort D: rechts unten am Rand (147°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 2 Orte | 1 Ort
+19 | Die Erde von oben. Die Sonne steht rechts oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links am Rand (339°); Ort B: unten am Rand (108°); Ort C: links am Rand (22°); Ort D: unten am Rand (69°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 4 Orte | 1 Ort
+20 | Die Erde von oben. Die Sonne steht oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: oben am Rand (254°); Ort B: links oben am Rand (319°); Ort C: rechts oben am Rand (221°); Ort D: oben am Rand (286°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 0 Orte | 1 Ort
+21 | Die Erde von oben. Die Sonne steht links oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts unten am Rand (128°); Ort B: oben am Rand (274°); Ort C: rechts am Rand (198°); Ort D: links am Rand (349°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 2 Orte | 1 Ort
+22 | Die Erde von oben. Die Sonne steht links unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links am Rand (356°); Ort B: links unten am Rand (61°); Ort C: links unten am Rand (29°); Ort D: unten am Rand (94°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 0 Orte | 1 Ort
+23 | Die Erde von oben. Die Sonne steht unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links oben am Rand (324°); Ort B: links unten am Rand (50°); Ort C: rechts oben am Rand (212°); Ort D: oben am Rand (271°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 3 Orte | 1 Ort
+24 | Die Erde von oben. Die Sonne steht rechts unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: unten am Rand (91°); Ort B: oben am Rand (259°); Ort C: rechts am Rand (177°); Ort D: rechts unten am Rand (133°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 1 Ort | –
+25 | Die Erde von oben. Die Sonne steht rechts, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links oben am Rand (298°); Ort B: links unten am Rand (67°); Ort C: links unten am Rand (23°); Ort D: links am Rand (340°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 4 Orte | 1 Ort
+26 | Die Erde von oben. Die Sonne steht rechts oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links unten am Rand (42°); Ort B: links am Rand (353°); Ort C: rechts oben am Rand (234°); Ort D: unten am Rand (99°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 3 Orte | 1 Ort
+27 | Die Erde von oben. Die Sonne steht oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: oben am Rand (271°); Ort B: rechts unten am Rand (153°); Ort C: links oben am Rand (315°); Ort D: rechts oben am Rand (226°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 1 Ort | –
+28 | Die Erde von oben. Die Sonne steht links oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: oben am Rand (287°); Ort B: rechts unten am Rand (126°); Ort C: links am Rand (343°); Ort D: unten am Rand (82°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 2 Orte | 1 Ort
+29 | Die Erde von oben. Die Sonne steht links unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts oben am Rand (205°); Ort B: links oben am Rand (293°); Ort C: rechts am Rand (161°); Ort D: oben am Rand (248°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 4 Orte | 1 Ort
+30 | Die Erde von oben. Die Sonne steht unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: unten am Rand (74°); Ort B: unten am Rand (106°); Ort C: rechts unten am Rand (139°); Ort D: links unten am Rand (41°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 0 Orte | 1 Ort
+31 | Die Erde von oben. Die Sonne steht rechts unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts am Rand (169°); Ort B: links oben am Rand (324°); Ort C: oben am Rand (255°); Ort D: unten am Rand (107°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 2 Orte | 1 Ort
+32 | Die Erde von oben. Die Sonne steht rechts, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts unten am Rand (131°); Ort B: rechts am Rand (164°); Ort C: rechts oben am Rand (229°); Ort D: rechts am Rand (196°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 0 Orte | 1 Ort
+33 | Die Erde von oben. Die Sonne steht rechts oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links unten am Rand (50°); Ort B: oben am Rand (270°); Ort C: links am Rand (352°); Ort D: unten am Rand (103°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 3 Orte | 1 Ort
+34 | Die Erde von oben. Die Sonne steht oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts oben am Rand (226°); Ort B: oben am Rand (270°); Ort C: links unten am Rand (29°); Ort D: links oben am Rand (312°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 1 Ort | –
+35 | Die Erde von oben. Die Sonne steht links oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts am Rand (202°); Ort B: rechts am Rand (160°); Ort C: rechts unten am Rand (115°); Ort D: unten am Rand (72°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 4 Orte | 1 Ort
+36 | Die Erde von oben. Die Sonne steht links unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts oben am Rand (225°); Ort B: unten am Rand (81°); Ort C: oben am Rand (279°); Ort D: rechts am Rand (167°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 3 Orte | 1 Ort
+37 | Die Erde von oben. Die Sonne steht unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts unten am Rand (133°); Ort B: links unten am Rand (47°); Ort C: links oben am Rand (322°); Ort D: unten am Rand (91°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 1 Ort | –
+38 | Die Erde von oben. Die Sonne steht rechts unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: unten am Rand (103°); Ort B: rechts am Rand (158°); Ort C: oben am Rand (258°); Ort D: links oben am Rand (317°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 2 Orte | 1 Ort
+39 | Die Erde von oben. Die Sonne steht rechts, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links unten am Rand (23°); Ort B: links oben am Rand (296°); Ort C: unten am Rand (68°); Ort D: links oben am Rand (336°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 4 Orte | 1 Ort
+40 | Die Erde von oben. Die Sonne steht rechts oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: oben am Rand (274°); Ort B: rechts am Rand (176°); Ort C: rechts oben am Rand (209°); Ort D: rechts oben am Rand (241°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 0 Orte | 1 Ort
+41 | Die Erde von oben. Die Sonne steht oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links oben am Rand (299°); Ort B: unten am Rand (89°); Ort C: rechts oben am Rand (240°); Ort D: rechts unten am Rand (138°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 2 Orte | 1 Ort
+42 | Die Erde von oben. Die Sonne steht links oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links am Rand (4°); Ort B: oben am Rand (266°); Ort C: links oben am Rand (331°); Ort D: links oben am Rand (299°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 0 Orte | 1 Ort
+43 | Die Erde von oben. Die Sonne steht links unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: oben am Rand (276°); Ort B: rechts am Rand (172°); Ort C: rechts oben am Rand (228°); Ort D: unten am Rand (82°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 3 Orte | 1 Ort
+44 | Die Erde von oben. Die Sonne steht unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links unten am Rand (47°); Ort B: unten am Rand (90°); Ort C: links oben am Rand (319°); Ort D: rechts unten am Rand (132°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 1 Ort | –
+45 | Die Erde von oben. Die Sonne steht rechts unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: oben am Rand (292°); Ort B: oben am Rand (250°); Ort C: links am Rand (340°); Ort D: links am Rand (22°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 4 Orte | 1 Ort
+46 | Die Erde von oben. Die Sonne steht rechts, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links oben am Rand (299°); Ort B: rechts am Rand (190°); Ort C: links unten am Rand (51°); Ort D: links am Rand (358°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 3 Orte | 1 Ort
+47 | Die Erde von oben. Die Sonne steht rechts oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts oben am Rand (225°); Ort B: rechts am Rand (181°); Ort C: oben am Rand (267°); Ort D: links am Rand (346°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 1 Ort | –
+48 | Die Erde von oben. Die Sonne steht oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links unten am Rand (42°); Ort B: rechts oben am Rand (229°); Ort C: links oben am Rand (297°); Ort D: unten am Rand (93°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 2 Orte | 1 Ort
+49 | Die Erde von oben. Die Sonne steht links oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: unten am Rand (111°); Ort B: rechts am Rand (198°); Ort C: unten am Rand (71°); Ort D: rechts am Rand (158°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 4 Orte | 1 Ort
+50 | Die Erde von oben. Die Sonne steht links unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links unten am Rand (29°); Ort B: links unten am Rand (61°); Ort C: links am Rand (356°); Ort D: unten am Rand (94°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 0 Orte | 1 Ort
+51 | Die Erde von oben. Die Sonne steht unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links unten am Rand (67°); Ort B: oben am Rand (280°); Ort C: rechts unten am Rand (130°); Ort D: rechts oben am Rand (210°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 2 Orte | 1 Ort
+52 | Die Erde von oben. Die Sonne steht rechts unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts unten am Rand (119°); Ort B: rechts unten am Rand (151°); Ort C: unten am Rand (86°); Ort D: rechts am Rand (184°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 0 Orte | 1 Ort
+53 | Die Erde von oben. Die Sonne steht rechts, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links oben am Rand (300°); Ort B: rechts oben am Rand (205°); Ort C: links unten am Rand (53°); Ort D: links am Rand (358°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 3 Orte | 1 Ort
+54 | Die Erde von oben. Die Sonne steht rechts oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts am Rand (181°); Ort B: rechts oben am Rand (225°); Ort C: oben am Rand (268°); Ort D: unten am Rand (102°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 1 Ort | –
+55 | Die Erde von oben. Die Sonne steht oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts unten am Rand (154°); Ort B: links unten am Rand (28°); Ort C: unten am Rand (110°); Ort D: links unten am Rand (66°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 4 Orte | 1 Ort
+56 | Die Erde von oben. Die Sonne steht links oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts unten am Rand (139°); Ort B: links oben am Rand (329°); Ort C: rechts am Rand (196°); Ort D: unten am Rand (80°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 3 Orte | 1 Ort
+57 | Die Erde von oben. Die Sonne steht links unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: unten am Rand (88°); Ort B: rechts am Rand (168°); Ort C: links am Rand (2°); Ort D: links unten am Rand (45°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 1 Ort | –
+58 | Die Erde von oben. Die Sonne steht unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: oben am Rand (274°); Ort B: rechts oben am Rand (220°); Ort C: links unten am Rand (51°); Ort D: rechts unten am Rand (133°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 2 Orte | 1 Ort
+59 | Die Erde von oben. Die Sonne steht rechts unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: oben am Rand (250°); Ort B: oben am Rand (290°); Ort C: links am Rand (22°); Ort D: links am Rand (338°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 4 Orte | 1 Ort
+60 | Die Erde von oben. Die Sonne steht rechts, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts oben am Rand (229°); Ort B: rechts am Rand (196°); Ort C: rechts unten am Rand (131°); Ort D: rechts am Rand (164°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 0 Orte | 1 Ort
+61 | Die Erde von oben. Die Sonne steht rechts oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links am Rand (344°); Ort B: links unten am Rand (58°); Ort C: oben am Rand (262°); Ort D: rechts am Rand (185°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 2 Orte | 1 Ort
+62 | Die Erde von oben. Die Sonne steht oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: oben am Rand (286°); Ort B: links oben am Rand (319°); Ort C: oben am Rand (254°); Ort D: rechts oben am Rand (221°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 0 Orte | 1 Ort
+63 | Die Erde von oben. Die Sonne steht links oben, der Mond auf der anderen Seite im Schatten der Erde. Ort A: unten am Rand (74°); Ort B: rechts unten am Rand (133°); Ort C: links oben am Rand (330°); Ort D: rechts am Rand (189°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 3 Orte | 1 Ort
+64 | Die Erde von oben. Die Sonne steht links unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: links am Rand (3°); Ort B: unten am Rand (89°); Ort C: links unten am Rand (46°); Ort D: rechts am Rand (168°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 1 Ort | –
+65 | Die Erde von oben. Die Sonne steht unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: oben am Rand (248°); Ort B: rechts am Rand (202°); Ort C: links oben am Rand (333°); Ort D: oben am Rand (292°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 4 Orte | 1 Ort
+66 | Die Erde von oben. Die Sonne steht rechts unten, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts am Rand (166°); Ort B: links am Rand (7°); Ort C: oben am Rand (259°); Ort D: links oben am Rand (318°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 3 Orte | 1 Ort
+67 | Die Erde von oben. Die Sonne steht rechts, der Mond auf der anderen Seite im Schatten der Erde. Ort A: rechts unten am Rand (136°); Ort B: rechts am Rand (181°); Ort C: rechts oben am Rand (223°); Ort D: links oben am Rand (303°). Winkel gegen den Uhrzeigersinn, 0° ist links. | 1 Ort | –
 ```
 
 ### Aufgabe vollmond-ohne-finsternis

@@ -45,9 +45,13 @@ Die Mondphasen mit der Stellung von Sonne, Erde und Mond erklären: den Mond auf
 
 Nach dieser Seite kannst du die Mondphasen mit der Stellung von Sonne, Erde und Mond erklären.
 
-Der Mond leuchtet nicht selbst. Er wirft Sonnenlicht zurück (Lichtquellen und Sehen). Darum ist immer die Hälfte des Monds hell, die zur Sonne zeigt. Hier siehst du Sonne, Erde und Mond von oben. Der Mond läuft auf seiner **Bahn** um die Erde. Acht **Marken** teilen die Bahn in gleiche Stücke. Stelle den Mond mit dem Regler auf die Marken. Schau jedes Mal auf die Scheibe: So sieht die Erde den Mond. Hell ist weiß, dunkel ist schraffiert. Links und rechts ist so, wie du den Mond in Deutschland am Himmel siehst. Finde die Stellung für Neumond (die Erde sieht nichts Helles), für Vollmond und für den halben Mond.
+Stell dir vor, du schaust eine Woche lang jeden Abend zur gleichen Zeit aus dem Fenster nach dem Mond. Erst ist er eine schmale Sichel, dann halb, dann fast voll. Warum?
 
-Interaktiv: Die Sonne steht links, die Erde in der Mitte, der Mond auf einer Kreisbahn um die Erde mit acht Marken. Die Hälfte jeder Kugel, die zur Sonne zeigt, ist hell. Dazu steht die Mondscheibe, wie die Erde sie sieht. Neumond: Der Mond steht zwischen Erde und Sonne, die Scheibe ist ganz dunkel. Eine Marke weiter (nach 3,7 Tagen) ist rechts eine schmale Sichel hell. Nach 7,4 Tagen ist die rechte Hälfte hell, nach 14,8 Tagen die ganze Scheibe (Vollmond, der Mond steht hinter der Erde). Danach nimmt die helle Fläche von rechts nach links ab, bis nach 29,5 Tagen wieder Neumond ist.
+Der Mond leuchtet nicht selbst. Er wirft Sonnenlicht zurück (Lichtquellen und Sehen). Darum ist immer die Hälfte hell, die zur Sonne zeigt. Bei der Erde ist es genauso: Die dunkle Hälfte ist ihre Nachtseite. Hier siehst du Sonne, Erde und Mond von oben. Der Mond läuft auf seiner **Bahn** (dünne Kreislinie) um die Erde. Acht **Marken** mit den Nummern 1 bis 8 teilen sie in gleiche Stücke. Daneben steht die Scheibe: So sieht die Erde den Mond, hell ist weiß, dunkel ist dunkel gefüllt.
+
+Schiebe den Mond mit dem Regler „Stellung des Monds auf der Bahn“. „Eine Marke weiter“ und „Eine Marke zurück“ springen auf die nächste Marke. „Mond laufen lassen“ zeigt einen Umlauf, eine Marke je Sekunde. Darunter stehen Phase und Tage nach Neumond. Finde Neumond (die Erde sieht nichts Helles), Vollmond und den halben Mond.
+
+Interaktiv: Die Sonne steht links, die Erde in der Mitte, der Mond auf einer Kreisbahn um die Erde mit acht Marken. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn. Die Hälfte jeder Kugel, die zur Sonne zeigt, ist hell. Daneben steht die Mondscheibe, wie die Erde sie sieht. Neumond: Der Mond steht an Marke 1 zwischen Erde und Sonne, die Scheibe ist ganz dunkel. Eine Marke weiter (nach 3,7 Tagen) ist rechts eine schmale Sichel hell. Nach 7,4 Tagen ist die rechte Hälfte hell, nach 14,8 Tagen die ganze Scheibe (Vollmond an Marke 5, der Mond steht hinter der Erde). Danach nimmt die helle Fläche von rechts nach links ab, bis nach 29,5 Tagen wieder Neumond ist.
 
 ### Die Phasen
 
@@ -68,17 +72,21 @@ Die acht Phasen auf einem Umlauf von 29,5 Tagen:
 
 Bei einem **Dreiviertelmond** ist die Scheibe fast ganz hell. Nach 29,5 Tagen wiederholen sich die Phasen: Es ist wieder Neumond.
 
+Die Sonne steht nicht immer links. Im Bild unten scheint sie von oben. Die Marken haben dieselben Nummern an denselben Plätzen wie oben: Marke 1 ist links. Neumond ist aber immer dort, wo der Mond zwischen Erde und Sonne steht: jetzt oben, an Marke 7. Von dort zählst du gegen den Uhrzeigersinn: Marke 8 ist die zunehmende Sichel, Marke 1 der zunehmende Halbmond. Stelle unten den Vollmond ein.
+
+Interaktiv: Die Sonne steht oben. Marke 1 liegt weiter links, die Nummern laufen gegen den Uhrzeigersinn. Neumond ist an Marke 7 oben, zwischen Erde und Sonne. Marke 8 ist die zunehmende Sichel, Marke 1 der zunehmende Halbmond, Marke 3 unten der Vollmond.
+
 **Merke: Merke**
 
 Bei **Neumond** steht der Mond zwischen Erde und Sonne: Die Erde sieht seine dunkle Hälfte. Bei **Vollmond** steht er hinter der Erde: Die Erde sieht seine helle Hälfte.
 
 In Deutschland ist der **zunehmende** Mond rechts hell, der **abnehmende** links.
 
-Ein halber Mond heißt auch „Viertelmond“, weil der zunehmende Halbmond ein **Viertel der Bahn** geschafft hat; der abnehmende hat drei Viertel geschafft. Beim Dreiviertelmond ist fast die ganze Scheibe hell.
-
 Die Sonne beleuchtet immer die Hälfte des Monds, die ihr zugewandt ist. Wie viel davon die Erde sieht, hängt von der Stellung ab. Der Schatten der Erde trifft den Mond nur bei einer Mondfinsternis (Finsternisse).
 
 ### Übung
+
+Lea hat den Mond fotografiert und will wissen, wo er auf der Bahn stand. In ihren Zeichnungen scheint die Sonne aus wechselnden Richtungen, Erde und Mond sind ohne Tag- und Nachtseite gezeichnet. So antwortest du: Such zuerst die Sonne und den Neumond. Wähle dann eine Marke oder tippe sie an und drücke „Prüfen“. Danach läuft der Mond in Echtzeit von Neumond bis zu deiner Marke, eine Marke je Sekunde.
 
 - Aufgabe `marke-stellen` (unten)
 
@@ -98,176 +106,173 @@ Die Sonne beleuchtet immer die Hälfte des Monds, die ihr zugewandt ist. Wie vie
 
 ### Aufgabe marke-stellen
 
-- Was zu tun ist: Scheibe gegeben: welche Marke? Oder: Mond an einer Marke: welche Scheibe? Oder: Scheibe von heute und Tage: welche Scheibe später? Oder: Seitenansicht der Bahn: Finsternis oder zu hoch oder zu tief? Oder: Erdscheibe mit Schatten: welcher Ort? Oder: Erde mit vier Orten: wie viele sehen den Mond?
-- Aufgabe: „Die Erde sieht den Mond so, wie das Bild zeigt (weiß ist hell, schraffiert ist dunkel). Auf welche Marke der Bahn gehört der Mond? {angaben}“
-- Antwortformat: Eine Marke, eine Scheibe, ein Satz oder ein Ort wählen oder eine Zahl; danach „Prüfen“.
+- Was zu tun ist: Scheibe auf Leas Foto, Sonne aus einer Richtung: auf welche Marke gehört der Mond? Oder: Mond an einer Marke, Sonne aus einer Richtung: welche Scheibe? Oder: Scheibe von heute und Tage: welche Scheibe später? Oder: Vier Stellungen mit Höhe über der Erdbahnebene: je Sonnenfinsternis, Mondfinsternis oder keine? Oder: Kernschatten jetzt und danach: an welchen Orten wird es ab jetzt ganz dunkel? Oder: Erde mit vier Orten, Sonne aus einer Richtung: von wie vielen Orten sieht man die Mondfinsternis?
+- Aufgabe: „Das Bild „So sieht die Erde den Mond“ ist Leas Foto. Auf welche Marke der Bahn gehört der Mond? {angaben}“
+- Antwortformat: Eine Marke, eine Scheibe, je Stellung eine Finsternis, Orte ankreuzen oder eine Zahl wählen; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mond.ts für die gezeigte Zeichnung ergibt.
 - Typische Fehler (die Meldung der App passt zu einem davon):
-  - F1: Erdschatten macht die Phase: Marke gegenüber.
-  - F2: Erdschatten macht die Phase: hell und dunkel vertauscht.
+  - F1: Zeile der Tabelle genommen, als stünde die Sonne links.
+  - F2: Zeile der Tabelle genommen, als stünde die Sonne links.
   - F3: Eine Marke je Woche statt 3,7 Tage.
-  - F4: Von oben „in einer Reihe“ gleich Finsternis.
-  - F5: Dunkelsten Ort statt Halbschatten oder Ort ohne Schatten.
-  - F6: Nur einen Streifen gezählt wie bei der Sonnenfinsternis.
+  - F4: Jeder Neumond eine Sonnenfinsternis, jeder Vollmond eine Mondfinsternis.
+  - F5: Alle Orte, über die der Schatten zieht, auch nur der Halbschatten.
+  - F6: Nur ein Ort, wie der schmale Streifen bei der Sonnenfinsternis.
 - Link zu Nummer n: `../?marke-stellen=n&via=tutor#marke-stellen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | angaben | Lösung | F1
-1 | Scheibe: Sichel, links hell. Marke 7 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 6 | Marke 2
-2 | Scheibe: ganz dunkel. Marke 5 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 5 | Marke 1
-3 | Scheibe: Sichel, rechts hell. Marke 3 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 2 | Marke 6
-4 | Scheibe: fast voll, links hell. Marke 7 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 4 | Marke 8
-5 | Scheibe: halb, rechts hell. Marke 7 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 5 | Marke 1
-6 | Scheibe: halb, links hell. Marke 2 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 8 | Marke 4
-7 | Scheibe: fast voll, rechts hell. Marke 6 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 1 | Marke 5
-8 | Scheibe: ganz hell. Marke 4 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 8 | Marke 4
-9 | Scheibe: Sichel, links hell. Marke 5 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 6 | Marke 2
-10 | Scheibe: ganz dunkel. Marke 1 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 1 | Marke 5
-11 | Scheibe: Sichel, rechts hell. Marke 5 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 4 | Marke 8
-12 | Scheibe: fast voll, links hell. Marke 1 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 4 | Marke 8
-13 | Scheibe: halb, rechts hell. Marke 1 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 3 | Marke 7
-14 | Scheibe: fast voll, rechts hell. Marke 7 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 2 | Marke 6
-15 | Scheibe: ganz hell. Marke 5 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 1 | Marke 5
-16 | Scheibe: Sichel, links hell. Marke 6 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 5 | Marke 1
-17 | Scheibe: Sichel, rechts hell. Marke 7 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 6 | Marke 2
-18 | Scheibe: fast voll, links hell. Marke 3 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 8 | Marke 4
-19 | Scheibe: halb, rechts hell. Marke 4 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 6 | Marke 2
-20 | Scheibe: halb, links hell. Marke 5 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 7 | Marke 3
-21 | Scheibe: fast voll, rechts hell. Marke 1 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 4 | Marke 8
-22 | Scheibe: ganz hell. Marke 8 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 4 | Marke 8
-23 | Scheibe: Sichel, links hell. Marke 3 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 2 | Marke 6
-24 | Scheibe: ganz dunkel. Marke 6 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 6 | Marke 2
-25 | Scheibe: Sichel, rechts hell. Marke 6 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 5 | Marke 1
-26 | Scheibe: halb, rechts hell. Marke 2 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 8 | Marke 4
-27 | Scheibe: halb, links hell. Marke 4 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 2 | Marke 6
-28 | Scheibe: fast voll, rechts hell. Marke 1 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 6 | Marke 2
-29 | Scheibe: ganz hell. Marke 3 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 7 | Marke 3
-30 | Scheibe: Sichel, links hell. Marke 7 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 8 | Marke 4
-31 | Scheibe: ganz dunkel. Marke 3 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 3 | Marke 7
-32 | Scheibe: Sichel, rechts hell. Marke 4 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 5 | Marke 1
-33 | Scheibe: fast voll, links hell. Marke 4 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 7 | Marke 3
-34 | Scheibe: halb, rechts hell. Marke 3 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 1 | Marke 5
-35 | Scheibe: halb, links hell. Marke 8 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 2 | Marke 6
-36 | Scheibe: fast voll, rechts hell. Marke 8 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 3 | Marke 7
-37 | Scheibe: ganz hell. Marke 5 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 1 | Marke 5
-38 | Scheibe: Sichel, links hell. Marke 1 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 8 | Marke 4
-39 | Scheibe: ganz dunkel. Marke 8 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 8 | Marke 4
-40 | Scheibe: Sichel, rechts hell. Marke 8 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 7 | Marke 3
-41 | Scheibe: halb, rechts hell. Marke 4 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 2 | Marke 6
-42 | Scheibe: halb, links hell. Marke 7 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 5 | Marke 1
-43 | Scheibe: fast voll, rechts hell. Marke 2 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 5 | Marke 1
-44 | Scheibe: ganz hell. Marke 7 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 3 | Marke 7
-45 | Scheibe: fast voll, links hell. Marke 6 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 1 | Marke 5
-46 | Scheibe: halb, rechts hell. Marke 8 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 6 | Marke 2
-47 | Scheibe: fast voll, rechts hell. Marke 3 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 8 | Marke 4
-48 | Scheibe: Sichel, links hell. Marke 5 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 4 | Marke 8
-49 | Scheibe: Sichel, rechts hell. Marke 3 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 4 | Marke 8
-50 | Scheibe: fast voll, links hell. Marke 5 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 8 | Marke 4
-51 | Scheibe: halb, rechts hell. Marke 1 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 7 | Marke 3
-52 | Scheibe: fast voll, rechts hell. Marke 5 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 8 | Marke 4
-53 | Scheibe: Sichel, links hell. Marke 8 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 7 | Marke 3
-54 | Scheibe: ganz dunkel. Marke 3 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 3 | Marke 7
-55 | Scheibe: Sichel, rechts hell. Marke 1 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 8 | Marke 4
-56 | Scheibe: fast voll, links hell. Marke 5 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 2 | Marke 6
-57 | Scheibe: fast voll, rechts hell. Marke 4 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 1 | Marke 5
-58 | Scheibe: Sichel, links hell. Marke 4 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 5 | Marke 1
-59 | Scheibe: halb, links hell. Marke 6 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 4 | Marke 8
-60 | Scheibe: ganz dunkel. Marke 5 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 5 | Marke 1
-61 | Scheibe: Sichel, rechts hell. Marke 7 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 8 | Marke 4
-62 | Scheibe: fast voll, links hell. Marke 8 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 5 | Marke 1
-63 | Scheibe: halb, rechts hell. Marke 6 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 4 | Marke 8
-64 | Scheibe: halb, links hell. Marke 4 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 6 | Marke 2
-65 | Scheibe: fast voll, rechts hell. Marke 8 bei der Sonne, Nummern mit dem Uhrzeigersinn. | Marke 5 | Marke 1
-66 | Scheibe: ganz dunkel. Marke 4 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 4 | Marke 8
-67 | Scheibe: Sichel, rechts hell. Marke 2 bei der Sonne, Nummern gegen dem Uhrzeigersinn. | Marke 3 | Marke 7
+1 | Leas Foto: Scheibe ganz hell. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 1 | Marke 5
+2 | Leas Foto: Scheibe schmal, links hell. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 2 | Marke 8
+3 | Leas Foto: Scheibe ganz dunkel. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 2 | Marke 1
+4 | Leas Foto: Scheibe schmal, links hell. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 4 | Marke 8
+5 | Leas Foto: Scheibe halb, rechts hell. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 6 | Marke 3
+6 | Leas Foto: Scheibe schmal, links hell. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 5 | Marke 8
+7 | Leas Foto: Scheibe fast voll, rechts hell. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 6 | Marke 4
+8 | Leas Foto: Scheibe fast voll, links hell. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 8 | Marke 6
+9 | Leas Foto: Scheibe schmal, rechts hell. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 7 | Marke 2
+10 | Leas Foto: Scheibe fast voll, rechts hell. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 1 | Marke 4
+11 | Leas Foto: Scheibe ganz dunkel. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 7 | Marke 1
+12 | Leas Foto: Scheibe halb, links hell. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 8 | Marke 7
+13 | Leas Foto: Scheibe ganz hell. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 3 | Marke 5
+14 | Leas Foto: Scheibe halb, links hell. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 5 | Marke 7
+15 | Leas Foto: Scheibe ganz dunkel. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 3 | Marke 1
+16 | Leas Foto: Scheibe ganz hell. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 4 | Marke 5
+17 | Leas Foto: Scheibe schmal, rechts hell. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 3 | Marke 2
+18 | Leas Foto: Scheibe fast voll, links hell. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 4 | Marke 6
+19 | Leas Foto: Scheibe schmal, rechts hell. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 1 | Marke 2
+20 | Leas Foto: Scheibe fast voll, rechts hell. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 8 | Marke 4
+21 | Leas Foto: Scheibe fast voll, rechts hell. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 7 | Marke 4
+22 | Leas Foto: Scheibe halb, rechts hell. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 1 | Marke 3
+23 | Leas Foto: Scheibe schmal, rechts hell. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 2 | –
+24 | Leas Foto: Scheibe fast voll, links hell. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 5 | Marke 6
+25 | Leas Foto: Scheibe halb, links hell. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 7 | –
+26 | Leas Foto: Scheibe schmal, links hell. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 6 | Marke 8
+27 | Leas Foto: Scheibe schmal, rechts hell. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 8 | Marke 2
+28 | Leas Foto: Scheibe halb, rechts hell. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 2 | Marke 3
+29 | Leas Foto: Scheibe schmal, rechts hell. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 4 | Marke 2
+30 | Leas Foto: Scheibe fast voll, links hell. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 6 | –
+31 | Leas Foto: Scheibe schmal, rechts hell. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 5 | Marke 2
+32 | Leas Foto: Scheibe fast voll, links hell. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 3 | Marke 6
+33 | Leas Foto: Scheibe fast voll, rechts hell. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 5 | Marke 4
+34 | Leas Foto: Scheibe ganz dunkel. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 8 | Marke 1
+35 | Leas Foto: Scheibe schmal, links hell. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 1 | Marke 8
+36 | Leas Foto: Scheibe halb, rechts hell. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 4 | Marke 3
+37 | Leas Foto: Scheibe schmal, rechts hell. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 6 | Marke 2
+38 | Leas Foto: Scheibe fast voll, links hell. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 2 | Marke 6
+39 | Leas Foto: Scheibe fast voll, links hell. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 7 | Marke 6
+40 | Leas Foto: Scheibe halb, rechts hell. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 5 | Marke 3
+41 | Leas Foto: Scheibe ganz dunkel. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 6 | Marke 1
+42 | Leas Foto: Scheibe halb, rechts hell. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 7 | Marke 3
+43 | Leas Foto: Scheibe fast voll, rechts hell. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 2 | Marke 4
+44 | Leas Foto: Scheibe ganz dunkel. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 1 | –
+45 | Leas Foto: Scheibe ganz dunkel. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 4 | Marke 1
+46 | Leas Foto: Scheibe schmal, links hell. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 3 | Marke 8
+47 | Leas Foto: Scheibe halb, links hell. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 3 | Marke 7
+48 | Leas Foto: Scheibe schmal, links hell. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 8 | –
+49 | Leas Foto: Scheibe ganz hell. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 5 | –
+50 | Leas Foto: Scheibe schmal, links hell. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 7 | Marke 8
+51 | Leas Foto: Scheibe halb, rechts hell. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 3 | –
+52 | Leas Foto: Scheibe ganz hell. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 7 | Marke 5
+53 | Leas Foto: Scheibe ganz dunkel. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 5 | Marke 1
+54 | Leas Foto: Scheibe ganz hell. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 2 | Marke 5
+55 | Leas Foto: Scheibe halb, links hell. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 6 | Marke 7
+56 | Leas Foto: Scheibe halb, links hell. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 2 | Marke 7
+57 | Leas Foto: Scheibe ganz hell. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 8 | Marke 5
+58 | Leas Foto: Scheibe halb, links hell. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 1 | Marke 7
+59 | Leas Foto: Scheibe ganz hell. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 6 | Marke 5
+60 | Leas Foto: Scheibe fast voll, rechts hell. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 4 | –
+61 | Leas Foto: Scheibe fast voll, links hell. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 1 | Marke 6
+62 | Leas Foto: Scheibe halb, links hell. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 4 | Marke 7
+63 | Leas Foto: Scheibe fast voll, rechts hell. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 3 | Marke 4
+64 | Leas Foto: Scheibe halb, rechts hell. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Marke 8 | Marke 3
 ```
 
 ### Aufgabe scheibe-vorhersagen
 
-- Was zu tun ist: Scheibe gegeben: welche Marke? Oder: Mond an einer Marke: welche Scheibe? Oder: Scheibe von heute und Tage: welche Scheibe später? Oder: Seitenansicht der Bahn: Finsternis oder zu hoch oder zu tief? Oder: Erdscheibe mit Schatten: welcher Ort? Oder: Erde mit vier Orten: wie viele sehen den Mond?
-- Aufgabe: „Der Mond steht an der gezeigten Marke der Bahn. Welche Scheibe sieht die Erde (weiß ist hell, schraffiert ist dunkel)? {angaben}“
-- Antwortformat: Eine Marke, eine Scheibe, ein Satz oder ein Ort wählen oder eine Zahl; danach „Prüfen“.
+- Was zu tun ist: Scheibe auf Leas Foto, Sonne aus einer Richtung: auf welche Marke gehört der Mond? Oder: Mond an einer Marke, Sonne aus einer Richtung: welche Scheibe? Oder: Scheibe von heute und Tage: welche Scheibe später? Oder: Vier Stellungen mit Höhe über der Erdbahnebene: je Sonnenfinsternis, Mondfinsternis oder keine? Oder: Kernschatten jetzt und danach: an welchen Orten wird es ab jetzt ganz dunkel? Oder: Erde mit vier Orten, Sonne aus einer Richtung: von wie vielen Orten sieht man die Mondfinsternis?
+- Aufgabe: „Der Mond steht an der Marke, an der er in der Zeichnung steht. Welche Scheibe sieht die Erde? {angaben}“
+- Antwortformat: Eine Marke, eine Scheibe, je Stellung eine Finsternis, Orte ankreuzen oder eine Zahl wählen; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mond.ts für die gezeigte Zeichnung ergibt.
 - Typische Fehler (die Meldung der App passt zu einem davon):
-  - F1: Erdschatten macht die Phase: Marke gegenüber.
-  - F2: Erdschatten macht die Phase: hell und dunkel vertauscht.
+  - F1: Zeile der Tabelle genommen, als stünde die Sonne links.
+  - F2: Zeile der Tabelle genommen, als stünde die Sonne links.
   - F3: Eine Marke je Woche statt 3,7 Tage.
-  - F4: Von oben „in einer Reihe“ gleich Finsternis.
-  - F5: Dunkelsten Ort statt Halbschatten oder Ort ohne Schatten.
-  - F6: Nur einen Streifen gezählt wie bei der Sonnenfinsternis.
+  - F4: Jeder Neumond eine Sonnenfinsternis, jeder Vollmond eine Mondfinsternis.
+  - F5: Alle Orte, über die der Schatten zieht, auch nur der Halbschatten.
+  - F6: Nur ein Ort, wie der schmale Streifen bei der Sonnenfinsternis.
 - Link zu Nummer n: `../?scheibe-vorhersagen=n&via=tutor#scheibe-vorhersagen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | angaben | Lösung | F2
-1 | Mond an Marke 3, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, rechts hell | halb, links hell
-2 | Mond an Marke 6, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, links hell | Sichel, rechts hell
-3 | Mond an Marke 7, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, links hell | halb, rechts hell
-4 | Mond an Marke 5, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz hell | ganz dunkel
-5 | Mond an Marke 2, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, rechts hell | fast voll, links hell
-6 | Mond an Marke 4, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, rechts hell | Sichel, links hell
-7 | Mond an Marke 8, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, links hell | fast voll, rechts hell
-8 | Mond an Marke 1, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz dunkel | ganz hell
-9 | Mond an Marke 3, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, rechts hell | halb, links hell
-10 | Mond an Marke 6, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, links hell | Sichel, rechts hell
-11 | Mond an Marke 7, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, links hell | halb, rechts hell
-12 | Mond an Marke 5, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz hell | ganz dunkel
-13 | Mond an Marke 2, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, rechts hell | fast voll, links hell
-14 | Mond an Marke 4, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, rechts hell | Sichel, links hell
-15 | Mond an Marke 8, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, links hell | fast voll, rechts hell
-16 | Mond an Marke 1, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz dunkel | ganz hell
-17 | Mond an Marke 3, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, rechts hell | halb, links hell
-18 | Mond an Marke 6, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, links hell | Sichel, rechts hell
-19 | Mond an Marke 7, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, links hell | halb, rechts hell
-20 | Mond an Marke 5, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz hell | ganz dunkel
-21 | Mond an Marke 2, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, rechts hell | fast voll, links hell
-22 | Mond an Marke 4, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, rechts hell | Sichel, links hell
-23 | Mond an Marke 8, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, links hell | fast voll, rechts hell
-24 | Mond an Marke 1, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz dunkel | ganz hell
-25 | Mond an Marke 3, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, rechts hell | halb, links hell
-26 | Mond an Marke 6, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, links hell | Sichel, rechts hell
-27 | Mond an Marke 2, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, rechts hell | fast voll, links hell
-28 | Mond an Marke 8, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, links hell | fast voll, rechts hell
-29 | Mond an Marke 3, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, rechts hell | halb, links hell
-30 | Mond an Marke 6, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, links hell | Sichel, rechts hell
-31 | Mond an Marke 7, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, links hell | halb, rechts hell
-32 | Mond an Marke 5, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz hell | ganz dunkel
-33 | Mond an Marke 2, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, rechts hell | fast voll, links hell
-34 | Mond an Marke 4, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, rechts hell | Sichel, links hell
-35 | Mond an Marke 8, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, links hell | fast voll, rechts hell
-36 | Mond an Marke 1, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz dunkel | ganz hell
-37 | Mond an Marke 3, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, rechts hell | halb, links hell
-38 | Mond an Marke 6, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, links hell | Sichel, rechts hell
-39 | Mond an Marke 5, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz hell | ganz dunkel
-40 | Mond an Marke 2, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, rechts hell | fast voll, links hell
-41 | Mond an Marke 4, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, rechts hell | Sichel, links hell
-42 | Mond an Marke 8, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, links hell | fast voll, rechts hell
-43 | Mond an Marke 1, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz dunkel | ganz hell
-44 | Mond an Marke 3, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, rechts hell | halb, links hell
-45 | Mond an Marke 6, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, links hell | Sichel, rechts hell
-46 | Mond an Marke 7, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, links hell | halb, rechts hell
-47 | Mond an Marke 5, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz hell | ganz dunkel
-48 | Mond an Marke 2, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, rechts hell | fast voll, links hell
-49 | Mond an Marke 4, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, rechts hell | Sichel, links hell
-50 | Mond an Marke 8, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, links hell | fast voll, rechts hell
-51 | Mond an Marke 1, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz dunkel | ganz hell
-52 | Mond an Marke 3, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, rechts hell | halb, links hell
-53 | Mond an Marke 6, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, links hell | Sichel, rechts hell
-54 | Mond an Marke 7, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, links hell | halb, rechts hell
-55 | Mond an Marke 2, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, rechts hell | fast voll, links hell
-56 | Mond an Marke 4, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, rechts hell | Sichel, links hell
-57 | Mond an Marke 1, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz dunkel | ganz hell
-58 | Mond an Marke 3, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, rechts hell | halb, links hell
-59 | Mond an Marke 6, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, links hell | Sichel, rechts hell
-60 | Mond an Marke 7, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, links hell | halb, rechts hell
-61 | Mond an Marke 5, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz hell | ganz dunkel
-62 | Mond an Marke 8, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, links hell | fast voll, rechts hell
-63 | Mond an Marke 1, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | ganz dunkel | ganz hell
-64 | Mond an Marke 3, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | halb, rechts hell | halb, links hell
-65 | Mond an Marke 2, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, rechts hell | fast voll, links hell
-66 | Mond an Marke 4, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | fast voll, rechts hell | Sichel, links hell
-67 | Mond an Marke 8, Marke 1 bei der Sonne, gegen den Uhrzeigersinn. | Sichel, links hell | fast voll, rechts hell
+1 | Der Mond steht an Marke 7. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, rechts hell | Scheibe halb, links hell
+2 | Der Mond steht an Marke 1. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, rechts hell | Scheibe ganz dunkel
+3 | Der Mond steht an Marke 4. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, rechts hell | Scheibe fast voll, rechts hell
+4 | Der Mond steht an Marke 6. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz hell | Scheibe fast voll, links hell
+5 | Der Mond steht an Marke 2. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, links hell | Scheibe schmal, rechts hell
+6 | Der Mond steht an Marke 3. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, links hell | Scheibe halb, rechts hell
+7 | Der Mond steht an Marke 1. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, rechts hell | Scheibe ganz dunkel
+8 | Der Mond steht an Marke 3. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, rechts hell | –
+9 | Der Mond steht an Marke 6. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, links hell | –
+10 | Der Mond steht an Marke 5. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, links hell | Scheibe ganz hell
+11 | Der Mond steht an Marke 2. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz dunkel | Scheibe schmal, rechts hell
+12 | Der Mond steht an Marke 4. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, rechts hell | –
+13 | Der Mond steht an Marke 1. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz hell | Scheibe ganz dunkel
+14 | Der Mond steht an Marke 3. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, links hell | Scheibe halb, rechts hell
+15 | Der Mond steht an Marke 4. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, links hell | Scheibe fast voll, rechts hell
+16 | Der Mond steht an Marke 4. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz dunkel | Scheibe fast voll, rechts hell
+17 | Der Mond steht an Marke 2. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz hell | Scheibe schmal, rechts hell
+18 | Der Mond steht an Marke 8. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, links hell | Scheibe schmal, links hell
+19 | Der Mond steht an Marke 2. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, links hell | Scheibe schmal, rechts hell
+20 | Der Mond steht an Marke 8. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, rechts hell | Scheibe schmal, links hell
+21 | Der Mond steht an Marke 7. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz dunkel | Scheibe halb, links hell
+22 | Der Mond steht an Marke 2. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, links hell | Scheibe schmal, rechts hell
+23 | Der Mond steht an Marke 6. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, links hell | Scheibe fast voll, links hell
+24 | Der Mond steht an Marke 8. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, links hell | Scheibe schmal, links hell
+25 | Der Mond steht an Marke 7. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz hell | Scheibe halb, links hell
+26 | Der Mond steht an Marke 4. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, rechts hell | Scheibe fast voll, rechts hell
+27 | Der Mond steht an Marke 8. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz dunkel | Scheibe schmal, links hell
+28 | Der Mond steht an Marke 8. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, rechts hell | Scheibe schmal, links hell
+29 | Der Mond steht an Marke 2. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, rechts hell | –
+30 | Der Mond steht an Marke 8. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, rechts hell | Scheibe schmal, links hell
+31 | Der Mond steht an Marke 3. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, rechts hell | Scheibe halb, rechts hell
+32 | Der Mond steht an Marke 8. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, links hell | –
+33 | Der Mond steht an Marke 5. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, links hell | Scheibe ganz hell
+34 | Der Mond steht an Marke 4. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, links hell | Scheibe fast voll, rechts hell
+35 | Der Mond steht an Marke 8. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz hell | Scheibe schmal, links hell
+36 | Der Mond steht an Marke 7. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, links hell | –
+37 | Der Mond steht an Marke 7. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, rechts hell | Scheibe halb, links hell
+38 | Der Mond steht an Marke 6. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, rechts hell | Scheibe fast voll, links hell
+39 | Der Mond steht an Marke 1. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, links hell | Scheibe ganz dunkel
+40 | Der Mond steht an Marke 5. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz hell | –
+41 | Der Mond steht an Marke 5. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, rechts hell | Scheibe ganz hell
+42 | Der Mond steht an Marke 7. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, rechts hell | Scheibe halb, links hell
+43 | Der Mond steht an Marke 7. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, links hell | Scheibe halb, links hell
+44 | Der Mond steht an Marke 1. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz dunkel | –
+45 | Der Mond steht an Marke 3. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, links hell | Scheibe halb, rechts hell
+46 | Der Mond steht an Marke 3. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, rechts hell | Scheibe halb, rechts hell
+47 | Der Mond steht an Marke 3. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz dunkel | Scheibe halb, rechts hell
+48 | Der Mond steht an Marke 2. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, rechts hell | Scheibe schmal, rechts hell
+49 | Der Mond steht an Marke 6. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, links hell | Scheibe fast voll, links hell
+50 | Der Mond steht an Marke 4. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz hell | Scheibe fast voll, rechts hell
+51 | Der Mond steht an Marke 5. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz dunkel | Scheibe ganz hell
+52 | Der Mond steht an Marke 7. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, links hell | Scheibe halb, links hell
+53 | Der Mond steht an Marke 5. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, rechts hell | Scheibe ganz hell
+54 | Der Mond steht an Marke 3. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz hell | Scheibe halb, rechts hell
+55 | Der Mond steht an Marke 1. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, links hell | Scheibe ganz dunkel
+56 | Der Mond steht an Marke 1. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, links hell | Scheibe ganz dunkel
+57 | Der Mond steht an Marke 6. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, rechts hell | Scheibe fast voll, links hell
+58 | Der Mond steht an Marke 1. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, rechts hell | Scheibe ganz dunkel
+59 | Der Mond steht an Marke 2. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, rechts hell | Scheibe schmal, rechts hell
+60 | Der Mond steht an Marke 6. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, rechts hell | Scheibe fast voll, links hell
+61 | Der Mond steht an Marke 5. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, rechts hell | Scheibe ganz hell
+62 | Der Mond steht an Marke 5. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, links hell | Scheibe ganz hell
+63 | Der Mond steht an Marke 6. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe ganz dunkel | Scheibe fast voll, links hell
+64 | Der Mond steht an Marke 4. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, links hell | Scheibe fast voll, rechts hell
+65 | Der Mond steht an Marke 1. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe schmal, rechts hell | Scheibe ganz dunkel
+66 | Der Mond steht an Marke 2. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe halb, links hell | Scheibe schmal, rechts hell
+67 | Der Mond steht an Marke 3. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. | Scheibe fast voll, links hell | Scheibe halb, rechts hell
 ```
 
 ### Aufgabe phasen-erdschatten
@@ -289,7 +294,8 @@ Nr. | angaben | Lösung | F2
 - Antwortformat: eine Zahl eintippen (Tage)
 - Tipp der App: „Rechne die Tage je Marke aus. Beim zweiten Mal kommt ein Umlauf dazu.“
 - Lösungsweg:
-  - Eine Marke dauert $\frac{29{,}5}{8}\ \text{Tage}$. Bis „{e.bis}“ sind es {e.schritte} Marken. Beim {z}. Mal kommen {z} − 1 ganze Umläufe zu je 29,5 Tagen dazu.
+  - Ein Umlauf dauert 29,5 Tage. Geteilt durch 8 Marken sind das etwa 3,7 Tage je Marke. Bis „{e.bis}“ sind es {e.schritte} Marken.
+  - Fragt die Aufgabe nach dem zweiten Mal, kommt noch ein ganzer Umlauf von 29,5 Tagen dazu.
   - Das sind {answer} Tage.
 - Typische Fehler und was die App sagt:
   - F1: „Du hast mit 28 Tagen für einen Umlauf gerechnet. Er dauert länger.“
@@ -370,176 +376,178 @@ Nr. | e.von | z | e.bis | e.schritte | Lösung | F1 | F2
 
 ### Aufgabe halbmond-links
 
-- Aufgabe: In Deutschland siehst du einen halben Mond. Seine linke Hälfte ist hell. Was weißt du über ihn?
+- Aufgabe: In Deutschland siehst du am Himmel einen halben Mond. Seine linke Hälfte ist hell. In wie vielen Tagen ist ungefähr der nächste Neumond?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Er nimmt zu und hat ein Viertel seiner Bahn geschafft. – Das passt nicht zum Bild. Suche die Phasen mit heller linker Seite.
-  - ✓ Er nimmt ab und hat drei Viertel seiner Bahn geschafft. – Links hell heißt abnehmend, dazu passen drei Viertel der Bahn.
-  - ✗ Er nimmt ab und hat ein Viertel seiner Bahn geschafft. – Die Angaben passen nicht zusammen. Suche, wann der Mond abnimmt.
-  - ✗ Er nimmt zu und hat drei Viertel seiner Bahn geschafft. – Die Angaben passen nicht zusammen. Suche, wann der Mond zunimmt.
-- Lösung: Er nimmt ab und hat drei Viertel seiner Bahn geschafft.
-- Erklärung: Links hell heißt abnehmend, dazu passen drei Viertel der Bahn.
+  - ✗ In etwa 22 Tagen, denn so lange dauert es nach dem Halbmond. – Das gilt für den zunehmenden Halbmond, der rechts hell ist. Prüfe in der Tabelle, welcher Halbmond links hell ist.
+  - ✓ In etwa 7 Tagen, denn ihm fehlen noch zwei Marken. – Links hell heißt abnehmend. Der abnehmende Halbmond kommt 22,1 Tage nach Neumond; bis 29,5 Tage fehlen zwei Marken.
+  - ✗ In etwa 15 Tagen, denn ein halber Mond ist ein halber Umlauf. – Nach einem halben Umlauf ist Vollmond, nicht Halbmond. Der Halbmond liegt zwei Marken von Neumond entfernt.
+  - ✗ In etwa 4 Tagen, denn ihm fehlt nur noch eine Marke. – Eine Marke vor Neumond steht die abnehmende Sichel. Zähle in der Tabelle die Zeilen vom Halbmond bis zum Neumond.
+- Lösung: In etwa 7 Tagen, denn ihm fehlen noch zwei Marken.
+- Erklärung: Links hell heißt abnehmend. Vom abnehmenden Halbmond bis zum Neumond läuft der Mond zwei Marken, das sind etwa 7,4 Tage.
 - Link: [../?via=tutor#halbmond-links](../?via=tutor#halbmond-links)
 
 ### Aufgabe mond-nach-tagen
 
-- Was zu tun ist: Scheibe gegeben: welche Marke? Oder: Mond an einer Marke: welche Scheibe? Oder: Scheibe von heute und Tage: welche Scheibe später? Oder: Seitenansicht der Bahn: Finsternis oder zu hoch oder zu tief? Oder: Erdscheibe mit Schatten: welcher Ort? Oder: Erde mit vier Orten: wie viele sehen den Mond?
-- Aufgabe: „Das Bild zeigt den Mond heute. Welche Scheibe sieht die Erde nach den Tagen, die im Bild unten stehen? {angaben}“
-- Antwortformat: Eine Marke, eine Scheibe, ein Satz oder ein Ort wählen oder eine Zahl; danach „Prüfen“.
+- Was zu tun ist: Scheibe auf Leas Foto, Sonne aus einer Richtung: auf welche Marke gehört der Mond? Oder: Mond an einer Marke, Sonne aus einer Richtung: welche Scheibe? Oder: Scheibe von heute und Tage: welche Scheibe später? Oder: Vier Stellungen mit Höhe über der Erdbahnebene: je Sonnenfinsternis, Mondfinsternis oder keine? Oder: Kernschatten jetzt und danach: an welchen Orten wird es ab jetzt ganz dunkel? Oder: Erde mit vier Orten, Sonne aus einer Richtung: von wie vielen Orten sieht man die Mondfinsternis?
+- Aufgabe: „Die Scheibe zeigt den Mond heute. Welche Scheibe sieht die Erde nach den Tagen, die unten in der Zeichnung stehen? {angaben}“
+- Antwortformat: Eine Marke, eine Scheibe, je Stellung eine Finsternis, Orte ankreuzen oder eine Zahl wählen; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Mond.ts für die gezeigte Zeichnung ergibt.
 - Typische Fehler (die Meldung der App passt zu einem davon):
-  - F1: Erdschatten macht die Phase: Marke gegenüber.
-  - F2: Erdschatten macht die Phase: hell und dunkel vertauscht.
+  - F1: Zeile der Tabelle genommen, als stünde die Sonne links.
+  - F2: Zeile der Tabelle genommen, als stünde die Sonne links.
   - F3: Eine Marke je Woche statt 3,7 Tage.
-  - F4: Von oben „in einer Reihe“ gleich Finsternis.
-  - F5: Dunkelsten Ort statt Halbschatten oder Ort ohne Schatten.
-  - F6: Nur einen Streifen gezählt wie bei der Sonnenfinsternis.
+  - F4: Jeder Neumond eine Sonnenfinsternis, jeder Vollmond eine Mondfinsternis.
+  - F5: Alle Orte, über die der Schatten zieht, auch nur der Halbschatten.
+  - F6: Nur ein Ort, wie der schmale Streifen bei der Sonnenfinsternis.
 - Link zu Nummer n: `../?mond-nach-tagen=n&via=tutor#mond-nach-tagen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | angaben | Lösung | F3
-1 | Heute: fast voll, rechts hell. In 26 Tagen? | halb, rechts hell | Sichel, links hell
-2 | Heute: ganz dunkel. In 26 Tagen? | Sichel, links hell | ganz hell
-3 | Heute: Sichel, rechts hell. In 22 Tagen? | Sichel, links hell | ganz hell
-4 | Heute: fast voll, links hell. In 18 Tagen? | halb, rechts hell | ganz dunkel
-5 | Heute: Sichel, rechts hell. In 26 Tagen? | ganz dunkel | fast voll, links hell
-6 | Heute: ganz hell. In 26 Tagen? | fast voll, rechts hell | ganz dunkel
-7 | Heute: ganz hell. In 22 Tagen? | halb, rechts hell | Sichel, links hell
-8 | Heute: halb, rechts hell. In 15 Tagen? | halb, links hell | ganz hell
-9 | Heute: halb, rechts hell. In 22 Tagen? | ganz dunkel | fast voll, links hell
-10 | Heute: ganz dunkel. In 11 Tagen? | fast voll, rechts hell | halb, rechts hell
-11 | Heute: fast voll, rechts hell. In 7 Tagen? | fast voll, links hell | ganz hell
-12 | Heute: halb, rechts hell. In 18 Tagen? | Sichel, links hell | fast voll, links hell
-13 | Heute: Sichel, links hell. In 22 Tagen? | fast voll, links hell | halb, rechts hell
-14 | Heute: ganz hell. In 15 Tagen? | ganz dunkel | halb, links hell
-15 | Heute: ganz hell. In 7 Tagen? | halb, links hell | fast voll, links hell
-16 | Heute: Sichel, links hell. In 26 Tagen? | halb, links hell | fast voll, rechts hell
-17 | Heute: fast voll, rechts hell. In 15 Tagen? | Sichel, links hell | fast voll, links hell
-18 | Heute: ganz hell. In 18 Tagen? | Sichel, rechts hell | Sichel, links hell
-19 | Heute: Sichel, links hell. In 15 Tagen? | fast voll, rechts hell | Sichel, rechts hell
-20 | Heute: fast voll, links hell. In 7 Tagen? | Sichel, links hell | halb, links hell
-21 | Heute: ganz hell. In 11 Tagen? | Sichel, links hell | halb, links hell
-22 | Heute: Sichel, links hell. In 18 Tagen? | ganz hell | halb, rechts hell
-23 | Heute: halb, links hell. In 18 Tagen? | fast voll, rechts hell | Sichel, rechts hell
-24 | Heute: halb, links hell. In 7 Tagen? | ganz dunkel | Sichel, links hell
-25 | Heute: halb, rechts hell. In 7 Tagen? | ganz hell | fast voll, rechts hell
-26 | Heute: halb, rechts hell. In 26 Tagen? | Sichel, rechts hell | halb, links hell
-27 | Heute: halb, links hell. In 26 Tagen? | fast voll, links hell | halb, rechts hell
-28 | Heute: fast voll, links hell. In 15 Tagen? | Sichel, rechts hell | Sichel, links hell
-29 | Heute: fast voll, links hell. In 22 Tagen? | fast voll, rechts hell | ganz dunkel
-30 | Heute: fast voll, rechts hell. In 18 Tagen? | ganz dunkel | halb, links hell
-31 | Heute: halb, links hell. In 22 Tagen? | ganz hell | Sichel, rechts hell
-32 | Heute: fast voll, rechts hell. In 22 Tagen? | Sichel, rechts hell | halb, links hell
-33 | Heute: ganz dunkel. In 15 Tagen? | ganz hell | halb, rechts hell
-34 | Heute: ganz dunkel. In 22 Tagen? | halb, links hell | fast voll, rechts hell
-35 | Heute: Sichel, rechts hell. In 18 Tagen? | halb, links hell | ganz hell
-36 | Heute: halb, links hell. In 15 Tagen? | halb, rechts hell | ganz dunkel
-37 | Heute: ganz dunkel. In 7 Tagen? | halb, rechts hell | Sichel, rechts hell
-38 | Heute: ganz dunkel. In 18 Tagen? | fast voll, links hell | fast voll, rechts hell
-39 | Heute: Sichel, rechts hell. In 7 Tagen? | fast voll, rechts hell | halb, rechts hell
-40 | Heute: Sichel, rechts hell. In 11 Tagen? | ganz hell | fast voll, rechts hell
-41 | Heute: fast voll, links hell. In 11 Tagen? | ganz dunkel | Sichel, links hell
-42 | Heute: Sichel, links hell. In 11 Tagen? | halb, rechts hell | Sichel, rechts hell
-43 | Heute: fast voll, links hell. In 26 Tagen? | ganz hell | Sichel, rechts hell
-44 | Heute: Sichel, rechts hell. In 15 Tagen? | fast voll, links hell | fast voll, rechts hell
-45 | Heute: fast voll, rechts hell. In 11 Tagen? | halb, links hell | fast voll, links hell
-46 | Heute: halb, links hell. In 11 Tagen? | Sichel, rechts hell | ganz dunkel
-47 | Heute: Sichel, links hell. In 7 Tagen? | Sichel, rechts hell | ganz dunkel
-48 | Heute: halb, rechts hell. In 11 Tagen? | fast voll, links hell | ganz hell
-49 | Heute: fast voll, rechts hell. In 26 Tagen? | halb, rechts hell | Sichel, links hell
-50 | Heute: ganz dunkel. In 26 Tagen? | Sichel, links hell | ganz hell
-51 | Heute: Sichel, rechts hell. In 22 Tagen? | Sichel, links hell | ganz hell
-52 | Heute: fast voll, links hell. In 18 Tagen? | halb, rechts hell | ganz dunkel
-53 | Heute: Sichel, rechts hell. In 26 Tagen? | ganz dunkel | fast voll, links hell
-54 | Heute: ganz hell. In 26 Tagen? | fast voll, rechts hell | ganz dunkel
-55 | Heute: ganz hell. In 22 Tagen? | halb, rechts hell | Sichel, links hell
-56 | Heute: halb, rechts hell. In 15 Tagen? | halb, links hell | ganz hell
-57 | Heute: halb, rechts hell. In 22 Tagen? | ganz dunkel | fast voll, links hell
-58 | Heute: ganz dunkel. In 11 Tagen? | fast voll, rechts hell | halb, rechts hell
-59 | Heute: fast voll, rechts hell. In 7 Tagen? | fast voll, links hell | ganz hell
-60 | Heute: halb, rechts hell. In 18 Tagen? | Sichel, links hell | fast voll, links hell
-61 | Heute: Sichel, links hell. In 22 Tagen? | fast voll, links hell | halb, rechts hell
-62 | Heute: ganz hell. In 15 Tagen? | ganz dunkel | halb, links hell
-63 | Heute: ganz hell. In 7 Tagen? | halb, links hell | fast voll, links hell
-64 | Heute: Sichel, links hell. In 26 Tagen? | halb, links hell | fast voll, rechts hell
-65 | Heute: fast voll, rechts hell. In 15 Tagen? | Sichel, links hell | fast voll, links hell
-66 | Heute: ganz hell. In 18 Tagen? | Sichel, rechts hell | Sichel, links hell
-67 | Heute: Sichel, links hell. In 15 Tagen? | fast voll, rechts hell | Sichel, rechts hell
+1 | Heute: Scheibe ganz hell, der Mond an Marke 1. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe schmal, links hell | Scheibe halb, links hell
+2 | Heute: Scheibe halb, rechts hell, der Mond an Marke 7. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 15 Tagen. | Scheibe halb, links hell | Scheibe ganz hell
+3 | Heute: Scheibe ganz hell, der Mond an Marke 5. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 15 Tagen. | Scheibe ganz dunkel | Scheibe halb, links hell
+4 | Heute: Scheibe fast voll, rechts hell, der Mond an Marke 7. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 26 Tagen. | Scheibe halb, rechts hell | Scheibe schmal, links hell
+5 | Heute: Scheibe ganz dunkel, der Mond an Marke 7. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 15 Tagen. | Scheibe ganz hell | Scheibe halb, rechts hell
+6 | Heute: Scheibe fast voll, rechts hell, der Mond an Marke 5. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 15 Tagen. | Scheibe schmal, links hell | Scheibe fast voll, links hell
+7 | Heute: Scheibe ganz dunkel, der Mond an Marke 3. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe fast voll, rechts hell | Scheibe halb, rechts hell
+8 | Heute: Scheibe halb, rechts hell, der Mond an Marke 7. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 26 Tagen. | Scheibe schmal, rechts hell | Scheibe halb, links hell
+9 | Heute: Scheibe schmal, rechts hell, der Mond an Marke 1. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 15 Tagen. | Scheibe fast voll, links hell | Scheibe fast voll, rechts hell
+10 | Heute: Scheibe ganz hell, der Mond an Marke 5. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 18 Tagen. | Scheibe schmal, rechts hell | Scheibe schmal, links hell
+11 | Heute: Scheibe halb, links hell, der Mond an Marke 3. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 7 Tagen. | Scheibe ganz dunkel | Scheibe schmal, links hell
+12 | Heute: Scheibe halb, links hell, der Mond an Marke 4. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 22 Tagen. | Scheibe ganz hell | Scheibe schmal, rechts hell
+13 | Heute: Scheibe halb, rechts hell, der Mond an Marke 4. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe fast voll, links hell | Scheibe ganz hell
+14 | Heute: Scheibe halb, rechts hell, der Mond an Marke 4. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 15 Tagen. | Scheibe halb, links hell | Scheibe ganz hell
+15 | Heute: Scheibe ganz dunkel, der Mond an Marke 7. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe fast voll, rechts hell | Scheibe halb, rechts hell
+16 | Heute: Scheibe fast voll, links hell, der Mond an Marke 6. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 18 Tagen. | Scheibe halb, rechts hell | Scheibe ganz dunkel
+17 | Heute: Scheibe ganz hell, der Mond an Marke 2. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe schmal, links hell | Scheibe halb, links hell
+18 | Heute: Scheibe fast voll, rechts hell, der Mond an Marke 2. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 26 Tagen. | Scheibe halb, rechts hell | Scheibe schmal, links hell
+19 | Heute: Scheibe ganz hell, der Mond an Marke 4. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 26 Tagen. | Scheibe fast voll, rechts hell | Scheibe ganz dunkel
+20 | Heute: Scheibe schmal, rechts hell, der Mond an Marke 8. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 18 Tagen. | Scheibe halb, links hell | Scheibe ganz hell
+21 | Heute: Scheibe ganz dunkel, der Mond an Marke 6. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 15 Tagen. | Scheibe ganz hell | Scheibe halb, rechts hell
+22 | Heute: Scheibe halb, rechts hell, der Mond an Marke 4. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 22 Tagen. | Scheibe ganz dunkel | Scheibe fast voll, links hell
+23 | Heute: Scheibe ganz hell, der Mond an Marke 1. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 7 Tagen. | Scheibe halb, links hell | Scheibe fast voll, links hell
+24 | Heute: Scheibe ganz hell, der Mond an Marke 7. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 26 Tagen. | Scheibe fast voll, rechts hell | Scheibe ganz dunkel
+25 | Heute: Scheibe schmal, links hell, der Mond an Marke 4. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 7 Tagen. | Scheibe schmal, rechts hell | Scheibe ganz dunkel
+26 | Heute: Scheibe ganz dunkel, der Mond an Marke 3. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 18 Tagen. | Scheibe fast voll, links hell | Scheibe fast voll, rechts hell
+27 | Heute: Scheibe schmal, rechts hell, der Mond an Marke 6. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 22 Tagen. | Scheibe schmal, links hell | Scheibe ganz hell
+28 | Heute: Scheibe schmal, rechts hell, der Mond an Marke 2. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 26 Tagen. | Scheibe ganz dunkel | Scheibe fast voll, links hell
+29 | Heute: Scheibe halb, links hell, der Mond an Marke 3. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 22 Tagen. | Scheibe ganz hell | Scheibe schmal, rechts hell
+30 | Heute: Scheibe halb, links hell, der Mond an Marke 1. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe schmal, rechts hell | Scheibe ganz dunkel
+31 | Heute: Scheibe ganz hell, der Mond an Marke 3. Die Sonne steht oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 22 Tagen. | Scheibe halb, rechts hell | Scheibe schmal, links hell
+32 | Heute: Scheibe schmal, links hell, der Mond an Marke 3. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 22 Tagen. | Scheibe fast voll, links hell | Scheibe halb, rechts hell
+33 | Heute: Scheibe fast voll, links hell, der Mond an Marke 3. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 15 Tagen. | Scheibe schmal, rechts hell | Scheibe schmal, links hell
+34 | Heute: Scheibe halb, links hell, der Mond an Marke 7. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 22 Tagen. | Scheibe ganz hell | Scheibe schmal, rechts hell
+35 | Heute: Scheibe fast voll, links hell, der Mond an Marke 1. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 26 Tagen. | Scheibe ganz hell | Scheibe schmal, rechts hell
+36 | Heute: Scheibe schmal, links hell, der Mond an Marke 7. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 22 Tagen. | Scheibe fast voll, links hell | Scheibe halb, rechts hell
+37 | Heute: Scheibe halb, rechts hell, der Mond an Marke 5. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 18 Tagen. | Scheibe schmal, links hell | Scheibe fast voll, links hell
+38 | Heute: Scheibe ganz hell, der Mond an Marke 8. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 18 Tagen. | Scheibe schmal, rechts hell | Scheibe schmal, links hell
+39 | Heute: Scheibe fast voll, links hell, der Mond an Marke 2. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 18 Tagen. | Scheibe halb, rechts hell | Scheibe ganz dunkel
+40 | Heute: Scheibe ganz hell, der Mond an Marke 6. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe schmal, links hell | Scheibe halb, links hell
+41 | Heute: Scheibe schmal, links hell, der Mond an Marke 7. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 26 Tagen. | Scheibe halb, links hell | Scheibe fast voll, rechts hell
+42 | Heute: Scheibe ganz hell, der Mond an Marke 8. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 26 Tagen. | Scheibe fast voll, rechts hell | Scheibe ganz dunkel
+43 | Heute: Scheibe ganz hell, der Mond an Marke 6. Die Sonne steht links unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 22 Tagen. | Scheibe halb, rechts hell | Scheibe schmal, links hell
+44 | Heute: Scheibe fast voll, rechts hell, der Mond an Marke 1. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe halb, links hell | Scheibe fast voll, links hell
+45 | Heute: Scheibe halb, rechts hell, der Mond an Marke 2. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe fast voll, links hell | Scheibe ganz hell
+46 | Heute: Scheibe fast voll, links hell, der Mond an Marke 1. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe ganz dunkel | Scheibe schmal, links hell
+47 | Heute: Scheibe ganz hell, der Mond an Marke 2. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 26 Tagen. | Scheibe fast voll, rechts hell | Scheibe ganz dunkel
+48 | Heute: Scheibe fast voll, rechts hell, der Mond an Marke 8. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 18 Tagen. | Scheibe ganz dunkel | Scheibe halb, links hell
+49 | Heute: Scheibe schmal, links hell, der Mond an Marke 2. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 18 Tagen. | Scheibe ganz hell | Scheibe halb, rechts hell
+50 | Heute: Scheibe halb, links hell, der Mond an Marke 4. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe schmal, rechts hell | Scheibe ganz dunkel
+51 | Heute: Scheibe ganz hell, der Mond an Marke 5. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 22 Tagen. | Scheibe halb, rechts hell | Scheibe schmal, links hell
+52 | Heute: Scheibe halb, rechts hell, der Mond an Marke 3. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 18 Tagen. | Scheibe schmal, links hell | Scheibe fast voll, links hell
+53 | Heute: Scheibe fast voll, links hell, der Mond an Marke 3. Die Sonne steht rechts oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 18 Tagen. | Scheibe halb, rechts hell | Scheibe ganz dunkel
+54 | Heute: Scheibe schmal, rechts hell, der Mond an Marke 4. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe ganz hell | Scheibe fast voll, rechts hell
+55 | Heute: Scheibe halb, rechts hell, der Mond an Marke 2. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 18 Tagen. | Scheibe schmal, links hell | Scheibe fast voll, links hell
+56 | Heute: Scheibe fast voll, links hell, der Mond an Marke 6. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe ganz dunkel | Scheibe schmal, links hell
+57 | Heute: Scheibe schmal, rechts hell, der Mond an Marke 1. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 7 Tagen. | Scheibe fast voll, rechts hell | Scheibe halb, rechts hell
+58 | Heute: Scheibe halb, rechts hell, der Mond an Marke 5. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe fast voll, links hell | Scheibe ganz hell
+59 | Heute: Scheibe ganz dunkel, der Mond an Marke 1. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 22 Tagen. | Scheibe halb, links hell | Scheibe fast voll, rechts hell
+60 | Heute: Scheibe fast voll, links hell, der Mond an Marke 2. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 22 Tagen. | Scheibe fast voll, rechts hell | Scheibe ganz dunkel
+61 | Heute: Scheibe halb, links hell, der Mond an Marke 7. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 7 Tagen. | Scheibe ganz dunkel | Scheibe schmal, links hell
+62 | Heute: Scheibe ganz dunkel, der Mond an Marke 8. Die Sonne steht links oben. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 22 Tagen. | Scheibe halb, links hell | Scheibe fast voll, rechts hell
+63 | Heute: Scheibe halb, rechts hell, der Mond an Marke 6. Die Sonne steht rechts unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 11 Tagen. | Scheibe fast voll, links hell | Scheibe ganz hell
+64 | Heute: Scheibe schmal, links hell, der Mond an Marke 2. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 7 Tagen. | Scheibe schmal, rechts hell | Scheibe ganz dunkel
+65 | Heute: Scheibe ganz dunkel, der Mond an Marke 1. Die Sonne steht links. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 18 Tagen. | Scheibe fast voll, links hell | Scheibe fast voll, rechts hell
+66 | Heute: Scheibe schmal, rechts hell, der Mond an Marke 4. Die Sonne steht unten. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 22 Tagen. | Scheibe schmal, links hell | Scheibe ganz hell
+67 | Heute: Scheibe fast voll, links hell, der Mond an Marke 2. Die Sonne steht rechts. Marke 1 liegt links, die Nummern laufen gegen den Uhrzeigersinn bis 8. Gesucht: in 15 Tagen. | Scheibe schmal, rechts hell | Scheibe schmal, links hell
 ```
 
 ### Aufgabe phase-nach-tagen
 
 - Aufgabe: „Heute zeigt der Mond die Phase „{e.start}“. Welche Phase zeigt er in {e.tage} Tagen?“
 - Antwortformat: eine Antwort wählen
-- Tipp der App: „Ziehe ganze Umläufe ab, teile den Rest durch die Tage je Marke und zähle.“
+- Tipp der App: „Ein Umlauf dauert 29,5 Tage. Zähle zuerst, wie viele ganze Umläufe in die Tage passen. Dann ist wieder dieselbe Phase wie heute.“
 - Lösungsweg:
-  - Ziehe von {e.tage} ganze Umläufe zu 29,5 Tagen ab. Teile den Rest durch 3,7: So viele Marken läuft der Mond weiter.
+  - In {e.tage} Tage passen {e.umlaeufe} ganze Umläufe. Das sind {e.umlauftage} Tage, danach ist wieder „{e.start}“.
+  - Es bleiben {e.rest} Tage. Eine Marke dauert etwa 3,7 Tage, also läuft der Mond noch etwa {e.marken} Marken weiter.
   - Von „{e.start}“ aus gezählt liegt dort die Phase „{answer}“.
 - Typische Fehler und was die App sagt:
-  - F1: „Du hast eine Marke je Woche gezählt. Eine Marke dauert kürzer.“
-  - F2: „Du hast mit vier Wochen für einen Umlauf gerechnet. Er dauert länger.“
+  - F1: „Du hast mit 30 Tagen für einen Umlauf gerechnet. Er dauert 29,5 Tage. Über mehrere Umläufe macht der halbe Tag mehr als eine Marke aus.“
+  - F2: „Du hast eine Marke je Woche gezählt. Eine Marke dauert kürzer.“
+  - F3: „Du hast mit vier Wochen für einen Umlauf gerechnet. Er dauert länger.“
 - Link zu Nummer n: `../?phase-nach-tagen=n&via=tutor#phase-nach-tagen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | e.start | e.tage | Zur Wahl | Lösung | F1 | F2
-1 | zunehmende Sichel | 78 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmender Halbmond | Vollmond | abnehmende Sichel
-2 | zunehmender Dreiviertelmond | 60 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmender Dreiviertelmond | Vollmond | Vollmond
-3 | Vollmond | 52 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmender Halbmond | zunehmender Dreiviertelmond | zunehmender Dreiviertelmond
-4 | abnehmende Sichel | 60 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmende Sichel | Neumond | Neumond
-5 | abnehmende Sichel | 52 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmender Dreiviertelmond | abnehmender Halbmond | abnehmender Halbmond
-6 | zunehmender Dreiviertelmond | 34 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | Vollmond | Neumond | abnehmender Dreiviertelmond
-7 | abnehmender Halbmond | 78 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmender Dreiviertelmond | zunehmende Sichel | Vollmond
-8 | abnehmender Dreiviertelmond | 52 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmender Dreiviertelmond | Vollmond | Vollmond
-9 | abnehmender Halbmond | 52 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | Vollmond | abnehmender Dreiviertelmond | abnehmender Dreiviertelmond
-10 | abnehmende Sichel | 44 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmender Dreiviertelmond | abnehmender Dreiviertelmond | Vollmond
-11 | Neumond | 66 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmender Halbmond | zunehmende Sichel | zunehmender Dreiviertelmond
-12 | Neumond | 34 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmende Sichel | abnehmender Dreiviertelmond | zunehmender Halbmond
-13 | zunehmender Dreiviertelmond | 66 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmender Dreiviertelmond | Vollmond | abnehmender Halbmond
-14 | abnehmender Dreiviertelmond | 60 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmender Dreiviertelmond | abnehmender Halbmond | abnehmender Halbmond
-15 | Vollmond | 74 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | Neumond | abnehmende Sichel | zunehmende Sichel
-16 | zunehmender Halbmond | 34 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmender Dreiviertelmond | abnehmende Sichel | Vollmond
-17 | zunehmende Sichel | 60 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmende Sichel | zunehmender Halbmond | zunehmender Halbmond
-18 | abnehmender Halbmond | 74 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmender Halbmond | zunehmende Sichel | zunehmender Dreiviertelmond
-19 | zunehmender Halbmond | 44 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmender Halbmond | Neumond | abnehmende Sichel
-20 | abnehmende Sichel | 74 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmender Dreiviertelmond | zunehmender Halbmond | Vollmond
-21 | abnehmender Halbmond | 44 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmender Halbmond | Vollmond | zunehmender Dreiviertelmond
-22 | Neumond | 78 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmender Dreiviertelmond | zunehmender Dreiviertelmond | abnehmender Halbmond
-23 | zunehmender Halbmond | 66 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | Vollmond | zunehmender Dreiviertelmond | abnehmender Dreiviertelmond
-24 | abnehmender Dreiviertelmond | 66 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmende Sichel | abnehmender Halbmond | Neumond
-25 | Neumond | 74 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | Vollmond | zunehmender Dreiviertelmond | abnehmender Dreiviertelmond
-26 | Neumond | 52 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmender Halbmond | abnehmende Sichel | abnehmende Sichel
-27 | abnehmender Dreiviertelmond | 74 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmende Sichel | Neumond | zunehmender Halbmond
-28 | abnehmende Sichel | 78 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | Vollmond | zunehmender Halbmond | abnehmender Dreiviertelmond
-29 | Neumond | 60 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | Neumond | zunehmende Sichel | zunehmende Sichel
-30 | Vollmond | 44 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | Neumond | zunehmender Halbmond | zunehmende Sichel
-31 | zunehmender Dreiviertelmond | 52 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmende Sichel | zunehmender Halbmond | zunehmender Halbmond
-32 | zunehmende Sichel | 74 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmender Dreiviertelmond | Vollmond | abnehmender Halbmond
-33 | zunehmender Halbmond | 78 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmende Sichel | abnehmender Dreiviertelmond | Neumond
-34 | abnehmende Sichel | 34 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | Neumond | Vollmond | zunehmende Sichel
-35 | Vollmond | 60 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | Vollmond | abnehmender Dreiviertelmond | abnehmender Dreiviertelmond
-36 | zunehmender Halbmond | 52 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | Neumond | zunehmende Sichel | zunehmende Sichel
-37 | zunehmender Halbmond | 60 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmender Halbmond | zunehmender Dreiviertelmond | zunehmender Dreiviertelmond
-38 | zunehmende Sichel | 52 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmende Sichel | Neumond | Neumond
-39 | abnehmender Dreiviertelmond | 44 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmende Sichel | zunehmender Dreiviertelmond | zunehmender Halbmond
-40 | abnehmender Dreiviertelmond | 78 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmender Halbmond | Neumond | zunehmender Dreiviertelmond
-41 | Vollmond | 66 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmender Halbmond | abnehmender Dreiviertelmond | abnehmende Sichel
-42 | abnehmender Dreiviertelmond | 34 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmender Halbmond | zunehmender Halbmond | abnehmende Sichel
-43 | zunehmender Halbmond | 74 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmender Halbmond | abnehmender Dreiviertelmond | abnehmende Sichel
-44 | Vollmond | 78 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmende Sichel | abnehmende Sichel | zunehmender Halbmond
-45 | abnehmender Halbmond | 34 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmende Sichel | zunehmender Dreiviertelmond | Neumond
-46 | zunehmende Sichel | 66 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmender Dreiviertelmond | zunehmender Halbmond | Vollmond
-47 | zunehmender Dreiviertelmond | 44 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmende Sichel | zunehmende Sichel | Neumond
-48 | zunehmende Sichel | 34 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmender Halbmond | abnehmender Halbmond | zunehmender Dreiviertelmond
-49 | zunehmender Dreiviertelmond | 78 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | Neumond | abnehmender Halbmond | zunehmende Sichel
-50 | zunehmende Sichel | 44 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmender Dreiviertelmond | abnehmende Sichel | abnehmender Halbmond
-51 | Vollmond | 34 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmender Dreiviertelmond | zunehmende Sichel | abnehmender Halbmond
-52 | abnehmender Halbmond | 66 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | Neumond | abnehmende Sichel | zunehmende Sichel
-53 | abnehmende Sichel | 66 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | zunehmende Sichel | Neumond | zunehmender Halbmond
-54 | zunehmender Dreiviertelmond | 74 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmende Sichel | abnehmender Halbmond | Neumond
-55 | Neumond | 44 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | Vollmond | abnehmender Halbmond | abnehmender Dreiviertelmond
-56 | abnehmender Halbmond | 60 | Neumond; zunehmende Sichel; zunehmender Halbmond; zunehmender Dreiviertelmond; Vollmond; abnehmender Dreiviertelmond; abnehmender Halbmond; abnehmende Sichel | abnehmender Halbmond | abnehmende Sichel | abnehmende Sichel
+Nr. | e.start | e.tage | e.umlaeufe | e.umlauftage | e.rest | e.marken | Zur Wahl | Lösung | F1 | F2 | F3
+1 | zunehmende Sichel | 162 | 5 | 147,5 | 14,5 | 4 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmender Dreiviertelmond | Vollmond | Neumond | abnehmende Sichel
+2 | zunehmender Dreiviertelmond | 151 | 5 | 147,5 | 3,5 | 1 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | Vollmond | zunehmender Dreiviertelmond | zunehmende Sichel | abnehmender Halbmond
+3 | Vollmond | 147 | 4 | 118 | 29 | 8 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | Vollmond | zunehmender Dreiviertelmond | zunehmende Sichel | abnehmender Halbmond
+4 | abnehmende Sichel | 151 | 5 | 147,5 | 3,5 | 1 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | Neumond | abnehmende Sichel | abnehmender Dreiviertelmond | zunehmender Halbmond
+5 | abnehmende Sichel | 147 | 4 | 118 | 29 | 8 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmende Sichel | abnehmender Halbmond | Vollmond | zunehmende Sichel
+6 | zunehmender Dreiviertelmond | 136 | 4 | 118 | 18 | 5 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | Neumond | abnehmende Sichel | abnehmender Halbmond | zunehmender Halbmond
+7 | abnehmender Halbmond | 162 | 5 | 147,5 | 14,5 | 4 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmender Halbmond | zunehmende Sichel | abnehmender Dreiviertelmond | Vollmond
+8 | abnehmender Dreiviertelmond | 147 | 4 | 118 | 29 | 8 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmender Dreiviertelmond | Vollmond | zunehmender Halbmond | abnehmende Sichel
+9 | abnehmender Halbmond | 147 | 4 | 118 | 29 | 8 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmender Halbmond | abnehmender Dreiviertelmond | zunehmender Dreiviertelmond | Neumond
+10 | abnehmende Sichel | 143 | 4 | 118 | 25 | 7 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmender Halbmond | abnehmender Dreiviertelmond | zunehmender Dreiviertelmond | Neumond
+11 | Neumond | 154 | 5 | 147,5 | 6,5 | 2 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmender Halbmond | zunehmende Sichel | abnehmender Halbmond | Vollmond
+12 | Neumond | 136 | 4 | 118 | 18 | 5 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmender Dreiviertelmond | Vollmond | zunehmender Dreiviertelmond | abnehmende Sichel
+13 | zunehmender Dreiviertelmond | 154 | 5 | 147,5 | 6,5 | 2 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmender Dreiviertelmond | Vollmond | zunehmende Sichel | abnehmende Sichel
+14 | abnehmender Dreiviertelmond | 151 | 5 | 147,5 | 3,5 | 1 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmender Halbmond | abnehmender Dreiviertelmond | zunehmender Dreiviertelmond | Neumond
+15 | Vollmond | 158 | 5 | 147,5 | 10,5 | 3 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmende Sichel | abnehmender Halbmond | zunehmender Dreiviertelmond | zunehmende Sichel
+16 | zunehmender Halbmond | 136 | 4 | 118 | 18 | 5 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmende Sichel | abnehmender Halbmond | abnehmender Dreiviertelmond | zunehmende Sichel
+17 | zunehmende Sichel | 151 | 5 | 147,5 | 3,5 | 1 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmender Halbmond | zunehmende Sichel | abnehmende Sichel | Vollmond
+18 | abnehmender Halbmond | 158 | 5 | 147,5 | 10,5 | 3 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmende Sichel | Neumond | abnehmender Dreiviertelmond | zunehmender Dreiviertelmond
+19 | zunehmender Halbmond | 143 | 4 | 118 | 25 | 7 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmende Sichel | Neumond | abnehmender Halbmond | zunehmender Dreiviertelmond
+20 | abnehmende Sichel | 158 | 5 | 147,5 | 10,5 | 3 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmender Halbmond | zunehmende Sichel | abnehmender Halbmond | Vollmond
+21 | abnehmender Halbmond | 143 | 4 | 118 | 25 | 7 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmender Dreiviertelmond | Vollmond | zunehmender Halbmond | abnehmende Sichel
+22 | Neumond | 162 | 5 | 147,5 | 14,5 | 4 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | Vollmond | zunehmender Dreiviertelmond | abnehmende Sichel | abnehmender Halbmond
+23 | zunehmender Halbmond | 154 | 5 | 147,5 | 6,5 | 2 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | Vollmond | zunehmender Dreiviertelmond | Neumond | abnehmender Halbmond
+24 | abnehmender Dreiviertelmond | 154 | 5 | 147,5 | 6,5 | 2 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmende Sichel | abnehmender Halbmond | zunehmender Dreiviertelmond | zunehmende Sichel
+25 | Neumond | 158 | 5 | 147,5 | 10,5 | 3 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmender Dreiviertelmond | zunehmender Halbmond | abnehmende Sichel | abnehmender Dreiviertelmond
+26 | Neumond | 147 | 4 | 118 | 29 | 8 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | Neumond | abnehmende Sichel | abnehmender Dreiviertelmond | zunehmender Halbmond
+27 | abnehmender Dreiviertelmond | 158 | 5 | 147,5 | 10,5 | 3 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | Neumond | abnehmende Sichel | Vollmond | zunehmender Halbmond
+28 | abnehmende Sichel | 162 | 5 | 147,5 | 14,5 | 4 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmender Dreiviertelmond | zunehmender Halbmond | abnehmender Halbmond | abnehmender Dreiviertelmond
+29 | Neumond | 151 | 5 | 147,5 | 3,5 | 1 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmende Sichel | Neumond | abnehmender Halbmond | zunehmender Dreiviertelmond
+30 | Vollmond | 143 | 4 | 118 | 25 | 7 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmender Dreiviertelmond | zunehmender Halbmond | Neumond | abnehmender Dreiviertelmond
+31 | zunehmender Dreiviertelmond | 147 | 4 | 118 | 29 | 8 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmender Dreiviertelmond | zunehmender Halbmond | Neumond | abnehmender Dreiviertelmond
+32 | zunehmende Sichel | 158 | 5 | 147,5 | 10,5 | 3 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | Vollmond | zunehmender Dreiviertelmond | Neumond | abnehmender Halbmond
+33 | zunehmender Halbmond | 162 | 5 | 147,5 | 14,5 | 4 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmender Halbmond | abnehmender Dreiviertelmond | zunehmende Sichel | Neumond
+34 | abnehmende Sichel | 136 | 4 | 118 | 18 | 5 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | Vollmond | zunehmender Dreiviertelmond | zunehmender Halbmond | abnehmender Halbmond
+35 | Vollmond | 151 | 5 | 147,5 | 3,5 | 1 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmender Dreiviertelmond | Vollmond | zunehmender Halbmond | abnehmende Sichel
+36 | zunehmender Halbmond | 147 | 4 | 118 | 29 | 8 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmender Halbmond | zunehmende Sichel | abnehmende Sichel | Vollmond
+37 | zunehmender Halbmond | 151 | 5 | 147,5 | 3,5 | 1 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmender Dreiviertelmond | zunehmender Halbmond | Neumond | abnehmender Dreiviertelmond
+38 | zunehmende Sichel | 147 | 4 | 118 | 29 | 8 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmende Sichel | Neumond | abnehmender Halbmond | zunehmender Dreiviertelmond
+39 | abnehmender Dreiviertelmond | 143 | 4 | 118 | 25 | 7 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | Vollmond | zunehmender Dreiviertelmond | zunehmende Sichel | abnehmender Halbmond
+40 | abnehmender Dreiviertelmond | 162 | 5 | 147,5 | 14,5 | 4 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmende Sichel | Neumond | Vollmond | zunehmender Dreiviertelmond
+41 | Vollmond | 154 | 5 | 147,5 | 6,5 | 2 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmender Halbmond | abnehmender Dreiviertelmond | zunehmender Halbmond | Neumond
+42 | abnehmender Dreiviertelmond | 136 | 4 | 118 | 18 | 5 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmender Halbmond | zunehmende Sichel | Neumond | Vollmond
+43 | zunehmender Halbmond | 158 | 5 | 147,5 | 10,5 | 3 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmender Dreiviertelmond | Vollmond | zunehmende Sichel | abnehmende Sichel
+44 | Vollmond | 162 | 5 | 147,5 | 14,5 | 4 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | Neumond | abnehmende Sichel | zunehmender Dreiviertelmond | zunehmender Halbmond
+45 | abnehmender Halbmond | 136 | 4 | 118 | 18 | 5 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmender Dreiviertelmond | zunehmender Halbmond | zunehmende Sichel | abnehmender Dreiviertelmond
+46 | zunehmende Sichel | 154 | 5 | 147,5 | 6,5 | 2 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmender Dreiviertelmond | zunehmender Halbmond | abnehmende Sichel | abnehmender Dreiviertelmond
+47 | zunehmender Dreiviertelmond | 143 | 4 | 118 | 25 | 7 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmender Halbmond | zunehmende Sichel | abnehmende Sichel | Vollmond
+48 | zunehmende Sichel | 136 | 4 | 118 | 18 | 5 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmender Halbmond | abnehmender Dreiviertelmond | Vollmond | Neumond
+49 | zunehmender Dreiviertelmond | 162 | 5 | 147,5 | 14,5 | 4 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmende Sichel | abnehmender Halbmond | zunehmender Halbmond | zunehmende Sichel
+50 | zunehmende Sichel | 143 | 4 | 118 | 25 | 7 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | Neumond | abnehmende Sichel | abnehmender Dreiviertelmond | zunehmender Halbmond
+51 | Vollmond | 136 | 4 | 118 | 18 | 5 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmende Sichel | Neumond | abnehmende Sichel | zunehmender Dreiviertelmond
+52 | abnehmender Halbmond | 154 | 5 | 147,5 | 6,5 | 2 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | Neumond | abnehmende Sichel | Vollmond | zunehmender Halbmond
+53 | abnehmende Sichel | 154 | 5 | 147,5 | 6,5 | 2 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | zunehmende Sichel | Neumond | abnehmender Dreiviertelmond | zunehmender Dreiviertelmond
+54 | zunehmender Dreiviertelmond | 158 | 5 | 147,5 | 10,5 | 3 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmender Halbmond | abnehmender Dreiviertelmond | zunehmender Halbmond | Neumond
+55 | Neumond | 143 | 4 | 118 | 25 | 7 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmende Sichel | abnehmender Halbmond | Vollmond | zunehmende Sichel
+56 | abnehmender Halbmond | 151 | 5 | 147,5 | 3,5 | 1 | abnehmende Sichel; abnehmender Dreiviertelmond; abnehmender Halbmond; Neumond; Vollmond; zunehmende Sichel; zunehmender Dreiviertelmond; zunehmender Halbmond | abnehmende Sichel | abnehmender Halbmond | Vollmond | zunehmende Sichel
 ```
 
 ### Aufgabe sichel-weiter

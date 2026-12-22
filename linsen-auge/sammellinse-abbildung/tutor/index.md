@@ -43,23 +43,27 @@ Das Bild einer Sammellinse mit drei Hilfsstrahlen konstruieren und vorhersagen, 
 
 ### Ausprobieren
 
-Nach dieser Seite kannst du das Bild einer Sammellinse mit Strahlen zeichnen und sagen, wo der Schirm stehen muss. Eine **Sammellinse** ist ein Stück Glas, das in der Mitte dicker ist als am Rand. Ihr Zeichen ist ein Doppelpfeil. Wie Glas das Licht lenkt, weißt du von der Brechung.
+Nach dieser Seite kannst du das Bild einer Sammellinse mit Strahlen zeichnen.
 
-Links steht ein Pfeil als Gegenstand. Strahlen, die parallel zur Achse auf die Linse treffen, laufen hinter ihr durch einen Punkt auf der Achse: den **Brennpunkt F**. Sein Abstand zur Linse heißt **Brennweite f**. Die Zahlen unten zählen Kästchen von der Linse aus. Verschiebe den Schirm, bis das Bild scharf ist. Rücke dann den Gegenstand mit dem Regler näher an die Linse und suche das Bild neu.
+Stell dir vor, du hältst eine Lupe zwischen das helle Fenster und die Wand. Plötzlich ist das Fenster scharf an der Wand, klein und auf dem Kopf!
 
-Interaktiv: Ein Pfeil steht 6 Kästchen vor einer Sammellinse mit der Brennweite 3 Kästchen. Der Schirm steht zuerst 3 Kästchen hinter der Linse: Das Bild ist unscharf. Bei 6 Kästchen ist es scharf, gleich groß wie der Gegenstand und steht auf dem Kopf. Rückt der Gegenstand auf 4,5 Kästchen heran, wird das Bild größer und der Schirm muss auf 9 Kästchen.
+Die Lupe ist eine **Sammellinse**, in der Mitte dicker als am Rand (Brechung). Unten ist sie ein Doppelpfeil auf der strichpunktierten **Achse**. Kreuze „Parallelstrahl zeigen“ an: Strahlen parallel zur Achse laufen hinter der Linse durch den **Brennpunkt F**. Sein Abstand zur Linse ist die **Brennweite f**.
+
+Links steht ein Pfeil im Abstand **Gegenstandsweite g**, rechts der Schirm. Darunter siehst du das Bild auf dem Schirm. Schiebe den Regler „Schirm“, bis das Bild scharf ist: Dann ist der Abstand die **Bildweite b**. Rücke danach mit „Gegenstandsweite g“ den Pfeil näher an F. Wohin muss der Schirm, wie groß wird das Bild? Steht der Pfeil näher als F, gibt es kein Bild auf dem Schirm.
+
+Interaktiv: Ein Pfeil steht 6 Kästchen vor einer Sammellinse mit der Brennweite 3 Kästchen. Der Parallelstrahl läuft hinter der Linse durch F. Der Schirm steht zuerst 2 Kästchen hinter der Linse: Das Bild ist unscharf. Bei 6 Kästchen ist es scharf, gleich groß wie der Gegenstand und steht auf dem Kopf. Rückt der Gegenstand auf 4,5 Kästchen heran, wird das Bild größer und der Schirm muss auf 9 Kästchen.
 
 ### Das Bild konstruieren
 
-Von der Spitze des Pfeils gehen viele Strahlen aus. Drei **Hilfsstrahlen** haben einen festen Weg:
+Drei **Hilfsstrahlen** von der Pfeilspitze haben einen festen Weg:
 
-- **Parallelstrahl:** Er kommt parallel zur Achse und läuft hinter der Linse durch den rechten Brennpunkt.
-- **Mittelpunktstrahl:** Er geht durch die Mitte der Linse ohne Knick.
-- **Brennpunktstrahl:** Er geht durch den linken Brennpunkt und läuft hinter der Linse parallel zur Achse.
+- **Parallelstrahl (1):** kommt parallel zur Achse, läuft dann durch den rechten F.
+- **Mittelpunktstrahl (2):** geht ohne Knick durch die Mitte.
+- **Brennpunktstrahl (3):** geht durch den linken F, läuft dann parallel zur Achse.
 
-Wo sich die Strahlen wieder treffen, liegt die Spitze des Bildes. Zwei Hilfsstrahlen genügen. Der Punkt 2F liegt doppelt so weit von der Linse entfernt wie F.
+Wo sie sich treffen, liegt die Spitze des Bildes, der **Bildpunkt**. Zwei genügen. 2F ist doppelt so weit weg wie F.
 
-Interaktiv: Der Pfeil steht 7,5 Kästchen vor der Linse, f ist 3 Kästchen. Parallelstrahl (durchgezogen), Mittelpunktstrahl (lang gestrichelt) und Brennpunktstrahl (gepunktet) treffen sich 5 Kästchen hinter der Linse, unter der Achse. Dort steht der Schirm: Das Bild ist scharf, kleiner und steht auf dem Kopf.
+Interaktiv: Der Pfeil ist 2 Kästchen hoch, f ist 2 Kästchen. Steht er 6 Kästchen vor der Linse, treffen sich Parallelstrahl (1), Mittelpunktstrahl (2) und Brennpunktstrahl (3) 3 Kästchen hinter der Linse, 1 Kästchen unter der Achse. Dort steht das Bild: kleiner und auf dem Kopf.
 
 Wo der Gegenstand steht und wie das Bild aussieht:
 - Gegenstand | Bild | Schirm
@@ -68,23 +72,23 @@ Wo der Gegenstand steht und wie das Bild aussieht:
 - zwischen F und 2F | größer, auf dem Kopf | weiter weg als 2F
 - näher als F | kein Bild auf dem Schirm | nirgends scharf
 
-Der Mittelpunktstrahl bildet vor und hinter der Linse zwei gleich geformte Dreiecke. Darum verhalten sich Bildgröße $B$ und Gegenstandsgröße $G$ wie Bildweite $b$ und Gegenstandsweite $g$. Die Weiten zählst du von der Linse aus.
+Am Mittelpunktstrahl siehst du: Halb so weit hinter der Linse heißt halb so hoch. Bildgröße $B$ und Gegenstandsgröße $G$ verhalten sich wie $b$ und $g$.
 
 $\frac{B}{G} = \frac{b}{g}$
 
-**Merke: Merke**
-
-Je näher der Gegenstand an F rückt, desto weiter hinten liegt das Bild und desto größer ist es.
+Beispiel: Stelle oben „Gegenstandsweite g“ auf 6. Der Pfeil ist G = 2 Kästchen hoch. Die Strahlen kreuzen sich bei b = 3, halb so weit wie g. Also: $B = 2 \cdot \frac{3}{6} = 1$ Kästchen. Zähle nach.
 
 ### Linse abdecken
 
-Decke die obere Hälfte der Linse ab und sieh dir das Bild an. Decke dann die untere Hälfte ab.
+Wähle bei „Linse abdecken“ eine Hälfte, dann bei „Gegenstand abdecken“.
 
-Interaktiv: Ohne Deckel ist das Bild auf dem Schirm scharf und hell. Mit einer abgedeckten Hälfte der Linse bleibt das Bild ganz und scharf, aber es ist halb so hell.
+Interaktiv: Ohne Deckel ist das Bild auf dem Schirm scharf und hell. Mit einer abgedeckten Hälfte der Linse bleibt das Bild ganz und scharf, aber es ist halb so hell. Ist die obere Hälfte des Pfeils abgedeckt, fehlt im Bild die untere Hälfte: Das Bild steht auf dem Kopf.
 
-Von jedem Punkt des Gegenstands gehen viele Strahlen durch die ganze Linse. Mit der halben Linse kommen weniger Strahlen an. Das Bild bleibt ganz, wird aber dunkler. Deckst du dagegen den Gegenstand ab, fehlt der Teil auch im Bild.
+Strahlen auf der Abdeckung enden dort. Die anderen treffen sich im selben Bildpunkt: Das Bild bleibt ganz und scharf, nur dunkler. Ein abgedeckter Teil des Gegenstands fehlt im Bild, das auf dem Kopf steht.
 
 ### Übung
+
+Stell dir vor, deine selbst gebaute Kamera soll scharf stellen. So antwortest du: Lies F, 2F und die Kästchen ab. Wähle eine Antwort oder stelle den Regler ein und drücke „Prüfen“.
 
 - Aufgabe `weg-hinter-linse` (unten)
 
@@ -104,91 +108,92 @@ Von jedem Punkt des Gegenstands gehen viele Strahlen durch die ganze Linse. Mit 
 
 ### Aufgabe weg-hinter-linse
 
-- Was zu tun ist: Das Kind setzt den Schirm so, dass das Bild scharf wird (Skala in Kästchen). Oder: Das Kind wählt Größe und Lage des Bildes oder „kein Bild“. Oder: Das Kind wählt den Weg eines Strahls hinter der Linse. Oder: Das Kind wählt das Bild bei halb abgedeckter Linse, halb abgedecktem Gegenstand oder beidem. Oder: Das Kind sagt, wo der Schirm steht, wenn der Gegenstand an die gestrichelte Stelle rückt: zwischen F und 2F, auf 2F oder dahinter. Oder: Das Kind wählt, ob der Bildpunkt vor, auf oder hinter der Netzhaut liegt. Oder: Das Kind wählt die Brille: Sammellinse, Zerstreuungslinse oder keine. Oder: Das Kind stellt die Brennweite der Augenlinse so, dass das Bild auf der Netzhaut liegt.
-- Aufgabe: „Ein Strahl von der Spitze des Gegenstands trifft die Linse. Wie läuft er hinter der Linse weiter? {angaben}“
-- Antwortformat: Eine Auswahl oder ein Regler mit Knöpfen; danach „Prüfen“. Erst danach läuft das Licht in Echtzeit.
+- Was zu tun ist: Das Kind stellt den Schirm mit dem Regler „Schirm“ so, dass das Bild scharf wird (Skala in Kästchen). Oder: Das Kind wählt Größe und Lage des Bildes oder „kein Bild“. Oder: Das Kind wählt für zwei Strahlen A und B von der Spitze, wie sie hinter der Linse weiterlaufen. Oder: Das Kind wählt, wie das Bild auf dem Schirm aussieht, wenn Linse, Gegenstand oder beides halb abgedeckt sind. Oder: Das Kind sagt, wo der Schirm steht, wenn der Gegenstand an die gepunktete Stelle rückt: zwischen F und 2F, auf 2F, dahinter oder nirgends. Oder: Das Kind wählt für zwei Augen, ob der Bildpunkt vor, auf oder hinter der Netzhaut liegt. Oder: Das Kind wählt für zwei Augen die Brille für die Ferne: Sammellinse, Zerstreuungslinse oder keine. Oder: Das Kind stellt die Brennweite f der Augenlinse so, dass das Bild des nahen Pfeils auf der Netzhaut liegt. Oder: Das Kind wählt die Höhe des Bildes in Kästchen; Parallel- und Mittelpunktstrahl helfen beim Konstruieren.
+- Aufgabe: „Zwei Strahlen A und B gehen von der Spitze des Gegenstands zur Linse. Wie läuft jeder von ihnen hinter der Linse weiter? Wähle für A und für B je eine Antwort. {angaben}“
+- Antwortformat: Eine Auswahl (bei zwei Strahlen oder zwei Augen je eine) oder ein Regler mit Knöpfen; danach „Prüfen“. Erst danach läuft das Licht in Echtzeit.
 - Was als richtig zählt: Richtig ist, was die Rechnung für die gezeigte Anordnung ergibt; beim Regler zählt, was scharf wird.
 - Typische Fehler (die Meldung der App passt zu einem davon):
   - F1: Den Schirm so weit hinter die Linse gestellt, wie der Gegenstand davor steht.
-  - F2: Das Bild steht aufrecht, wenn der Gegenstand zwischen F und 2F steht (Lupe als Vorbild).
+  - F2: Das Bild ist größer und steht richtig herum (Lupe als Vorbild).
   - F3: Nur der Parallelstrahl knickt (Lupe); jeder andere Strahl geht gerade weiter.
-  - F4: Halbe Linse gibt halbes Bild: der abgedeckte Teil fehlt im Bild, ohne dass es dunkler wird.
+  - F4: Der abgedeckte Teil fehlt im Bild an derselben Stelle, und es wird nicht dunkler.
   - F5: Beamer-Erfahrung: näher heran heißt Schirm weiter weg, ohne F und 2F zu prüfen.
   - F6: Das Auge sieht immer scharf: der Bildpunkt liegt auf der Netzhaut.
   - F7: Jede Brille ist eine Sammellinse (wie die Lupe).
   - F8: Die Augenlinse nicht angepasst: Brennweite so wie für ferne Gegenstände.
+  - F9: Das Bild ist so hoch wie der Gegenstand.
 - Link zu Nummer n: `../?weg-hinter-linse=n&via=tutor#weg-hinter-linse`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | angaben | Lösung | F3
-1 | g = 6, f = 2,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-2 | g = 8, f = 3 Kästchen; der Strahl kommt als Parallelstrahl. | weiter durch den rechten F | –
-3 | g = 11, f = 3,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-4 | g = 12, f = 4 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-5 | g = 11, f = 4 Kästchen; der Strahl kommt als Mittelpunktstrahl. | gerade weiter, ohne Knick | –
-6 | g = 9, f = 4 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-7 | g = 4,5, f = 2,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-8 | g = 11,5, f = 4 Kästchen; der Strahl kommt als Parallelstrahl. | weiter durch den rechten F | –
-9 | g = 3,5, f = 2 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-10 | g = 11,5, f = 4 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-11 | g = 6, f = 2 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-12 | g = 5, f = 3 Kästchen; der Strahl kommt als Parallelstrahl. | weiter durch den rechten F | –
-13 | g = 6,5, f = 3,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-14 | g = 10,5, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-15 | g = 5,5, f = 3 Kästchen; der Strahl kommt als Mittelpunktstrahl. | gerade weiter, ohne Knick | –
-16 | g = 9, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-17 | g = 7,5, f = 2,5 Kästchen; der Strahl kommt als Parallelstrahl. | weiter durch den rechten F | –
-18 | g = 7,5, f = 4 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-19 | g = 5, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-20 | g = 5,5, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-21 | g = 10, f = 3,5 Kästchen; der Strahl kommt als Parallelstrahl. | weiter durch den rechten F | –
-22 | g = 7, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-23 | g = 8,5, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-24 | g = 7,5, f = 3 Kästchen; der Strahl kommt als Mittelpunktstrahl. | gerade weiter, ohne Knick | –
-25 | g = 7,5, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-26 | g = 4, f = 2,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-27 | g = 6, f = 2 Kästchen; der Strahl kommt als Parallelstrahl. | weiter durch den rechten F | –
-28 | g = 5,5, f = 2 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-29 | g = 9,5, f = 4 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-30 | g = 10, f = 3,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-31 | g = 8, f = 3 Kästchen; der Strahl kommt als Parallelstrahl. | weiter durch den rechten F | –
-32 | g = 9, f = 4 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-33 | g = 9, f = 3,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-34 | g = 12, f = 4 Kästchen; der Strahl kommt als Mittelpunktstrahl. | gerade weiter, ohne Knick | –
-35 | g = 5,5, f = 2 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-36 | g = 3,5, f = 2 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-37 | g = 9,5, f = 3 Kästchen; der Strahl kommt als Parallelstrahl. | weiter durch den rechten F | –
-38 | g = 6,5, f = 2,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-39 | g = 12, f = 4 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-40 | g = 10,5, f = 4 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-41 | g = 9,5, f = 4 Kästchen; der Strahl kommt als Parallelstrahl. | weiter durch den rechten F | –
-42 | g = 4,5, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-43 | g = 11, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-44 | g = 3,5, f = 2 Kästchen; der Strahl kommt als Mittelpunktstrahl. | gerade weiter, ohne Knick | –
-45 | g = 8,5, f = 3,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-46 | g = 9,5, f = 4 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-47 | g = 11, f = 3,5 Kästchen; der Strahl kommt als Parallelstrahl. | weiter durch den rechten F | –
-48 | g = 9, f = 3,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-49 | g = 9,5, f = 3,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-50 | g = 11, f = 3,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-51 | g = 7, f = 2,5 Kästchen; der Strahl kommt als Parallelstrahl. | weiter durch den rechten F | –
-52 | g = 5, f = 2 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-53 | g = 9,5, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-54 | g = 6, f = 3,5 Kästchen; der Strahl kommt als Mittelpunktstrahl. | gerade weiter, ohne Knick | –
-55 | g = 8, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-56 | g = 4,5, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-57 | g = 4,5, f = 3 Kästchen; der Strahl kommt als Parallelstrahl. | weiter durch den rechten F | –
-58 | g = 7, f = 2,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-59 | g = 10,5, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-60 | g = 7, f = 3 Kästchen; der Strahl kommt als Parallelstrahl. | weiter durch den rechten F | –
-61 | g = 4,5, f = 2,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-62 | g = 6, f = 2 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-63 | g = 11, f = 4 Kästchen; der Strahl kommt als Mittelpunktstrahl. | gerade weiter, ohne Knick | –
-64 | g = 9, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-65 | g = 10,5, f = 3 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
-66 | g = 6, f = 2 Kästchen; der Strahl kommt als Parallelstrahl. | weiter durch den rechten F | –
-67 | g = 4, f = 2,5 Kästchen; der Strahl kommt als Brennpunktstrahl. | parallel zur Achse weiter | gerade weiter, ohne Knick
+1 | Gegenstand 9 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Strahl A kommt parallel zur Achse, Strahl B geht vor der Linse durch den linken F. | Strahl A: weiter durch den rechten F; Strahl B: parallel zur Achse weiter | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick
+2 | Gegenstand 4,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Strahl A kommt parallel zur Achse, Strahl B geht vor der Linse durch den linken F. | Strahl A: weiter durch den rechten F; Strahl B: parallel zur Achse weiter | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick
+3 | Gegenstand 12 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B zielt auf die Mitte der Linse. | Strahl A: parallel zur Achse weiter; Strahl B: gerade weiter, ohne Knick | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+4 | Gegenstand 9,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B geht vor der Linse durch den linken F. | Strahl A: gerade weiter, ohne Knick; Strahl B: parallel zur Achse weiter | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+5 | Gegenstand 5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B geht vor der Linse durch den linken F. | Strahl A: gerade weiter, ohne Knick; Strahl B: parallel zur Achse weiter | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+6 | Gegenstand 12 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B kommt parallel zur Achse. | Strahl A: parallel zur Achse weiter; Strahl B: weiter durch den rechten F | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F
+7 | Gegenstand 12 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B zielt auf die Mitte der Linse. | Strahl A: parallel zur Achse weiter; Strahl B: gerade weiter, ohne Knick | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+8 | Gegenstand 9,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B zielt auf die Mitte der Linse. | Strahl A: parallel zur Achse weiter; Strahl B: gerade weiter, ohne Knick | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+9 | Gegenstand 7 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B kommt parallel zur Achse. | Strahl A: parallel zur Achse weiter; Strahl B: weiter durch den rechten F | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F
+10 | Gegenstand 7,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A kommt parallel zur Achse, Strahl B zielt auf die Mitte der Linse. | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick | –
+11 | Gegenstand 12 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B geht vor der Linse durch den linken F. | Strahl A: gerade weiter, ohne Knick; Strahl B: parallel zur Achse weiter | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+12 | Gegenstand 12 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B kommt parallel zur Achse. | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F | –
+13 | Gegenstand 10 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 4 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B geht vor der Linse durch den linken F. | Strahl A: gerade weiter, ohne Knick; Strahl B: parallel zur Achse weiter | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+14 | Gegenstand 9 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B kommt parallel zur Achse. | Strahl A: parallel zur Achse weiter; Strahl B: weiter durch den rechten F | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F
+15 | Gegenstand 8 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 4 Kästchen. Strahl A kommt parallel zur Achse, Strahl B geht vor der Linse durch den linken F. | Strahl A: weiter durch den rechten F; Strahl B: parallel zur Achse weiter | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick
+16 | Gegenstand 6,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen. Strahl A kommt parallel zur Achse, Strahl B geht vor der Linse durch den linken F. | Strahl A: weiter durch den rechten F; Strahl B: parallel zur Achse weiter | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick
+17 | Gegenstand 8 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B kommt parallel zur Achse. | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F | –
+18 | Gegenstand 8,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B kommt parallel zur Achse. | Strahl A: parallel zur Achse weiter; Strahl B: weiter durch den rechten F | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F
+19 | Gegenstand 9 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B zielt auf die Mitte der Linse. | Strahl A: parallel zur Achse weiter; Strahl B: gerade weiter, ohne Knick | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+20 | Gegenstand 8 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 4 Kästchen. Strahl A kommt parallel zur Achse, Strahl B zielt auf die Mitte der Linse. | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick | –
+21 | Gegenstand 8,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B geht vor der Linse durch den linken F. | Strahl A: gerade weiter, ohne Knick; Strahl B: parallel zur Achse weiter | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+22 | Gegenstand 11 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B kommt parallel zur Achse. | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F | –
+23 | Gegenstand 9,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B kommt parallel zur Achse. | Strahl A: parallel zur Achse weiter; Strahl B: weiter durch den rechten F | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F
+24 | Gegenstand 12 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B zielt auf die Mitte der Linse. | Strahl A: parallel zur Achse weiter; Strahl B: gerade weiter, ohne Knick | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+25 | Gegenstand 10 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B zielt auf die Mitte der Linse. | Strahl A: parallel zur Achse weiter; Strahl B: gerade weiter, ohne Knick | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+26 | Gegenstand 6,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A kommt parallel zur Achse, Strahl B geht vor der Linse durch den linken F. | Strahl A: weiter durch den rechten F; Strahl B: parallel zur Achse weiter | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick
+27 | Gegenstand 7,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B zielt auf die Mitte der Linse. | Strahl A: parallel zur Achse weiter; Strahl B: gerade weiter, ohne Knick | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+28 | Gegenstand 12 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B kommt parallel zur Achse. | Strahl A: parallel zur Achse weiter; Strahl B: weiter durch den rechten F | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F
+29 | Gegenstand 7 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen. Strahl A kommt parallel zur Achse, Strahl B zielt auf die Mitte der Linse. | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick | –
+30 | Gegenstand 10 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B kommt parallel zur Achse. | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F | –
+31 | Gegenstand 2 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 1,5 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B geht vor der Linse durch den linken F. | Strahl A: gerade weiter, ohne Knick; Strahl B: parallel zur Achse weiter | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+32 | Gegenstand 8 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A kommt parallel zur Achse, Strahl B zielt auf die Mitte der Linse. | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick | –
+33 | Gegenstand 5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B zielt auf die Mitte der Linse. | Strahl A: parallel zur Achse weiter; Strahl B: gerade weiter, ohne Knick | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+34 | Gegenstand 4 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 1,5 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B kommt parallel zur Achse. | Strahl A: parallel zur Achse weiter; Strahl B: weiter durch den rechten F | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F
+35 | Gegenstand 6 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A kommt parallel zur Achse, Strahl B geht vor der Linse durch den linken F. | Strahl A: weiter durch den rechten F; Strahl B: parallel zur Achse weiter | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick
+36 | Gegenstand 3,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B geht vor der Linse durch den linken F. | Strahl A: gerade weiter, ohne Knick; Strahl B: parallel zur Achse weiter | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+37 | Gegenstand 8 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Strahl A kommt parallel zur Achse, Strahl B geht vor der Linse durch den linken F. | Strahl A: weiter durch den rechten F; Strahl B: parallel zur Achse weiter | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick
+38 | Gegenstand 4,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen. Strahl A kommt parallel zur Achse, Strahl B geht vor der Linse durch den linken F. | Strahl A: weiter durch den rechten F; Strahl B: parallel zur Achse weiter | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick
+39 | Gegenstand 6,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B kommt parallel zur Achse. | Strahl A: parallel zur Achse weiter; Strahl B: weiter durch den rechten F | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F
+40 | Gegenstand 7,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B geht vor der Linse durch den linken F. | Strahl A: gerade weiter, ohne Knick; Strahl B: parallel zur Achse weiter | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+41 | Gegenstand 10,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B kommt parallel zur Achse. | Strahl A: parallel zur Achse weiter; Strahl B: weiter durch den rechten F | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F
+42 | Gegenstand 6,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B geht vor der Linse durch den linken F. | Strahl A: gerade weiter, ohne Knick; Strahl B: parallel zur Achse weiter | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+43 | Gegenstand 8 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B kommt parallel zur Achse. | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F | –
+44 | Gegenstand 10 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Strahl A kommt parallel zur Achse, Strahl B geht vor der Linse durch den linken F. | Strahl A: weiter durch den rechten F; Strahl B: parallel zur Achse weiter | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick
+45 | Gegenstand 4,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B zielt auf die Mitte der Linse. | Strahl A: parallel zur Achse weiter; Strahl B: gerade weiter, ohne Knick | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+46 | Gegenstand 10,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B zielt auf die Mitte der Linse. | Strahl A: parallel zur Achse weiter; Strahl B: gerade weiter, ohne Knick | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+47 | Gegenstand 7 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A kommt parallel zur Achse, Strahl B zielt auf die Mitte der Linse. | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick | –
+48 | Gegenstand 10 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B geht vor der Linse durch den linken F. | Strahl A: gerade weiter, ohne Knick; Strahl B: parallel zur Achse weiter | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+49 | Gegenstand 11 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B zielt auf die Mitte der Linse. | Strahl A: parallel zur Achse weiter; Strahl B: gerade weiter, ohne Knick | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+50 | Gegenstand 8,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A kommt parallel zur Achse, Strahl B geht vor der Linse durch den linken F. | Strahl A: weiter durch den rechten F; Strahl B: parallel zur Achse weiter | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick
+51 | Gegenstand 7 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B kommt parallel zur Achse. | Strahl A: parallel zur Achse weiter; Strahl B: weiter durch den rechten F | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F
+52 | Gegenstand 7,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B kommt parallel zur Achse. | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F | –
+53 | Gegenstand 8,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 4 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B geht vor der Linse durch den linken F. | Strahl A: gerade weiter, ohne Knick; Strahl B: parallel zur Achse weiter | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+54 | Gegenstand 7 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B geht vor der Linse durch den linken F. | Strahl A: gerade weiter, ohne Knick; Strahl B: parallel zur Achse weiter | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+55 | Gegenstand 11 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A kommt parallel zur Achse, Strahl B geht vor der Linse durch den linken F. | Strahl A: weiter durch den rechten F; Strahl B: parallel zur Achse weiter | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick
+56 | Gegenstand 8,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B zielt auf die Mitte der Linse. | Strahl A: parallel zur Achse weiter; Strahl B: gerade weiter, ohne Knick | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+57 | Gegenstand 9,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A kommt parallel zur Achse, Strahl B geht vor der Linse durch den linken F. | Strahl A: weiter durch den rechten F; Strahl B: parallel zur Achse weiter | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick
+58 | Gegenstand 12 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A kommt parallel zur Achse, Strahl B zielt auf die Mitte der Linse. | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick | –
+59 | Gegenstand 12 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B kommt parallel zur Achse. | Strahl A: parallel zur Achse weiter; Strahl B: weiter durch den rechten F | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F
+60 | Gegenstand 10,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B kommt parallel zur Achse. | Strahl A: parallel zur Achse weiter; Strahl B: weiter durch den rechten F | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F
+61 | Gegenstand 8,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B zielt auf die Mitte der Linse. | Strahl A: parallel zur Achse weiter; Strahl B: gerade weiter, ohne Knick | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+62 | Gegenstand 7 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Strahl A kommt parallel zur Achse, Strahl B geht vor der Linse durch den linken F. | Strahl A: weiter durch den rechten F; Strahl B: parallel zur Achse weiter | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick
+63 | Gegenstand 5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B kommt parallel zur Achse. | Strahl A: parallel zur Achse weiter; Strahl B: weiter durch den rechten F | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F
+64 | Gegenstand 3,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B zielt auf die Mitte der Linse. | Strahl A: parallel zur Achse weiter; Strahl B: gerade weiter, ohne Knick | Strahl A: gerade weiter, ohne Knick; Strahl B: gerade weiter, ohne Knick
+65 | Gegenstand 3 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 1,5 Kästchen. Strahl A geht vor der Linse durch den linken F, Strahl B kommt parallel zur Achse. | Strahl A: parallel zur Achse weiter; Strahl B: weiter durch den rechten F | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F
+66 | Gegenstand 8,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. Strahl A kommt parallel zur Achse, Strahl B geht vor der Linse durch den linken F. | Strahl A: weiter durch den rechten F; Strahl B: parallel zur Achse weiter | Strahl A: weiter durch den rechten F; Strahl B: gerade weiter, ohne Knick
+67 | Gegenstand 6 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Strahl A zielt auf die Mitte der Linse, Strahl B kommt parallel zur Achse. | Strahl A: gerade weiter, ohne Knick; Strahl B: weiter durch den rechten F | –
 ```
 
 ### Aufgabe tims-zeichnung
@@ -206,418 +211,463 @@ Nr. | angaben | Lösung | F3
 
 ### Aufgabe bild-vorhersagen
 
-- Was zu tun ist: Das Kind setzt den Schirm so, dass das Bild scharf wird (Skala in Kästchen). Oder: Das Kind wählt Größe und Lage des Bildes oder „kein Bild“. Oder: Das Kind wählt den Weg eines Strahls hinter der Linse. Oder: Das Kind wählt das Bild bei halb abgedeckter Linse, halb abgedecktem Gegenstand oder beidem. Oder: Das Kind sagt, wo der Schirm steht, wenn der Gegenstand an die gestrichelte Stelle rückt: zwischen F und 2F, auf 2F oder dahinter. Oder: Das Kind wählt, ob der Bildpunkt vor, auf oder hinter der Netzhaut liegt. Oder: Das Kind wählt die Brille: Sammellinse, Zerstreuungslinse oder keine. Oder: Das Kind stellt die Brennweite der Augenlinse so, dass das Bild auf der Netzhaut liegt.
-- Aufgabe: „Wie sieht das Bild des Gegenstands auf dem Schirm aus? {angaben}“
-- Antwortformat: Eine Auswahl oder ein Regler mit Knöpfen; danach „Prüfen“. Erst danach läuft das Licht in Echtzeit.
+- Was zu tun ist: Das Kind stellt den Schirm mit dem Regler „Schirm“ so, dass das Bild scharf wird (Skala in Kästchen). Oder: Das Kind wählt Größe und Lage des Bildes oder „kein Bild“. Oder: Das Kind wählt für zwei Strahlen A und B von der Spitze, wie sie hinter der Linse weiterlaufen. Oder: Das Kind wählt, wie das Bild auf dem Schirm aussieht, wenn Linse, Gegenstand oder beides halb abgedeckt sind. Oder: Das Kind sagt, wo der Schirm steht, wenn der Gegenstand an die gepunktete Stelle rückt: zwischen F und 2F, auf 2F, dahinter oder nirgends. Oder: Das Kind wählt für zwei Augen, ob der Bildpunkt vor, auf oder hinter der Netzhaut liegt. Oder: Das Kind wählt für zwei Augen die Brille für die Ferne: Sammellinse, Zerstreuungslinse oder keine. Oder: Das Kind stellt die Brennweite f der Augenlinse so, dass das Bild des nahen Pfeils auf der Netzhaut liegt. Oder: Das Kind wählt die Höhe des Bildes in Kästchen; Parallel- und Mittelpunktstrahl helfen beim Konstruieren.
+- Aufgabe: „Ein Schirm wird dorthin gestellt, wo das Bild scharf ist. Wie sieht das Bild auf dem Schirm aus? {angaben}“
+- Antwortformat: Eine Auswahl (bei zwei Strahlen oder zwei Augen je eine) oder ein Regler mit Knöpfen; danach „Prüfen“. Erst danach läuft das Licht in Echtzeit.
 - Was als richtig zählt: Richtig ist, was die Rechnung für die gezeigte Anordnung ergibt; beim Regler zählt, was scharf wird.
 - Typische Fehler (die Meldung der App passt zu einem davon):
   - F1: Den Schirm so weit hinter die Linse gestellt, wie der Gegenstand davor steht.
-  - F2: Das Bild steht aufrecht, wenn der Gegenstand zwischen F und 2F steht (Lupe als Vorbild).
+  - F2: Das Bild ist größer und steht richtig herum (Lupe als Vorbild).
   - F3: Nur der Parallelstrahl knickt (Lupe); jeder andere Strahl geht gerade weiter.
-  - F4: Halbe Linse gibt halbes Bild: der abgedeckte Teil fehlt im Bild, ohne dass es dunkler wird.
+  - F4: Der abgedeckte Teil fehlt im Bild an derselben Stelle, und es wird nicht dunkler.
   - F5: Beamer-Erfahrung: näher heran heißt Schirm weiter weg, ohne F und 2F zu prüfen.
   - F6: Das Auge sieht immer scharf: der Bildpunkt liegt auf der Netzhaut.
   - F7: Jede Brille ist eine Sammellinse (wie die Lupe).
   - F8: Die Augenlinse nicht angepasst: Brennweite so wie für ferne Gegenstände.
+  - F9: Das Bild ist so hoch wie der Gegenstand.
 - Link zu Nummer n: `../?bild-vorhersagen=n&via=tutor#bild-vorhersagen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | angaben | Lösung | F2
-1 | g = 3, f = 2 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-2 | g = 9, f = 2 Kästchen. | kleiner als er, verkehrt herum | –
-3 | g = 2, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-4 | g = 8, f = 4 Kästchen. | genauso groß, verkehrt herum | gr-auf
-5 | g = 1,5, f = 3 Kästchen. | gar kein Bild auf dem Schirm | –
-6 | g = 2,5, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-7 | g = 4, f = 2 Kästchen. | genauso groß, verkehrt herum | größer als er, richtig herum
-8 | g = 2,5, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-9 | g = 5, f = 2 Kästchen. | kleiner als er, verkehrt herum | –
-10 | g = 2,5, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-11 | g = 3, f = 2 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-12 | g = 9, f = 2 Kästchen. | kleiner als er, verkehrt herum | –
-13 | g = 2, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-14 | g = 6, f = 3 Kästchen. | genauso groß, verkehrt herum | größer als er, richtig herum
-15 | g = 3, f = 4 Kästchen. | gar kein Bild auf dem Schirm | –
-16 | g = 2, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-17 | g = 6, f = 3 Kästchen. | genauso groß, verkehrt herum | gr-auf
-18 | g = 4,5, f = 3 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-19 | g = 12, f = 3 Kästchen. | kleiner als er, verkehrt herum | –
-20 | g = 4,5, f = 3 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-21 | g = 4,5, f = 3 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-22 | g = 12, f = 3 Kästchen. | kleiner als er, verkehrt herum | –
-23 | g = 4,5, f = 3 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-24 | g = 6, f = 3 Kästchen. | genauso groß, verkehrt herum | gr-auf
-25 | g = 3, f = 4 Kästchen. | gar kein Bild auf dem Schirm | –
-26 | g = 4,5, f = 3 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-27 | g = 4, f = 2 Kästchen. | genauso groß, verkehrt herum | gr-auf
-28 | g = 3, f = 2 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-29 | g = 5, f = 2 Kästchen. | kleiner als er, verkehrt herum | –
-30 | g = 2,5, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-31 | g = 2, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-32 | g = 9, f = 2 Kästchen. | kleiner als er, verkehrt herum | –
-33 | g = 2,5, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-34 | g = 8, f = 4 Kästchen. | genauso groß, verkehrt herum | größer als er, richtig herum
-35 | g = 1,5, f = 3 Kästchen. | gar kein Bild auf dem Schirm | –
-36 | g = 3, f = 2 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-37 | g = 4, f = 2 Kästchen. | genauso groß, verkehrt herum | größer als er, richtig herum
-38 | g = 5, f = 3 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-39 | g = 7, f = 2 Kästchen. | kleiner als er, verkehrt herum | –
-40 | g = 2,5, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-41 | g = 2,5, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-42 | g = 12, f = 4 Kästchen. | kleiner als er, verkehrt herum | –
-43 | g = 4,5, f = 3 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-44 | g = 6, f = 3 Kästchen. | genauso groß, verkehrt herum | größer als er, richtig herum
-45 | g = 2, f = 3 Kästchen. | gar kein Bild auf dem Schirm | –
-46 | g = 2, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-47 | g = 8, f = 4 Kästchen. | genauso groß, verkehrt herum | gr-auf
-48 | g = 2, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-49 | g = 9, f = 3 Kästchen. | kleiner als er, verkehrt herum | –
-50 | g = 2, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-51 | g = 2, f = 1,5 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-52 | g = 7, f = 2 Kästchen. | kleiner als er, verkehrt herum | –
-53 | g = 3, f = 2 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-54 | g = 6, f = 3 Kästchen. | genauso groß, verkehrt herum | gr-auf
-55 | g = 2, f = 4 Kästchen. | gar kein Bild auf dem Schirm | –
-56 | g = 5, f = 3 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-57 | g = 4, f = 2 Kästchen. | genauso groß, verkehrt herum | gr-auf
-58 | g = 4,5, f = 3 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-59 | g = 5, f = 2 Kästchen. | kleiner als er, verkehrt herum | –
-60 | g = 4,5, f = 3 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-61 | g = 9, f = 2 Kästchen. | kleiner als er, verkehrt herum | –
-62 | g = 3, f = 2 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-63 | g = 4, f = 2 Kästchen. | genauso groß, verkehrt herum | gr-auf
-64 | g = 1,5, f = 3 Kästchen. | gar kein Bild auf dem Schirm | –
-65 | g = 5, f = 3 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
-66 | g = 6, f = 3 Kästchen. | genauso groß, verkehrt herum | gr-auf
-67 | g = 3, f = 2 Kästchen. | größer als er, verkehrt herum | größer als er, richtig herum
+1 | Gegenstand 3 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 1,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | gr-auf
+2 | Gegenstand 5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+3 | Gegenstand 6 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+4 | Gegenstand 1 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+5 | Gegenstand 11 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 4 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | gr-auf
+6 | Gegenstand 1 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+7 | Gegenstand 10,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 1,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | größer als er, richtig herum
+8 | Gegenstand 2,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+9 | Gegenstand 9 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | größer als er, richtig herum
+10 | Gegenstand 2,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+11 | Gegenstand 8,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | gr-auf
+12 | Gegenstand 7 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | gr-auf
+13 | Gegenstand 4 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+14 | Gegenstand 6 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | gr-auf
+15 | Gegenstand 3 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+16 | Gegenstand 5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | größer als er, richtig herum
+17 | Gegenstand 6 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | gr-auf
+18 | Gegenstand 9,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 1,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | gr-auf
+19 | Gegenstand 3,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+20 | Gegenstand 8 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 1,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | gr-auf
+21 | Gegenstand 8 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | größer als er, richtig herum
+22 | Gegenstand 3 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+23 | Gegenstand 5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | gr-auf
+24 | Gegenstand 6,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 1,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | größer als er, richtig herum
+25 | Gegenstand 1 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+26 | Gegenstand 2,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 1,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+27 | Gegenstand 1 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 1,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+28 | Gegenstand 1,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+29 | Gegenstand 8 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | gr-auf
+30 | Gegenstand 2 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 1,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+31 | Gegenstand 8 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | gr-auf
+32 | Gegenstand 3,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+33 | Gegenstand 7 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | gr-auf
+34 | Gegenstand 1 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 1,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+35 | Gegenstand 2,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 1,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+36 | Gegenstand 11,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | gr-auf
+37 | Gegenstand 8 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 4 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | gr-auf
+38 | Gegenstand 1 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+39 | Gegenstand 8 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | größer als er, richtig herum
+40 | Gegenstand 6,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+41 | Gegenstand 10 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | gr-auf
+42 | Gegenstand 2,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+43 | Gegenstand 6,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+44 | Gegenstand 11 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | gr-auf
+45 | Gegenstand 8 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 4 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | gr-auf
+46 | Gegenstand 3 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 1,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | gr-auf
+47 | Gegenstand 7 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | gr-auf
+48 | Gegenstand 6 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | gr-auf
+49 | Gegenstand 2 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 1,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+50 | Gegenstand 4,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+51 | Gegenstand 11,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | größer als er, richtig herum
+52 | Gegenstand 3,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+53 | Gegenstand 3 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+54 | Gegenstand 12 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | größer als er, richtig herum
+55 | Gegenstand 4 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen; F und 2F sind auf beiden Seiten markiert. | genauso groß, verkehrt herum | gr-auf
+56 | Gegenstand 2 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+57 | Gegenstand 8,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | gr-auf
+58 | Gegenstand 8,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | größer als er, richtig herum
+59 | Gegenstand 3,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 4 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+60 | Gegenstand 9,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 1,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | größer als er, richtig herum
+61 | Gegenstand 3,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+62 | Gegenstand 2,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 4 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+63 | Gegenstand 2 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+64 | Gegenstand 1 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+65 | Gegenstand 2 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | kein Bild auf dem Schirm | größer als er, richtig herum
+66 | Gegenstand 6,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen; F und 2F sind auf beiden Seiten markiert. | größer als er, verkehrt herum | größer als er, richtig herum
+67 | Gegenstand 11 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen; F und 2F sind auf beiden Seiten markiert. | kleiner als er, verkehrt herum | gr-auf
 ```
 
 ### Aufgabe fenster-an-der-wand
 
-- Aufgabe: Lena hält eine Sammellinse zwischen ein weit entferntes Fenster und eine Wand. Sie schiebt die Linse, bis das Fenster scharf an der Wand erscheint. Wo steht die Wand, und wie steht das Fenster?
+- Aufgabe: Lena hält ihre Lupe so, dass das ferne Fenster scharf an der Wand erscheint. Die Wand ist dann 10 cm von der Lupe entfernt. Jetzt stellt sie eine Kerze 15 cm vor die Lupe. Wie weit muss die Wand jetzt von der Lupe weg sein, damit die Flamme scharf ist?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ So weit hinten wie das Fenster vorn, auf dem Kopf. – So weit hinten wie der Gegenstand vorn liegt das Bild nur, wenn der Gegenstand bei 2F steht. Das Fenster steht viel weiter weg.
-  - ✗ Etwa zwei Brennweiten hinter der Linse, auf dem Kopf. – Zwei Brennweiten hinter der Linse liegt das Bild eines Gegenstands, der bei 2F steht. Das Fenster ist weiter weg.
-  - ✗ Etwa eine Brennweite hinter der Linse, richtig herum. – Eine Sammellinse stellt ein Bild auf dem Schirm immer auf den Kopf. Prüfe, wohin Parallel- und Mittelpunktstrahl laufen.
-  - ✓ Etwa eine Brennweite hinter der Linse, auf dem Kopf. – Von einem sehr fernen Punkt kommen die Strahlen fast parallel. Sie treffen sich im Brennpunkt.
-- Lösung: Etwa eine Brennweite hinter der Linse, auf dem Kopf.
-- Erklärung: Strahlen eines sehr fernen Gegenstands sind fast parallel. Sie laufen wie der Parallelstrahl durch den Brennpunkt, und das Bild steht auf dem Kopf.
+  - ✗ weniger als 10 cm weit weg – Näher als der Brennpunkt liegt nie ein Bild auf dem Schirm. Rückt der Gegenstand näher, rückt das Bild weiter nach hinten.
+  - ✗ genau 10 cm weit weg – Bei 10 cm liegt das Bild nur für ferne Dinge, deren Strahlen fast parallel kommen. Die Kerze ist nah.
+  - ✗ 10 bis 20 cm weit weg – Dort liegt das Bild, wenn der Gegenstand weiter weg steht als 2F. Prüfe, wo die Kerze im Vergleich zu F und 2F steht.
+  - ✓ mehr als 20 cm weit weg – Die Kerze steht zwischen F und 2F. Dann liegt das Bild weiter weg als 2F.
+- Lösung: mehr als 20 cm weit weg
+- Erklärung: Beim fernen Fenster laufen die Strahlen fast parallel in den Brennpunkt. Die Brennweite der Lupe ist also 10 cm, 2F liegt bei 20 cm. Die Kerze steht bei 15 cm zwischen F und 2F, ihr Bild liegt nach der Tabelle weiter weg als 2F.
 - Link: [../?via=tutor#fenster-an-der-wand](../?via=tutor#fenster-an-der-wand)
 
 ### Aufgabe schirm-vorhersagen
 
-- Was zu tun ist: Das Kind setzt den Schirm so, dass das Bild scharf wird (Skala in Kästchen). Oder: Das Kind wählt Größe und Lage des Bildes oder „kein Bild“. Oder: Das Kind wählt den Weg eines Strahls hinter der Linse. Oder: Das Kind wählt das Bild bei halb abgedeckter Linse, halb abgedecktem Gegenstand oder beidem. Oder: Das Kind sagt, wo der Schirm steht, wenn der Gegenstand an die gestrichelte Stelle rückt: zwischen F und 2F, auf 2F oder dahinter. Oder: Das Kind wählt, ob der Bildpunkt vor, auf oder hinter der Netzhaut liegt. Oder: Das Kind wählt die Brille: Sammellinse, Zerstreuungslinse oder keine. Oder: Das Kind stellt die Brennweite der Augenlinse so, dass das Bild auf der Netzhaut liegt.
-- Aufgabe: „Stelle den Schirm dorthin, wo das Bild scharf wird. Lies g und f an den Kästchen ab. Mit den Knöpfen kannst du den Parallelstrahl bis zur Linse und den Mittelpunktstrahl zeigen. Den Parallelstrahl musst du hinter der Linse selbst fortsetzen. {angaben}“
-- Antwortformat: Eine Auswahl oder ein Regler mit Knöpfen; danach „Prüfen“. Erst danach läuft das Licht in Echtzeit.
+- Was zu tun ist: Das Kind stellt den Schirm mit dem Regler „Schirm“ so, dass das Bild scharf wird (Skala in Kästchen). Oder: Das Kind wählt Größe und Lage des Bildes oder „kein Bild“. Oder: Das Kind wählt für zwei Strahlen A und B von der Spitze, wie sie hinter der Linse weiterlaufen. Oder: Das Kind wählt, wie das Bild auf dem Schirm aussieht, wenn Linse, Gegenstand oder beides halb abgedeckt sind. Oder: Das Kind sagt, wo der Schirm steht, wenn der Gegenstand an die gepunktete Stelle rückt: zwischen F und 2F, auf 2F, dahinter oder nirgends. Oder: Das Kind wählt für zwei Augen, ob der Bildpunkt vor, auf oder hinter der Netzhaut liegt. Oder: Das Kind wählt für zwei Augen die Brille für die Ferne: Sammellinse, Zerstreuungslinse oder keine. Oder: Das Kind stellt die Brennweite f der Augenlinse so, dass das Bild des nahen Pfeils auf der Netzhaut liegt. Oder: Das Kind wählt die Höhe des Bildes in Kästchen; Parallel- und Mittelpunktstrahl helfen beim Konstruieren.
+- Aufgabe: „Stelle den Schirm mit dem Regler „Schirm“ dorthin, wo das Bild scharf wird. Lies g und f an den Kästchen ab. Kreuze die Hilfsstrahlen an: Wo sie sich kreuzen, liegt der Bildpunkt. {angaben}“
+- Antwortformat: Eine Auswahl (bei zwei Strahlen oder zwei Augen je eine) oder ein Regler mit Knöpfen; danach „Prüfen“. Erst danach läuft das Licht in Echtzeit.
 - Was als richtig zählt: Richtig ist, was die Rechnung für die gezeigte Anordnung ergibt; beim Regler zählt, was scharf wird.
 - Typische Fehler (die Meldung der App passt zu einem davon):
   - F1: Den Schirm so weit hinter die Linse gestellt, wie der Gegenstand davor steht.
-  - F2: Das Bild steht aufrecht, wenn der Gegenstand zwischen F und 2F steht (Lupe als Vorbild).
+  - F2: Das Bild ist größer und steht richtig herum (Lupe als Vorbild).
   - F3: Nur der Parallelstrahl knickt (Lupe); jeder andere Strahl geht gerade weiter.
-  - F4: Halbe Linse gibt halbes Bild: der abgedeckte Teil fehlt im Bild, ohne dass es dunkler wird.
+  - F4: Der abgedeckte Teil fehlt im Bild an derselben Stelle, und es wird nicht dunkler.
   - F5: Beamer-Erfahrung: näher heran heißt Schirm weiter weg, ohne F und 2F zu prüfen.
   - F6: Das Auge sieht immer scharf: der Bildpunkt liegt auf der Netzhaut.
   - F7: Jede Brille ist eine Sammellinse (wie die Lupe).
   - F8: Die Augenlinse nicht angepasst: Brennweite so wie für ferne Gegenstände.
+  - F9: Das Bild ist so hoch wie der Gegenstand.
 - Link zu Nummer n: `../?schirm-vorhersagen=n&via=tutor#schirm-vorhersagen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | angaben | Lösung | F1
-1 | g = 6, f = 2 Kästchen. | 3 Kästchen | 6 Kästchen
-2 | g = 8, f = 2,5 Kästchen. | 3,64 Kästchen | 8 Kästchen
-3 | g = 6, f = 3,5 Kästchen. | 8,4 Kästchen | 6 Kästchen
-4 | g = 9, f = 4 Kästchen. | 7,2 Kästchen | 9 Kästchen
-5 | g = 7,5, f = 4 Kästchen. | 8,57 Kästchen | 7,5 Kästchen
-6 | g = 8,5, f = 3,5 Kästchen. | 5,95 Kästchen | 8,5 Kästchen
-7 | g = 5,5, f = 2 Kästchen. | 3,14 Kästchen | 5,5 Kästchen
-8 | g = 3, f = 2 Kästchen. | 6 Kästchen | 3 Kästchen
-9 | g = 8, f = 4 Kästchen. | 8 Kästchen | –
-10 | g = 5, f = 2 Kästchen. | 3,33 Kästchen | 5 Kästchen
-11 | g = 6,5, f = 2,5 Kästchen. | 4,06 Kästchen | 6,5 Kästchen
-12 | g = 7,5, f = 3 Kästchen. | 5 Kästchen | 7,5 Kästchen
-13 | g = 5, f = 3 Kästchen. | 7,5 Kästchen | 5 Kästchen
-14 | g = 7, f = 2,5 Kästchen. | 3,89 Kästchen | 7 Kästchen
-15 | g = 8,5, f = 2,5 Kästchen. | 3,54 Kästchen | 8,5 Kästchen
-16 | g = 4,5, f = 2,5 Kästchen. | 5,63 Kästchen | 4,5 Kästchen
-17 | g = 8, f = 3,5 Kästchen. | 6,22 Kästchen | 8 Kästchen
-18 | g = 4, f = 2 Kästchen. | 4 Kästchen | –
-19 | g = 9, f = 3 Kästchen. | 4,5 Kästchen | 9 Kästchen
-20 | g = 7,5, f = 2,5 Kästchen. | 3,75 Kästchen | 7,5 Kästchen
-21 | g = 3,5, f = 2 Kästchen. | 4,67 Kästchen | 3,5 Kästchen
-22 | g = 8,5, f = 3 Kästchen. | 4,64 Kästchen | 8,5 Kästchen
-23 | g = 4, f = 2,5 Kästchen. | 6,67 Kästchen | 4 Kästchen
-24 | g = 5,5, f = 3 Kästchen. | 6,6 Kästchen | 5,5 Kästchen
-25 | g = 8, f = 3 Kästchen. | 4,8 Kästchen | 8 Kästchen
-26 | g = 7, f = 3 Kästchen. | 5,25 Kästchen | 7 Kästchen
-27 | g = 6, f = 2,5 Kästchen. | 4,29 Kästchen | 6 Kästchen
-28 | g = 6,5, f = 3,5 Kästchen. | 7,58 Kästchen | 6,5 Kästchen
-29 | g = 6, f = 3 Kästchen. | 6 Kästchen | –
-30 | g = 9, f = 3,5 Kästchen. | 5,73 Kästchen | 9 Kästchen
-31 | g = 4,5, f = 3 Kästchen. | 9 Kästchen | 4,5 Kästchen
+1 | Gegenstand 9,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5,5 Kästchen | 9,5 Kästchen
+2 | Gegenstand 9,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 4 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 7 Kästchen | 9,5 Kästchen
+3 | Gegenstand 8,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 6 Kästchen | 8,5 Kästchen
+4 | Gegenstand 11 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4 Kästchen | 11 Kästchen
+5 | Gegenstand 8 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 3,5 Kästchen | 8 Kästchen
+6 | Gegenstand 11,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 4 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 6 Kästchen | 11,5 Kästchen
+7 | Gegenstand 5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 7,5 Kästchen | 5 Kästchen
+8 | Gegenstand 5,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 6,5 Kästchen | 5,5 Kästchen
+9 | Gegenstand 4,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5,5 Kästchen | 4,5 Kästchen
+10 | Gegenstand 9,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4,5 Kästchen | 9,5 Kästchen
+11 | Gegenstand 11,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5 Kästchen | 11,5 Kästchen
+12 | Gegenstand 6 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 3 Kästchen | 6 Kästchen
+13 | Gegenstand 5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 7,5 Kästchen | 5 Kästchen
+14 | Gegenstand 9 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4,5 Kästchen | 9 Kästchen
+15 | Gegenstand 7 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4 Kästchen | 7 Kästchen
+16 | Gegenstand 8,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 3,5 Kästchen | 8,5 Kästchen
+17 | Gegenstand 11,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5 Kästchen | 11,5 Kästchen
+18 | Gegenstand 6 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 3 Kästchen | 6 Kästchen
+19 | Gegenstand 9,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 4 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 7 Kästchen | 9,5 Kästchen
+20 | Gegenstand 10,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 6,5 Kästchen | 10,5 Kästchen
+21 | Gegenstand 8,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4,5 Kästchen | 8,5 Kästchen
+22 | Gegenstand 12 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5 Kästchen | 12 Kästchen
+23 | Gegenstand 5,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 6,5 Kästchen | 5,5 Kästchen
+24 | Gegenstand 11 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5 Kästchen | 11 Kästchen
+25 | Gegenstand 10 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5,5 Kästchen | 10 Kästchen
+26 | Gegenstand 10,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 4 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 6,5 Kästchen | 10,5 Kästchen
+27 | Gegenstand 11 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4 Kästchen | 11 Kästchen
+28 | Gegenstand 10,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 4 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 6,5 Kästchen | 10,5 Kästchen
+29 | Gegenstand 8 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 3,5 Kästchen | 8 Kästchen
+30 | Gegenstand 12 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 4 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 6 Kästchen | 12 Kästchen
+31 | Gegenstand 5,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 3 Kästchen | 5,5 Kästchen
+32 | Gegenstand 9,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4,5 Kästchen | 9,5 Kästchen
+33 | Gegenstand 11 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5 Kästchen | 11 Kästchen
+34 | Gegenstand 11,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 4 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 6 Kästchen | 11,5 Kästchen
+35 | Gegenstand 4,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5,5 Kästchen | 4,5 Kästchen
+36 | Gegenstand 5,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 3 Kästchen | 5,5 Kästchen
+37 | Gegenstand 6,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4 Kästchen | 6,5 Kästchen
+38 | Gegenstand 9,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 7 Kästchen | 9,5 Kästchen
+39 | Gegenstand 8,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 3,5 Kästchen | 8,5 Kästchen
+40 | Gegenstand 5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 7,5 Kästchen | 5 Kästchen
+41 | Gegenstand 10 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5,5 Kästchen | 10 Kästchen
+42 | Gegenstand 7,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5 Kästchen | 7,5 Kästchen
+43 | Gegenstand 1,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 1 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 3 Kästchen | 1,5 Kästchen
+44 | Gegenstand 9 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4,5 Kästchen | 9 Kästchen
+45 | Gegenstand 12 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 4 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 6 Kästchen | 12 Kästchen
+46 | Gegenstand 8,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4,5 Kästchen | 8,5 Kästchen
+47 | Gegenstand 1,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 1 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 3 Kästchen | 1,5 Kästchen
+48 | Gegenstand 7 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4 Kästchen | 7 Kästchen
+49 | Gegenstand 6,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4 Kästchen | 6,5 Kästchen
+50 | Gegenstand 8 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 3,5 Kästchen | 8 Kästchen
+51 | Gegenstand 8,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 6 Kästchen | 8,5 Kästchen
+52 | Gegenstand 5,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 6,5 Kästchen | 5,5 Kästchen
+53 | Gegenstand 8,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 3,5 Kästchen | 8,5 Kästchen
+54 | Gegenstand 9,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5,5 Kästchen | 9,5 Kästchen
+55 | Gegenstand 6 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 3 Kästchen | 6 Kästchen
+56 | Gegenstand 3 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 6 Kästchen | 3 Kästchen
+57 | Gegenstand 7,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5 Kästchen | 7,5 Kästchen
+58 | Gegenstand 8,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4,5 Kästchen | 8,5 Kästchen
+59 | Gegenstand 4,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5,5 Kästchen | 4,5 Kästchen
+60 | Gegenstand 11 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4 Kästchen | 11 Kästchen
+61 | Gegenstand 5,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 3 Kästchen | 5,5 Kästchen
+62 | Gegenstand 6,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4 Kästchen | 6,5 Kästchen
+63 | Gegenstand 9 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 4,5 Kästchen | 9 Kästchen
+64 | Gegenstand 10 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5,5 Kästchen | 10 Kästchen
+65 | Gegenstand 12 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 6 Kästchen | 12 Kästchen
+66 | Gegenstand 12 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5 Kästchen | 12 Kästchen
+67 | Gegenstand 9,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3,5 Kästchen. Der Schirm steht zuerst 1 Kästchen hinter der Linse. | 5,5 Kästchen | 9,5 Kästchen
 ```
 
 ### Aufgabe halbe-linse
 
-- Was zu tun ist: Das Kind setzt den Schirm so, dass das Bild scharf wird (Skala in Kästchen). Oder: Das Kind wählt Größe und Lage des Bildes oder „kein Bild“. Oder: Das Kind wählt den Weg eines Strahls hinter der Linse. Oder: Das Kind wählt das Bild bei halb abgedeckter Linse, halb abgedecktem Gegenstand oder beidem. Oder: Das Kind sagt, wo der Schirm steht, wenn der Gegenstand an die gestrichelte Stelle rückt: zwischen F und 2F, auf 2F oder dahinter. Oder: Das Kind wählt, ob der Bildpunkt vor, auf oder hinter der Netzhaut liegt. Oder: Das Kind wählt die Brille: Sammellinse, Zerstreuungslinse oder keine. Oder: Das Kind stellt die Brennweite der Augenlinse so, dass das Bild auf der Netzhaut liegt.
-- Aufgabe: „Ein Teil der Linse, des Gegenstands oder beides ist abgedeckt, der Schirm steht scharf. Wie sieht das Bild aus? {angaben}“
-- Antwortformat: Eine Auswahl oder ein Regler mit Knöpfen; danach „Prüfen“. Erst danach läuft das Licht in Echtzeit.
+- Was zu tun ist: Das Kind stellt den Schirm mit dem Regler „Schirm“ so, dass das Bild scharf wird (Skala in Kästchen). Oder: Das Kind wählt Größe und Lage des Bildes oder „kein Bild“. Oder: Das Kind wählt für zwei Strahlen A und B von der Spitze, wie sie hinter der Linse weiterlaufen. Oder: Das Kind wählt, wie das Bild auf dem Schirm aussieht, wenn Linse, Gegenstand oder beides halb abgedeckt sind. Oder: Das Kind sagt, wo der Schirm steht, wenn der Gegenstand an die gepunktete Stelle rückt: zwischen F und 2F, auf 2F, dahinter oder nirgends. Oder: Das Kind wählt für zwei Augen, ob der Bildpunkt vor, auf oder hinter der Netzhaut liegt. Oder: Das Kind wählt für zwei Augen die Brille für die Ferne: Sammellinse, Zerstreuungslinse oder keine. Oder: Das Kind stellt die Brennweite f der Augenlinse so, dass das Bild des nahen Pfeils auf der Netzhaut liegt. Oder: Das Kind wählt die Höhe des Bildes in Kästchen; Parallel- und Mittelpunktstrahl helfen beim Konstruieren.
+- Aufgabe: „Ein Teil der Linse, des Gegenstands oder beides ist grau abgedeckt. Der Schirm steht dort, wo das Bild scharf ist. Wie sieht das Bild auf dem Schirm aus? {angaben}“
+- Antwortformat: Eine Auswahl (bei zwei Strahlen oder zwei Augen je eine) oder ein Regler mit Knöpfen; danach „Prüfen“. Erst danach läuft das Licht in Echtzeit.
 - Was als richtig zählt: Richtig ist, was die Rechnung für die gezeigte Anordnung ergibt; beim Regler zählt, was scharf wird.
 - Typische Fehler (die Meldung der App passt zu einem davon):
   - F1: Den Schirm so weit hinter die Linse gestellt, wie der Gegenstand davor steht.
-  - F2: Das Bild steht aufrecht, wenn der Gegenstand zwischen F und 2F steht (Lupe als Vorbild).
+  - F2: Das Bild ist größer und steht richtig herum (Lupe als Vorbild).
   - F3: Nur der Parallelstrahl knickt (Lupe); jeder andere Strahl geht gerade weiter.
-  - F4: Halbe Linse gibt halbes Bild: der abgedeckte Teil fehlt im Bild, ohne dass es dunkler wird.
+  - F4: Der abgedeckte Teil fehlt im Bild an derselben Stelle, und es wird nicht dunkler.
   - F5: Beamer-Erfahrung: näher heran heißt Schirm weiter weg, ohne F und 2F zu prüfen.
   - F6: Das Auge sieht immer scharf: der Bildpunkt liegt auf der Netzhaut.
   - F7: Jede Brille ist eine Sammellinse (wie die Lupe).
   - F8: Die Augenlinse nicht angepasst: Brennweite so wie für ferne Gegenstände.
+  - F9: Das Bild ist so hoch wie der Gegenstand.
 - Link zu Nummer n: `../?halbe-linse=n&via=tutor#halbe-linse`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | angaben | Lösung | F4
-1 | g = 6, f = 2,5 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-2 | g = 8, f = 3 Kästchen; abgedeckt: Linse unten und Gegenstand unten. | Fuß weg, und dunkler | Fuß weg, gleich hell
-3 | g = 11, f = 3,5 Kästchen; abgedeckt: Gegenstand unten. | Fuß weg, gleich hell | –
-4 | g = 12, f = 4 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-5 | g = 11, f = 4 Kästchen; abgedeckt: Linse oben und Gegenstand oben. | Spitze weg, und dunkler | Spitze weg, gleich hell
-6 | g = 9, f = 4 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-7 | g = 4,5, f = 2,5 Kästchen; abgedeckt: Linse unten und Gegenstand oben. | Spitze weg, und dunkler | Spitze weg, gleich hell
-8 | g = 11,5, f = 4 Kästchen; abgedeckt: Gegenstand oben. | Spitze weg, gleich hell | –
-9 | g = 3,5, f = 2 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-10 | g = 11,5, f = 4 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-11 | g = 6, f = 2 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-12 | g = 5, f = 3 Kästchen; abgedeckt: Linse oben und Gegenstand oben. | Spitze weg, und dunkler | Spitze weg, gleich hell
-13 | g = 6,5, f = 3,5 Kästchen; abgedeckt: Gegenstand unten. | Fuß weg, gleich hell | –
-14 | g = 10,5, f = 3 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-15 | g = 5,5, f = 3 Kästchen; abgedeckt: Linse unten und Gegenstand oben. | Spitze weg, und dunkler | Spitze weg, gleich hell
-16 | g = 11, f = 3,5 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-17 | g = 9, f = 3 Kästchen; abgedeckt: Linse oben und Gegenstand oben. | Spitze weg, und dunkler | Spitze weg, gleich hell
-18 | g = 7,5, f = 2,5 Kästchen; abgedeckt: Gegenstand oben. | Spitze weg, gleich hell | –
-19 | g = 7,5, f = 4 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-20 | g = 5, f = 3 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-21 | g = 5,5, f = 3 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-22 | g = 10, f = 3,5 Kästchen; abgedeckt: Linse oben und Gegenstand oben. | Spitze weg, und dunkler | Spitze weg, gleich hell
-23 | g = 7, f = 3 Kästchen; abgedeckt: Gegenstand oben. | Spitze weg, gleich hell | –
-24 | g = 8,5, f = 3 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-25 | g = 7,5, f = 3 Kästchen; abgedeckt: Linse unten und Gegenstand oben. | Spitze weg, und dunkler | Spitze weg, gleich hell
-26 | g = 7,5, f = 3 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-27 | g = 4, f = 2,5 Kästchen; abgedeckt: Linse oben und Gegenstand unten. | Fuß weg, und dunkler | Fuß weg, gleich hell
-28 | g = 6, f = 2 Kästchen; abgedeckt: Gegenstand oben. | Spitze weg, gleich hell | –
-29 | g = 5,5, f = 2 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-30 | g = 9,5, f = 4 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-31 | g = 10, f = 3,5 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-32 | g = 8, f = 3 Kästchen; abgedeckt: Linse oben und Gegenstand oben. | Spitze weg, und dunkler | Spitze weg, gleich hell
-33 | g = 9, f = 4 Kästchen; abgedeckt: Gegenstand oben. | Spitze weg, gleich hell | –
-34 | g = 9, f = 3,5 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-35 | g = 12, f = 4 Kästchen; abgedeckt: Linse oben und Gegenstand oben. | Spitze weg, und dunkler | Spitze weg, gleich hell
-36 | g = 5,5, f = 2 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-37 | g = 3,5, f = 2 Kästchen; abgedeckt: Linse unten und Gegenstand unten. | Fuß weg, und dunkler | Fuß weg, gleich hell
-38 | g = 9,5, f = 3 Kästchen; abgedeckt: Gegenstand oben. | Spitze weg, gleich hell | –
-39 | g = 6,5, f = 2,5 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-40 | g = 12, f = 4 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-41 | g = 10,5, f = 4 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-42 | g = 9,5, f = 4 Kästchen; abgedeckt: Linse oben und Gegenstand oben. | Spitze weg, und dunkler | Spitze weg, gleich hell
-43 | g = 4,5, f = 3 Kästchen; abgedeckt: Gegenstand unten. | Fuß weg, gleich hell | –
-44 | g = 11, f = 3 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-45 | g = 3,5, f = 2 Kästchen; abgedeckt: Linse oben und Gegenstand unten. | Fuß weg, und dunkler | Fuß weg, gleich hell
-46 | g = 8,5, f = 3,5 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-47 | g = 9,5, f = 4 Kästchen; abgedeckt: Linse oben und Gegenstand unten. | Fuß weg, und dunkler | Fuß weg, gleich hell
-48 | g = 11, f = 3,5 Kästchen; abgedeckt: Gegenstand oben. | Spitze weg, gleich hell | –
-49 | g = 9, f = 3,5 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-50 | g = 9,5, f = 3,5 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-51 | g = 11, f = 3,5 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-52 | g = 7, f = 2,5 Kästchen; abgedeckt: Linse oben und Gegenstand unten. | Fuß weg, und dunkler | Fuß weg, gleich hell
-53 | g = 5, f = 2 Kästchen; abgedeckt: Gegenstand unten. | Fuß weg, gleich hell | –
-54 | g = 9,5, f = 3 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-55 | g = 6, f = 3,5 Kästchen; abgedeckt: Linse unten und Gegenstand unten. | Fuß weg, und dunkler | Fuß weg, gleich hell
-56 | g = 8, f = 3 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-57 | g = 4,5, f = 3 Kästchen; abgedeckt: Linse unten und Gegenstand unten. | Fuß weg, und dunkler | Fuß weg, gleich hell
-58 | g = 4,5, f = 3 Kästchen; abgedeckt: Gegenstand unten. | Fuß weg, gleich hell | –
-59 | g = 6, f = 2 Kästchen; abgedeckt: Linse unten. | ganz, aber nur dunkler | Fuß weg, gleich hell
-60 | g = 7, f = 2,5 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-61 | g = 10,5, f = 3 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-62 | g = 7, f = 3 Kästchen; abgedeckt: Linse unten und Gegenstand oben. | Spitze weg, und dunkler | Spitze weg, gleich hell
-63 | g = 4,5, f = 2,5 Kästchen; abgedeckt: Gegenstand oben. | Spitze weg, gleich hell | –
-64 | g = 6, f = 2 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-65 | g = 11, f = 4 Kästchen; abgedeckt: Linse oben und Gegenstand oben. | Spitze weg, und dunkler | Spitze weg, gleich hell
-66 | g = 9, f = 3 Kästchen; abgedeckt: Linse oben. | ganz, aber nur dunkler | Spitze weg, gleich hell
-67 | g = 10,5, f = 3 Kästchen; abgedeckt: Linse unten und Gegenstand unten. | Fuß weg, und dunkler | Fuß weg, gleich hell
+1 | Gegenstand 9,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+2 | Gegenstand 6 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+3 | Gegenstand 5,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 1,5 Kästchen. Abgedeckt ist vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, gleich hell | unten fehlt, gleich hell
+4 | Gegenstand 4,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+5 | Gegenstand 4 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+6 | Gegenstand 7 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+7 | Gegenstand 7 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist von der Linse die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | unten fehlt, gleich hell
+8 | Gegenstand 4 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 1,5 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+9 | Gegenstand 10,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+10 | Gegenstand 10,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+11 | Gegenstand 4,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 1,5 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+12 | Gegenstand 9,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 4 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+13 | Gegenstand 11 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+14 | Gegenstand 8 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Abgedeckt ist von der Linse die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | unten fehlt, gleich hell
+15 | Gegenstand 11 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, gleich hell | unten fehlt, gleich hell
+16 | Gegenstand 9,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Abgedeckt ist vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, gleich hell | oben fehlt, gleich hell
+17 | Gegenstand 6 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, gleich hell | oben fehlt, gleich hell
+18 | Gegenstand 5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+19 | Gegenstand 6 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+20 | Gegenstand 11 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+21 | Gegenstand 11 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen. Abgedeckt ist vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, gleich hell | oben fehlt, gleich hell
+22 | Gegenstand 11,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen. Abgedeckt ist von der Linse die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | unten fehlt, gleich hell
+23 | Gegenstand 11,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. Abgedeckt ist vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, gleich hell | oben fehlt, gleich hell
+24 | Gegenstand 8 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+25 | Gegenstand 6 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+26 | Gegenstand 6 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, gleich hell | oben fehlt, gleich hell
+27 | Gegenstand 6,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+28 | Gegenstand 5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Abgedeckt ist von der Linse die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | oben fehlt, gleich hell
+29 | Gegenstand 2,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 1,5 Kästchen. Abgedeckt ist von der Linse die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | oben fehlt, gleich hell
+30 | Gegenstand 11 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, gleich hell | unten fehlt, gleich hell
+31 | Gegenstand 6 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, gleich hell | unten fehlt, gleich hell
+32 | Gegenstand 6,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, gleich hell | oben fehlt, gleich hell
+33 | Gegenstand 9,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Abgedeckt ist vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, gleich hell | oben fehlt, gleich hell
+34 | Gegenstand 12 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+35 | Gegenstand 10 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+36 | Gegenstand 9 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist von der Linse die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | unten fehlt, gleich hell
+37 | Gegenstand 9 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, gleich hell | unten fehlt, gleich hell
+38 | Gegenstand 11,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+39 | Gegenstand 4,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 1,5 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+40 | Gegenstand 8,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+41 | Gegenstand 6 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Abgedeckt ist von der Linse die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | oben fehlt, gleich hell
+42 | Gegenstand 10,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist von der Linse die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | oben fehlt, gleich hell
+43 | Gegenstand 10 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+44 | Gegenstand 9 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Abgedeckt ist von der Linse die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | unten fehlt, gleich hell
+45 | Gegenstand 5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist von der Linse die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | unten fehlt, gleich hell
+46 | Gegenstand 10,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+47 | Gegenstand 8,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+48 | Gegenstand 8,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, gleich hell | unten fehlt, gleich hell
+49 | Gegenstand 11,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, gleich hell | unten fehlt, gleich hell
+50 | Gegenstand 8 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 4 Kästchen. Abgedeckt ist von der Linse die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | oben fehlt, gleich hell
+51 | Gegenstand 7 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+52 | Gegenstand 9,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+53 | Gegenstand 6 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 1,5 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+54 | Gegenstand 4 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. Abgedeckt ist von der Linse die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | oben fehlt, gleich hell
+55 | Gegenstand 6,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Abgedeckt ist vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, gleich hell | oben fehlt, gleich hell
+56 | Gegenstand 2,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 1,5 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+57 | Gegenstand 4 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist von der Linse die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | oben fehlt, gleich hell
+58 | Gegenstand 11,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Abgedeckt ist von der Linse die obere Hälfte und vom Gegenstand die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | unten fehlt, dunkler | oben fehlt, gleich hell
+59 | Gegenstand 6,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+60 | Gegenstand 7 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. Abgedeckt ist von der Linse die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | unten fehlt, gleich hell
+61 | Gegenstand 9,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist von der Linse die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | oben fehlt, gleich hell
+62 | Gegenstand 2,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 1,5 Kästchen. Abgedeckt ist vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, gleich hell | unten fehlt, gleich hell
+63 | Gegenstand 7 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
+64 | Gegenstand 9,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Abgedeckt ist von der Linse die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | unten fehlt, gleich hell
+65 | Gegenstand 7,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. Abgedeckt ist von der Linse die obere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | ganz da, nur dunkler | oben fehlt, gleich hell
+66 | Gegenstand 10,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. Abgedeckt ist vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, gleich hell | unten fehlt, gleich hell
+67 | Gegenstand 3,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. Abgedeckt ist von der Linse die untere Hälfte und vom Gegenstand die untere Hälfte. Der Schirm steht dort, wo das Bild scharf ist. | oben fehlt, dunkler | unten fehlt, gleich hell
 ```
 
 ### Aufgabe gegenstand-rueckt
 
-- Was zu tun ist: Das Kind setzt den Schirm so, dass das Bild scharf wird (Skala in Kästchen). Oder: Das Kind wählt Größe und Lage des Bildes oder „kein Bild“. Oder: Das Kind wählt den Weg eines Strahls hinter der Linse. Oder: Das Kind wählt das Bild bei halb abgedeckter Linse, halb abgedecktem Gegenstand oder beidem. Oder: Das Kind sagt, wo der Schirm steht, wenn der Gegenstand an die gestrichelte Stelle rückt: zwischen F und 2F, auf 2F oder dahinter. Oder: Das Kind wählt, ob der Bildpunkt vor, auf oder hinter der Netzhaut liegt. Oder: Das Kind wählt die Brille: Sammellinse, Zerstreuungslinse oder keine. Oder: Das Kind stellt die Brennweite der Augenlinse so, dass das Bild auf der Netzhaut liegt.
-- Aufgabe: „Der Gegenstand rückt an die gestrichelte Stelle. Du stellst den Schirm neu, bis das Bild wieder scharf ist. Wo steht der Schirm dann? {angaben}“
-- Antwortformat: Eine Auswahl oder ein Regler mit Knöpfen; danach „Prüfen“. Erst danach läuft das Licht in Echtzeit.
+- Was zu tun ist: Das Kind stellt den Schirm mit dem Regler „Schirm“ so, dass das Bild scharf wird (Skala in Kästchen). Oder: Das Kind wählt Größe und Lage des Bildes oder „kein Bild“. Oder: Das Kind wählt für zwei Strahlen A und B von der Spitze, wie sie hinter der Linse weiterlaufen. Oder: Das Kind wählt, wie das Bild auf dem Schirm aussieht, wenn Linse, Gegenstand oder beides halb abgedeckt sind. Oder: Das Kind sagt, wo der Schirm steht, wenn der Gegenstand an die gepunktete Stelle rückt: zwischen F und 2F, auf 2F, dahinter oder nirgends. Oder: Das Kind wählt für zwei Augen, ob der Bildpunkt vor, auf oder hinter der Netzhaut liegt. Oder: Das Kind wählt für zwei Augen die Brille für die Ferne: Sammellinse, Zerstreuungslinse oder keine. Oder: Das Kind stellt die Brennweite f der Augenlinse so, dass das Bild des nahen Pfeils auf der Netzhaut liegt. Oder: Das Kind wählt die Höhe des Bildes in Kästchen; Parallel- und Mittelpunktstrahl helfen beim Konstruieren.
+- Aufgabe: „Der Gegenstand rückt an die gepunktete Stelle „danach“. Du stellst den Schirm neu, bis das Bild wieder scharf ist. Wo steht der Schirm dann? {angaben}“
+- Antwortformat: Eine Auswahl (bei zwei Strahlen oder zwei Augen je eine) oder ein Regler mit Knöpfen; danach „Prüfen“. Erst danach läuft das Licht in Echtzeit.
 - Was als richtig zählt: Richtig ist, was die Rechnung für die gezeigte Anordnung ergibt; beim Regler zählt, was scharf wird.
 - Typische Fehler (die Meldung der App passt zu einem davon):
   - F1: Den Schirm so weit hinter die Linse gestellt, wie der Gegenstand davor steht.
-  - F2: Das Bild steht aufrecht, wenn der Gegenstand zwischen F und 2F steht (Lupe als Vorbild).
+  - F2: Das Bild ist größer und steht richtig herum (Lupe als Vorbild).
   - F3: Nur der Parallelstrahl knickt (Lupe); jeder andere Strahl geht gerade weiter.
-  - F4: Halbe Linse gibt halbes Bild: der abgedeckte Teil fehlt im Bild, ohne dass es dunkler wird.
+  - F4: Der abgedeckte Teil fehlt im Bild an derselben Stelle, und es wird nicht dunkler.
   - F5: Beamer-Erfahrung: näher heran heißt Schirm weiter weg, ohne F und 2F zu prüfen.
   - F6: Das Auge sieht immer scharf: der Bildpunkt liegt auf der Netzhaut.
   - F7: Jede Brille ist eine Sammellinse (wie die Lupe).
   - F8: Die Augenlinse nicht angepasst: Brennweite so wie für ferne Gegenstände.
+  - F9: Das Bild ist so hoch wie der Gegenstand.
 - Link zu Nummer n: `../?gegenstand-rueckt=n&via=tutor#gegenstand-rueckt`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | angaben | Lösung | F5
-1 | g von 11 auf 7, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-2 | g von 4,5 auf 6, f = 3 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | zwischen F und 2F
-3 | g von 10 auf 8, f = 4 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | weiter hinten als 2F
-4 | g von 12 auf 8,5, f = 3,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-5 | g von 4,5 auf 5,5, f = 3 Kästchen; F und 2F stehen an der Skala. | weiter hinten als 2F | zwischen F und 2F
-6 | g von 12 auf 8, f = 3,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-7 | g von 3 auf 4, f = 2 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | zwischen F und 2F
-8 | g von 11,5 auf 6, f = 3,5 Kästchen; F und 2F stehen an der Skala. | weiter hinten als 2F | –
-9 | g von 10,5 auf 7, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-10 | g von 8 auf 11, f = 3,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | –
-11 | g von 11 auf 7, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-12 | g von 12 auf 6, f = 3 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | weiter hinten als 2F
-13 | g von 11,5 auf 9, f = 4 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-14 | g von 4,5 auf 5,5, f = 3 Kästchen; F und 2F stehen an der Skala. | weiter hinten als 2F | zwischen F und 2F
-15 | g von 11,5 auf 8, f = 3,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-16 | g von 4,5 auf 6, f = 3 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | zwischen F und 2F
-17 | g von 8,5 auf 4,5, f = 3 Kästchen; F und 2F stehen an der Skala. | weiter hinten als 2F | –
-18 | g von 12 auf 8, f = 3,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-19 | g von 5,5 auf 8,5, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | –
-20 | g von 12 auf 7, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-21 | g von 5 auf 6, f = 3 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | zwischen F und 2F
-22 | g von 10 auf 6, f = 3 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | weiter hinten als 2F
-23 | g von 12 auf 7,5, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-24 | g von 4,5 auf 5,5, f = 3 Kästchen; F und 2F stehen an der Skala. | weiter hinten als 2F | zwischen F und 2F
-25 | g von 12 auf 7,5, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-26 | g von 3 auf 4, f = 2 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | zwischen F und 2F
-27 | g von 5,5 auf 4,5, f = 3 Kästchen; F und 2F stehen an der Skala. | weiter hinten als 2F | –
-28 | g von 10,5 auf 7, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-29 | g von 6,5 auf 8,5, f = 3,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | –
-30 | g von 11 auf 8, f = 3,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-31 | g von 11 auf 8, f = 4 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | weiter hinten als 2F
-32 | g von 11 auf 8, f = 3,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-33 | g von 4,5 auf 5,5, f = 3 Kästchen; F und 2F stehen an der Skala. | weiter hinten als 2F | zwischen F und 2F
-34 | g von 10,5 auf 7, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-35 | g von 3 auf 4, f = 2 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | zwischen F und 2F
-36 | g von 11,5 auf 5, f = 3 Kästchen; F und 2F stehen an der Skala. | weiter hinten als 2F | –
-37 | g von 11,5 auf 7, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-38 | g von 8 auf 12, f = 3,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | –
-39 | g von 12 auf 8,5, f = 3,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-40 | g von 9,5 auf 6, f = 3 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | weiter hinten als 2F
-41 | g von 4,5 auf 5,5, f = 3 Kästchen; F und 2F stehen an der Skala. | weiter hinten als 2F | zwischen F und 2F
-42 | g von 11 auf 8, f = 3,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-43 | g von 5 auf 6, f = 3 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | zwischen F und 2F
-44 | g von 8,5 auf 4,5, f = 2,5 Kästchen; F und 2F stehen an der Skala. | weiter hinten als 2F | –
-45 | g von 11 auf 8, f = 3,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-46 | g von 4 auf 7,5, f = 2,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | –
-47 | g von 11,5 auf 8, f = 3,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-48 | g von 3 auf 4, f = 2 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | zwischen F und 2F
-49 | g von 7,5 auf 6, f = 3 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | weiter hinten als 2F
-50 | g von 11,5 auf 9, f = 4 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-51 | g von 4,5 auf 5,5, f = 3 Kästchen; F und 2F stehen an der Skala. | weiter hinten als 2F | zwischen F und 2F
-52 | g von 12 auf 7,5, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-53 | g von 3 auf 4, f = 2 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | zwischen F und 2F
-54 | g von 9,5 auf 4,5, f = 3 Kästchen; F und 2F stehen an der Skala. | weiter hinten als 2F | –
-55 | g von 10,5 auf 7, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-56 | g von 5 auf 9, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | –
-57 | g von 4,5 auf 6, f = 3 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | zwischen F und 2F
-58 | g von 8 auf 6, f = 3 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | weiter hinten als 2F
-59 | g von 11 auf 7, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-60 | g von 4,5 auf 5,5, f = 3 Kästchen; F und 2F stehen an der Skala. | weiter hinten als 2F | zwischen F und 2F
-61 | g von 11,5 auf 9, f = 4 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-62 | g von 4,5 auf 6, f = 3 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | zwischen F und 2F
-63 | g von 5,5 auf 4,5, f = 3 Kästchen; F und 2F stehen an der Skala. | weiter hinten als 2F | –
-64 | g von 11 auf 7, f = 3 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-65 | g von 4 auf 6,5, f = 2,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | –
-66 | g von 11 auf 8, f = 3,5 Kästchen; F und 2F stehen an der Skala. | zwischen F und 2F | weiter hinten als 2F
-67 | g von 3 auf 4, f = 2 Kästchen; F und 2F stehen an der Skala. | auf dem Punkt 2F | zwischen F und 2F
+1 | Gegenstand zuerst 4 Kästchen vor der Linse, die gepunktete Stelle 5 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | zwischen F und 2F
+2 | Gegenstand zuerst 12 Kästchen vor der Linse, die gepunktete Stelle 8 Kästchen vor der Linse, f = 3,5 Kästchen; F und 2F sind markiert. | zwischen F und 2F | weiter hinten als 2F
+3 | Gegenstand zuerst 6 Kästchen vor der Linse, die gepunktete Stelle 7 Kästchen vor der Linse, f = 3,5 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | zwischen F und 2F
+4 | Gegenstand zuerst 7 Kästchen vor der Linse, die gepunktete Stelle 11,5 Kästchen vor der Linse, f = 3,5 Kästchen; F und 2F sind markiert. | zwischen F und 2F | –
+5 | Gegenstand zuerst 6,5 Kästchen vor der Linse, die gepunktete Stelle 4 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | –
+6 | Gegenstand zuerst 3 Kästchen vor der Linse, die gepunktete Stelle 8 Kästchen vor der Linse, f = 1,5 Kästchen; F und 2F sind markiert. | zwischen F und 2F | –
+7 | Gegenstand zuerst 8 Kästchen vor der Linse, die gepunktete Stelle 3,5 Kästchen vor der Linse, f = 4 Kästchen; F und 2F sind markiert. | nirgends scharf | weiter hinten als 2F
+8 | Gegenstand zuerst 4,5 Kästchen vor der Linse, die gepunktete Stelle 5,5 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | zwischen F und 2F
+9 | Gegenstand zuerst 6 Kästchen vor der Linse, die gepunktete Stelle 4 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | –
+10 | Gegenstand zuerst 3,5 Kästchen vor der Linse, die gepunktete Stelle 5 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | zwischen F und 2F
+11 | Gegenstand zuerst 7 Kästchen vor der Linse, die gepunktete Stelle 4 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | –
+12 | Gegenstand zuerst 4,5 Kästchen vor der Linse, die gepunktete Stelle 10 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | zwischen F und 2F | –
+13 | Gegenstand zuerst 4,5 Kästchen vor der Linse, die gepunktete Stelle 5,5 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | zwischen F und 2F
+14 | Gegenstand zuerst 10,5 Kästchen vor der Linse, die gepunktete Stelle 1,5 Kästchen vor der Linse, f = 3,5 Kästchen; F und 2F sind markiert. | nirgends scharf | weiter hinten als 2F
+15 | Gegenstand zuerst 6,5 Kästchen vor der Linse, die gepunktete Stelle 1 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | nirgends scharf | weiter hinten als 2F
+16 | Gegenstand zuerst 3,5 Kästchen vor der Linse, die gepunktete Stelle 5 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | zwischen F und 2F
+17 | Gegenstand zuerst 5 Kästchen vor der Linse, die gepunktete Stelle 6 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | zwischen F und 2F
+18 | Gegenstand zuerst 3 Kästchen vor der Linse, die gepunktete Stelle 7 Kästchen vor der Linse, f = 2 Kästchen; F und 2F sind markiert. | zwischen F und 2F | –
+19 | Gegenstand zuerst 12 Kästchen vor der Linse, die gepunktete Stelle 3 Kästchen vor der Linse, f = 4 Kästchen; F und 2F sind markiert. | nirgends scharf | weiter hinten als 2F
+20 | Gegenstand zuerst 10 Kästchen vor der Linse, die gepunktete Stelle 1 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | nirgends scharf | weiter hinten als 2F
+21 | Gegenstand zuerst 6,5 Kästchen vor der Linse, die gepunktete Stelle 10 Kästchen vor der Linse, f = 3,5 Kästchen; F und 2F sind markiert. | zwischen F und 2F | –
+22 | Gegenstand zuerst 3,5 Kästchen vor der Linse, die gepunktete Stelle 5 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | zwischen F und 2F
+23 | Gegenstand zuerst 7,5 Kästchen vor der Linse, die gepunktete Stelle 12 Kästchen vor der Linse, f = 4 Kästchen; F und 2F sind markiert. | zwischen F und 2F | –
+24 | Gegenstand zuerst 11,5 Kästchen vor der Linse, die gepunktete Stelle 4,5 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | –
+25 | Gegenstand zuerst 10,5 Kästchen vor der Linse, die gepunktete Stelle 6,5 Kästchen vor der Linse, f = 3,5 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | –
+26 | Gegenstand zuerst 8 Kästchen vor der Linse, die gepunktete Stelle 11,5 Kästchen vor der Linse, f = 4 Kästchen; F und 2F sind markiert. | zwischen F und 2F | –
+27 | Gegenstand zuerst 12 Kästchen vor der Linse, die gepunktete Stelle 2 Kästchen vor der Linse, f = 3,5 Kästchen; F und 2F sind markiert. | nirgends scharf | weiter hinten als 2F
+28 | Gegenstand zuerst 11 Kästchen vor der Linse, die gepunktete Stelle 8,5 Kästchen vor der Linse, f = 4 Kästchen; F und 2F sind markiert. | zwischen F und 2F | weiter hinten als 2F
+29 | Gegenstand zuerst 3,5 Kästchen vor der Linse, die gepunktete Stelle 4,5 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | zwischen F und 2F
+30 | Gegenstand zuerst 10 Kästchen vor der Linse, die gepunktete Stelle 8 Kästchen vor der Linse, f = 4 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | weiter hinten als 2F
+31 | Gegenstand zuerst 10,5 Kästchen vor der Linse, die gepunktete Stelle 7 Kästchen vor der Linse, f = 3,5 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | weiter hinten als 2F
+32 | Gegenstand zuerst 10 Kästchen vor der Linse, die gepunktete Stelle 4 Kästchen vor der Linse, f = 2 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | weiter hinten als 2F
+33 | Gegenstand zuerst 7 Kästchen vor der Linse, die gepunktete Stelle 3 Kästchen vor der Linse, f = 2 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | –
+34 | Gegenstand zuerst 12 Kästchen vor der Linse, die gepunktete Stelle 6 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | zwischen F und 2F | weiter hinten als 2F
+35 | Gegenstand zuerst 11,5 Kästchen vor der Linse, die gepunktete Stelle 5 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | weiter hinten als 2F
+36 | Gegenstand zuerst 9,5 Kästchen vor der Linse, die gepunktete Stelle 4 Kästchen vor der Linse, f = 2 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | weiter hinten als 2F
+37 | Gegenstand zuerst 11,5 Kästchen vor der Linse, die gepunktete Stelle 6 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | weiter hinten als 2F
+38 | Gegenstand zuerst 6 Kästchen vor der Linse, die gepunktete Stelle 7 Kästchen vor der Linse, f = 3,5 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | zwischen F und 2F
+39 | Gegenstand zuerst 4,5 Kästchen vor der Linse, die gepunktete Stelle 1 Kästchen vor der Linse, f = 2 Kästchen; F und 2F sind markiert. | nirgends scharf | weiter hinten als 2F
+40 | Gegenstand zuerst 8 Kästchen vor der Linse, die gepunktete Stelle 5,5 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | –
+41 | Gegenstand zuerst 11,5 Kästchen vor der Linse, die gepunktete Stelle 4,5 Kästchen vor der Linse, f = 2 Kästchen; F und 2F sind markiert. | zwischen F und 2F | weiter hinten als 2F
+42 | Gegenstand zuerst 4,5 Kästchen vor der Linse, die gepunktete Stelle 6 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | zwischen F und 2F
+43 | Gegenstand zuerst 4,5 Kästchen vor der Linse, die gepunktete Stelle 5,5 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | zwischen F und 2F
+44 | Gegenstand zuerst 4 Kästchen vor der Linse, die gepunktete Stelle 1 Kästchen vor der Linse, f = 1,5 Kästchen; F und 2F sind markiert. | nirgends scharf | weiter hinten als 2F
+45 | Gegenstand zuerst 3,5 Kästchen vor der Linse, die gepunktete Stelle 4,5 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | zwischen F und 2F
+46 | Gegenstand zuerst 9 Kästchen vor der Linse, die gepunktete Stelle 5,5 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | zwischen F und 2F | weiter hinten als 2F
+47 | Gegenstand zuerst 11,5 Kästchen vor der Linse, die gepunktete Stelle 6 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | zwischen F und 2F | weiter hinten als 2F
+48 | Gegenstand zuerst 4,5 Kästchen vor der Linse, die gepunktete Stelle 5,5 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | zwischen F und 2F
+49 | Gegenstand zuerst 8 Kästchen vor der Linse, die gepunktete Stelle 4 Kästchen vor der Linse, f = 2 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | weiter hinten als 2F
+50 | Gegenstand zuerst 5,5 Kästchen vor der Linse, die gepunktete Stelle 8 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | zwischen F und 2F | –
+51 | Gegenstand zuerst 9,5 Kästchen vor der Linse, die gepunktete Stelle 6,5 Kästchen vor der Linse, f = 3,5 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | –
+52 | Gegenstand zuerst 11 Kästchen vor der Linse, die gepunktete Stelle 4 Kästchen vor der Linse, f = 2 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | weiter hinten als 2F
+53 | Gegenstand zuerst 10,5 Kästchen vor der Linse, die gepunktete Stelle 7 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | zwischen F und 2F | weiter hinten als 2F
+54 | Gegenstand zuerst 3,5 Kästchen vor der Linse, die gepunktete Stelle 4,5 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | zwischen F und 2F
+55 | Gegenstand zuerst 10,5 Kästchen vor der Linse, die gepunktete Stelle 7 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | zwischen F und 2F | weiter hinten als 2F
+56 | Gegenstand zuerst 4,5 Kästchen vor der Linse, die gepunktete Stelle 5,5 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | zwischen F und 2F
+57 | Gegenstand zuerst 7,5 Kästchen vor der Linse, die gepunktete Stelle 5,5 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | –
+58 | Gegenstand zuerst 4,5 Kästchen vor der Linse, die gepunktete Stelle 6 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | zwischen F und 2F
+59 | Gegenstand zuerst 4,5 Kästchen vor der Linse, die gepunktete Stelle 5,5 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | zwischen F und 2F
+60 | Gegenstand zuerst 4,5 Kästchen vor der Linse, die gepunktete Stelle 6 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | zwischen F und 2F
+61 | Gegenstand zuerst 4,5 Kästchen vor der Linse, die gepunktete Stelle 6 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | zwischen F und 2F
+62 | Gegenstand zuerst 3,5 Kästchen vor der Linse, die gepunktete Stelle 4,5 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | zwischen F und 2F
+63 | Gegenstand zuerst 9 Kästchen vor der Linse, die gepunktete Stelle 6,5 Kästchen vor der Linse, f = 3,5 Kästchen; F und 2F sind markiert. | weiter hinten als 2F | –
+64 | Gegenstand zuerst 8 Kästchen vor der Linse, die gepunktete Stelle 5 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | auf dem Punkt 2F | weiter hinten als 2F
+65 | Gegenstand zuerst 12 Kästchen vor der Linse, die gepunktete Stelle 2,5 Kästchen vor der Linse, f = 3 Kästchen; F und 2F sind markiert. | nirgends scharf | weiter hinten als 2F
+66 | Gegenstand zuerst 4,5 Kästchen vor der Linse, die gepunktete Stelle 10,5 Kästchen vor der Linse, f = 2,5 Kästchen; F und 2F sind markiert. | zwischen F und 2F | –
+67 | Gegenstand zuerst 10 Kästchen vor der Linse, die gepunktete Stelle 7,5 Kästchen vor der Linse, f = 3,5 Kästchen; F und 2F sind markiert. | zwischen F und 2F | weiter hinten als 2F
 ```
 
 ### Aufgabe bildhoehe
 
-- Aufgabe: „Ein Pfeil ist {G} cm hoch. Pfeil und Schirm stehen {D} cm auseinander. Die Linse steht {g} cm vom Pfeil entfernt, und das Bild auf dem Schirm ist scharf. Wie hoch ist das Bild?“
-- Antwortformat: eine Zahl eintippen (cm)
-- Tipp der App: „Die Bildweite ist der Abstand von der Linse zum Schirm. Das Verhältnis Bild zu Gegenstand ist gleich dem Verhältnis Bildweite zu Gegenstandsweite.“
-- Lösungsweg:
-  - Die Bildweite ist $b = {D}\ \text{cm} - {g}\ \text{cm}$. Dann ist $B = G \cdot \frac{b}{g}$, also {answer} cm.
-- Typische Fehler und was die App sagt:
-  - F1: „Die Bildweite zählst du von der Linse aus, nicht vom Pfeil. Der Abstand von Pfeil und Schirm ist die Summe aus Gegenstandsweite und Bildweite.“
-  - F2: „Du hast die Weiten vertauscht. Das Bild ist im Verhältnis b zu g so groß wie der Gegenstand, nicht g zu b.“
-  - F3: „Das Bild ist nur gleich groß, wenn der Gegenstand bei 2F steht. Hier sind Bildweite und Gegenstandsweite verschieden.“
+- Was zu tun ist: Das Kind stellt den Schirm mit dem Regler „Schirm“ so, dass das Bild scharf wird (Skala in Kästchen). Oder: Das Kind wählt Größe und Lage des Bildes oder „kein Bild“. Oder: Das Kind wählt für zwei Strahlen A und B von der Spitze, wie sie hinter der Linse weiterlaufen. Oder: Das Kind wählt, wie das Bild auf dem Schirm aussieht, wenn Linse, Gegenstand oder beides halb abgedeckt sind. Oder: Das Kind sagt, wo der Schirm steht, wenn der Gegenstand an die gepunktete Stelle rückt: zwischen F und 2F, auf 2F, dahinter oder nirgends. Oder: Das Kind wählt für zwei Augen, ob der Bildpunkt vor, auf oder hinter der Netzhaut liegt. Oder: Das Kind wählt für zwei Augen die Brille für die Ferne: Sammellinse, Zerstreuungslinse oder keine. Oder: Das Kind stellt die Brennweite f der Augenlinse so, dass das Bild des nahen Pfeils auf der Netzhaut liegt. Oder: Das Kind wählt die Höhe des Bildes in Kästchen; Parallel- und Mittelpunktstrahl helfen beim Konstruieren.
+- Aufgabe: „Wie hoch ist das Bild des Pfeils, in Kästchen? Einen Schirm gibt es nicht. Kreuze die Hilfsstrahlen an: Wo sie sich kreuzen, liegt der Bildpunkt. {angaben}“
+- Antwortformat: Eine Auswahl (bei zwei Strahlen oder zwei Augen je eine) oder ein Regler mit Knöpfen; danach „Prüfen“. Erst danach läuft das Licht in Echtzeit.
+- Was als richtig zählt: Richtig ist, was die Rechnung für die gezeigte Anordnung ergibt; beim Regler zählt, was scharf wird.
+- Typische Fehler (die Meldung der App passt zu einem davon):
+  - F1: Den Schirm so weit hinter die Linse gestellt, wie der Gegenstand davor steht.
+  - F2: Das Bild ist größer und steht richtig herum (Lupe als Vorbild).
+  - F3: Nur der Parallelstrahl knickt (Lupe); jeder andere Strahl geht gerade weiter.
+  - F4: Der abgedeckte Teil fehlt im Bild an derselben Stelle, und es wird nicht dunkler.
+  - F5: Beamer-Erfahrung: näher heran heißt Schirm weiter weg, ohne F und 2F zu prüfen.
+  - F6: Das Auge sieht immer scharf: der Bildpunkt liegt auf der Netzhaut.
+  - F7: Jede Brille ist eine Sammellinse (wie die Lupe).
+  - F8: Die Augenlinse nicht angepasst: Brennweite so wie für ferne Gegenstände.
+  - F9: Das Bild ist so hoch wie der Gegenstand.
 - Link zu Nummer n: `../?bildhoehe=n&via=tutor#bildhoehe`
-- Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
+- Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
-Nr. | G | D | g | Lösung | F1 | F2 | F3
-1 | 3 | 18 | 6 | 6 cm | 9 | 1,5 | 3
-2 | 6 | 20 | 12 | 4 cm | 10 | 9 | 6
-3 | 4 | 10 | 8 | 1 cm | 5 | 16 | 4
-4 | 5 | 30 | 20 | 2,5 cm | 7,5 | 10 | 5
-5 | 3 | 22 | 12 | 2,5 cm | 5,5 | 3,6 | 3
-6 | 2 | 30 | 8 | 5,5 cm | 7,5 | 0,727273 | 2
-7 | 6 | 30 | 20 | 3 cm | 9 | 12 | 6
-8 | 6 | 20 | 6 | 14 cm | 20 | 2,571429 | 6
-9 | 6 | 18 | 6 | 12 cm | 18 | 3 | 6
-10 | 6 | 18 | 15 | 1,2 cm | 7,2 | 30 | 6
-11 | 3 | 25 | 10 | 4,5 cm | 7,5 | 2 | 3
-12 | 3 | 20 | 8 | 4,5 cm | 7,5 | 2 | 3
-13 | 6 | 9 | 6 | 3 cm | 9 | 12 | 6
-14 | 2 | 18 | 12 | 1 cm | 3 | 4 | 2
-15 | 2 | 18 | 6 | 4 cm | 6 | 1 | 2
-16 | 4 | 30 | 20 | 2 cm | 6 | 8 | 4
-17 | 2 | 22 | 10 | 2,4 cm | 4,4 | 1,666667 | 2
-18 | 2 | 22 | 20 | 0,2 cm | 2,2 | 20 | 2
-19 | 5 | 30 | 12 | 7,5 cm | 12,5 | 3,333333 | 5
-20 | 2 | 18 | 15 | 0,4 cm | 2,4 | 10 | 2
-21 | 6 | 20 | 15 | 2 cm | 8 | 18 | 6
-22 | 2 | 22 | 8 | 3,5 cm | 5,5 | 1,142857 | 2
-23 | 6 | 22 | 12 | 5 cm | 11 | 7,2 | 6
-24 | 2 | 14 | 8 | 1,5 cm | 3,5 | 2,666667 | 2
-25 | 6 | 25 | 20 | 1,5 cm | 7,5 | 24 | 6
-26 | 3 | 9 | 6 | 1,5 cm | 4,5 | 6 | 3
-27 | 6 | 14 | 12 | 1 cm | 7 | 36 | 6
-28 | 6 | 25 | 12 | 6,5 cm | 12,5 | 5,538462 | 6
-29 | 2 | 20 | 8 | 3 cm | 5 | 1,333333 | 2
-30 | 3 | 22 | 6 | 8 cm | 11 | 1,125 | 3
-31 | 3 | 20 | 12 | 2 cm | 5 | 4,5 | 3
-32 | 3 | 18 | 10 | 2,4 cm | 5,4 | 3,75 | 3
-33 | 3 | 20 | 15 | 1 cm | 4 | 9 | 3
-34 | 3 | 10 | 6 | 2 cm | 5 | 4,5 | 3
-35 | 6 | 18 | 10 | 4,8 cm | 10,8 | 7,5 | 6
-36 | 5 | 16 | 10 | 3 cm | 8 | 8,333333 | 5
-37 | 2 | 18 | 8 | 2,5 cm | 4,5 | 1,6 | 2
-38 | 5 | 22 | 10 | 6 cm | 11 | 4,166667 | 5
-39 | 2 | 30 | 20 | 1 cm | 3 | 4 | 2
-40 | 3 | 18 | 15 | 0,6 cm | 3,6 | 15 | 3
-41 | 6 | 30 | 8 | 16,5 cm | 22,5 | 2,181818 | 6
-42 | 3 | 16 | 12 | 1 cm | 4 | 9 | 3
-43 | 6 | 22 | 6 | 16 cm | 22 | 2,25 | 6
-44 | 5 | 30 | 10 | 10 cm | 15 | 2,5 | 5
-45 | 6 | 18 | 12 | 3 cm | 9 | 12 | 6
-46 | 3 | 16 | 15 | 0,2 cm | 3,2 | 45 | 3
-47 | 3 | 25 | 15 | 2 cm | 5 | 4,5 | 3
-48 | 5 | 9 | 6 | 2,5 cm | 7,5 | 10 | 5
-49 | 3 | 14 | 6 | 4 cm | 7 | 2,25 | 3
-50 | 2 | 25 | 10 | 3 cm | 5 | 1,333333 | 2
-51 | 6 | 25 | 15 | 4 cm | 10 | 9 | 6
-52 | 4 | 14 | 8 | 3 cm | 7 | 5,333333 | 4
-53 | 2 | 30 | 6 | 8 cm | 10 | 0,5 | 2
-54 | 6 | 14 | 6 | 8 cm | 14 | 4,5 | 6
-55 | 3 | 14 | 10 | 1,2 cm | 4,2 | 7,5 | 3
-56 | 6 | 18 | 8 | 7,5 cm | 13,5 | 4,8 | 6
-57 | 3 | 25 | 6 | 9,5 cm | 12,5 | 0,947368 | 3
-58 | 6 | 10 | 6 | 4 cm | 10 | 9 | 6
-59 | 5 | 14 | 10 | 2 cm | 7 | 12,5 | 5
-60 | 6 | 10 | 8 | 1,5 cm | 7,5 | 24 | 6
-61 | 3 | 14 | 12 | 0,5 cm | 3,5 | 18 | 3
-62 | 5 | 18 | 6 | 10 cm | 15 | 2,5 | 5
-63 | 3 | 16 | 6 | 5 cm | 8 | 1,8 | 3
-64 | 3 | 30 | 10 | 6 cm | 9 | 1,5 | 3
-65 | 4 | 18 | 15 | 0,8 cm | 4,8 | 20 | 4
-66 | 4 | 25 | 8 | 8,5 cm | 12,5 | 1,882353 | 4
-67 | 3 | 20 | 6 | 7 cm | 10 | 1,285714 | 3
+Nr. | angaben | Lösung | F9
+1 | Gegenstand 12 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 0,5 Kästchen | 1,5 Kästchen
+2 | Gegenstand 6 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 2 Kästchen
+3 | Gegenstand 2,5 Kästchen vor der Linse, 3 Kästchen hoch, Brennweite f = 1 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2 Kästchen | 3 Kästchen
+4 | Gegenstand 5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 2
+5 | Gegenstand 3,5 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 1 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 2,5 Kästchen
+6 | Gegenstand 6,5 Kästchen vor der Linse, 3 Kästchen hoch, Brennweite f = 3,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3,5 Kästchen | 3 Kästchen
+7 | Gegenstand 4,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2 Kästchen | 1 Kästchen
+8 | Gegenstand 7,5 Kästchen vor der Linse, 3 Kästchen hoch, Brennweite f = 2,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1,5 Kästchen | 3 Kästchen
+9 | Gegenstand 7,5 Kästchen vor der Linse, 3 Kästchen hoch, Brennweite f = 2,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1,5 Kästchen | 3 Kästchen
+10 | Gegenstand 2,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 1,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 2 Kästchen
+11 | Gegenstand 3 Kästchen vor der Linse, 3 Kästchen hoch, Brennweite f = 1 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1,5 Kästchen | 3 Kästchen
+12 | Gegenstand 2,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 1,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 2 Kästchen
+13 | Gegenstand 1,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 1 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2 Kästchen | 1 Kästchen
+14 | Gegenstand 5,5 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 2,5 Kästchen
+15 | Gegenstand 5 Kästchen vor der Linse, 3 Kästchen hoch, Brennweite f = 2 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2 Kästchen | 3 Kästchen
+16 | Gegenstand 10,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 2 Kästchen
+17 | Gegenstand 5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 2
+18 | Gegenstand 7 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 2 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 2,5 Kästchen
+19 | Gegenstand 7,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 2,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 2 Kästchen
+20 | Gegenstand 3 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2 Kästchen | 1 Kästchen
+21 | Gegenstand 8 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1,5 Kästchen | 2,5 Kästchen
+22 | Gegenstand 3 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 1,5 Kästchen
+23 | Gegenstand 7 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 2 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 2,5 Kästchen
+24 | Gegenstand 4,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 1,5 Kästchen
+25 | Gegenstand 8 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. F ist auf beiden Seiten der Linse markiert. | 0,5 Kästchen | 1,5 Kästchen
+26 | Gegenstand 2,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 1,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 2 Kästchen
+27 | Gegenstand 8 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1,5 Kästchen | 2,5 Kästchen
+28 | Gegenstand 6 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3,5 Kästchen | 2,5 Kästchen
+29 | Gegenstand 6 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3,5 Kästchen | 2.5
+30 | Gegenstand 5 Kästchen vor der Linse, 3 Kästchen hoch, Brennweite f = 2 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2 Kästchen | 3
+31 | Gegenstand 8 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1,5 Kästchen | 2.5
+32 | Gegenstand 10 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 0,5 Kästchen | 1,5 Kästchen
+33 | Gegenstand 10,5 Kästchen vor der Linse, 3 Kästchen hoch, Brennweite f = 3,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1,5 Kästchen | 3
+34 | Gegenstand 4 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2,5 Kästchen | 1,5 Kästchen
+35 | Gegenstand 3 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 1 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 2 Kästchen
+36 | Gegenstand 4,5 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 2 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2 Kästchen | 2,5 Kästchen
+37 | Gegenstand 3,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 2 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2 Kästchen | 1,5 Kästchen
+38 | Gegenstand 10,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 2 Kästchen
+39 | Gegenstand 10,5 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 2,5 Kästchen
+40 | Gegenstand 1,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 1 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 1,5 Kästchen
+41 | Gegenstand 5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 2 Kästchen
+42 | Gegenstand 5,5 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 2,5 Kästchen
+43 | Gegenstand 2,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 1 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 1,5 Kästchen
+44 | Gegenstand 9 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 2
+45 | Gegenstand 4,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 1,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 2 Kästchen
+46 | Gegenstand 3,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 2,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2,5 Kästchen | 1 Kästchen
+47 | Gegenstand 10,5 Kästchen vor der Linse, 3 Kästchen hoch, Brennweite f = 3,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1,5 Kästchen | 3 Kästchen
+48 | Gegenstand 7,5 Kästchen vor der Linse, 3 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2 Kästchen | 3 Kästchen
+49 | Gegenstand 9 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 2 Kästchen
+50 | Gegenstand 5,5 Kästchen vor der Linse, 3 Kästchen hoch, Brennweite f = 2,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2,5 Kästchen | 3
+51 | Gegenstand 5 Kästchen vor der Linse, 3 Kästchen hoch, Brennweite f = 2 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2 Kästchen | 3 Kästchen
+52 | Gegenstand 4 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 1,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1,5 Kästchen | 2,5 Kästchen
+53 | Gegenstand 6 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 3,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3,5 Kästchen | 2,5 Kästchen
+54 | Gegenstand 4 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 1 Kästchen. F ist auf beiden Seiten der Linse markiert. | 0,5 Kästchen | 1,5 Kästchen
+55 | Gegenstand 9 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 4 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2 Kästchen | 2,5 Kästchen
+56 | Gegenstand 2,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 1,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 2 Kästchen
+57 | Gegenstand 2 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 1,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 1 Kästchen
+58 | Gegenstand 6 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 1,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 0,5 Kästchen | 1,5 Kästchen
+59 | Gegenstand 3,5 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 1 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 2,5 Kästchen
+60 | Gegenstand 5,5 Kästchen vor der Linse, 3 Kästchen hoch, Brennweite f = 2,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2,5 Kästchen | 3 Kästchen
+61 | Gegenstand 2,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 1,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 2
+62 | Gegenstand 2,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 1,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1,5 Kästchen | 1 Kästchen
+63 | Gegenstand 9 Kästchen vor der Linse, 3 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1,5 Kästchen | 3
+64 | Gegenstand 4,5 Kästchen vor der Linse, 1 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2 Kästchen | 1 Kästchen
+65 | Gegenstand 4,5 Kästchen vor der Linse, 1,5 Kästchen hoch, Brennweite f = 3 Kästchen. F ist auf beiden Seiten der Linse markiert. | 3 Kästchen | 1,5 Kästchen
+66 | Gegenstand 4,5 Kästchen vor der Linse, 2,5 Kästchen hoch, Brennweite f = 2 Kästchen. F ist auf beiden Seiten der Linse markiert. | 2 Kästchen | 2.5
+67 | Gegenstand 10,5 Kästchen vor der Linse, 2 Kästchen hoch, Brennweite f = 3,5 Kästchen. F ist auf beiden Seiten der Linse markiert. | 1 Kästchen | 2 Kästchen
 ```
