@@ -335,7 +335,7 @@ const spiegelkette: ArtDef = {
   grund: (task, answer) =>
     answer === spiegelkette.naiv(task)
       ? "Du hast die Marke so viele Grad weitergelegt, wie der zweite Spiegel gedreht wurde. Vergleiche, wie sich der Winkel zum Lot am zweiten Spiegel ändert, wenn er sich dreht, und überlege, wie sich der zurückgeworfene Strahl dann ändert."
-      : "Das passt nicht. Der erste Spiegel schickt den Strahl senkrecht auf den zweiten. Zeichne am zweiten Spiegel das Lot vorher und nachher ein und beachte, in welche Richtung sich der Spiegel gedreht hat.",
+      : "Das passt nicht. Der erste Spiegel lenkt den Strahl um 90° auf den zweiten. Zeichne am zweiten Spiegel das Lot vorher und nachher ein und beachte, in welche Richtung sich der Spiegel gedreht hat.",
   // „Der Strahl dreht sich so weit wie der Spiegel“: nur die Drehung des Spiegels, nicht verdoppelt
   naiv: (task) => 6 + Math.trunc(num(task, "drehung") / 10),
   // dazu: „er dreht doppelt, aber zur anderen Seite“; „der Strahl bleibt auf der Marke von vorher“

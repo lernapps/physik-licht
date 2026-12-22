@@ -86,11 +86,8 @@ blocks:
           - '["bei keinem", "nur bei B", "nur bei A", "bei beiden"][2 * a.t + b.t] == k'
           - "a.stoff != b.stoff or a.winkel != b.winkel"
         task:
-          text: "Strahl A läuft in {{a.stoff}} und trifft unter {{a.winkel}}° zum Lot von innen auf die Grenze zur Luft. Strahl B läuft in {{b.stoff}} und trifft unter {{b.winkel}}° zum Lot auf die Grenze zur Luft. Welcher Strahl wird total zurückgeworfen?"
+          text: "Strahl A läuft in {{a.stoff}} und trifft unter {{a.winkel}}° zum Lot von innen auf die Grenze zur Luft. Strahl B läuft in {{b.stoff}} und trifft unter {{b.winkel}}° zum Lot auf die Grenze zur Luft. Bei welchem Strahl gibt es Totalreflexion?"
         answer: { value: k, compare: { choice: [nur bei A, nur bei B, bei beiden, bei keinem] } }
-        mistakes:
-          - value: '["bei keinem", "nur bei B", "nur bei A", "bei beiden"][2 * (1 - a.t) + 1 - b.t]'
-            message: "Du hast es genau umgekehrt. Total zurückgeworfen wird ein Strahl, dessen Winkel zum Lot größer ist als der Grenzwinkel seines Stoffs."
         hint: Vergleiche bei jedem Strahl den Winkel mit dem Grenzwinkel seines Stoffs in der Tabelle.
         steps:
           - "Der Grenzwinkel von {{a.stoff}} ist {{a.grenz}}°, Strahl A trifft unter {{a.winkel}}° auf. Der Grenzwinkel von {{b.stoff}} ist {{b.grenz}}°, Strahl B trifft unter {{b.winkel}}° auf."

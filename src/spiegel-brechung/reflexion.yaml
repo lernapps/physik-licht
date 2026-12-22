@@ -26,14 +26,14 @@ blocks:
           vergleich: true
           stellbar: [spiegel]
         nojs: |
-          Eine Lampe steht 30° links von der Senkrechten über dem Spiegel (auf der Skala ist 0 oben) und leuchtet auf einen kleinen Spiegel. Steht das Lot gerade, trifft der Strahl unter 30° zum Lot auf und wird unter 30° zum Lot zurückgeworfen, auf der anderen Seite. Dreht man den Spiegel um 10°, dreht sich das Lot um 10°. Der Einfallswinkel wird 40° oder 20° und der zurückgeworfene Strahl wandert um 20°.
+          Eine Lampe steht 30° links von der Senkrechten über dem Spiegel (auf der Skala ist 0 oben) und leuchtet auf einen kleinen Spiegel. Steht das Lot senkrecht nach oben (nicht gedreht), trifft der Strahl unter 30° zum Lot auf und wird unter 30° zum Lot zurückgeworfen, auf der anderen Seite. Dreht man den Spiegel um 10°, dreht sich das Lot um 10°. Der Einfallswinkel wird 40° oder 20° und der zurückgeworfene Strahl wandert um 20°.
   - type: section
     id: erklaerung
     title: Das Reflexionsgesetz
     blocks:
       - type: text
         text: |
-          Ein glatter Spiegel wirft das Licht zurück. Das heißt **Reflexion**. Der Strahl vor dem Spiegel ist der **einfallende** Strahl, der Strahl danach der **zurückgeworfene** Strahl. Das Lot steht senkrecht auf dem Spiegel. Der **Einfallswinkel** ist der Winkel zwischen einfallendem Strahl und Lot. Der **Ausfallswinkel** ist der Winkel zwischen Lot und zurückgeworfenem Strahl. Beide Winkel misst du zum Lot, nicht zur Spiegelfläche.
+          Ein glatter Spiegel wirft das Licht zurück. Das heißt **Reflexion**. Der Strahl vor dem Spiegel ist der **einfallende** Strahl, der Strahl danach der **zurückgeworfene** Strahl. Das Lot steht senkrecht auf dem Spiegel. Der **Einfallswinkel** ist der Winkel zwischen einfallendem Strahl und Lot. Der **Ausfallswinkel** ist der Winkel zwischen Lot und zurückgeworfenem Strahl. Beide Winkel misst du zum Lot, nicht zur Spiegelfläche. Für einen Winkel schreibt man oft den griechischen Buchstaben $\alpha$ (Alpha).
       - type: definition
         term: Reflexionsgesetz
         explanation: Der Einfallswinkel ist gleich dem Ausfallswinkel. Einfallender Strahl, Lot und zurückgeworfener Strahl liegen in einer Ebene, wie auf einem Brett. In der Zeichnung liegen alle drei auf dem Papier.
@@ -74,7 +74,7 @@ blocks:
             url: "https://de.wikipedia.org/wiki/Reflexion_(Physik)"
       - type: text
         text: |
-          Stell dir einen Escape-Raum vor: Ein Laserstrahl soll über Spiegel ins Ziel, dann geht die Tür auf. So antwortest du in den nächsten Aufgaben: Lies die Zahlen in der Zeichnung ab. Tippe eine Zahl ein oder stelle den Regler ein und drücke „Prüfen“. Ist deine Antwort richtig, läuft der Strahl.
+          Stell dir einen Escape-Raum vor: Ein Laserstrahl soll über Spiegel ins Ziel, dann geht die Tür auf. So antwortest du in den nächsten Aufgaben: Lies die Zahlen in der Zeichnung ab. Tippe eine Zahl ein oder stelle den Regler ein und drücke „Prüfen“. Ist deine Antwort richtig, läuft bei den Aufgaben mit Regler der Strahl in der Zeichnung.
       - type: vue-component
         id: winkel-ablesen
         component: LichtAufgabe

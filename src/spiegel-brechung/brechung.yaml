@@ -71,7 +71,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          In den Aufgaben mit Zeichnung wählst du einen Weg A bis D und drückst „Prüfen“. Ist deine Antwort richtig, läuft der Strahl.
+          In den Aufgaben mit Zeichnung wählst du einen Weg A bis D und drückst „Prüfen“. Ist deine Antwort richtig, läuft der Strahl in der Zeichnung.
       - type: vue-component
         id: weg-an-der-grenze
         component: LichtAufgabe

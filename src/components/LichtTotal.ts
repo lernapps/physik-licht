@@ -87,9 +87,13 @@ const strahlen: ArtDef = {
   grund(task, answer) {
     const w = (b: string): number => num(task, `w${BUCHSTABEN.indexOf(b)}`);
     const stoff = stoffVon(task);
-    if (menge(answer).join(",") === menge(strahlen.naiv(task)).join(","))
+    const fehlt = menge(task.richtig).some((b) => !menge(answer).includes(b));
+    const zuviel = menge(answer).some((b) => !total(stoff, w(b)));
+    if (zuviel && menge(answer).join(",") === menge(strahlen.naiv(task)).join(","))
       return "Deine Auswahl passt zu einer Grenze, die für alle Stoffe gleich ist. Prüfe auf der Seite, ob das stimmt, und vergleiche jeden Strahl mit dem Grenzwinkel seines Stoffs.";
-    if (menge(answer).some((b) => !total(stoff, w(b))))
+    if (!zuviel && fehlt)
+      return "Die Strahlen, die du angekreuzt hast, stimmen. Dir fehlt aber mindestens einer. Vergleiche den Winkel jedes Strahls mit dem Grenzwinkel dieses Stoffs.";
+    if (zuviel)
       return "Ein Strahl mit kleinem Winkel zum Lot trifft fast senkrecht auf die Grenze und tritt aus. Totalreflexion gibt es erst bei Winkeln über dem Grenzwinkel dieses Stoffs.";
     return "Dir fehlt mindestens ein Strahl. Vergleiche den Winkel jedes Strahls mit dem Grenzwinkel dieses Stoffs.";
   },

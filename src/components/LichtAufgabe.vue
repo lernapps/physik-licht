@@ -113,7 +113,15 @@ function mehrfach(b: string, an: boolean): void {
 }
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
-  const n = Number(text.value.trim().replace(",", "."));
+  // auch „40°“, „40 °“, „+40“ und das Minuszeichen U+2212 gelten als Zahl
+  const n = Number(
+    text.value
+      .trim()
+      .replace(/\s*°$/, "")
+      .replace("\u2212", "-")
+      .replace(/^\+/, "")
+      .replace(",", "."),
+  );
   antwort.value = text.value.trim() === "" || Number.isNaN(n) ? undefined : n;
   emit("answer", antwort.value);
 }
