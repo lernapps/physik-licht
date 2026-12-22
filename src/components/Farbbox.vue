@@ -74,7 +74,9 @@ watch(
   },
 );
 const sicht = computed(() => props.sicht ?? (koerper.value === undefined ? "schirm" : "auge"));
-const verdeckt = computed(() => props.verdeckt === true);
+// In der Kette mit Knopf steht das Ergebnis erst da, wenn das Licht gelaufen ist: erst vorhersagen, dann prüfen.
+const gelaufen = ref(props.ohneKnopf === true || props.art !== "kette");
+const verdeckt = computed(() => props.verdeckt === true || !gelaufen.value);
 
 // Echtzeit: `ms` ist die Zeit seit dem Start. Unendlich heißt: alles steht da (Standbild).
 const ms = ref(Infinity);
@@ -88,6 +90,7 @@ const stoppen = () => {
 };
 function los(): void {
   stoppen();
+  gelaufen.value = true;
   if (ruhig) {
     ms.value = Infinity;
     return;
@@ -109,6 +112,7 @@ watch(() => props.abspielen, los, { flush: "post" });
 watch([lampe, filter, koerper, spitze], () => {
   stoppen();
   ms.value = Infinity;
+  if (props.art === "kette" && props.ohneKnopf !== true) gelaufen.value = false;
 });
 onMounted(() => {
   ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -148,6 +152,11 @@ const streifenDa = (z: Zeile, l: Linie): boolean =>
   !((z.ergebnis || l.ergebnis) && verdeckt.value) && !nurNamen.value && bruch(z) >= 1;
 /** Vor „Prüfen“ in einer Aufgabe mit Namen: die Farbe der Stufe als Wort statt der Felder. */
 const nameDa = (z: Zeile, l: Linie): boolean => nurNamen.value && !(z.ergebnis || l.ergebnis);
+/** Die Zeilen einer Stufe: in einer Aufgabe mit Namen vor „Prüfen“ nur „Farbe: …“ (oder „leuchtet selbst: …“). */
+const sichtbar = (z: Zeile): Linie[] => (nurNamen.value && z.name ? [z.name] : z.linien);
+/** Der Name neben den Feldern: bei Lampe und Stufen „nichts“ statt „dunkel“, bei Strahl, Auge und Schirm die Farbe. */
+const wort = (z: Zeile, l: Linie): string =>
+  ["lampe", "filter", "koerper"].includes(z.typ) ? zeilenName(l.licht) : farbname(l.licht);
 const textY = (z: Zeile, j: number): number => (z.typ === "strahl" ? mitte(z) + 4 : base(z, j + 1));
 const strahlZeigt = (z: Zeile, a: Anteil): boolean => z.licht.includes(a) && !(z.ergebnis && verdeckt.value);
 const feld = (licht: string, a: Anteil): boolean => licht.includes(a);
@@ -168,6 +177,9 @@ const pfad = (pts: readonly { x: number; y: number }[]): string =>
   pts.map((q) => `${px(q.x).toFixed(1)},${py(q.y).toFixed(1)}`).join(" ");
 const plattenFilter = computed(() => filter.value[0]);
 const filterDurch = computed(() => plattenFilter.value ?? "");
+/** Die Felder des Filters stehen links neben der Platte, auf der Seite, auf der keine Strahlen laufen. */
+const feldX = computed(() => px(FILTER_X) - 8 - 54);
+const feldY = computed(() => (vz.value > 0 ? py(pa.value.plateMitte - 7) + 4 : py(pa.value.plateMitte + 7) - 19));
 const pa = computed(() =>
   prismaAnsicht(sz.value, lampe.value, plattenFilter.value, koerper.value, verdeckt.value, props.namen === true),
 );
@@ -230,6 +242,14 @@ const beschreibung = computed(() =>
           />
         </g>
         <rect v-else-if="z.typ === 'filter'" :x="BX - 30" :y="mitte(z) - 5" width="60" height="10" class="koerper" />
+        <g v-else-if="z.typ === 'koerper' && sendet">
+          <!-- Leuchtschild: eckig, mit Strichen wie die Lampe, weil es selbst Licht sendet -->
+          <rect :x="BX - 18" :y="mitte(z) - 10" width="36" height="20" rx="2" class="koerper" />
+          <path
+            :d="`M${BX - 23} ${mitte(z)} h-4 M${BX + 23} ${mitte(z)} h4 M${BX - 20} ${mitte(z) - 13} l-3 -3 M${BX + 20} ${mitte(z) - 13} l3 -3`"
+            class="strich"
+          />
+        </g>
         <rect
           v-else-if="z.typ === 'koerper'"
           :x="BX - 18"
@@ -253,7 +273,7 @@ const beschreibung = computed(() =>
         />
 
         <text v-if="z.typ !== 'strahl'" x="88" :y="base(z, 0)" class="titel">{{ z.titel }}</text>
-        <g v-for="(l, j) in z.linien" :key="j">
+        <g v-for="(l, j) in sichtbar(z)" :key="j">
           <text x="88" :y="textY(z, j)" class="klein">{{ l.text }}</text>
           <g v-if="streifenDa(z, l)">
             <g v-for="(a, k) in ANTEILE" :key="a">
@@ -274,7 +294,7 @@ const beschreibung = computed(() =>
                 {{ a }}
               </text>
             </g>
-            <text x="246" :y="textY(z, j)" class="klein">{{ farbname(l.licht) }}</text>
+            <text x="246" :y="textY(z, j)" class="klein">{{ wort(z, l) }}</text>
           </g>
           <text v-else-if="nameDa(z, l)" x="186" :y="textY(z, j)" class="titel">{{ zeilenName(l.licht) }}</text>
           <text v-else-if="(z.ergebnis || l.ergebnis) && verdeckt" x="186" :y="textY(z, j)" class="klein">?</text>
@@ -325,23 +345,30 @@ const beschreibung = computed(() =>
           class="koerper"
           :fill="`url(#${uid}-F)`"
         />
-        <text :x="px(FILTER_X)" :y="py(pa.plateMitte + 7) - 4" text-anchor="middle" class="klein halo">Filter</text>
+        <text
+          :x="px(FILTER_X)"
+          :y="vz > 0 ? py(pa.plateMitte + 7) - 4 : py(pa.plateMitte - 7) + 14"
+          text-anchor="middle"
+          class="klein halo"
+        >
+          Filter
+        </text>
         <!-- welche Anteile der Filter durchlässt: gefülltes Feld = geht durch; in einer Aufgabe mit Namen erst nach „Prüfen“ -->
-        <text v-if="nurNamen" :x="px(FILTER_X)" :y="py(pa.plateMitte - 7) + 15" text-anchor="middle" class="titel halo">
+        <text v-if="nurNamen" :x="feldX + 27" :y="feldY + 11" text-anchor="middle" class="titel halo">
           {{ zeilenName(filterDurch) }}
         </text>
         <g v-for="(a, k) in nurNamen ? [] : ANTEILE" :key="'ff' + a">
           <rect
-            :x="px(FILTER_X) + (k - 1.5) * 18"
-            :y="py(pa.plateMitte - 7) + 4"
+            :x="feldX + k * 18"
+            :y="feldY"
             width="18"
             height="15"
             :fill="feld(filterDurch, a) ? `url(#${uid}-${a})` : 'none'"
             :class="['feld', { da: feld(filterDurch, a) }]"
           />
           <text
-            :x="px(FILTER_X) + (k - 1) * 18"
-            :y="py(pa.plateMitte - 7) + 15"
+            :x="feldX + 9 + k * 18"
+            :y="feldY + 11"
             text-anchor="middle"
             :class="['buchstabe', { da: feld(filterDurch, a) }]"
           >
@@ -401,7 +428,7 @@ const beschreibung = computed(() =>
         </select>
       </label>
       <label v-if="st('koerper')">
-        <span>Körper</span>
+        <span>{{ art === "prisma" ? "Karte" : "Körper" }}</span>
         <select :value="koerper === undefined ? '-' : koerper === '' ? '+' : koerper" @change="setKoerper">
           <option v-for="o in KOERPER_OPTIONEN" :key="o.wert" :value="o.wert">{{ o.text }}</option>
         </select>
@@ -498,16 +525,18 @@ svg {
 }
 .regler {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
   gap: 0.5rem;
 }
 .regler label {
   display: grid;
   gap: 0.25rem;
+  min-width: 0;
 }
 .regler select {
   min-height: 2.75rem;
-  max-width: 100%;
+  width: 100%;
+  min-width: 0;
 }
 .aktionen button {
   min-height: 2.75rem;

@@ -180,6 +180,8 @@ export interface Zeile {
   anim: number;
   /** Die Zeile zeigt ein Ergebnis, das vor „Prüfen“ verdeckt ist. */
   ergebnis: boolean;
+  /** Bei Lampe und Stufen: was vor „Prüfen“ in einer Aufgabe mit Namen statt der Zeilen steht („Farbe: gelb“). */
+  name?: Linie;
 }
 
 export function zeilen(
@@ -203,6 +205,7 @@ export function zeilen(
     typ: "lampe",
     h: 8 + ZEILE * 2,
     titel: "Lampe",
+    name: { text: "Farbe", licht: k.lampe },
     linien: [{ text: "sendet", licht: k.lampe }],
     licht: k.lampe,
     anim: -1,
@@ -212,9 +215,11 @@ export function zeilen(
   k.schritte.forEach((t) => {
     const s = t.stufe;
     const linien: Linie[] = [];
-    if (s.art === "filter") linien.push({ text: "lässt durch", licht: s.durch });
+    // „Farbe“: die Eigenschaft der Stufe (was sie durchlassen oder zurückwerfen kann), nicht was gerade geschieht;
+    // was geschieht, zeigen „verschluckt“ und der Strahl danach
+    if (s.art === "filter") linien.push({ text: "Farbe", licht: s.durch });
     else {
-      linien.push({ text: "wirft zurück", licht: s.zurueck });
+      linien.push({ text: s.sendet !== "" ? "wirft zurück" : "Farbe", licht: s.zurueck });
       if (s.durch !== "" || s.voll) linien.push({ text: "lässt durch", licht: s.durch });
       if (s.sendet !== "" || s.voll) linien.push({ text: "sendet selbst", licht: s.sendet });
     }
@@ -223,6 +228,10 @@ export function zeilen(
       typ: s.art,
       h: 8 + ZEILE * (1 + linien.length),
       titel: s.name,
+      name:
+        s.sendet !== ""
+          ? { text: "leuchtet selbst", licht: s.sendet }
+          : { text: "Farbe", licht: s.art === "filter" ? s.durch : s.zurueck },
       linien,
       licht: t.aus,
       anim: -1,
@@ -467,15 +476,16 @@ export const legende = (
   verdeckt = false,
   namen = false,
 ): string => {
-  const felder = "Die Felder R, G und B stehen für Rot, Grün und Blau. Ein gefülltes Feld heißt: Der Anteil ist da.";
+  const felder =
+    "Die Felder R, G und B stehen für Rot, Grün und Blau. Ein gefülltes Feld heißt: Der Anteil ist da. Die Muster in den Feldern helfen nur, die drei auseinanderzuhalten.";
   if (art === "kette")
     return verdeckt && namen
       ? `Vor „Prüfen“ stehen nur die Farben da. Danach zeigen Felder die Anteile. ${felder}`
-      : felder;
+      : `${felder} „?“: Das zeigt sich erst, wenn das Licht läuft.`;
   const strahlen = verdeckt
     ? "Die Namen R, G und B stehen erst nach „Prüfen“ an den Strahlen."
     : "Am Ende jedes Strahls steht sein Name: R (Rot), G (Grün) oder B (Blau).";
-  const kreis = ` Ein gefüllter Kreis heißt: ${mitKarte ? "Der Fleck auf der Karte ist hell." : "Licht kommt an."}`;
+  const kreis = ` Der Kreis links ist die Lampe. Am Schirm heißt ein gefüllter Kreis: ${mitKarte ? "Der Fleck auf der Karte ist hell" : "Licht kommt an"}, ein leerer Kreis: ${mitKarte ? "Der Fleck bleibt dunkel." : "Hier kommt kein Licht an."}`;
   const filter =
     mitFilter && !(verdeckt && namen) ? " Am Filter zeigt ein gefülltes Feld: Dieser Anteil geht durch." : "";
   return `${strahlen} Gepunktet: der Weg ohne Prisma.${kreis}${filter}`;
