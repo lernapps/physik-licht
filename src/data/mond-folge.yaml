@@ -1,282 +1,563 @@
-# Heute ist die Phase `start`. Nach `tage` Tagen (mehr als ein Umlauf) ist `ziel`.
-# `woche`: Fehler „eine Marke je Woche“. `vier`: Fehler „ein Monat sind vier Wochen“ (3,5 Tage je Marke).
+# Heute ist die Phase `start`. Nach `tage` Tagen (mehrere Umläufe) ist `ziel`. Die Tage sind so gewählt, dass man
+# 29,5 Tage je Umlauf braucht: Mit 30 Tagen (`dreissig`), einer Marke je Woche (`woche`) oder 3,5 Tagen je Marke
+# (`vier`) kommt eine andere Phase heraus. `umlaeufe`, `umlauftage`, `rest`, `marken`: der Rechenweg für die Schritte.
 - start: Neumond
-  tage: 34
-  ziel: zunehmende Sichel
-  woche: abnehmender Dreiviertelmond
-  vier: zunehmender Halbmond
-- start: zunehmende Sichel
-  tage: 34
-  ziel: zunehmender Halbmond
-  woche: abnehmender Halbmond
-  vier: zunehmender Dreiviertelmond
-- start: zunehmender Halbmond
-  tage: 34
-  ziel: zunehmender Dreiviertelmond
-  woche: abnehmende Sichel
-  vier: Vollmond
-- start: zunehmender Dreiviertelmond
-  tage: 34
-  ziel: Vollmond
-  woche: Neumond
-  vier: abnehmender Dreiviertelmond
-- start: Vollmond
-  tage: 34
+  tage: 136
   ziel: abnehmender Dreiviertelmond
-  woche: zunehmende Sichel
-  vier: abnehmender Halbmond
-- start: abnehmender Dreiviertelmond
-  tage: 34
-  ziel: abnehmender Halbmond
-  woche: zunehmender Halbmond
-  vier: abnehmende Sichel
-- start: abnehmender Halbmond
-  tage: 34
-  ziel: abnehmende Sichel
+  dreissig: Vollmond
   woche: zunehmender Dreiviertelmond
+  vier: abnehmende Sichel
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "18"
+  marken: 5
+- start: zunehmende Sichel
+  tage: 136
+  ziel: abnehmender Halbmond
+  dreissig: abnehmender Dreiviertelmond
+  woche: Vollmond
   vier: Neumond
-- start: abnehmende Sichel
-  tage: 34
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "18"
+  marken: 5
+- start: zunehmender Halbmond
+  tage: 136
+  ziel: abnehmende Sichel
+  dreissig: abnehmender Halbmond
+  woche: abnehmender Dreiviertelmond
+  vier: zunehmende Sichel
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "18"
+  marken: 5
+- start: zunehmender Dreiviertelmond
+  tage: 136
   ziel: Neumond
+  dreissig: abnehmende Sichel
+  woche: abnehmender Halbmond
+  vier: zunehmender Halbmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "18"
+  marken: 5
+- start: Vollmond
+  tage: 136
+  ziel: zunehmende Sichel
+  dreissig: Neumond
+  woche: abnehmende Sichel
+  vier: zunehmender Dreiviertelmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "18"
+  marken: 5
+- start: abnehmender Dreiviertelmond
+  tage: 136
+  ziel: zunehmender Halbmond
+  dreissig: zunehmende Sichel
+  woche: Neumond
+  vier: Vollmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "18"
+  marken: 5
+- start: abnehmender Halbmond
+  tage: 136
+  ziel: zunehmender Dreiviertelmond
+  dreissig: zunehmender Halbmond
+  woche: zunehmende Sichel
+  vier: abnehmender Dreiviertelmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "18"
+  marken: 5
+- start: abnehmende Sichel
+  tage: 136
+  ziel: Vollmond
+  dreissig: zunehmender Dreiviertelmond
+  woche: zunehmender Halbmond
+  vier: abnehmender Halbmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "18"
+  marken: 5
+- start: Neumond
+  tage: 143
+  ziel: abnehmende Sichel
+  dreissig: abnehmender Halbmond
   woche: Vollmond
   vier: zunehmende Sichel
-- start: Neumond
-  tage: 44
-  ziel: Vollmond
-  woche: abnehmender Halbmond
-  vier: abnehmender Dreiviertelmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "25"
+  marken: 7
 - start: zunehmende Sichel
-  tage: 44
+  tage: 143
+  ziel: Neumond
+  dreissig: abnehmende Sichel
+  woche: abnehmender Dreiviertelmond
+  vier: zunehmender Halbmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "25"
+  marken: 7
+- start: zunehmender Halbmond
+  tage: 143
+  ziel: zunehmende Sichel
+  dreissig: Neumond
+  woche: abnehmender Halbmond
+  vier: zunehmender Dreiviertelmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "25"
+  marken: 7
+- start: zunehmender Dreiviertelmond
+  tage: 143
+  ziel: zunehmender Halbmond
+  dreissig: zunehmende Sichel
+  woche: abnehmende Sichel
+  vier: Vollmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "25"
+  marken: 7
+- start: Vollmond
+  tage: 143
+  ziel: zunehmender Dreiviertelmond
+  dreissig: zunehmender Halbmond
+  woche: Neumond
+  vier: abnehmender Dreiviertelmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "25"
+  marken: 7
+- start: abnehmender Dreiviertelmond
+  tage: 143
+  ziel: Vollmond
+  dreissig: zunehmender Dreiviertelmond
+  woche: zunehmende Sichel
+  vier: abnehmender Halbmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "25"
+  marken: 7
+- start: abnehmender Halbmond
+  tage: 143
   ziel: abnehmender Dreiviertelmond
+  dreissig: Vollmond
+  woche: zunehmender Halbmond
+  vier: abnehmende Sichel
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "25"
+  marken: 7
+- start: abnehmende Sichel
+  tage: 143
+  ziel: abnehmender Halbmond
+  dreissig: abnehmender Dreiviertelmond
+  woche: zunehmender Dreiviertelmond
+  vier: Neumond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "25"
+  marken: 7
+- start: Neumond
+  tage: 147
+  ziel: Neumond
+  dreissig: abnehmende Sichel
+  woche: abnehmender Dreiviertelmond
+  vier: zunehmender Halbmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "29"
+  marken: 8
+- start: zunehmende Sichel
+  tage: 147
+  ziel: zunehmende Sichel
+  dreissig: Neumond
+  woche: abnehmender Halbmond
+  vier: zunehmender Dreiviertelmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "29"
+  marken: 8
+- start: zunehmender Halbmond
+  tage: 147
+  ziel: zunehmender Halbmond
+  dreissig: zunehmende Sichel
+  woche: abnehmende Sichel
+  vier: Vollmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "29"
+  marken: 8
+- start: zunehmender Dreiviertelmond
+  tage: 147
+  ziel: zunehmender Dreiviertelmond
+  dreissig: zunehmender Halbmond
+  woche: Neumond
+  vier: abnehmender Dreiviertelmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "29"
+  marken: 8
+- start: Vollmond
+  tage: 147
+  ziel: Vollmond
+  dreissig: zunehmender Dreiviertelmond
+  woche: zunehmende Sichel
+  vier: abnehmender Halbmond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "29"
+  marken: 8
+- start: abnehmender Dreiviertelmond
+  tage: 147
+  ziel: abnehmender Dreiviertelmond
+  dreissig: Vollmond
+  woche: zunehmender Halbmond
+  vier: abnehmende Sichel
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "29"
+  marken: 8
+- start: abnehmender Halbmond
+  tage: 147
+  ziel: abnehmender Halbmond
+  dreissig: abnehmender Dreiviertelmond
+  woche: zunehmender Dreiviertelmond
+  vier: Neumond
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "29"
+  marken: 8
+- start: abnehmende Sichel
+  tage: 147
+  ziel: abnehmende Sichel
+  dreissig: abnehmender Halbmond
+  woche: Vollmond
+  vier: zunehmende Sichel
+  umlaeufe: 4
+  umlauftage: "118"
+  rest: "29"
+  marken: 8
+- start: Neumond
+  tage: 151
+  ziel: zunehmende Sichel
+  dreissig: Neumond
+  woche: abnehmender Halbmond
+  vier: zunehmender Dreiviertelmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "3,5"
+  marken: 1
+- start: zunehmende Sichel
+  tage: 151
+  ziel: zunehmender Halbmond
+  dreissig: zunehmende Sichel
+  woche: abnehmende Sichel
+  vier: Vollmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "3,5"
+  marken: 1
+- start: zunehmender Halbmond
+  tage: 151
+  ziel: zunehmender Dreiviertelmond
+  dreissig: zunehmender Halbmond
+  woche: Neumond
+  vier: abnehmender Dreiviertelmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "3,5"
+  marken: 1
+- start: zunehmender Dreiviertelmond
+  tage: 151
+  ziel: Vollmond
+  dreissig: zunehmender Dreiviertelmond
+  woche: zunehmende Sichel
+  vier: abnehmender Halbmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "3,5"
+  marken: 1
+- start: Vollmond
+  tage: 151
+  ziel: abnehmender Dreiviertelmond
+  dreissig: Vollmond
+  woche: zunehmender Halbmond
+  vier: abnehmende Sichel
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "3,5"
+  marken: 1
+- start: abnehmender Dreiviertelmond
+  tage: 151
+  ziel: abnehmender Halbmond
+  dreissig: abnehmender Dreiviertelmond
+  woche: zunehmender Dreiviertelmond
+  vier: Neumond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "3,5"
+  marken: 1
+- start: abnehmender Halbmond
+  tage: 151
+  ziel: abnehmende Sichel
+  dreissig: abnehmender Halbmond
+  woche: Vollmond
+  vier: zunehmende Sichel
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "3,5"
+  marken: 1
+- start: abnehmende Sichel
+  tage: 151
+  ziel: Neumond
+  dreissig: abnehmende Sichel
+  woche: abnehmender Dreiviertelmond
+  vier: zunehmender Halbmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "3,5"
+  marken: 1
+- start: Neumond
+  tage: 154
+  ziel: zunehmender Halbmond
+  dreissig: zunehmende Sichel
+  woche: abnehmender Halbmond
+  vier: Vollmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "6,5"
+  marken: 2
+- start: zunehmende Sichel
+  tage: 154
+  ziel: zunehmender Dreiviertelmond
+  dreissig: zunehmender Halbmond
+  woche: abnehmende Sichel
+  vier: abnehmender Dreiviertelmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "6,5"
+  marken: 2
+- start: zunehmender Halbmond
+  tage: 154
+  ziel: Vollmond
+  dreissig: zunehmender Dreiviertelmond
+  woche: Neumond
+  vier: abnehmender Halbmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "6,5"
+  marken: 2
+- start: zunehmender Dreiviertelmond
+  tage: 154
+  ziel: abnehmender Dreiviertelmond
+  dreissig: Vollmond
+  woche: zunehmende Sichel
+  vier: abnehmende Sichel
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "6,5"
+  marken: 2
+- start: Vollmond
+  tage: 154
+  ziel: abnehmender Halbmond
+  dreissig: abnehmender Dreiviertelmond
+  woche: zunehmender Halbmond
+  vier: Neumond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "6,5"
+  marken: 2
+- start: abnehmender Dreiviertelmond
+  tage: 154
+  ziel: abnehmende Sichel
+  dreissig: abnehmender Halbmond
+  woche: zunehmender Dreiviertelmond
+  vier: zunehmende Sichel
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "6,5"
+  marken: 2
+- start: abnehmender Halbmond
+  tage: 154
+  ziel: Neumond
+  dreissig: abnehmende Sichel
+  woche: Vollmond
+  vier: zunehmender Halbmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "6,5"
+  marken: 2
+- start: abnehmende Sichel
+  tage: 154
+  ziel: zunehmende Sichel
+  dreissig: Neumond
+  woche: abnehmender Dreiviertelmond
+  vier: zunehmender Dreiviertelmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "6,5"
+  marken: 2
+- start: Neumond
+  tage: 158
+  ziel: zunehmender Dreiviertelmond
+  dreissig: zunehmender Halbmond
+  woche: abnehmende Sichel
+  vier: abnehmender Dreiviertelmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "10,5"
+  marken: 3
+- start: zunehmende Sichel
+  tage: 158
+  ziel: Vollmond
+  dreissig: zunehmender Dreiviertelmond
+  woche: Neumond
+  vier: abnehmender Halbmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "10,5"
+  marken: 3
+- start: zunehmender Halbmond
+  tage: 158
+  ziel: abnehmender Dreiviertelmond
+  dreissig: Vollmond
+  woche: zunehmende Sichel
+  vier: abnehmende Sichel
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "10,5"
+  marken: 3
+- start: zunehmender Dreiviertelmond
+  tage: 158
+  ziel: abnehmender Halbmond
+  dreissig: abnehmender Dreiviertelmond
+  woche: zunehmender Halbmond
+  vier: Neumond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "10,5"
+  marken: 3
+- start: Vollmond
+  tage: 158
+  ziel: abnehmende Sichel
+  dreissig: abnehmender Halbmond
+  woche: zunehmender Dreiviertelmond
+  vier: zunehmende Sichel
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "10,5"
+  marken: 3
+- start: abnehmender Dreiviertelmond
+  tage: 158
+  ziel: Neumond
+  dreissig: abnehmende Sichel
+  woche: Vollmond
+  vier: zunehmender Halbmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "10,5"
+  marken: 3
+- start: abnehmender Halbmond
+  tage: 158
+  ziel: zunehmende Sichel
+  dreissig: Neumond
+  woche: abnehmender Dreiviertelmond
+  vier: zunehmender Dreiviertelmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "10,5"
+  marken: 3
+- start: abnehmende Sichel
+  tage: 158
+  ziel: zunehmender Halbmond
+  dreissig: zunehmende Sichel
+  woche: abnehmender Halbmond
+  vier: Vollmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "10,5"
+  marken: 3
+- start: Neumond
+  tage: 162
+  ziel: Vollmond
+  dreissig: zunehmender Dreiviertelmond
   woche: abnehmende Sichel
   vier: abnehmender Halbmond
-- start: zunehmender Halbmond
-  tage: 44
-  ziel: abnehmender Halbmond
-  woche: Neumond
-  vier: abnehmende Sichel
-- start: zunehmender Dreiviertelmond
-  tage: 44
-  ziel: abnehmende Sichel
-  woche: zunehmende Sichel
-  vier: Neumond
-- start: Vollmond
-  tage: 44
-  ziel: Neumond
-  woche: zunehmender Halbmond
-  vier: zunehmende Sichel
-- start: abnehmender Dreiviertelmond
-  tage: 44
-  ziel: zunehmende Sichel
-  woche: zunehmender Dreiviertelmond
-  vier: zunehmender Halbmond
-- start: abnehmender Halbmond
-  tage: 44
-  ziel: zunehmender Halbmond
-  woche: Vollmond
-  vier: zunehmender Dreiviertelmond
-- start: abnehmende Sichel
-  tage: 44
-  ziel: zunehmender Dreiviertelmond
-  woche: abnehmender Dreiviertelmond
-  vier: Vollmond
-- start: Neumond
-  tage: 52
-  ziel: abnehmender Halbmond
-  woche: abnehmende Sichel
-  vier: abnehmende Sichel
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "14,5"
+  marken: 4
 - start: zunehmende Sichel
-  tage: 52
-  ziel: abnehmende Sichel
+  tage: 162
+  ziel: abnehmender Dreiviertelmond
+  dreissig: Vollmond
   woche: Neumond
-  vier: Neumond
-- start: zunehmender Halbmond
-  tage: 52
-  ziel: Neumond
-  woche: zunehmende Sichel
-  vier: zunehmende Sichel
-- start: zunehmender Dreiviertelmond
-  tage: 52
-  ziel: zunehmende Sichel
-  woche: zunehmender Halbmond
-  vier: zunehmender Halbmond
-- start: Vollmond
-  tage: 52
-  ziel: zunehmender Halbmond
-  woche: zunehmender Dreiviertelmond
-  vier: zunehmender Dreiviertelmond
-- start: abnehmender Dreiviertelmond
-  tage: 52
-  ziel: zunehmender Dreiviertelmond
-  woche: Vollmond
-  vier: Vollmond
-- start: abnehmender Halbmond
-  tage: 52
-  ziel: Vollmond
-  woche: abnehmender Dreiviertelmond
-  vier: abnehmender Dreiviertelmond
-- start: abnehmende Sichel
-  tage: 52
-  ziel: abnehmender Dreiviertelmond
-  woche: abnehmender Halbmond
-  vier: abnehmender Halbmond
-- start: Neumond
-  tage: 60
-  ziel: Neumond
-  woche: zunehmende Sichel
-  vier: zunehmende Sichel
-- start: zunehmende Sichel
-  tage: 60
-  ziel: zunehmende Sichel
-  woche: zunehmender Halbmond
-  vier: zunehmender Halbmond
-- start: zunehmender Halbmond
-  tage: 60
-  ziel: zunehmender Halbmond
-  woche: zunehmender Dreiviertelmond
-  vier: zunehmender Dreiviertelmond
-- start: zunehmender Dreiviertelmond
-  tage: 60
-  ziel: zunehmender Dreiviertelmond
-  woche: Vollmond
-  vier: Vollmond
-- start: Vollmond
-  tage: 60
-  ziel: Vollmond
-  woche: abnehmender Dreiviertelmond
-  vier: abnehmender Dreiviertelmond
-- start: abnehmender Dreiviertelmond
-  tage: 60
-  ziel: abnehmender Dreiviertelmond
-  woche: abnehmender Halbmond
-  vier: abnehmender Halbmond
-- start: abnehmender Halbmond
-  tage: 60
-  ziel: abnehmender Halbmond
-  woche: abnehmende Sichel
   vier: abnehmende Sichel
-- start: abnehmende Sichel
-  tage: 60
-  ziel: abnehmende Sichel
-  woche: Neumond
-  vier: Neumond
-- start: Neumond
-  tage: 66
-  ziel: zunehmender Halbmond
-  woche: zunehmende Sichel
-  vier: zunehmender Dreiviertelmond
-- start: zunehmende Sichel
-  tage: 66
-  ziel: zunehmender Dreiviertelmond
-  woche: zunehmender Halbmond
-  vier: Vollmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "14,5"
+  marken: 4
 - start: zunehmender Halbmond
-  tage: 66
-  ziel: Vollmond
-  woche: zunehmender Dreiviertelmond
-  vier: abnehmender Dreiviertelmond
-- start: zunehmender Dreiviertelmond
-  tage: 66
-  ziel: abnehmender Dreiviertelmond
-  woche: Vollmond
-  vier: abnehmender Halbmond
-- start: Vollmond
-  tage: 66
+  tage: 162
   ziel: abnehmender Halbmond
-  woche: abnehmender Dreiviertelmond
-  vier: abnehmende Sichel
-- start: abnehmender Dreiviertelmond
-  tage: 66
-  ziel: abnehmende Sichel
-  woche: abnehmender Halbmond
-  vier: Neumond
-- start: abnehmender Halbmond
-  tage: 66
-  ziel: Neumond
-  woche: abnehmende Sichel
-  vier: zunehmende Sichel
-- start: abnehmende Sichel
-  tage: 66
-  ziel: zunehmende Sichel
-  woche: Neumond
-  vier: zunehmender Halbmond
-- start: Neumond
-  tage: 74
-  ziel: Vollmond
-  woche: zunehmender Dreiviertelmond
-  vier: abnehmender Dreiviertelmond
-- start: zunehmende Sichel
-  tage: 74
-  ziel: abnehmender Dreiviertelmond
-  woche: Vollmond
-  vier: abnehmender Halbmond
-- start: zunehmender Halbmond
-  tage: 74
-  ziel: abnehmender Halbmond
-  woche: abnehmender Dreiviertelmond
-  vier: abnehmende Sichel
-- start: zunehmender Dreiviertelmond
-  tage: 74
-  ziel: abnehmende Sichel
-  woche: abnehmender Halbmond
-  vier: Neumond
-- start: Vollmond
-  tage: 74
-  ziel: Neumond
-  woche: abnehmende Sichel
-  vier: zunehmende Sichel
-- start: abnehmender Dreiviertelmond
-  tage: 74
-  ziel: zunehmende Sichel
-  woche: Neumond
-  vier: zunehmender Halbmond
-- start: abnehmender Halbmond
-  tage: 74
-  ziel: zunehmender Halbmond
+  dreissig: abnehmender Dreiviertelmond
   woche: zunehmende Sichel
-  vier: zunehmender Dreiviertelmond
-- start: abnehmende Sichel
-  tage: 74
-  ziel: zunehmender Dreiviertelmond
-  woche: zunehmender Halbmond
-  vier: Vollmond
-- start: Neumond
-  tage: 78
-  ziel: abnehmender Dreiviertelmond
-  woche: zunehmender Dreiviertelmond
-  vier: abnehmender Halbmond
-- start: zunehmende Sichel
-  tage: 78
-  ziel: abnehmender Halbmond
-  woche: Vollmond
-  vier: abnehmende Sichel
-- start: zunehmender Halbmond
-  tage: 78
-  ziel: abnehmende Sichel
-  woche: abnehmender Dreiviertelmond
   vier: Neumond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "14,5"
+  marken: 4
 - start: zunehmender Dreiviertelmond
-  tage: 78
-  ziel: Neumond
-  woche: abnehmender Halbmond
-  vier: zunehmende Sichel
-- start: Vollmond
-  tage: 78
-  ziel: zunehmende Sichel
-  woche: abnehmende Sichel
-  vier: zunehmender Halbmond
-- start: abnehmender Dreiviertelmond
-  tage: 78
-  ziel: zunehmender Halbmond
-  woche: Neumond
-  vier: zunehmender Dreiviertelmond
-- start: abnehmender Halbmond
-  tage: 78
-  ziel: zunehmender Dreiviertelmond
-  woche: zunehmende Sichel
-  vier: Vollmond
-- start: abnehmende Sichel
-  tage: 78
-  ziel: Vollmond
+  tage: 162
+  ziel: abnehmende Sichel
+  dreissig: abnehmender Halbmond
   woche: zunehmender Halbmond
+  vier: zunehmende Sichel
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "14,5"
+  marken: 4
+- start: Vollmond
+  tage: 162
+  ziel: Neumond
+  dreissig: abnehmende Sichel
+  woche: zunehmender Dreiviertelmond
+  vier: zunehmender Halbmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "14,5"
+  marken: 4
+- start: abnehmender Dreiviertelmond
+  tage: 162
+  ziel: zunehmende Sichel
+  dreissig: Neumond
+  woche: Vollmond
+  vier: zunehmender Dreiviertelmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "14,5"
+  marken: 4
+- start: abnehmender Halbmond
+  tage: 162
+  ziel: zunehmender Halbmond
+  dreissig: zunehmende Sichel
+  woche: abnehmender Dreiviertelmond
+  vier: Vollmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "14,5"
+  marken: 4
+- start: abnehmende Sichel
+  tage: 162
+  ziel: zunehmender Dreiviertelmond
+  dreissig: zunehmender Halbmond
+  woche: abnehmender Halbmond
   vier: abnehmender Dreiviertelmond
+  umlaeufe: 5
+  umlauftage: "147,5"
+  rest: "14,5"
+  marken: 4

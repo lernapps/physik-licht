@@ -6,11 +6,13 @@ import {
   check,
   describe,
   generate,
+  MOND_ERDE_R,
   mistakes,
   naiv,
   naivAlle,
   params,
   reason,
+  richtungText,
   show,
   solution,
   template,
@@ -18,7 +20,7 @@ import {
   wrong,
 } from "./MondAufgabe.ts";
 import type { Answer, Art, Task } from "./MondAufgabe.ts";
-import { GRENZE, HALB_R, KERN_R } from "./Mond.ts";
+import { GRENZE, HALB_R, KERN_R, bahnPunkt } from "./Mond.ts";
 import { SEEDS, besteKonstante, trifft, verschieden } from "./NaivPruefung.ts";
 
 const seeds = SEEDS;
@@ -125,13 +127,14 @@ test("tage: der Wochenfehler und die Lösung sind immer verschiedene Scheiben, b
   }
 });
 
-test("finsternis: nie knapp an der Grenze, Neumond und Vollmond gemischt, alle drei Antworten kommen vor", () => {
+test("finsternis: nah an der Grenze (Augenmaß reicht nicht), aber nie genau auf ihr; alle drei Antworten kommen vor", () => {
   const arten = new Set<string>();
   for (const seed of seeds) {
     const t = generate(seed, props("finsternis"));
     expect(t.stellungen).toHaveLength(4);
     for (const st of t.stellungen) {
-      expect(Math.abs(Math.abs(st.hoehe) - GRENZE)).toBeGreaterThanOrEqual(0.5);
+      expect(Math.abs(Math.abs(st.hoehe) - GRENZE)).toBeGreaterThanOrEqual(0.2 - 1e-9);
+      expect(Math.abs(Math.abs(st.hoehe) - GRENZE)).toBeLessThanOrEqual(1.5);
       arten.add(wahlVon(st));
     }
   }
@@ -162,5 +165,53 @@ test("mondort: die Lösung zählt die Orte auf der Nachtseite, weg von der Sonne
   for (const seed of seeds) {
     const t = generate(seed, props("mondort"));
     expect(t.punkte.filter((p) => aufNachtseite(t, p)).length).toBe(solution(t));
+  }
+});
+
+test("mondort: der Vorlesetext nennt dieselben Orte wie die Zeichnung (Winkel und Richtung der Sonne)", () => {
+  for (const seed of seeds) {
+    const t = generate(seed, props("mondort"));
+    const text = String(params(t, props("mondort"), "de")["angaben"]);
+    expect(text).toContain(`Die Sonne steht ${richtungText(t.sonne)}`);
+    const mondWinkel = t.sonne + 180;
+    let nacht = 0;
+    for (const p of t.punkte) {
+      const m = text.match(new RegExp(`Ort ${p.name}: [^(]*\\((\\d+)°\\)`));
+      expect(m, p.name).not.toBeNull();
+      const a = Number(m?.[1]);
+      // aus dem Winkel im Text den Punkt zurückrechnen: er liegt dort, wo die Zeichnung ihn zeigt
+      const q = bahnPunkt(a, MOND_ERDE_R);
+      expect(Math.hypot(q.x - p.x, q.y - p.y)).toBeLessThan(1.5);
+      if (Math.cos(((a - mondWinkel) * Math.PI) / 180) > 0) nacht++;
+    }
+    // wer nur den Text liest, kommt auf dieselbe Lösung
+    expect(nacht).toBe(solution(t));
+  }
+});
+
+test("Einzahl und Mehrzahl in den Antworten", () => {
+  const t = generate(1, props("mondort"));
+  expect(show(1, t)).toBe("1 Ort");
+  expect(show(2, t)).toBe("2 Orte");
+  const s = generate(1, props("sonnenort"));
+  expect(show("C", s)).toBe("Ort C");
+  expect(show("A,C", s)).toBe("Orte A,C");
+});
+
+test("unvollständige Antworten: die Rückmeldung sagt, dass etwas fehlt", () => {
+  for (const seed of seeds.slice(0, 20)) {
+    const f = generate(seed, props("finsternis"));
+    expect(reason(f, "S-?-K-?")).toContain("fehlt");
+    const s = generate(seed, props("sonnenort"));
+    const teile = String(solution(s)).split(",");
+    if (teile.length === 2) expect(reason(s, teile[0] as string)).toContain("fehlt");
+  }
+});
+
+test("mondort: die Orte liegen mindestens 30° auseinander, die Buchstaben stehen nicht übereinander", () => {
+  for (const seed of seeds) {
+    const t = generate(seed, props("mondort"));
+    for (const a of t.punkte)
+      for (const b of t.punkte) if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(22.7);
   }
 });

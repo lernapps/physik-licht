@@ -57,6 +57,12 @@ const nameBei = (a: number, abstand: number, r: number) => {
   return { x: q.x, y: q.y + 5 };
 };
 const sonneName = computed(() => nameBei(s.value, SONNE_ABSTAND, 15));
+/** „Erde“ steht quer zur Richtung der Sonne neben der Erde, nicht im Licht und nicht im Schatten. */
+const erdeNameBox = () => {
+  const p = bahnPunkt(s.value + 90, R.value + 30);
+  return { x: p.x, y: p.y + 5 };
+};
+const erdeName = computed(erdeNameBox);
 const mondName = computed(() => nameBei(s.value + 180, MOND_ABSTAND, 13));
 const box = computed(() => {
   if (props.ansicht === "sonne") return { x0: -160, y0: -95, b: 320, h: 190 };
@@ -76,7 +82,7 @@ const box = computed(() => {
     mondP.value.y - 18,
     mondP.value.y + 18,
   ];
-  for (const n of [sonneName.value, mondName.value]) {
+  for (const n of [sonneName.value, mondName.value, erdeNameBox()]) {
     xs.push(n.x - 26, n.x + 26);
     ys.push(n.y - 14, n.y + 6);
   }
@@ -91,22 +97,16 @@ const strahlen = computed(() => {
   const d = { x: -sonneP.value.x / SONNE_ABSTAND, y: -sonneP.value.y / SONNE_ABSTAND };
   const q = { x: -d.y, y: d.x };
   return [-30, 0, 30].map((o) => ({
-    x1: -d.x * (SONNE_ABSTAND - 22) + q.x * o,
-    y1: -d.y * (SONNE_ABSTAND - 22) + q.y * o,
-    x2: -d.x * (R.value + 12) + q.x * o,
-    y2: -d.y * (R.value + 12) + q.y * o,
+    x1: -d.x * (SONNE_ABSTAND - 34) + q.x * o,
+    y1: -d.y * (SONNE_ABSTAND - 34) + q.y * o,
+    x2: -d.x * (R.value + 30) + q.x * o,
+    y2: -d.y * (R.value + 30) + q.y * o,
   }));
 });
 const erdschattenName = computed(() => {
   const p = bahnPunkt(s.value + 180, R.value + 30);
   const q = bahnPunkt(s.value + 270, R.value - 12);
   return { x: p.x + q.x, y: p.y + q.y + 5 };
-});
-
-/** „Erde“ steht quer zur Richtung der Sonne neben der Erde, nicht im Licht und nicht im Schatten. */
-const erdeName = computed(() => {
-  const p = bahnPunkt(s.value + 90, R.value + 30);
-  return { x: p.x, y: p.y + 5 };
 });
 
 // sonne: der Weg des Kernschattens ab jetzt bis zum Rand der Erde
@@ -177,11 +177,16 @@ const buchstaben = computed(() => {
       const l = Math.hypot(o.x, o.y) || 1;
       return { x: o.x + (o.x / l) * 13, y: o.y + (o.y / l) * 13 + 5 };
     });
-  const gesetzt: { x: number; y: number }[] = [
-    { x: halbName.value.x, y: halbName.value.y - 5 },
-    { x: kernName.value.x + (kernName.value.anker === "end" ? -30 : 30), y: sy.value },
-  ];
-  if (danach.value) gesetzt.push({ x: danach.value.x, y: danach.value.y + KERN_R + 10 });
+  // die Namen „Halbschatten“, „Kernschatten“, „danach“ und die Kreise als Punkte, denen ein Buchstabe ausweicht
+  const gesetzt: { x: number; y: number }[] = [];
+  for (const dx of [-36, -18, 0, 18, 36]) gesetzt.push({ x: halbName.value.x + dx, y: halbName.value.y - 5 });
+  const k = kernName.value.anker === "end" ? -1 : 1;
+  for (const dx of [10, 30, 50, 70, 88]) gesetzt.push({ x: kernName.value.x + k * dx, y: sy.value });
+  gesetzt.push({ x: sx.value, y: sy.value });
+  if (danach.value) {
+    gesetzt.push({ x: danach.value.x, y: danach.value.y });
+    for (const dx of [-16, 0, 16]) gesetzt.push({ x: danach.value.x + dx, y: danach.value.y + KERN_R + 10 });
+  }
   return orte.map((o, i) => {
     let beste = { x: o.x + 13, y: o.y };
     let weit = -1;
@@ -267,9 +272,9 @@ const buchstaben = computed(() => {
       <g v-if="stellbar">
         <circle :cx="duPunkt.x" :cy="duPunkt.y" r="6" class="du" />
         <text
-          :x="duPunkt.x + (ansicht === 'mond' ? Math.sign(duPunkt.x || 1) * 18 : 9)"
-          :y="duPunkt.y + (ansicht === 'mond' ? 4 : -8)"
-          :text-anchor="ansicht === 'mond' && duPunkt.x < 0 ? 'end' : 'start'"
+          :x="ansicht === 'mond' ? duPunkt.x * 0.6 : duPunkt.x + 9"
+          :y="ansicht === 'mond' ? duPunkt.y * 0.6 + 6 : duPunkt.y - 8"
+          :text-anchor="ansicht === 'mond' ? 'middle' : 'start'"
           class="ortname"
         >
           Du
@@ -282,15 +287,25 @@ const buchstaben = computed(() => {
         <label>
           <span>Dein Ort: nach links oder rechts</span>
           <input v-model.number="du.x" type="range" min="-60" max="60" step="2" />
+          <span class="enden" aria-hidden="true"><span>links</span><span>rechts</span></span>
         </label>
         <label>
-          <span>Dein Ort: nach oben oder unten</span>
-          <input v-model.number="du.y" type="range" min="-60" max="60" step="2" />
+          <span>Dein Ort: nach unten oder oben</span>
+          <input
+            type="range"
+            min="-60"
+            max="60"
+            step="2"
+            :value="-du.y"
+            @input="du.y = -Number(($event.target as HTMLInputElement).value)"
+          />
+          <span class="enden" aria-hidden="true"><span>unten</span><span>oben</span></span>
         </label>
       </template>
       <label v-else>
         <span>Dein Ort am Rand der Erde</span>
         <input v-model.number="winkel" type="range" min="0" max="355" step="5" />
+        <span class="enden" aria-hidden="true"><span>zum Mond hin</span><span>einmal herum</span></span>
       </label>
     </div>
     <p v-if="ergebnis && stellbar" class="angabe">{{ ergebnisText }}</p>
@@ -377,6 +392,12 @@ const buchstaben = computed(() => {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
+}
+.enden {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--page-muted);
 }
 .hinweis {
   margin: 0;

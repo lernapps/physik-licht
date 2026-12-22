@@ -45,7 +45,8 @@ watch(() => props.seed, zuruecksetzen);
 const antwort = computed<Answer | undefined>(() => {
   switch (task.value.eingabe) {
     case "je":
-      return je.value.every((x) => x !== undefined) ? je.value.join("-") : undefined;
+      // auch halb ausgefüllt senden: Die Rückmeldung sagt dann, dass noch etwas fehlt
+      return je.value.every((x) => x === undefined) ? undefined : je.value.map((x) => x ?? "?").join("-");
     case "mehrfach":
       return menge.value.length === 0
         ? undefined
@@ -87,20 +88,21 @@ const mondDa = computed(() => props.art !== "marke" || (props.checked && wahl.va
 const marken = Array.from({ length: MARKEN }, (_, i) => i + 1);
 const klick = (i: number) => auswahl(i + 1);
 
-// Finsternis: vier Streifen, je 64 hoch; 1° sind 5 Bildpunkte nach oben
-const STREIFEN_H = 64;
-const GRAD = 5;
+// Finsternis: vier Streifen, je 80 hoch; 1° sind 7,8 Bildpunkte nach oben, siebenmal so hoch wie in Wirklichkeit,
+// wie in der Seitenansicht der Mondbahn (Mondbahn.vue: HOEHENFAKTOR 7, Bahnradius 64)
+const STREIFEN_H = 80;
+const GRAD = (7 * 64 * Math.PI) / 180;
 const streifen = computed(() =>
   task.value.stellungen.map((st, i) => {
     const y0 = i * STREIFEN_H;
-    const sy = y0 + 32;
+    const sy = y0 + 40;
     const mx = st.lage === "neu" ? 118 : 290;
     const my = sy - st.hoehe * GRAD;
     const text = `Mond ${st.hoehe === 0 ? "in der Ebene" : `${String(Math.abs(st.hoehe)).replace(".", ",")}° ${st.hoehe > 0 ? "darüber" : "darunter"}`}`;
     // der Text steht auf der anderen Seite der Erdbahnebene als der Mond; beim Vollmond bündig am rechten Rand
     const tx = st.lage === "neu" ? mx : 346;
     const anker = st.lage === "neu" ? "middle" : "end";
-    return { ...st, y0, sy, mx, my, text, tx, anker, ty: st.hoehe > 0 ? sy + 24 : sy - 12 };
+    return { ...st, y0, sy, mx, my, text, tx, anker, ty: st.hoehe > 0 ? sy + 28 : sy - 16 };
   }),
 );
 const WAHLEN: FinsternisWahl[] = ["S", "M", "K"];
@@ -129,6 +131,7 @@ const WAHLEN: FinsternisWahl[] = ["S", "M", "K"];
       :gewaehlt="art === 'marke' && gewaehlteNummer !== undefined ? gewaehlteNummer - 1 : -1"
       :abspielen="abspielen"
       :ohne-knopf="true"
+      :ohne-tag-nacht="true"
       @marke="klick"
     />
     <svg
@@ -144,17 +147,17 @@ const WAHLEN: FinsternisWahl[] = ["S", "M", "K"];
         <line x1="44" x2="344" :y1="st.sy" :y2="st.sy" class="ebene" />
         <text x="2" :y="st.sy + 6" class="name">{{ st.name }}</text>
         <circle cx="28" :cy="st.sy" r="9" class="hell" />
-        <text x="28" :y="st.sy + 24" text-anchor="middle" class="klein">Sonne</text>
+        <text x="28" :y="st.sy + 28" text-anchor="middle" class="klein">Sonne</text>
         <circle cx="198" :cy="st.sy" r="10" class="dunkel" />
         <path :d="`M198 ${st.sy - 10}A10 10 0 0 0 198 ${st.sy + 10}Z`" class="hell" />
-        <text x="198" :y="st.sy + 24" text-anchor="middle" class="klein">Erde</text>
-        <circle :cx="st.mx" :cy="st.my" r="7" class="dunkel" />
-        <path :d="`M${st.mx} ${st.my - 7}A7 7 0 0 0 ${st.mx} ${st.my + 7}Z`" class="hell" />
+        <text x="198" :y="st.sy + 28" text-anchor="middle" class="klein">Erde</text>
+        <circle :cx="st.mx" :cy="st.my" r="5" class="dunkel" />
+        <path :d="`M${st.mx} ${st.my - 5}A5 5 0 0 0 ${st.mx} ${st.my + 5}Z`" class="hell" />
         <text :x="st.tx" :y="st.ty" :text-anchor="st.anker" class="klein">{{ st.text }}</text>
       </g>
     </svg>
     <p v-if="art === 'finsternis'" class="hinweis">
-      Strichpunktiert: die Erdbahnebene. Nach oben und unten ist alles fünfmal so weit gezeichnet wie in Wirklichkeit.
+      Strichpunktiert: die Erdbahnebene. Nach oben und unten ist alles siebenmal so weit gezeichnet wie in Wirklichkeit.
     </p>
     <Mondschatten
       v-else-if="art === 'sonnenort'"
@@ -286,7 +289,8 @@ const WAHLEN: FinsternisWahl[] = ["S", "M", "K"];
   stroke-width: 1.2;
 }
 .klein {
-  font-size: 12px;
+  /* 13,5 in einer viewBox von 350 sind bei 300 px Bildbreite 11,6 px */
+  font-size: 13.5px;
   fill: currentColor;
   paint-order: stroke;
   stroke: var(--page-surface);
@@ -305,6 +309,15 @@ const WAHLEN: FinsternisWahl[] = ["S", "M", "K"];
 .je {
   display: grid;
   gap: 0.5rem;
+}
+/* drei lange Wörter: umbrechen statt in enge Spalten */
+.je .wahl.reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+.je .wahl label {
+  white-space: nowrap;
 }
 .wahl {
   display: grid;

@@ -237,10 +237,10 @@ function tage(seed: number): Task {
 // Finsternis oder nicht: vier Stellungen A bis D, je Neumond oder Vollmond, mit der Höhe über der Erdbahnebene
 
 export const BUCHSTABEN = ["A", "B", "C", "D"];
-/** Höhen in der Linie (unter der Grenze von 1,5°) und außerhalb; nie so nah an der Grenze, dass es knapp wird. */
-const INNEN = [0.5, 1];
-const AUSSEN_NAH = [2, 2.5];
-const AUSSEN = [2, 2.5, 3, 4];
+/** Höhen in der Linie (unter 1,5°) und außerhalb, nah an der Grenze: Augenmaß reicht nicht, die Zahl in der Zeichnung entscheidet. */
+const INNEN = [1, 1.2, 1.3];
+const AUSSEN_NAH = [1.7, 1.8, 2];
+const AUSSEN = [1.8, 2, 2.5, 3];
 /** Wie viele Stellungen eine Finsternis ergeben, reihum über die Seeds. */
 const ZAHL_IN_DER_LINIE = [2, 1, 3, 2, 0, 3, 2, 1, 3, 2];
 export type FinsternisWahl = "S" | "M" | "K";
@@ -296,7 +296,7 @@ function sonnenort(seed: number): Task {
     const aE = aS + Math.PI + (next() - 0.5) * Math.PI * 0.9;
     const e = { x: Math.cos(aE), y: Math.sin(aE) };
     const n = { x: -e.y, y: e.x };
-    const D = { x: S.x + 26 * e.x, y: S.y + 26 * e.y };
+    const D = { x: S.x + 30 * e.x, y: S.y + 30 * e.y };
     const b = S.x * e.x + S.y * e.y;
     const tMax = -b + Math.sqrt(b * b - (S.x ** 2 + S.y ** 2 - ERDE_INNEN ** 2));
     if (tMax < 60 && versuch < 400) continue;
@@ -384,15 +384,34 @@ const ZAHL_NACHT = [2, 0, 3, 1, 4, 3, 1, 2, 4, 0];
 function mondort(seed: number): Task {
   const next = zufall(seed * 211 + 9);
   const nacht = ZAHL_NACHT[(seed - 1) % ZAHL_NACHT.length] as number;
-  const sonne = Math.floor(next() * 8) * SCHRITT;
+  // die Sonne nie links wie im Beispiel der Seite: sonst reicht „die Nachtseite ist rechts“
+  const sonne = (1 + ((seed - 1) % 7)) * SCHRITT;
   for (let versuch = 0; ; versuch++) {
-    // Winkel vom Mond aus: Nachtseite |δ| ≤ 65°, Tagseite 115° ≤ |δ| ≤ 150°; um ±90° steht der Name „Erde“
+    // Winkel vom Mond aus: Nachtseite |δ| ≤ 65°, Tagseite 115° ≤ |δ| ≤ 180°; um ±90° steht der Name „Erde“
+    // gleichmäßig in Fächer verteilt, mit etwas Zufall: so bleiben immer mindestens 40° Abstand
     const deltas: number[] = [];
-    for (let i = 0; i < nacht; i++) deltas.push((next() < 0.5 ? -1 : 1) * (i === 0 ? 50 + next() * 15 : next() * 65));
-    for (let i = nacht; i < 4; i++) deltas.push((next() < 0.5 ? -1 : 1) * (115 + next() * 35));
+    const faecher = (n: number, von: number, bis: number): void => {
+      const b = (bis - von) / n;
+      for (let i = 0; i < n; i++) deltas.push(von + b * (i + 0.5) + (next() - 0.5) * Math.max(0, b - 40));
+    };
+    // Nachtseite: immer ein Ort mehr als 45° vom Mond weg (sonst reicht „nur die Orte direkt zum Mond hin“)
+    const z = (a: number, b: number) => a + next() * (b - a);
+    const seite = next() < 0.5 ? -1 : 1;
+    const nachtOrte: number[][] = [
+      [],
+      [seite * z(48, 65)],
+      [seite * z(48, 65), -seite * z(-10, 15)],
+      [-z(50, 62), z(-5, 5), z(50, 62)],
+      [-z(62, 68), -z(19, 25), z(19, 25), z(62, 68)],
+    ];
+    deltas.push(...(nachtOrte[nacht] as number[]));
+    faecher(4 - nacht, 115, 245);
     const sortiert = [...deltas].sort((a, b) => a - b);
-    const abstand = sortiert.every((d, i) => i === 0 || d - (sortiert[i - 1] as number) >= 30);
-    if (!abstand && versuch < 400) continue;
+    // mindestens 30° auseinander, auch über ±180° hinweg: Die Buchstaben stehen sonst übereinander
+    const abstand =
+      sortiert.every((d, i) => i === 0 || d - (sortiert[i - 1] as number) >= 30) &&
+      360 + (sortiert[0] as number) - (sortiert[sortiert.length - 1] as number) >= 30;
+    if (!abstand && versuch < 2000) continue;
     const orte = mische(next, deltas).map((d, i) => {
       const p = bahnPunkt(sonne + 180 + d, MOND_ERDE_R);
       return { name: BUCHSTABEN[i] as string, x: p.x, y: p.y, d };
@@ -408,6 +427,8 @@ function mondort(seed: number): Task {
     });
   }
 }
+/** Der Winkel eines Punkts in der Zeichnung in Grad, gegen den Uhrzeigersinn von links (wie bahnPunkt). */
+export const winkelVon = (p: { x: number; y: number }): number => norm((Math.atan2(p.y, -p.x) * 180) / Math.PI);
 /** Ob ein Ort der Mondfinsternis-Aufgabe auf der Nachtseite liegt (vom Mond aus gesehen höchstens 90° weg). */
 export const aufNachtseite = (t: Task, p: Punkt): boolean => {
   const m = bahnPunkt(t.sonne + 180, 1);
@@ -489,6 +510,8 @@ export function naivAlle(task: Task): Answer[] {
         je((st) => (Math.abs(st.hoehe) <= 3 ? art(st) : "K")),
         je((st) => (wahlVon(st) === "S" ? "M" : wahlVon(st) === "M" ? "S" : "K")),
         je((st) => (Math.abs(st.hoehe) < GRENZE ? "S" : "K")),
+        // nach Augenmaß: der Mond berührt die Erdbahnebene (Mondradius 5 bei 7,8 Bildpunkten je Grad)
+        je((st) => (Math.abs(st.hoehe) * 7.8 <= 5 ? art(st) : "K")),
       ];
     }
     case "sonnenort": {
@@ -525,13 +548,13 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
   const alle = naivAlle(task);
   switch (task.art) {
     case "marke":
-      if (answer === alle[0]) return TABELLE;
       if (answer === alle[1]) return SCHEIBE_ERDSCHATTEN;
+      if (answer === alle[0]) return TABELLE;
       if (answer === alle[2]) return SPIEGEL;
       return "Such zuerst die Stelle der Bahn zwischen Erde und Sonne: Dort ist Neumond. Stell dir dann vor, du stehst auf der Erde und schaust zum Mond an deiner Marke. Wie viel von seiner hellen Hälfte siehst du, und auf welcher Seite?";
     case "scheibe":
-      if (answer === alle[0]) return TABELLE;
       if (answer === alle[1]) return SCHEIBE_ERDSCHATTEN;
+      if (answer === alle[0]) return TABELLE;
       if (answer === alle[2]) return SPIEGEL;
       return "Such zuerst die Stelle der Bahn zwischen Erde und Sonne: Dort ist Neumond. Zähle, wie viele Marken der Mond von dort aus gegen den Uhrzeigersinn weiter steht, und lies in der Tabelle die Scheibe ab.";
     case "tage":
@@ -542,8 +565,8 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
     case "finsternis": {
       const a = String(answer).split("-");
       const r = String(task.richtig).split("-");
-      if (a.length !== 4 || a.some((x) => x === "" || x === "undefined"))
-        return "Wähle für jede der vier Stellungen eine Antwort.";
+      if (a.length !== 4 || a.some((x) => x !== "S" && x !== "M" && x !== "K"))
+        return "Es fehlt noch etwas: Wähle für jede der vier Stellungen A bis D eine Antwort.";
       const falscheArt = task.stellungen.some(
         (st, i) => (a[i] === "S" && st.lage === "voll") || (a[i] === "M" && st.lage === "neu"),
       );
@@ -557,9 +580,12 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
     case "sonnenort": {
       if (answer === "keine")
         return "Der Kernschatten wandert weiter. Verlängere in Gedanken die Linie von jetzt über „danach“ bis zum Rand der Erde: Liegt ein Ort auf diesem schmalen Weg?";
+      const gewaehlt = String(answer).split(",");
+      const richtige = String(task.richtig).split(",");
+      if (gewaehlt.every((g) => richtige.includes(g)))
+        return "Ein Teil stimmt, aber es fehlt noch ein Ort. Prüfe jeden Ort: Liegt er genau auf dem Weg des Kernschattens, von jetzt über „danach“ geradeaus weiter bis zum Rand der Erde?";
       if (answer === alle[0] || answer === alle[1])
         return "Du hast auch Orte gewählt, über die nur der Halbschatten zieht. Dort verdeckt der Mond die Sonne nur zum Teil. Ganz dunkel wird es nur im Kernschatten, und der ist schmal.";
-      const gewaehlt = String(answer).split(",");
       const hinter = task.punkte.some((p) => gewaehlt.includes(p.name) && !halbZiehtVorbei(task, p));
       if (hinter)
         return "Mindestens einen deiner Orte erreicht der Schatten gar nicht. Prüfe, in welche Richtung der Kernschatten wandert.";
@@ -603,7 +629,7 @@ const beschreibung = (task: Task): string => {
     default: {
       const orte = task.punkte
         .map((p) => {
-          const a = Math.round(norm((Math.atan2(-p.y, -p.x) * 180) / Math.PI));
+          const a = Math.round(winkelVon(p));
           return `Ort ${p.name}: ${richtungText(Math.round(a / SCHRITT) * SCHRITT)} am Rand (${a}°)`;
         })
         .join("; ");
@@ -613,14 +639,19 @@ const beschreibung = (task: Task): string => {
 };
 
 export const show = (answer: Answer, task?: Task, _props?: Props, _lang?: string): string => {
-  if (task?.art === "mondort") return `${answer} Orte`;
+  if (task?.art === "mondort") return answer === 1 ? "1 Ort" : `${answer} Orte`;
   if (task?.art === "marke") return `Marke ${answer}`;
   if (task?.art === "finsternis")
     return String(answer)
       .split("-")
       .map((x, i) => `${BUCHSTABEN[i]}: ${WAHL_TEXT[x as FinsternisWahl] ?? x}`)
       .join(", ");
-  if (task?.art === "sonnenort") return answer === "keine" ? "kein Ort" : `Orte ${String(answer)}`;
+  if (task?.art === "sonnenort")
+    return answer === "keine"
+      ? "kein Ort"
+      : String(answer).includes(",")
+        ? `Orte ${String(answer)}`
+        : `Ort ${String(answer)}`;
   const o = task?.optionen.find((x) => x.wert === answer);
   return o ? `Scheibe ${o.text}` : String(answer);
 };
