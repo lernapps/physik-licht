@@ -13,9 +13,9 @@ blocks:
 
           Stell dir vor, du sitzt im Theater. Auf der Bühne steht eine Schauspielerin im weißen Kleid. Dann geht ein roter Scheinwerfer an, und das Kleid sieht rot aus. Ist das Kleid jetzt rot?
 
-          Ein Scheinwerfer ist eine weiße Lampe mit einer farbigen Scheibe davor. Die Scheibe heißt **Filter**. Wir teilen das Licht in drei **Anteile**: Rot (R), Grün (G) und Blau (B). In der Zeichnung läuft das Licht von oben nach unten: Lampe, Filter, Körper, Auge. Neben jeder Stufe stehen drei Felder R, G, B. Ein gefülltes Feld heißt: Der Anteil ist da. Die Zeile „verschluckt“ zeigt, was Filter und Körper schlucken.
+          Ein Scheinwerfer ist eine weiße Lampe mit einer farbigen Scheibe davor, dem **Filter**. Wir teilen Licht in drei **Anteile**: Rot (R), Grün (G) und Blau (B). In der Zeichnung läuft das Licht von oben nach unten. Ein gefülltes Feld heißt: Der Anteil ist da. „verschluckt“ zeigt, was Filter und Körper schlucken.
 
-          Drücke „Licht laufen lassen“. Stelle dann mit der Auswahl „Körper“ einen roten Körper ein und mit „Filter“ einen grünen Filter. Was sieht das Auge jetzt? Probiere auch die Auswahl „Lampe“.
+          Drücke „Licht laufen lassen“. Stelle dann mit „Körper“ einen roten Körper und mit „Filter“ einen grünen Filter ein. Was sieht das Auge? Probiere auch „Lampe“.
       - type: vue-component
         id: kette-ausprobieren
         component: Farbbox
@@ -33,11 +33,11 @@ blocks:
           Mit einem grünen Filter und einem roten Körper kommt nur Grün beim Körper an. Der rote Körper wirft nur Rot zurück und verschluckt Grün: Das Auge sieht dunkel. Du kannst Lampe, Filter und Körper ändern.
   - type: section
     id: erklaerung
-    title: Drei Vorgänge
+    title: Farben und Vorgänge
     blocks:
       - type: text
         text: |
-          Licht mit zwei oder drei Anteilen sehen wir als eine eigene Farbe. Die Tabelle zeigt alle Farben dieser Seite. Gelbes Licht ist hier Rot und Grün, so wie auf einem Bildschirm. Im Malkasten ist das anders.
+          Licht mit mehreren Anteilen sehen wir als eigene Farbe. Gelb ist hier Rot und Grün, wie auf einem Bildschirm, nicht wie im Malkasten.
       - type: table
         caption: Farben aus Anteilen
         header: [Farbe, Anteile]
@@ -51,41 +51,45 @@ blocks:
           - [dunkel, kein Anteil]
       - type: text
         text: |
-          Jeder Anteil, der auf einen Gegenstand trifft, geht einen von drei Wegen: durch den Gegenstand hindurch, zurück oder in ihn hinein. Dazu kommt: Manche Gegenstände senden selbst Licht. Ein klarer Filter lässt alle drei Anteile durch.
-      - type: definition
-        term: Transmission
-        explanation: Das Licht geht durch den Gegenstand hindurch. Ein Filter lässt nur die Anteile seiner Farbe durch.
-      - type: definition
-        term: Reflexion
-        explanation: Der Gegenstand wirft das Licht zurück. Du kennst sie vom [Spiegel](/spiegel-brechung/reflexion/). Ein farbiger Körper wirft nur die Anteile seiner Farbe zurück.
-      - type: definition
-        term: Absorption
-        explanation: Der Gegenstand verschluckt das Licht. Es geht weder durch noch zurück. Der Gegenstand wird dabei warm.
-      - type: definition
-        term: Emission
-        explanation: Ein Gegenstand sendet selbst Licht aus, auch wenn keines auf ihn fällt. Beispiele sind eine Kerze, ein Bildschirm, ein Leuchtschild über dem Notausgang und ein Glühwürmchen.
+          Ein Beispiel: Gelbes Licht fällt auf einen magentafarbenen Körper. Gelb ist Rot und Grün, magenta ist Rot und Blau. Gemeinsam ist nur Rot. Der Körper wirft Rot zurück und verschluckt Grün. Das Auge sieht rot. Lass das Licht laufen und stelle dann selbst andere Farben ein.
       - type: note
         title: Merke
         blocks:
           - type: text
             text: |
-              Ein Filter färbt nicht. Er lässt nur Anteile durch, die schon da sind. Ein Körper wirft nur Anteile zurück, die im Licht stecken und die er zurückwirft. Alle anderen verschluckt er. Licht mischt sich dabei nicht wie Farbe im Malkasten: Gelb und Blau ergeben hier nicht Grün.
-      - type: text
-        text: |
-          Ein Beispiel: Gelbes Licht fällt auf einen magentafarbenen Körper. Gelb ist Rot und Grün, magenta ist Rot und Blau. Gemeinsam haben beide nur Rot. Der Körper wirft Rot zurück (Reflexion) und verschluckt Grün (Absorption). Blau kommt gar nicht an. Das Auge sieht rot. Prüfe es oben an der Farbbox: Lampe gelb, Filter klar, Körper magenta.
-      - type: note
-        title: Versuch mit Vorbehalt
-        blocks:
-          - type: text
-            text: |
-              Eine Fernbedienung sendet unsichtbare Strahlung aus (Emission). Richtest du eine Handykamera auf sie und drückst eine Taste, zeigen viele Kameras ein helles Licht. Nicht jede Kamera tut das: Manche haben einen Filter, der diese Strahlung verschluckt.
+              Ein Filter färbt nicht. Er lässt nur Anteile durch, die schon da sind. Ein Körper wirft nur Anteile zurück, die im Licht stecken und die er zurückwirft. Alle anderen verschluckt er. Gelb und Blau ergeben hier nicht Grün.
+      - type: vue-component
+        id: beispiel-gelb-magenta
+        component: Farbbox
+        props:
+          name: Gelbes Licht fällt auf einen magentafarbenen Körper, das Auge sieht ihn an.
+          art: kette
+          lampe: RG
+          koerper: RB
+          sicht: auge
+          stellbar: [lampe, koerper]
+          verschluckt: true
+        nojs: |
+          Eine Lampe sendet gelbes Licht, also Rot und Grün. Ein magentafarbener Körper wirft Rot und Blau zurück. Er wirft Rot zurück und verschluckt Grün; Blau kommt nicht an. Das Auge sieht rot. Du kannst Lampe und Körper ändern.
+      - type: definition
+        term: Transmission
+        explanation: Das Licht geht durch den Gegenstand hindurch. Ein Filter lässt nur die Anteile seiner Farbe durch, ein klarer Filter alle.
+      - type: definition
+        term: Reflexion
+        explanation: Der Gegenstand wirft das Licht zurück, wie ein [Spiegel](/spiegel-brechung/reflexion/). Ein farbiger Körper wirft nur die Anteile seiner Farbe zurück.
+      - type: definition
+        term: Absorption
+        explanation: Der Gegenstand verschluckt das Licht und wird dabei warm. Was nicht durchgeht und nicht zurückkommt, wird verschluckt.
+      - type: definition
+        term: Emission
+        explanation: Der Gegenstand sendet selbst Licht, auch wenn keines auf ihn fällt, wie eine Kerze oder ein Leuchtschild über dem Notausgang.
   - type: section
     id: uebung
     title: Übung
     blocks:
       - type: text
         text: |
-          Die Bühnentechnik plant das Licht für ein neues Stück. Sie will vorher wissen, was mit jedem Anteil geschieht. So antwortest du in den nächsten Aufgaben: In der Zeichnung stehen zuerst nur die Farben von Lampe, Filter und Körper. Zerlege sie mit der Tabelle „Farben aus Anteilen“. Wähle unter „Deine Antwort“ und drücke „Prüfen“. Dann läuft das Licht, und die Felder zeigen die Anteile.
+          Die Bühnentechnik plant das Licht für ein neues Stück und will vorher wissen, was mit jedem Anteil geschieht. So antwortest du: Die Zeichnung nennt zuerst nur die Farben. Zerlege sie mit der Tabelle „Farben aus Anteilen“, wähle unter „Deine Antwort“ und drücke „Prüfen“. Dann zeigen die Felder die Anteile.
       - type: vue-component
         id: vorgang-zuordnen
         component: FarbAufgabe
@@ -185,6 +189,12 @@ blocks:
             correct: true
             info: Der Gelbfilter lässt Rot und Grün durch. Der Blaufilter lässt nur Blau durch, und Blau ist schon weg.
         explanation: Zwei Filter hintereinander lassen nur durch, was beide durchlassen. Gelb und Blau haben keinen Anteil gemeinsam, darum bleibt es dunkel.
+      - type: note
+        title: Versuch mit Vorbehalt
+        blocks:
+          - type: text
+            text: |
+              Eine Fernbedienung sendet unsichtbare Strahlung aus (Emission). Viele Handykameras zeigen sie als helles Licht, wenn du eine Taste drückst. Manche haben aber einen Filter, der diese Strahlung verschluckt.
       - type: single-choice
         id: fernbedienung
         text: Du richtest die Kamera deines Handys auf eine Fernbedienung und drückst eine Taste. Im Bild leuchtet nichts. Was folgt daraus?

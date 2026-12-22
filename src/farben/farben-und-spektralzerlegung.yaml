@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, wie weißes Licht in Spektralfarben zerlegt wird und warum Gegenstände farbig aussehen. Du kennst die [Brechung](/spiegel-brechung/brechung/) und die drei Anteile Rot (R), Grün (G) und Blau (B) von der [letzten Seite](/farben/absorption-emission-transmission/).
 
-          Ein **Prisma** ist ein Glaskörper mit dreieckigem Querschnitt. Die gepunktete Linie „ohne Prisma“ zeigt, wo das Licht ohne Prisma ankäme. Jeder Strahl trägt am Ende seinen Namen: R, G oder B. Drehe das Prisma mit der Auswahl „Prisma“: Spitze oben, Spitze unten. Im Regenbogen liegt Rot oben. Gilt das auch hier? Stelle dann mit „Lampe“ rotes und danach gelbes Licht ein. Mit „Filter“ stellst du einen Filter zwischen Prisma und Schirm: Er hält die Strahlen auf, die er nicht durchlässt. Die Farbnamen stehen in der Tabelle „Farben aus Anteilen“ auf der letzten Seite. Im Bild sind die Unterschiede zwischen den Anteilen stark vergrößert.
+          Ein **Prisma** ist ein Glaskörper mit dreieckigem Querschnitt. Gepunktet ist der Weg „ohne Prisma“. Jeder Strahl trägt am Ende seinen Namen R, G oder B. Drehe das Prisma mit der Auswahl „Prisma“. Im Regenbogen liegt Rot oben. Gilt das auch hier? Stelle mit „Lampe“ rotes, dann gelbes Licht ein. „Filter“ stellt einen Filter vor den Schirm. Die Farbnamen stehen in der Tabelle „Farben aus Anteilen“ auf der letzten Seite. Die Unterschiede sind stark vergrößert.
       - type: vue-component
         id: prisma-ausprobieren
         component: Farbbox
@@ -44,8 +44,21 @@ blocks:
               Das Prisma färbt das Licht nicht. Die Anteile stecken schon im weißen Licht. Blau wird am stärksten abgelenkt, Rot am schwächsten. Nicht die Lage auf dem Schirm zählt, sondern die Ablenkung: Rot liegt immer der gepunkteten Linie „ohne Prisma“ am nächsten. Im Regenbogen liegt Rot oben, beim Prisma nur mit der Spitze oben.
       - type: text
         text: |
-          Ein Beispiel: Gelbes Licht fällt auf ein Prisma mit der Spitze unten. Gelb ist Rot und Grün, Blau fehlt. Die Basis liegt oben, das Prisma lenkt beide Anteile nach oben ab, Grün stärker als Rot. Auf dem Schirm liegt also oben Grün, darunter Rot.
-
+          Ein Beispiel: Gelbes Licht, Spitze unten. Gelb ist Rot und Grün. Die Basis liegt oben, das Prisma lenkt beide nach oben ab, Grün stärker als Rot. Oben liegt also Grün, darunter Rot. Prüfe es hier und drehe dann das Prisma.
+      - type: vue-component
+        id: beispiel-gelb-prisma
+        component: Farbbox
+        props:
+          name: Gelbes Licht fällt waagerecht auf ein Prisma mit der Spitze nach unten, danach auf einen Schirm.
+          art: prisma
+          lampe: RG
+          spitze: unten
+          sicht: schirm
+          stellbar: [spitze]
+        nojs: |
+          Gelbes Licht, also Rot und Grün, fällt auf ein Prisma mit der Spitze nach unten. Beide Anteile werden nach oben abgelenkt, Grün stärker als Rot. Auf dem Schirm liegt oben Grün, darunter Rot; die Stelle für Blau bleibt dunkel. Mit der Spitze oben ist es umgekehrt.
+      - type: text
+        text: |
           Ein Filter vor dem Schirm lässt nur die Anteile seiner Farbe durch: An den anderen Stellen bleibt es dunkel. Eine Karte im Spektrum ist nur dort hell, wo ein Anteil ankommt, den sie zurückwirft. Im weißen Licht erkennst du an den hellen Flecken ihre Farbe.
   - type: section
     id: uebung
@@ -53,7 +66,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          So antwortest du: In den Aufgaben stehen die Namen R, G und B erst nach „Prüfen“ an den Strahlen. Lampe, Filter und Karte zeigen zuerst nur ihre Farbe. Ordne die Strahlen mit dem Kasten „Merke“ den Anteilen zu und wähle unter „Deine Antwort“.
+          So antwortest du: Die Namen R, G und B stehen erst nach „Prüfen“ an den Strahlen, Lampe, Filter und Karte zeigen nur ihre Farbe. Ordne die Strahlen mit dem Kasten „Merke“ zu und wähle unter „Deine Antwort“.
       - type: vue-component
         id: prisma-reihenfolge
         component: FarbAufgabe
