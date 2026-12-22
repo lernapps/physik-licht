@@ -17,6 +17,7 @@ import {
   lageBei,
   markenWinkel,
   norm,
+  PHASENNAMEN,
   phasenName,
   tageSeit,
 } from "./Mond.ts";
@@ -54,6 +55,8 @@ const props = defineProps<{
   abspielen?: number;
   /** Blendet den Knopf „Mond laufen lassen“ aus. */
   ohneKnopf?: boolean;
+  /** Erde und Mond ohne helle und dunkle Hälfte (Aufgaben: Die Zeichnung verrät die Phase nicht). */
+  ohneTagNacht?: boolean;
 }>();
 const emit = defineEmits<{ marke: [number] }>();
 
@@ -129,7 +132,7 @@ function stellung(neu: number): void {
 
 // ---- Draufsicht: die Erde in (0, 0), die viewBox umfasst alles
 const R = 68;
-const SONNE_ABSTAND = 160;
+const SONNE_ABSTAND = 175;
 const s = computed(() => norm(props.sonne ?? 0));
 const P = (a: number, r: number) => bahnPunkt(a, r);
 const sonneP = computed(() => P(s.value, SONNE_ABSTAND));
@@ -149,8 +152,8 @@ const strahlen = computed(() => {
   const d = { x: -sonneP.value.x / SONNE_ABSTAND, y: -sonneP.value.y / SONNE_ABSTAND };
   const q = { x: -d.y, y: d.x };
   return [-44, -22, 0, 22, 44].map((o) => ({
-    x1: -d.x * (SONNE_ABSTAND - 20) + q.x * o,
-    y1: -d.y * (SONNE_ABSTAND - 20) + q.y * o,
+    x1: -d.x * (SONNE_ABSTAND - 36) + q.x * o,
+    y1: -d.y * (SONNE_ABSTAND - 36) + q.y * o,
     x2: -d.x * (R + 34) + q.x * o,
     y2: -d.y * (R + 34) + q.y * o,
   }));
@@ -174,7 +177,13 @@ const box = computed(() => {
 });
 /** Drehung der Tagseite: Die helle Hälfte zeigt zur Sonne (SVG dreht im Uhrzeigersinn, die Winkel hier dagegen). */
 const drehung = computed(() => -s.value);
-const phase = computed(() => phasenName(wn.value));
+/** Der Name der Phase an einer Marke; zwischen zwei Marken beide Namen. */
+const phase = computed(() => {
+  const n = wn.value / SCHRITT;
+  if (Math.abs(n - Math.round(n)) < 0.06) return phasenName(wn.value);
+  const vor = Math.floor(n);
+  return `zwischen ${PHASENNAMEN[vor % MARKEN]} und ${PHASENNAMEN[(vor + 1) % MARKEN]}`;
+});
 
 // ---- Seitenansicht: die Höhe ist siebenmal so groß gezeichnet wie in Wirklichkeit
 const HOEHENFAKTOR = 7;
@@ -270,13 +279,15 @@ const seitenText = computed(
           />
         </g>
         <!-- Erde: die Seite zur Sonne ist hell, die Nachtseite dunkel -->
-        <g :transform="`rotate(${drehung})`">
+        <circle v-if="ohneTagNacht" r="15" class="hellflaeche" />
+        <g v-else :transform="`rotate(${drehung})`">
           <circle r="15" class="dunkel" />
           <path d="M0 -15A15 15 0 0 0 0 15Z" class="hellflaeche" />
         </g>
         <text x="0" y="33" text-anchor="middle" class="klein">Erde</text>
         <!-- Mond -->
-        <g v-if="!ohneMond" :transform="`translate(${mond.x} ${mond.y}) rotate(${drehung})`">
+        <circle v-if="!ohneMond && ohneTagNacht" :cx="mond.x" :cy="mond.y" r="9" class="hellflaeche" />
+        <g v-else-if="!ohneMond" :transform="`translate(${mond.x} ${mond.y}) rotate(${drehung})`">
           <circle r="9" class="dunkel" />
           <path d="M0 -9A9 9 0 0 0 0 9Z" class="hellflaeche" />
         </g>
@@ -298,12 +309,12 @@ const seitenText = computed(
       :aria-label="seitenText"
       class="bild seitlich"
     >
-      <rect x="40" :y="SY - bandBreite" :width="SW - 46" :height="2 * bandBreite" class="streifen" />
-      <line x1="40" :x2="SW - 6" :y1="SY" :y2="SY" class="ebene" />
-      <text x="44" :y="SY - bandBreite - 6" class="klein">Erdbahnebene</text>
-      <text x="44" :y="SY + bandBreite + 16" class="klein">Finsternis-Streifen</text>
-      <circle cx="20" :cy="SY" r="14" class="hellflaeche" />
-      <text x="20" :y="SY + 32" text-anchor="middle" class="klein">Sonne</text>
+      <rect x="46" :y="SY - bandBreite" :width="SW - 52" :height="2 * bandBreite" class="streifen" />
+      <line x1="46" :x2="SW - 6" :y1="SY" :y2="SY" class="ebene" />
+      <text x="56" :y="SY - bandBreite - 6" class="klein">Erdbahnebene</text>
+      <text x="56" :y="SY + bandBreite + 16" class="klein">Finsternis-Streifen</text>
+      <circle cx="28" :cy="SY" r="14" class="hellflaeche" />
+      <text x="28" :y="SY - 22" text-anchor="middle" class="klein">Sonne</text>
       <path :d="schleife" class="bahn" />
       <circle :cx="SX" :cy="SY" r="15" class="dunkel" />
       <path :d="`M${SX} ${SY - 15}A15 15 0 0 0 ${SX} ${SY + 15}Z`" class="hellflaeche" />
@@ -330,6 +341,7 @@ const seitenText = computed(
       <label v-if="st('winkel')" class="breit">
         <span>Stellung des Monds auf der Bahn</span>
         <input type="range" min="0" max="355" step="5" :value="(Math.round(wn / 5) * 5) % 360" @input="regler" />
+        <span class="enden" aria-hidden="true"><span>Neumond</span><span>einmal herum</span></span>
       </label>
       <div v-if="st('winkel')" class="knoepfe">
         <button type="button" @click="schritt(-1)">Eine Marke zurück</button>
@@ -352,6 +364,7 @@ const seitenText = computed(
       <label v-if="st('monate')" class="breit">
         <span>Monate später: {{ monate }}</span>
         <input v-model.number="monate" type="range" min="0" max="12" step="1" />
+        <span class="enden" aria-hidden="true"><span>0</span><span>12</span></span>
       </label>
     </div>
   </div>
@@ -466,6 +479,12 @@ const seitenText = computed(
 .regler input[type="range"] {
   min-height: 2.75rem;
   width: 100%;
+}
+.enden {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--page-muted);
 }
 .knoepfe {
   display: flex;

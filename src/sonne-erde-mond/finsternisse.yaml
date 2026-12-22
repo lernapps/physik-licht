@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du Sonnenfinsternis und Mondfinsternis erklären.
 
-          Bei Neumond steht der Mond zwischen Sonne und Erde ([Mondphasen](/sonne-erde-mond/mondphasen/)). Trotzdem gibt es nicht jeden Monat eine Sonnenfinsternis. Das obere Bild zeigt Sonne, Mond und Erde von oben, das untere von der Seite. Wähle unter „Stellung des Monds“ Neumond und schiebe den Regler „Monate später“ Schritt für Schritt weiter. Achte darauf, ob der Mond im **Finsternis-Streifen** liegt, und auf den Satz darunter. Wiederhole das mit Vollmond.
+          Bei Neumond steht der Mond zwischen Sonne und Erde ([Mondphasen](/sonne-erde-mond/mondphasen/)). Trotzdem gibt es nicht jeden Monat eine Sonnenfinsternis. Das obere Bild zeigt Sonne, Mond und Erde von oben: Bei Neumond und Vollmond stehen sie dort immer in einer Reihe. Das untere Bild zeigt sie von der Seite. Der helle **Finsternis-Streifen** um die Erdbahnebene zeigt, wo der Mond liegen muss, damit ein Schatten trifft. Wähle unter „Stellung des Monds“ Neumond und schiebe den Regler „Monate später“ Schritt für Schritt weiter. Achte auf das untere Bild und den Satz darunter. Wiederhole das mit Vollmond.
       - type: vue-component
         id: finsternis-ausprobieren
         component: Mondbahn
@@ -53,20 +53,20 @@ blocks:
         text: |
           Stell dir vor, du bist mitten am Tag draußen. Plötzlich wird es für ein paar Minuten fast so dunkel wie in der Nacht: eine Sonnenfinsternis.
 
-          Das Bild zeigt die Erde von der Sonne aus. Im dunklen **Kernschatten** des Monds verdeckt der Mond die Sonne ganz. Im hellgrauen **Halbschatten** verdeckt er sie nur zum Teil. Der gepunktete Kreis „danach“ zeigt, wo der Kernschatten ein paar Minuten später liegt: Er wandert geradeaus als schmaler Streifen über die Erde. Nur auf diesem Weg wird es ganz dunkel. Verschiebe „Du“ mit den Reglern „Dein Ort: nach links oder rechts“ und „Dein Ort: nach oben oder unten“.
+          Das Bild zeigt die Erde von der Sonne aus. Im dunklen **Kernschatten** des Monds verdeckt der Mond die Sonne ganz. Im hellgrauen **Halbschatten** verdeckt er sie nur zum Teil. Der gepunktete Kreis „danach“ zeigt, wo der Kernschatten ein paar Minuten später liegt: Er wandert geradeaus als schmaler Streifen über die Erde. Nur auf diesem Weg wird es ganz dunkel. Verschiebe „Du“ mit den Reglern „Dein Ort: nach links oder rechts“ und „Dein Ort: nach unten oder oben“.
       - type: vue-component
         id: sonnenort-ausprobieren
         component: Mondschatten
         props:
           name: Die Erdscheibe von der Sonne aus gesehen. Ein kleiner Kernschatten liegt in der Mitte eines größeren Halbschattens, daneben gepunktet sein Ort danach.
           ansicht: sonne
-          schattenX: -20
-          schattenY: -10
-          danachX: 4
-          danachY: -2
+          schattenX: -24
+          schattenY: -14
+          danachX: 6
+          danachY: -6
           stellbar: true
-          duX: 40
-          duY: 20
+          duX: 34
+          duY: 34
           ergebnis: true
         nojs: |
           Die Erde von der Sonne aus gesehen. In einem kleinen Bereich liegt der Kernschatten des Monds. Dort ist die Sonne ganz verdeckt. Um ihn liegt der Halbschatten, etwa halb so breit wie die Erde. Dort ist die Sonne nur zum Teil verdeckt. Der Kernschatten wandert geradeaus nach rechts über die Erde, als schmaler Streifen. Überall sonst auf der Tagseite sieht man keine Finsternis.
@@ -126,7 +126,7 @@ blocks:
         given:
           e: { pick: 1, from: { data: mond-finsterniszeiten } }
         task:
-          text: "Heute gibt es eine Sonnenfinsternis. Wie viele weitere Sonnenfinsternisse gibt es in den nächsten {{e.monate}} Monaten mindestens?"
+          text: "Heute gibt es eine Sonnenfinsternis. Wie viele weitere Sonnenfinsternisse gibt es in den nächsten {{e.monate}} Monaten mindestens? Gib eine ganze Zahl an."
         answer: { value: "e.anzahl", compare: { number: { format: integer } } }
         mistakes:
           - value: "e.monate"
@@ -135,7 +135,7 @@ blocks:
             message: Du hast jeden Neumond und jeden Vollmond gezählt. Gefragt sind nur Sonnenfinsternisse, und nur in den Finsternis-Zeiten.
         hint: Wie oft kommt eine Finsternis-Zeit? Zähle, wie viele davon in die Monate passen.
         steps:
-          - "Etwa alle 6 Monate kommt eine Finsternis-Zeit, in jeder mindestens eine Sonnenfinsternis. Zähle, wie viele ganze 6 Monate in {{e.monate}} Monate passen."
+          - "Etwa alle 6 Monate kommt eine Finsternis-Zeit, in jeder mindestens eine Sonnenfinsternis. Zähle, wie oft 6 Monate ganz in die {{e.monate}} Monate passen."
           - "Das sind {{answer}} weitere Sonnenfinsternisse."
       - type: vue-component
         id: sonnenort-finden
@@ -146,7 +146,7 @@ blocks:
         examples:
           accepted:
             - { answer: "C", seed: 1 }
-            - { answer: "B,D", seed: 2 }
+            - { answer: "A,D", seed: 2 }
           rejected:
             - { answer: "A,C,D", seed: 1 }
             - { answer: "A,B,D", seed: 2 }
