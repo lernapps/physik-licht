@@ -9,85 +9,143 @@ blocks:
     blocks:
       - type: text
         text: |
-          Nach dieser Seite kannst du Absorption, Emission und Transmission unterscheiden und an Beispielen erklären. Du kennst schon das [Zurückwerfen von Licht](/strahlen/streuung/).
+          Nach dieser Seite kannst du Absorption, Emission und Transmission unterscheiden und damit Farben erklären.
 
-          Hier teilen wir das Licht in drei **Anteile**: Rot (R), Grün (G) und Blau (B). Weißes Licht hat alle drei, gelbes Licht hat Rot und Grün. Unter jedem Strahl stehen drei Felder: Ein gefülltes Feld heißt, der Anteil ist da. Stelle den Körper auf „rot“. Wähle dann nacheinander weißes, grünes und rotes Licht. Wie sieht der Körper jeweils aus? Danach lass das Licht laufen. Es läuft hier langsam, damit du ihm folgen kannst.
+          Stell dir vor, du sitzt im Theater. Auf der Bühne steht eine Schauspielerin im weißen Kleid. Dann geht ein roter Scheinwerfer an, und das Kleid sieht rot aus. Ist das Kleid jetzt rot?
+
+          Ein Scheinwerfer ist eine weiße Lampe mit einer farbigen Scheibe davor, dem **Filter**. Wir teilen Licht in drei **Anteile**: Rot (R), Grün (G) und Blau (B). In der Zeichnung läuft das Licht von oben nach unten. Ein gefülltes Feld heißt: Der Anteil ist da. Die Zeile „Farbe“ zeigt, welche Anteile Filter und Körper durchlassen oder zurückwerfen können. „verschluckt“ zeigt, was sie wirklich schlucken, „Licht“ das, was weiterläuft.
+
+          Was sieht das Auge? Sag es vorher, dann drücke „Licht laufen lassen“. Stelle danach mit „Körper“ einen roten Körper und mit „Filter“ einen grünen Filter ein, sag wieder vorher, was das Auge sieht, und lass das Licht laufen.
       - type: vue-component
         id: kette-ausprobieren
         component: Farbbox
         props:
-          name: Eine Lampe leuchtet durch einen Filter auf einen Körper, das Auge sieht ihn an.
+          name: Ein Scheinwerfer, eine Lampe mit Filter, leuchtet auf einen Körper, das Auge sieht ihn an.
           art: kette
           lampe: RGB
-          filter: [RGB]
-          koerper: R
+          filter: [R]
+          koerper: RGB
           sicht: auge
           stellbar: [lampe, filter, koerper]
           verschluckt: true
         nojs: |
-          Eine Lampe sendet Licht durch einen klaren Filter auf einen roten Körper. Das Licht hat drei Anteile: Rot (R), Grün (G) und Blau (B). Der Körper wirft nur Rot zurück und verschluckt Grün und Blau. Das Auge sieht deshalb rot.
-          Mit grünem Licht wirft der rote Körper nichts zurück: Das Auge sieht dunkel. Mit rotem Licht sieht es rot. Du kannst Lampe, Filter und Körper ändern.
+          Eine weiße Lampe sendet Rot, Grün und Blau. Davor steht ein roter Filter: Er lässt nur Rot durch und verschluckt Grün und Blau. Das rote Licht fällt auf einen weißen Körper, das Kleid. Er wirft Rot zurück, das Auge sieht rot.
+          Mit einem grünen Filter und einem roten Körper kommt nur Grün beim Körper an. Der rote Körper wirft nur Rot zurück und verschluckt Grün: Das Auge sieht dunkel. Du kannst Lampe, Filter und Körper ändern.
   - type: section
     id: erklaerung
-    title: Drei Vorgänge
+    title: Farben und Vorgänge
     blocks:
       - type: text
         text: |
-          Jeder Anteil, der auf einen Gegenstand trifft, geht einen von drei Wegen: durch den Gegenstand hindurch, zurück oder in ihn hinein. Dazu kommt: Manche Gegenstände senden selbst Licht.
+          Zur Frage vom Anfang: Das Kleid ist weiß und bleibt weiß. Es wirft jeden Anteil zurück, der ankommt. Vom roten Scheinwerfer kommt nur Rot an, darum sieht es rot aus. Jeder Anteil, der auf einen Gegenstand trifft, geht hindurch, zurück oder in ihn hinein. Manche Gegenstände senden auch selbst Licht. Dafür gibt es vier Wörter:
       - type: definition
         term: Transmission
-        explanation: Das Licht geht durch den Gegenstand hindurch. Ein Filter lässt nur manche Anteile durch.
+        explanation: Das Licht geht durch den Gegenstand hindurch. Ein Filter lässt nur die Anteile seiner Farbe durch, ein klarer Filter alle.
+      - type: definition
+        term: Reflexion
+        explanation: Der Gegenstand wirft das Licht zurück. Ein glatter [Spiegel](/spiegel-brechung/reflexion/) wirft es in eine Richtung, eine matte Fläche in viele Richtungen ([Streuung](/strahlen/streuung/)). Ein farbiger Körper wirft nur die Anteile seiner Farbe zurück.
       - type: definition
         term: Absorption
-        explanation: Der Gegenstand verschluckt das Licht. Es geht weder durch noch zurück. Der Gegenstand wird dabei warm.
+        explanation: Der Gegenstand verschluckt das Licht und wird dabei warm. Was ankommt und weder durchgeht noch zurückkommt, wird verschluckt.
       - type: definition
         term: Emission
-        explanation: Ein Gegenstand sendet selbst Licht aus, auch wenn keines auf ihn fällt. Beispiele sind eine Kerze, ein Bildschirm und ein Glühwürmchen.
+        explanation: Der Gegenstand sendet selbst Licht, auch wenn keines auf ihn fällt, wie eine Kerze oder ein Leuchtschild über dem Notausgang.
+      - type: text
+        text: |
+          Licht mit mehreren Anteilen sehen wir als eigene Farbe. Gelb ist Rot und Grün: Schau mit einer Lupe auf eine gelbe Stelle am Bildschirm, dann siehst du rote und grüne Leuchtpunkte. Im Malkasten ist Gelb dagegen eine Grundfarbe, denn eine Malfarbe sendet kein Licht: Sie verschluckt einen Teil des Lichts und wirft den Rest zurück.
+      - type: table
+        caption: Farben aus Anteilen
+        header: [Farbe, Anteile]
+        rowHeaders: true
+        rows:
+          - [weiß, "Rot, Grün und Blau"]
+          - [gelb, Rot und Grün]
+          - [türkis, Grün und Blau]
+          - [magenta (ein Pink-Lila), Rot und Blau]
+          - [rot / grün / blau, nur dieser eine Anteil]
+          - [dunkel, kein Anteil]
       - type: note
         title: Merke
         blocks:
           - type: text
             text: |
-              Ein Filter färbt nicht. Er lässt nur Anteile durch, die schon da sind. Ein Körper wirft nur Anteile zurück, die im Licht stecken und die er zurückwirft. Alle anderen verschluckt er. Licht mischt sich dabei nicht wie Farbe im Malkasten: Gelb und Blau ergeben hier nicht Grün.
+              Ein Filter färbt nicht: Er lässt die Anteile seiner Farbe durch (Transmission) und verschluckt die anderen (Absorption). Ein Körper wirft die Anteile seiner Farbe zurück (Reflexion) und verschluckt die anderen. Was im Licht fehlt, kann er nicht zurückwerfen. Ein Leuchtschild sendet seine Farbe selbst (Emission).
+      - type: text
+        text: |
+          Ein Beispiel: Gelbes Licht fällt auf einen magentafarbenen Körper. Gelb ist Rot und Grün, magenta ist Rot und Blau. Gemeinsam ist nur Rot. Der Körper wirft Rot zurück und verschluckt Grün. Blau kommt nicht an. Das Auge sieht rot. Lass das Licht laufen und stelle dann selbst andere Farben ein.
+      - type: vue-component
+        id: beispiel-gelb-magenta
+        component: Farbbox
+        props:
+          name: Gelbes Licht fällt auf einen magentafarbenen Körper, das Auge sieht ihn an.
+          art: kette
+          lampe: RG
+          koerper: RB
+          sicht: auge
+          stellbar: [lampe, koerper]
+          verschluckt: true
+        nojs: |
+          Eine Lampe sendet gelbes Licht, also Rot und Grün. Ein magentafarbener Körper wirft Rot und Blau zurück. Er wirft Rot zurück und verschluckt Grün; Blau kommt nicht an. Das Auge sieht rot. Du kannst Lampe und Körper ändern.
+      - type: text
+        text: |
+          Im Theater leuchtet über dem Notausgang ein grünes Leuchtschild. Seine Fläche ist dunkel: Sie wirft nichts zurück und verschluckt das Licht der Bühne. Das Grün sendet das Schild selbst. Stelle verschiedene Lampen ein: Was sieht das Auge?
+      - type: vue-component
+        id: leuchtschild-ausprobieren
+        component: Farbbox
+        props:
+          name: Eine Lampe beleuchtet ein Leuchtschild, das selbst grün leuchtet. Das Auge sieht es an.
+          art: kette
+          lampe: R
+          koerper: ""
+          koerperName: Leuchtschild
+          sendet: G
+          sicht: auge
+          stellbar: [lampe]
+          verschluckt: true
+        nojs: |
+          Eine rote Lampe beleuchtet ein Leuchtschild. Das Schild wirft nichts zurück und verschluckt das Rot (Absorption). Es sendet selbst Grün (Emission). Das Auge sieht grün, bei jeder Lampe, auch wenn die Lampe aus ist.
       - type: note
         title: Versuch mit Vorbehalt
         blocks:
           - type: text
             text: |
-              Eine Fernbedienung sendet unsichtbare Strahlung aus (Emission). Richtest du eine Handykamera auf sie und drückst eine Taste, zeigen viele Kameras ein helles Licht. Nicht jede Kamera tut das: Manche haben einen Filter, der diese Strahlung verschluckt.
+              Eine Fernbedienung sendet unsichtbare Strahlung aus (Emission). Viele Handykameras zeigen sie als helles Licht, wenn du eine Taste drückst. Manche haben aber einen Filter, der diese Strahlung verschluckt.
   - type: section
     id: uebung
     title: Übung
     blocks:
+      - type: text
+        text: |
+          Die Bühnentechnik plant das Licht für ein neues Stück und will vorher wissen, was mit jedem Anteil geschieht. So antwortest du: Die Zeichnung nennt zuerst nur die Farben. Zerlege sie mit der Tabelle „Farben aus Anteilen“, wähle unter „Deine Antwort“ und drücke „Prüfen“. Dann zeigen die Felder die Anteile.
       - type: vue-component
         id: vorgang-zuordnen
         component: FarbAufgabe
         props:
           art: anteil
-          frage: Was geschieht am Gegenstand mit diesem Anteil des Lichts? Die Streifen zeigen, was Lampe und Gegenstand tun.
+          frage: Die Lampe beleuchtet einen Filter, einen Körper oder ein Leuchtschild.
         examples:
           accepted:
-            - { answer: Transmission, seed: 1 }
-            - { answer: Absorption, seed: 2 }
+            - { answer: "Absorption|Transmission", seed: 1 }
+            - { answer: "Emission|Absorption", seed: 2 }
           rejected:
-            - { answer: Emission, seed: 1 }
-            - { answer: Zurückwerfen, seed: 2 }
+            - { answer: "Absorption|Absorption", seed: 1 }
+            - { answer: "Absorption|Absorption", seed: 2 }
       - type: single-choice
         id: filter-faerbt
-        text: "Mia sagt: „Ein Rotfilter färbt weißes Licht rot. Das rote Licht kommt aus dem Filter.“ Welche Erklärung ist richtig?"
+        text: "Mia sagt: „Ein Rotfilter färbt weißes Licht rot.“ Was geschieht am Rotfilter mit dem weißen Licht?"
         options:
-          - text: Der Filter verschluckt Rot, Grün und Blau gehen durch.
+          - text: Er lässt Grün und Blau durch und verschluckt Rot.
             correct: false
-            info: Es ist umgekehrt. Ein Rotfilter lässt Rot durch und verschluckt Grün und Blau.
-          - text: Der Filter lässt nur Rot durch und sendet kein Licht.
+            info: Dann sähe der Schirm dahinter türkis aus. Ein Filter lässt die Anteile seiner Farbe durch.
+          - text: Er lässt Rot durch und verschluckt Grün und Blau.
             correct: true
-            info: Das Rot steckt schon im weißen Licht. Der Filter lässt es durch (Transmission) und verschluckt den Rest.
-          - text: Der Filter wirft das Rot zurück, das siehst du dann.
+            info: Das Rot steckt schon im weißen Licht. Der Filter lässt es durch (Transmission) und verschluckt den Rest (Absorption).
+          - text: Er lässt Rot durch und wirft Grün und Blau zurück.
             correct: false
-            info: Ein Filter lässt Anteile durch. Zurückgeworfen wird an einem Körper.
-          - text: Der Filter ist nur rot, wenn die Lampe hell genug ist.
+            info: Im Modell dieser Seite wirft ein Filter nichts zurück. Was er nicht durchlässt, verschluckt er.
+          - text: Er verschluckt alles und sendet selbst rotes Licht.
             correct: false
-            info: Die Helligkeit ändert nichts daran, welche Anteile durchgehen.
+            info: Das wäre Emission. Ein Filter sendet kein Licht, ohne Lampe bleibt es dahinter dunkel.
         explanation: Ein Filter erzeugt kein Licht und färbt es nicht. Er lässt nur Rot durch, das im weißen Licht schon steckt, und verschluckt den Rest.
         links:
           - title: Absorption (Wikipedia)
@@ -97,14 +155,14 @@ blocks:
         component: FarbAufgabe
         props:
           art: koerper
-          frage: Welche Farbe sieht das Auge?
+          frage: Eine farbige Lampe oder ein Scheinwerfer beleuchtet einen Körper. Welche Farbe sieht das Auge?
         examples:
           accepted:
-            - { answer: gelb, seed: 1 }
-            - { answer: dunkel, seed: 2 }
+            - { answer: "rot", seed: 1 }
+            - { answer: "dunkel", seed: 2 }
           rejected:
-            - { answer: grün, seed: 1 }
-            - { answer: weiß, seed: 2 }
+            - { answer: "grün", seed: 1 }
+            - { answer: "weiß", seed: 2 }
       - type: generated
         id: anteile-am-auge
         given:
@@ -112,30 +170,37 @@ blocks:
           f: { pick: 1, from: { data: farben-filter } }
           k: { pick: 1, from: { data: farben-koerper } }
         where:
-          - "(l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b >= 1 and l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b < k.r + k.g + k.b) or (l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b == 0 and k.r + k.g + k.b >= 2 and f.r + f.g + f.b == 2)"
+          - "l.r + l.g + l.b >= 2 and f.r + f.g + f.b >= 2 and k.r + k.g + k.b >= 1"
+          - "l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b >= 1 or k.r + k.g + k.b >= 2"
+          - '["keiner", "nur Blau", "nur Grün", "Grün und Blau", "nur Rot", "Rot und Blau", "Rot und Grün", "alle drei"][4 * l.r * f.r * k.r + 2 * l.g * f.g * k.g + l.b * f.b * k.b] != ["keiner", "nur Blau", "nur Grün", "Grün und Blau", "nur Rot", "Rot und Blau", "Rot und Grün", "alle drei"][4 * k.r + 2 * k.g + k.b]'
         task:
-          text: "Eine Lampe sendet {{l.text}}. Das Licht geht durch einen Filter, der {{f.text}} durchlässt. Danach trifft es einen Körper, der {{k.text}} zurückwirft. Wie viele der drei Anteile (R, G, B) kommen ins Auge?"
+          text: "Ein Scheinwerfer im Theater: Die Lampe sendet {{l.name}}, der Filter davor ist {{f.farbe}}. Das Licht fällt auf einen Körper, der im weißen Licht {{k.farbe}} aussieht. Welche Anteile (R, G, B) kommen ins Auge?"
         answer:
-          { value: "l.r * f.r * k.r + l.g * f.g * k.g + l.b * f.b * k.b", compare: { number: { format: integer } } }
+          value: '["keiner", "nur Blau", "nur Grün", "Grün und Blau", "nur Rot", "Rot und Blau", "Rot und Grün", "alle drei"][4 * l.r * f.r * k.r + 2 * l.g * f.g * k.g + l.b * f.b * k.b]'
+          compare:
+            { choice: [keiner, nur Rot, nur Grün, nur Blau, Rot und Grün, Grün und Blau, Rot und Blau, alle drei] }
         mistakes:
-          - value: "l.r + l.g + l.b + f.r + f.g + f.b + k.r + k.g + k.b"
-            message: Du hast die Anteile von Lampe, Filter und Körper zusammengezählt. Ins Auge kommt nur, was überall durchkommt.
-        hint: Gehe die Anteile R, G und B einzeln durch. Ein Anteil kommt nur an, wenn Lampe, Filter und Körper ihn alle haben.
+          - value: '["keiner", "nur Blau", "nur Grün", "Grün und Blau", "nur Rot", "Rot und Blau", "Rot und Grün", "alle drei"][4 * k.r + 2 * k.g + k.b]'
+            message: Du hast genommen, was der Körper zurückwerfen kann. Er wirft aber nur zurück, was bei ihm ankommt. Zerlege auch die Farben von Lampe und Filter mit der Tabelle.
+          - value: '"alle drei"'
+            message: Es kommt nicht alles ins Auge. Lampe, Filter und Körper nehmen Anteile weg. Zerlege jede Farbe mit der Tabelle „Farben aus Anteilen“ und streiche jeden Anteil, der bei einem der drei fehlt.
+        hint: Zerlege jede Farbe mit der Tabelle „Farben aus Anteilen“. Ein Anteil kommt nur ins Auge, wenn Lampe, Filter und Körper ihn alle haben.
         steps:
-          - Die Lampe sendet {{l.text}}, der Filter lässt {{f.text}} durch, der Körper wirft {{k.text}} zurück. Ins Auge kommt nur, was in allen dreien vorkommt. Das sind {{answer}} Anteile.
+          - Die Lampe sendet {{l.text}}, der Filter lässt {{f.text}} durch, der Körper wirft {{k.text}} zurück. Ins Auge kommt nur, was in allen dreien vorkommt.
+          - "Das ist: {{answer}}."
       - type: vue-component
         id: filterkette
         component: FarbAufgabe
         props:
           art: kette
-          frage: Welche Farbe zeigt der weiße Schirm?
+          frage: Das Licht geht durch mehrere Filter. Welche Farbe zeigt der weiße Schirm?
         examples:
           accepted:
-            - { answer: grün, seed: 1 }
-            - { answer: dunkel, seed: 2 }
+            - { answer: "dunkel", seed: 1 }
+            - { answer: "rot", seed: 2 }
           rejected:
-            - { answer: blau, seed: 1 }
-            - { answer: rot, seed: 2 }
+            - { answer: "grün", seed: 1 }
+            - { answer: "gelb", seed: 2 }
       - type: single-choice
         id: malkasten-filter
         text: "Ben legt einen Gelbfilter und einen Blaufilter hintereinander. Er sagt: „Gelb und Blau mischen sich zu Grün, der Schirm wird grün.“ Was zeigt der Schirm nach dem Modell der drei Anteile?"
@@ -149,9 +214,9 @@ blocks:
           - text: Blau, denn der Filter ganz am Ende bestimmt die Farbe.
             correct: false
             info: Ein Filter färbt nicht. Er lässt nur durch, was bei ihm ankommt.
-          - text: Dunkel, denn Gelb lässt kein Blau, Blau kein Rot durch.
+          - text: Dunkel, denn Blau lässt weder Rot noch Grün durch.
             correct: true
-            info: Der Gelbfilter lässt Rot und Grün durch. Der Blaufilter lässt nur Blau durch, und Blau ist schon weg.
+            info: Der Gelbfilter lässt Rot und Grün durch, Blau verschluckt er. Der Blaufilter lässt nur Blau durch, also weder Rot noch Grün.
         explanation: Zwei Filter hintereinander lassen nur durch, was beide durchlassen. Gelb und Blau haben keinen Anteil gemeinsam, darum bleibt es dunkel.
       - type: single-choice
         id: fernbedienung
@@ -188,5 +253,5 @@ blocks:
             info: Ein Körper färbt sich nicht um. Er wirft nur zurück, was er zurückwirft.
           - text: Gelb, denn ein Körper behält immer seine Farbe.
             correct: false
-            info: Gelb kann er nur zeigen, wenn Rot oder Grün im Licht stecken.
+            info: Gelb kann er nur zeigen, wenn Rot und Grün im Licht stecken.
         explanation: Der Körper kann nur Anteile zurückwerfen, die im Licht vorkommen. Blaues Licht hat nur Blau, und das verschluckt er.

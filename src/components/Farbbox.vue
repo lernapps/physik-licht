@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // Die Farbbox: Licht aus Anteilen (R, G, B) läuft von der Lampe durch Filter zu einem Körper, einem Schirm oder dem Auge,
 // oder durch ein Prisma. Sie ist nur eine Anzeige. Die Rechnung steht in Farbe.ts, dieselbe, mit der die Aufgaben prüfen.
-// Keine eigenen Farben: jeder Anteil hat ein Muster (Linie, Strich, Punkte) und einen Buchstaben; unter jedem Strahl
-// stehen drei Felder (gefüllt: da, leer: nicht da) und der Name der Farbe als Text.
+// Keine eigenen Farben: Strahlen sind durchgezogen und tragen ihren Namen (R, G, B) am Ende; neben jedem Strahl der Kette
+// stehen drei Felder (gefüllt: da, leer: nicht da) und der Name der Farbe als Text. Gepunktet: der Weg ohne Prisma.
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import {
   ANTEILE,
@@ -12,7 +12,6 @@ import {
   LAMPE_X,
   LICHT_OPTIONEN,
   SCHIRM_X,
-  STRICH,
   beschreibeBox,
   farbname,
   fortschrittBei,
@@ -22,6 +21,7 @@ import {
   prismaAnsicht,
   prismaSzene,
   teilweg,
+  zeilenName,
   zeilen,
   zeilenBruch,
 } from "./Farbe.ts";
@@ -35,7 +35,7 @@ const props = defineProps<{
   lampe: string;
   /** Der Durchlass jedes Filters; „RGB“ ist ein klarer Filter. */
   filter?: string[];
-  /** Was der Körper zurückwirft („“: nichts, er ist schwarz); fehlt die Angabe, gibt es keinen Körper. */
+  /** Was der Körper zurückwirft („“: nichts); fehlt die Angabe, gibt es keinen Körper. */
   koerper?: string;
   koerperName?: string;
   koerperDurch?: string;
@@ -54,6 +54,8 @@ const props = defineProps<{
   ohneKnopf?: boolean;
   /** Nennt bei jeder Stufe auch, was sie verschluckt. */
   verschluckt?: boolean;
+  /** Solange verdeckt: nur die Farben von Lampe, Filter und Körper als Namen zeigen, ihre Felder erst nach „Prüfen“. */
+  namen?: boolean;
 }>();
 
 const uid = useId();
@@ -72,7 +74,9 @@ watch(
   },
 );
 const sicht = computed(() => props.sicht ?? (koerper.value === undefined ? "schirm" : "auge"));
-const verdeckt = computed(() => props.verdeckt === true);
+// In der Kette mit Knopf steht das Ergebnis erst da, wenn das Licht gelaufen ist: erst vorhersagen, dann prüfen.
+const gelaufen = ref(props.ohneKnopf === true || props.art !== "kette");
+const verdeckt = computed(() => props.verdeckt === true || !gelaufen.value);
 
 // Echtzeit: `ms` ist die Zeit seit dem Start. Unendlich heißt: alles steht da (Standbild).
 const ms = ref(Infinity);
@@ -86,6 +90,7 @@ const stoppen = () => {
 };
 function los(): void {
   stoppen();
+  gelaufen.value = true;
   if (ruhig) {
     ms.value = Infinity;
     return;
@@ -107,6 +112,7 @@ watch(() => props.abspielen, los, { flush: "post" });
 watch([lampe, filter, koerper, spitze], () => {
   stoppen();
   ms.value = Infinity;
+  if (props.art === "kette" && props.ohneKnopf !== true) gelaufen.value = false;
 });
 onMounted(() => {
   ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -141,7 +147,16 @@ const strahlVon = (i: number): { y1: number; y2: number } => {
 };
 const base = (z: Zeile, i: number): number => z.y + 4 + 17 * i + 13;
 /** Die Felder und der Name einer Linie stehen da, wenn ihr Ergebnis nicht mehr verdeckt ist und der Strahl angekommen ist. */
-const streifenDa = (z: Zeile, l: Linie): boolean => !((z.ergebnis || l.ergebnis) && verdeckt.value) && bruch(z) >= 1;
+const nurNamen = computed(() => verdeckt.value && props.namen === true);
+const streifenDa = (z: Zeile, l: Linie): boolean =>
+  !((z.ergebnis || l.ergebnis) && verdeckt.value) && !nurNamen.value && bruch(z) >= 1;
+/** Vor „Prüfen“ in einer Aufgabe mit Namen: die Farbe der Stufe als Wort statt der Felder. */
+const nameDa = (z: Zeile, l: Linie): boolean => nurNamen.value && !(z.ergebnis || l.ergebnis);
+/** Die Zeilen einer Stufe: in einer Aufgabe mit Namen vor „Prüfen“ nur „Farbe: …“ (oder „leuchtet selbst: …“). */
+const sichtbar = (z: Zeile): Linie[] => (nurNamen.value && z.name ? [z.name] : z.linien);
+/** Der Name neben den Feldern: bei Lampe und Stufen „nichts“ statt „dunkel“, bei Strahl, Auge und Schirm die Farbe. */
+const wort = (z: Zeile, l: Linie): string =>
+  ["lampe", "filter", "koerper"].includes(z.typ) ? zeilenName(l.licht) : farbname(l.licht);
 const textY = (z: Zeile, j: number): number => (z.typ === "strahl" ? mitte(z) + 4 : base(z, j + 1));
 const strahlZeigt = (z: Zeile, a: Anteil): boolean => z.licht.includes(a) && !(z.ergebnis && verdeckt.value);
 const feld = (licht: string, a: Anteil): boolean => licht.includes(a);
@@ -162,7 +177,12 @@ const pfad = (pts: readonly { x: number; y: number }[]): string =>
   pts.map((q) => `${px(q.x).toFixed(1)},${py(q.y).toFixed(1)}`).join(" ");
 const plattenFilter = computed(() => filter.value[0]);
 const filterDurch = computed(() => plattenFilter.value ?? "");
-const pa = computed(() => prismaAnsicht(sz.value, lampe.value, plattenFilter.value, koerper.value, verdeckt.value));
+/** Die Felder des Filters stehen links neben der Platte, auf der Seite, auf der keine Strahlen laufen. */
+const feldX = computed(() => px(FILTER_X) - 8 - 54);
+const feldY = computed(() => (vz.value > 0 ? py(pa.value.plateMitte - 7) + 4 : py(pa.value.plateMitte + 7) - 19));
+const pa = computed(() =>
+  prismaAnsicht(sz.value, lampe.value, plattenFilter.value, koerper.value, verdeckt.value, props.namen === true),
+);
 
 // ---------------------------------------------------------------------------------------------------------------
 // Auswahlfelder und Beschreibung
@@ -181,6 +201,7 @@ const beschreibung = computed(() =>
     lampe.value,
     spitze.value,
     verdeckt.value ? undefined : { sicht: sicht.value, licht: lauf.value.ende },
+    nurNamen.value,
   ),
 );
 </script>
@@ -202,19 +223,14 @@ const beschreibung = computed(() =>
       <!-- Strahlen unter den Stufen -->
       <g v-for="(z, i) in layout.zeilen" :key="'s' + i">
         <g v-if="z.typ === 'strahl'">
-          <template v-if="ANTEILE.some((a) => strahlZeigt(z, a))">
-            <line
-              v-for="a in ANTEILE.filter((x) => strahlZeigt(z, x))"
-              :key="a"
-              :x1="BX + (ANTEILE.indexOf(a) - 1) * 6"
-              :y1="strahlVon(i).y1"
-              :x2="BX + (ANTEILE.indexOf(a) - 1) * 6"
-              :y2="strahlVon(i).y1 + (strahlVon(i).y2 - strahlVon(i).y1) * bruch(z)"
-              class="strahl"
-              :stroke-dasharray="STRICH[a]"
-            />
-          </template>
-          <line v-else :x1="BX" :y1="strahlVon(i).y1" :x2="BX" :y2="strahlVon(i).y2" class="leer" />
+          <line
+            v-if="ANTEILE.some((a) => strahlZeigt(z, a))"
+            :x1="BX"
+            :y1="strahlVon(i).y1"
+            :x2="BX"
+            :y2="strahlVon(i).y1 + (strahlVon(i).y2 - strahlVon(i).y1) * bruch(z)"
+            class="strahl"
+          />
         </g>
       </g>
       <g v-for="(z, i) in layout.zeilen" :key="i">
@@ -226,14 +242,22 @@ const beschreibung = computed(() =>
           />
         </g>
         <rect v-else-if="z.typ === 'filter'" :x="BX - 30" :y="mitte(z) - 5" width="60" height="10" class="koerper" />
+        <g v-else-if="z.typ === 'koerper' && sendet">
+          <!-- Leuchtschild: eckig, mit Strichen wie die Lampe, weil es selbst Licht sendet -->
+          <rect :x="BX - 18" :y="mitte(z) - 10" width="36" height="20" rx="2" class="koerper" />
+          <path
+            :d="`M${BX - 23} ${mitte(z)} h-4 M${BX + 23} ${mitte(z)} h4 M${BX - 20} ${mitte(z) - 13} l-3 -3 M${BX + 20} ${mitte(z) - 13} l3 -3`"
+            class="strich"
+          />
+        </g>
         <rect
           v-else-if="z.typ === 'koerper'"
           :x="BX - 18"
           :y="mitte(z) - 12"
           width="36"
           height="24"
-          :rx="sicht === 'keins' ? 2 : 12"
-          :class="['koerper', { gestrichelt: sicht === 'keins' }]"
+          :rx="12"
+          class="koerper"
         />
         <g v-else-if="z.typ === 'auge'">
           <ellipse :cx="BX" :cy="mitte(z)" rx="18" ry="9" class="koerper" />
@@ -249,7 +273,7 @@ const beschreibung = computed(() =>
         />
 
         <text v-if="z.typ !== 'strahl'" x="88" :y="base(z, 0)" class="titel">{{ z.titel }}</text>
-        <g v-for="(l, j) in z.linien" :key="j">
+        <g v-for="(l, j) in sichtbar(z)" :key="j">
           <text x="88" :y="textY(z, j)" class="klein">{{ l.text }}</text>
           <g v-if="streifenDa(z, l)">
             <g v-for="(a, k) in ANTEILE" :key="a">
@@ -270,8 +294,9 @@ const beschreibung = computed(() =>
                 {{ a }}
               </text>
             </g>
-            <text x="246" :y="textY(z, j)" class="klein">{{ farbname(l.licht) }}</text>
+            <text x="246" :y="textY(z, j)" class="klein">{{ wort(z, l) }}</text>
           </g>
+          <text v-else-if="nameDa(z, l)" x="186" :y="textY(z, j)" class="titel">{{ zeilenName(l.licht) }}</text>
           <text v-else-if="(z.ergebnis || l.ergebnis) && verdeckt" x="186" :y="textY(z, j)" class="klein">?</text>
         </g>
       </g>
@@ -293,11 +318,13 @@ const beschreibung = computed(() =>
         </pattern>
       </defs>
       <!-- Linie ohne Prisma -->
-      <line :x1="px(LAMPE_X)" :y1="py(sz.lampeY)" :x2="px(SCHIRM_X)" :y2="py(sz.lampeY)" class="gestrichelt strich" />
+      <line :x1="px(LAMPE_X)" :y1="py(sz.lampeY)" :x2="px(SCHIRM_X)" :y2="py(sz.lampeY)" class="gepunktet strich" />
       <text :x="px(8)" :y="py(sz.lampeY) + (vz > 0 ? -5 : 14)" class="klein">ohne Prisma</text>
       <!-- Lampe -->
       <circle :cx="px(LAMPE_X)" :cy="py(sz.lampeY)" r="6" class="koerper" />
-      <text :x="px(LAMPE_X) - 6" :y="py(sz.lampeY) + (vz > 0 ? -10 : 18)" class="klein">Lampe</text>
+      <text :x="px(LAMPE_X) - 6" :y="py(sz.lampeY) + (vz > 0 ? -10 : 18)" class="klein">
+        Lampe: {{ zeilenName(lampe) }}
+      </text>
       <!-- Prisma -->
       <polygon :points="pfad(sz.prisma)" class="koerper" />
       <!-- Strahlen -->
@@ -306,7 +333,6 @@ const beschreibung = computed(() =>
         :key="s.a"
         :points="pfad(teilweg(s.punkte, verdeckt ? 1 : p))"
         class="strahl"
-        :stroke-dasharray="STRICH[s.a]"
         fill="none"
       />
       <!-- Filter -->
@@ -319,20 +345,30 @@ const beschreibung = computed(() =>
           class="koerper"
           :fill="`url(#${uid}-F)`"
         />
-        <text :x="px(FILTER_X)" :y="py(pa.plateMitte + 7) - 4" text-anchor="middle" class="klein halo">Filter</text>
-        <!-- welche Anteile der Filter durchlässt: gefülltes Feld = geht durch -->
-        <g v-for="(a, k) in ANTEILE" :key="'ff' + a">
+        <text
+          :x="px(FILTER_X)"
+          :y="vz > 0 ? py(pa.plateMitte + 7) - 4 : py(pa.plateMitte - 7) + 14"
+          text-anchor="middle"
+          class="klein halo"
+        >
+          Filter
+        </text>
+        <!-- welche Anteile der Filter durchlässt: gefülltes Feld = geht durch; in einer Aufgabe mit Namen erst nach „Prüfen“ -->
+        <text v-if="nurNamen" :x="feldX + 27" :y="feldY + 11" text-anchor="middle" class="titel halo">
+          {{ zeilenName(filterDurch) }}
+        </text>
+        <g v-for="(a, k) in nurNamen ? [] : ANTEILE" :key="'ff' + a">
           <rect
-            :x="px(FILTER_X) + (k - 1.5) * 18"
-            :y="py(pa.plateMitte - 7) + 4"
+            :x="feldX + k * 18"
+            :y="feldY"
             width="18"
             height="15"
             :fill="feld(filterDurch, a) ? `url(#${uid}-${a})` : 'none'"
             :class="['feld', { da: feld(filterDurch, a) }]"
           />
           <text
-            :x="px(FILTER_X) + (k - 1) * 18"
-            :y="py(pa.plateMitte - 7) + 15"
+            :x="feldX + 9 + k * 18"
+            :y="feldY + 11"
             text-anchor="middle"
             :class="['buchstabe', { da: feld(filterDurch, a) }]"
           >
@@ -349,7 +385,7 @@ const beschreibung = computed(() =>
         text-anchor="middle"
         class="klein"
       >
-        Karte
+        {{ nurNamen ? `Karte: ${zeilenName(koerper)}` : "Karte" }}
       </text>
       <g v-for="a in ANTEILE" :key="'m' + a">
         <template v-if="p >= 1 || verdeckt">
@@ -373,7 +409,11 @@ const beschreibung = computed(() =>
       </g>
     </svg>
 
-    <p class="legende">{{ legende(art, koerper !== undefined, art === "prisma" && plattenFilter !== undefined) }}</p>
+    <p class="legende">
+      {{
+        legende(art, koerper !== undefined, art === "prisma" && plattenFilter !== undefined, verdeckt, namen === true)
+      }}
+    </p>
     <div v-if="stellbar && stellbar.length > 0" class="regler">
       <label v-if="st('lampe')">
         <span>Lampe</span>
@@ -388,7 +428,7 @@ const beschreibung = computed(() =>
         </select>
       </label>
       <label v-if="st('koerper')">
-        <span>Körper</span>
+        <span>{{ art === "prisma" ? "Karte" : "Körper" }}</span>
         <select :value="koerper === undefined ? '-' : koerper === '' ? '+' : koerper" @change="setKoerper">
           <option v-for="o in KOERPER_OPTIONEN" :key="o.wert" :value="o.wert">{{ o.text }}</option>
         </select>
@@ -454,19 +494,13 @@ svg {
   stroke-width: 2.4;
   fill: none;
 }
-.leer {
-  stroke: var(--page-muted);
-  stroke-width: 1.5;
-  stroke-dasharray: 1 4;
-}
 .koerper {
   fill: var(--page-surface);
   stroke: currentColor;
   stroke-width: 2;
 }
-.koerper.gestrichelt,
-.gestrichelt {
-  stroke-dasharray: 5 3;
+.gepunktet {
+  stroke-dasharray: 1.5 3;
 }
 .schirmbalken {
   stroke-width: 3;
@@ -491,16 +525,18 @@ svg {
 }
 .regler {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
   gap: 0.5rem;
 }
 .regler label {
   display: grid;
   gap: 0.25rem;
+  min-width: 0;
 }
 .regler select {
   min-height: 2.75rem;
-  max-width: 100%;
+  width: 100%;
+  min-width: 0;
 }
 .aktionen button {
   min-height: 2.75rem;

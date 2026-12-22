@@ -23,7 +23,9 @@ test("Auswahlfelder: jeder Wert ist eindeutig und führt zu einem Licht mit Name
   }
   expect(LICHT_OPTIONEN).toHaveLength(8);
   expect(FILTER_OPTIONEN).toHaveLength(7);
-  expect(KOERPER_OPTIONEN).toHaveLength(9);
+  expect(KOERPER_OPTIONEN).toHaveLength(8);
+  // kein „schwarzer“ Körper: das Ergebnis heißt überall „dunkel“
+  for (const o of KOERPER_OPTIONEN) expect(o.text).not.toContain("schwarz");
   for (const o of LICHT_OPTIONEN) expect(farbname(norm(o.wert.replace("-", "")))).not.toBe("?");
 });
 

@@ -5,13 +5,13 @@
 // Antwort zeigt die Zeichnung die Lösung nicht.
 import { computed, ref, useId, watch } from "vue";
 import Schattenbox from "./Schattenbox.vue";
-import { check, generate } from "./SchattenAufgabe.ts";
+import { check, generate, params } from "./SchattenAufgabe.ts";
 import type { Answer } from "./SchattenAufgabe.ts";
 import type { BoxProps } from "./Schatten.ts";
 
 const props = defineProps<{
   /** Die Art der Aufgabe. */
-  art: "fleck" | "ausrichten" | "weg" | "augen" | "punkte" | "aenderung" | "blickpunkte" | "nebel";
+  art: "fleck" | "lampe" | "ausrichten" | "weg" | "augen" | "punkte" | "aenderung" | "blickpunkte" | "nebel";
   /** Die Frage über der Zeichnung. */
   frage: string;
   /** Die Nummer der Aufgabe, die der Explainer gibt. */
@@ -26,6 +26,8 @@ const rein = (b: BoxProps): { name: string; art: BoxProps["art"] } =>
   Object.fromEntries(Object.entries(b).filter(([, w]) => w !== undefined)) as { name: string; art: BoxProps["art"] };
 
 const gruppe = useId();
+/** Die Angaben der Zeichnung als Text für Bildschirmleser: dieselben Werte, die Sehende ablesen. */
+const angaben = computed(() => String(params(task.value, props, "de")["angaben"] ?? ""));
 const task = computed(() => generate(props.seed, props));
 const wahl = ref<string | undefined>(undefined);
 const menge = ref<string[]>([]);
@@ -98,12 +100,16 @@ const box = computed<BoxProps>(() => {
     const mit = { ...b, loch2Y: hoehe.value };
     return loest.value ? { ...mit, ...task.value.danach, loch2Y: hoehe.value } : mit;
   }
+  if (props.art === "lampe") {
+    const mit = { ...b, lampeY: hoehe.value };
+    return loest.value ? { ...mit, ...task.value.danach, lampeY: hoehe.value } : mit;
+  }
   if (loest.value) return { ...b, ...task.value.danach };
   // Vorhersage: gestrichelt steht, wohin Lampen oder Schirm rücken, was dann geschieht, zeigt erst „Prüfen“
   if (props.art === "aenderung") return { ...b, ...task.value.danach, zeigen: [...(b.zeigen ?? []), "wohin"] };
   if (props.art === "fleck" && props.checked && wahl.value !== undefined) {
     const marken = b.marken ?? [];
-    return { ...b, zeigen: ["eigener"], tipp: marken[wahl.value.charCodeAt(0) - 65] };
+    return { ...b, zeigen: ["eigener", "namen"], tipp: marken[wahl.value.charCodeAt(0) - 65] };
   }
   return b;
 });
@@ -112,7 +118,7 @@ const mehrName = computed(() =>
     ? "Welche Augen sehen den Ball?"
     : props.art === "nebel"
       ? "Welche Marken siehst du leuchten?"
-      : "Von welchen Beobachtern aus siehst du den Fleck?",
+      : "Von welchen Beobachtern aus siehst du den Lichtfleck?",
 );
 </script>
 
@@ -120,6 +126,7 @@ const mehrName = computed(() =>
   <div class="schatten-aufgabe">
     <p v-if="task.lage">{{ task.lage }}</p>
     <p>{{ frage }}</p>
+    <p class="nur-vorlesen">{{ angaben }}</p>
     <template v-if="task.eingabe === 'bilder'">
       <div v-for="(b, i) in task.boxen" :key="i" class="bild">
         <label class="wahlzeile">
@@ -131,7 +138,7 @@ const mehrName = computed(() =>
     </template>
     <Schattenbox v-else v-bind="rein(box)" :abspielen="abspielen" />
     <fieldset v-if="task.eingabe === 'wahl'" class="wahl" :class="{ reihe: art === 'fleck' }">
-      <legend>{{ art === "fleck" ? "Auf welche Marke trifft das Licht?" : "Deine Antwort" }}</legend>
+      <legend>Deine Antwort</legend>
       <label v-for="o in task.optionen" :key="o.wert" class="wahlzeile">
         <input type="radio" :name="gruppe" :checked="wahl === o.wert" @change="waehle(o.wert)" />
         <span>{{ o.text }}</span>
@@ -150,7 +157,7 @@ const mehrName = computed(() =>
     </fieldset>
     <label v-else-if="task.eingabe === 'regler'" class="regler">
       <span
-        >Höhe des Lochs in Blende 2: <b>{{ hoehe }}</b> cm</span
+        >{{ art === "lampe" ? "Höhe der Lampe" : "Höhe des Lochs in Blende 2" }}: <b>{{ hoehe }}</b> cm</span
       >
       <input
         type="range"
@@ -174,6 +181,15 @@ const mehrName = computed(() =>
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .schatten-aufgabe {
   display: grid;
   gap: 0.75rem;

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-// Die Mondscheibe, wie die Erde sie sieht (Nordhalbkugel). Hell ist das leere Feld, dunkel ist schraffiert: das Bild
-// kommt ohne Farbe aus. Rechnung: Mond.ts. Eine reine Anzeige, die Mondbahn und MondAufgabe in Zeichnungen einsetzen.
-import { computed, useId } from "vue";
-import { anteil, hellPfad, hellSeite, phasenName } from "./Mond.ts";
+// Die Mondscheibe, wie die Erde sie sieht (Nordhalbkugel). Hell ist weiß, die dunkle Hälfte ist dunkel gefüllt (Legende
+// des Inhaltsleitfadens): das Bild kommt ohne eigene Farbe aus. Rechnung: Mond.ts. Eine reine Anzeige, die Mondbahn und MondAufgabe in Zeichnungen einsetzen.
+import { computed } from "vue";
+import { anteil, hellPfad, hellSeite } from "./Mond.ts";
 
 const props = defineProps<{
   /** Die Stellung des Monds auf der Bahn in Grad: 0 Neumond, 180 Vollmond. */
@@ -11,13 +11,15 @@ const props = defineProps<{
   groesse: number;
 }>();
 
-const id = useId();
 const r = 26;
 const pfad = computed(() => hellPfad(props.winkel, r));
 const text = computed(() => {
   const s = hellSeite(props.winkel);
-  const wo = s === "neu" ? "ganz dunkel" : s === "voll" ? "ganz hell" : s === "rechts" ? "rechts hell" : "links hell";
-  return `Mondscheibe, ${wo}, ${Math.round(anteil(props.winkel) * 100)} Prozent der Scheibe hell, ${phasenName(props.winkel)}`;
+  if (s === "neu") return "Mondscheibe, ganz dunkel";
+  if (s === "voll") return "Mondscheibe, ganz hell";
+  const a = anteil(props.winkel);
+  const teil = a < 0.3 ? "schmal" : a < 0.7 ? "halb" : "fast voll";
+  return `Mondscheibe, ${teil}, ${s === "rechts" ? "rechts" : "links"} hell`;
 });
 </script>
 
@@ -29,12 +31,7 @@ const text = computed(() => {
     :aria-label="text"
     :style="{ width: groesse + 'px', height: groesse + 'px' }"
   >
-    <defs>
-      <pattern :id="'schraffur' + id" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <line x1="0" y1="0" x2="0" y2="4" class="linie" />
-      </pattern>
-    </defs>
-    <circle cx="0" cy="0" :r="r" :fill="`url(#schraffur${id})`" />
+    <circle cx="0" cy="0" :r="r" class="dunkel" />
     <path v-if="pfad" :d="pfad" class="hell" />
     <circle cx="0" cy="0" :r="r" class="rand" />
   </svg>
@@ -45,9 +42,9 @@ const text = computed(() => {
   display: block;
   color: var(--page-text);
 }
-.linie {
-  stroke: currentColor;
-  stroke-width: 1;
+.dunkel {
+  fill: currentColor;
+  fill-opacity: 0.75;
 }
 .hell {
   fill: var(--page-surface);

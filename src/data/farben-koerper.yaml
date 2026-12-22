@@ -1,8 +1,9 @@
 # Die Körper der Farbbox: welche Anteile (1: wird zurückgeworfen, 0: nicht) ein Körper zurückwirft.
-- { name: weißer Körper, text: "Rot, Grün und Blau", r: 1, g: 1, b: 1 }
-- { name: gelber Körper, text: "Rot und Grün", r: 1, g: 1, b: 0 }
-- { name: türkiser Körper, text: "Grün und Blau", r: 0, g: 1, b: 1 }
-- { name: magentafarbener Körper, text: "Rot und Blau", r: 1, g: 0, b: 1 }
-- { name: roter Körper, text: "nur Rot", r: 1, g: 0, b: 0 }
-- { name: grüner Körper, text: "nur Grün", r: 0, g: 1, b: 0 }
-- { name: blauer Körper, text: "nur Blau", r: 0, g: 0, b: 1 }
+# farbe: wie der Körper im weißen Licht aussieht (Tabelle „Farben aus Anteilen“ auf der Seite).
+- { name: weißer Körper, farbe: weiß, text: "Rot, Grün und Blau", r: 1, g: 1, b: 1 }
+- { name: gelber Körper, farbe: gelb, text: "Rot und Grün", r: 1, g: 1, b: 0 }
+- { name: türkiser Körper, farbe: türkis, text: "Grün und Blau", r: 0, g: 1, b: 1 }
+- { name: magentafarbener Körper, farbe: magenta, text: "Rot und Blau", r: 1, g: 0, b: 1 }
+- { name: roter Körper, farbe: rot, text: "nur Rot", r: 1, g: 0, b: 0 }
+- { name: grüner Körper, farbe: grün, text: "nur Grün", r: 0, g: 1, b: 0 }
+- { name: blauer Körper, farbe: blau, text: "nur Blau", r: 0, g: 0, b: 1 }

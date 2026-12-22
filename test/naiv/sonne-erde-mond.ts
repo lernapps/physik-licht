@@ -15,10 +15,12 @@ const naiv: Record<string, Naiv> = {
   // „Ein Monat sind vier Wochen“: 28 Tage für den Umlauf, geteilt durch acht Marken, mal die Marken bis zur Phase
   "tage-bis-phase": (w) =>
     Math.round(28 * (Number((w["e"] as { schritte: number }).schritte) / 8 + Number(w["z"]) - 1) * 10) / 10,
-  // „Ein Monat hat vier Wochen, in denen acht Phasen vorbeigehen“: 3,5 Tage je Marke, ganze Umläufe zählen mit
+  // „Ein Monat hat 30 Tage“: 30 Tage je Umlauf, 3,75 Tage je Marke
   "phase-nach-tagen": (w) => {
     const e = w["e"] as { start: string; tage: number };
-    return PHASEN[(PHASEN.indexOf(e.start) + Math.round(e.tage / 3.5)) % 8] as string;
+    return PHASEN[(PHASEN.indexOf(e.start) + Math.round((e.tage % 30) / 3.75)) % 8] as string;
   },
+  // „Eine Finsternis gibt es einmal im Jahr“: ganze Jahre in den Monaten
+  "finsternisse-zaehlen": (w) => Math.floor(Number((w["e"] as { monate: number }).monate) / 12),
 };
 export default naiv;

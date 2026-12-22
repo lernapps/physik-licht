@@ -1,6 +1,6 @@
 // Die Zeichnung der Schattenbox als Liste einfacher Formen in cm-Koordinaten (y nach oben). Schattenbox.vue setzt sie in
 // SVG um. Rein: dieselben Props und derselbe Fortschritt `t` ergeben dieselbe Zeichnung.
-import { einheit, laenge, minus, mal, plus, v, verfolge, zufall } from "./Licht.ts";
+import { einheit, laenge, minus, mal, plus, v, verfolge, zahl, zufall } from "./Licht.ts";
 import type { V } from "./Licht.ts";
 import {
   BALL,
@@ -43,7 +43,8 @@ export interface Ellipse {
 export interface Pfad {
   art: "pfad";
   punkte: V[];
-  fuellung: "leer" | "voll" | "schraffur";
+  /** voll: dunkel (kein Licht); hell: hellgrau (Halbschatten); grau: Gegenstand; schraffur: Muster. */
+  fuellung: "leer" | "voll" | "schraffur" | "hell" | "grau";
 }
 export interface Text {
   art: "text";
@@ -211,13 +212,89 @@ function raster(teile: Teil[], hoch: number, breite = 31): void {
 }
 function bank(breite = 31): Teil[] {
   const t: Teil[] = [linie(v(0, 0), v(breite, 0), "bank")];
-  for (let x = 0; x <= 30; x++) t.push(linie(v(x, 0), v(x, x % 5 === 0 ? -0.7 : -0.35), "duenn"));
-  for (let x = 0; x <= 30; x += 5) t.push(text(v(x, -1.75), String(x)));
-  t.push(text(v(30.9, -1.75), "cm", "start"));
+  const ende = Math.floor(breite - 1);
+  for (let x = 0; x <= ende; x++) t.push(linie(v(x, 0), v(x, x % 5 === 0 ? -0.7 : -0.35), "duenn"));
+  // die letzte Zahl fällt weg, wenn sie dem „cm“ zu nahe kommt
+  for (let x = 0; x <= ende; x += 5) if (breite - x >= 2.5) t.push(text(v(x, -1.75), String(x)));
+  t.push(text(v(breite - 0.1, -1.75), "cm", "start"));
   return t;
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Bruchstelle: ein Stück der Bank fehlt in der Zeichnung, links und rechts davon ist alles maßstäblich
+
+/** So breit (cm) ist die Lücke der Bruchstelle in der Zeichnung. */
+export const LUECKE = 2;
+export interface Bruch {
+  von: number;
+  bis: number;
+}
+export const bruchVon = (p: BoxProps): Bruch | undefined =>
+  p.bruchVon !== undefined && p.bruchBis !== undefined && p.bruchBis > p.bruchVon
+    ? { von: p.bruchVon, bis: p.bruchBis }
+    : undefined;
+/** Wo ein Ort `x` (cm, wirklich) in der Zeichnung liegt; in der Lücke: `undefined`. */
+export function bx(b: Bruch | undefined, x: number): number | undefined {
+  if (!b || x <= b.von + 1e-9) return x;
+  if (x >= b.bis - 1e-9) return x - (b.bis - b.von) + LUECKE;
+  return undefined;
+}
+const zeigeV = (b: Bruch, p: V): V | undefined => {
+  const x = bx(b, p.x);
+  return x === undefined ? undefined : v(x, p.y);
+};
+/** Das Stück der Strecke a–b mit lo ≤ x ≤ hi, oder `undefined`. */
+function stueck(a: V, b: V, lo: number, hi: number): [V, V] | undefined {
+  const dx = b.x - a.x;
+  if (Math.abs(dx) < 1e-12) return a.x >= lo - 1e-9 && a.x <= hi + 1e-9 ? [a, b] : undefined;
+  let t0 = (lo - a.x) / dx;
+  let t1 = (hi - a.x) / dx;
+  if (t0 > t1) [t0, t1] = [t1, t0];
+  t0 = Math.max(0, t0);
+  t1 = Math.min(1, t1);
+  if (t0 > t1 - 1e-9) return undefined;
+  const at = (t: number): V => v(a.x + dx * t, a.y + (b.y - a.y) * t);
+  return [at(t0), at(t1)];
+}
+/** Eine Linie in wirklichen Maßen als Stücke in der Zeichnung mit Bruchstelle. */
+export function brichLinie(l: Linie, b: Bruch): Linie[] {
+  const aus: Linie[] = [];
+  for (const [lo, hi] of [
+    [-Infinity, b.von],
+    [b.bis, Infinity],
+  ] as const) {
+    const s = stueck(l.a, l.b, lo, hi);
+    if (!s) continue;
+    const a = zeigeV(b, s[0]);
+    const e = zeigeV(b, s[1]);
+    if (a && e && (Math.abs(a.x - e.x) > 1e-9 || Math.abs(a.y - e.y) > 1e-9 || l.a.x === l.b.x))
+      aus.push({ ...l, a, b: e });
+  }
+  return aus;
+}
+/** Die Zeichnung in wirklichen Maßen mit Bruchstelle: was in der Lücke liegt, fällt weg; dazu das Zeichen ≈ auf der Bank. */
+function brich(z: Zeichnung, b: Bruch): Zeichnung {
+  const teile: Teil[] = [];
+  for (const t of z.teile) {
+    if (t.art === "linie") teile.push(...brichLinie(t, b));
+    else if (t.art === "text") {
+      const p = zeigeV(b, t.p);
+      // Zahlen der Skala dicht an der Bruchstelle fallen weg, sonst stoßen sie an die Striche
+      const anBank = t.p.y < -1;
+      if (p && !(anBank && (Math.abs(t.p.x - b.von) < 1.6 || Math.abs(t.p.x - b.bis) < 1.6))) teile.push({ ...t, p });
+    } else if (t.art === "ellipse") {
+      const c = zeigeV(b, t.c);
+      if (c) teile.push({ ...t, c });
+    } else {
+      const punkte = t.punkte.map((q) => zeigeV(b, q));
+      if (punkte.every((q) => q !== undefined)) teile.push({ ...t, punkte: punkte as V[] });
+    }
+  }
+  for (const dx of [0.6, 1.4]) teile.push(linie(v(b.von + dx - 0.35, -0.8), v(b.von + dx + 0.35, 0.8), "bank"));
+  return { ...z, teile };
+}
 /** Marken mit Buchstaben am Schirm: liegen zwei zu dicht, rücken die Buchstaben auseinander und eine dünne Linie führt zur Marke. */
-function marken(teile: Teil[], x: number, hoehen: readonly number[], seite: 1 | -1): void {
+function marken(teile: Teil[], x: number, hoehen: readonly number[], seite: 1 | -1, mitHoehe = false): void {
   const lage = hoehen.map((h, i) => ({ h, i, y: h })).sort((a, b) => a.h - b.h);
   for (let k = 1; k < lage.length; k++) lage[k]!.y = Math.max(lage[k]!.y, lage[k - 1]!.y + 1.4);
   const ueber = (lage[lage.length - 1]?.y ?? 0) - 12.4;
@@ -228,7 +305,8 @@ function marken(teile: Teil[], x: number, hoehen: readonly number[], seite: 1 | 
   for (const m of lage) {
     teile.push(linie(v(x, m.h), v(x + seite * 0.9, m.h), "strahl"));
     if (Math.abs(m.y - m.h) > 0.05) teile.push(linie(v(x + seite * 0.9, m.h), v(x + seite * 1.6, m.y), "duenn"));
-    teile.push(text(mitte(v(x + seite * 2.0, m.y)), buchstabe(m.i), seite > 0 ? "start" : "end"));
+    const name = mitHoehe ? `${buchstabe(m.i)}: ${zahl(m.h)} cm` : buchstabe(m.i);
+    teile.push(text(mitte(v(x + seite * 2.0, m.y)), name, seite > 0 ? "start" : "end"));
   }
 }
 const zeigt = (p: BoxProps, k: Zeige) => (p.zeigen ?? []).includes(k);
@@ -239,13 +317,19 @@ const zeigt = (p: BoxProps, k: Zeige) => (p.zeigen ?? []).includes(k);
 function blenden(p: BoxProps, t: number): Zeichnung {
   const s = blendenSzene(p);
   const teile: Teil[] = [];
-  raster(teile, 12);
+  const b = bruchVon(p);
+  raster(teile, 12, b ? s.schirmX + 4 : 31);
   teile.push(linie(v(s.schirmX, 0), v(s.schirmX, HOCH - 0.2), "wand"));
-  marken(teile, s.schirmX, p.marken ?? [], 1);
+  marken(teile, s.schirmX, p.marken ?? [], 1, b !== undefined);
+  if (p.zielY !== undefined) {
+    teile.push(linie(v(s.schirmX, p.zielY), v(s.schirmX + 0.9, p.zielY), "strahl"));
+    teile.push(text(mitte(v(s.schirmX + 1.3, p.zielY)), `Ziel ${zahl(p.zielY)} cm`, "start"));
+  }
   s.blenden.forEach((b, i) => {
     for (const e of blendenWand(b)) if (e.art === "wand") teile.push(linie(e.a, e.b, "wand"));
-    if (zeigt(p, "namen")) teile.push(text(v(b.x, HOCH + 0.4), s.blenden.length > 1 ? `Blende ${i + 1}` : "Blende"));
-    else if (s.blenden.length > 1) teile.push(text(v(b.x, HOCH + 0.4), String(i + 1)));
+    // mehrere Blenden tragen ihre Nummer (die Frage sagt „Blende 2“), eine einzelne heißt „Blende“
+    if (s.blenden.length > 1) teile.push(text(v(b.x, HOCH + 0.4), String(i + 1)));
+    else if (zeigt(p, "namen")) teile.push(text(v(b.x, HOCH + 0.4), "Blende"));
   });
   lampe(teile, s.lampe, true);
   const b0 = s.blenden[0] as { x: number; loch: number };
@@ -267,15 +351,58 @@ function blenden(p: BoxProps, t: number): Zeichnung {
   if (zeigt(p, "strahl")) teile.push(...licht(t));
   if (zeigt(p, "eigener") && p.tipp !== undefined) {
     // der Weg, den die Lernenden angenommen haben: von der Lampe zum Loch und von dort zur gewählten Marke
-    strahl(teile, [s.lampe, v(b0.x, b0.loch), v(s.schirmX, p.tipp)], t, "strich", true);
+    strahl(teile, [s.lampe, v(b0.x, b0.loch), v(s.schirmX, p.tipp)], t, "hilfs", true);
   }
+  // mit Bruchstelle: erst umrechnen, dann beschriften, damit die Namen in der Zeichnung frei liegen
+  const D = (x: number): number => (b ? (bx(b, x) ?? x) : x);
+  let fertig: Teil[] = b ? brich({ teile, hoch: HOCH, boden: 3 }, b).teile : teile;
+  if (b) {
+    // mit Bruchstelle stehen die Orte von Lampe, Blenden und Schirm als Zahl unter der Bank; Skalenzahlen daneben fallen weg
+    const orte = [s.lampe.x, ...s.blenden.map((bl) => bl.x), s.schirmX].map((x) => ({ x, z: D(x) }));
+    fertig = fertig.filter(
+      (t) => !(t.art === "text" && t.p.y < -1 && t.text !== "cm" && orte.some((o) => Math.abs(o.z - t.p.x) < 3.2)),
+    );
+    for (const o of orte) fertig.push(text(v(o.z, -1.75), String(o.x)));
+  }
+  const lichtZ = (): Teil[] => (b ? brich({ teile: licht(1), hoch: HOCH, boden: 3 }, b).teile : licht(1));
   if (zeigt(p, "namen")) {
-    // die Namen suchen sich einen freien Platz, auch wenn das Licht erst später erscheint
-    setze(teile, HOCH, 3, "Lampe", lampenOrte(s.lampe), false, [...teile, ...licht(1)]);
+    // die Namen suchen sich einen freien Platz, auch wenn das Licht erst später erscheint; die Höhen stehen an der
+    // Zeichnung, am Loch und an der Lampe, damit niemand zwischen Gitterlinien schätzen muss
+    const mitLicht = (): Teil[] => [...fertig, ...lichtZ()];
+    const P = (name: string, kand: Kand[]) => setze(fertig, HOCH, 3, name, kand, false, mitLicht());
+    for (const bl of s.blenden) {
+      const x = D(bl.x);
+      P(`${zahl(bl.loch)} cm`, [
+        [mitte(v(x + 0.5, bl.loch)), "start"],
+        [mitte(v(x - 0.5, bl.loch)), "end"],
+        [mitte(v(x + 0.5, bl.loch + 1.2)), "start"],
+        [mitte(v(x - 0.5, bl.loch + 1.2)), "end"],
+        [mitte(v(x + 0.5, bl.loch - 1.2)), "start"],
+        [mitte(v(x - 0.5, bl.loch - 1.2)), "end"],
+      ]);
+    }
+    const l = s.lampe;
+    const rund = [
+      [v(l.x, l.y - 2.9), "middle"],
+      [v(l.x, l.y + 1.9), "middle"],
+      [mitte(v(l.x + 2.3, l.y)), "start"],
+      [v(l.x + 1.4, l.y - 2.4), "start"],
+      [v(l.x + 1.4, l.y + 1.6), "start"],
+      [v(l.x + 1.4, l.y - 3.8), "start"],
+      [v(l.x + 1.4, l.y + 3.0), "start"],
+    ] as Kand[];
+    P(`${zahl(l.y)} cm`, rund);
+    P("Lampe", [rund[1] as Kand, rund[0] as Kand, ...rund.slice(2)]);
+    const sx = D(s.schirmX);
     if (zeigt(p, "strahl") && w.ende === "schirm" && t >= 0.999)
-      teile.push(text(mitte(v(s.schirmX + 1, ende.y)), "Fleck", "start"));
+      fertig.push(text(mitte(v(sx - 0.9, ende.y + 0.9)), "Fleck", "end"));
+    P("Schirm", [
+      [v(sx - 0.2, HOCH + 0.4), "start"],
+      [v(sx, HOCH + 0.4), "middle"],
+      [v(sx + 0.2, HOCH + 0.4), "end"],
+    ]);
   }
-  return { teile, hoch: HOCH, boden: 3 };
+  return { teile: fertig, hoch: HOCH, boden: 3 };
 }
 
 /** Die gepunktete Gerade des Lineals durch Lampe und Loch bis über den Schirm. */
@@ -298,25 +425,30 @@ function schatten(p: BoxProps, t: number): Zeichnung {
   teile.push({
     art: "pfad",
     punkte: [v(s.gx - 0.3, s.von), v(s.gx + 0.3, s.von), v(s.gx + 0.3, s.bis), v(s.gx - 0.3, s.bis)],
-    fuellung: "voll",
+    fuellung: "grau",
   });
   s.lampen.forEach((l) => lampe(teile, l, true));
   if (zeigt(p, "grenzen")) {
-    s.lampen.forEach((l, i) => {
-      const [lo, hi] = intervall(l, s);
-      for (const y of [lo, hi]) teile.push(linie(l, v(s.sx, y), i === 0 ? "strahl" : "strich"));
-    });
+    // beide Lampen: durchgezogene Strahlen; welche Lampe, sagt die Nummer an der Lampe
+    for (const l of s.lampen) for (const y of intervall(l, s)) teile.push(linie(l, v(s.sx, y), "strahl"));
   }
   if (zeigt(p, "wohin") && t < 0.001) {
-    // gestrichelt: wohin die Lampen oder der Schirm gleich rücken (ohne zu zeigen, was dann geschieht)
+    // gepunktet: wohin die Lampen oder der Schirm gleich rücken (ohne zu zeigen, was dann geschieht)
     s.lampen.forEach((l, i) => {
       const ziel = v(p.nachLampeX || l.x, i === 1 && p.nachLampe2Y ? p.nachLampe2Y : l.y);
       if (Math.abs(ziel.x - l.x) + Math.abs(ziel.y - l.y) < 0.01) return;
       teile.push(linie(l, ziel, "hilfs"));
       teile.push({ art: "ellipse", c: ziel, rx: 0.7, ry: 0.7, fuellung: "strich" });
+      setze(teile, HOCH, 3, "danach", [
+        [v(ziel.x + 1.0, ziel.y + 0.6), "start"],
+        [v(ziel.x + 1.0, ziel.y - 1.6), "start"],
+        [v(ziel.x, ziel.y + 1.2), "middle"],
+        [v(ziel.x, ziel.y - 2.2), "middle"],
+      ]);
     });
     if (p.nachSchirmX) {
-      teile.push(linie(v(p.nachSchirmX, 0), v(p.nachSchirmX, HOCH - 0.2), "strich"));
+      teile.push(linie(v(p.nachSchirmX, 0), v(p.nachSchirmX, HOCH - 0.2), "hilfs"));
+      teile.push(text(v(p.nachSchirmX, HOCH + 0.5), "danach"));
       teile.push(linie(v(s.sx, 0.8), v(p.nachSchirmX, 0.8), "hilfs"));
     }
   }
@@ -326,7 +458,7 @@ function schatten(p: BoxProps, t: number): Zeichnung {
       teile.push({
         art: "pfad",
         punkte: [v(s.sx, a), v(s.sx + 1, a), v(s.sx + 1, c), v(s.sx, c)],
-        fuellung: "schraffur",
+        fuellung: "hell",
       });
     if (b.kern)
       teile.push({
@@ -350,6 +482,11 @@ function schatten(p: BoxProps, t: number): Zeichnung {
     P("Schirm", [
       [v(s.sx, HOCH + 0.5), "middle"],
       [v(s.sx + 1.6, 12.2), "start"],
+    ]);
+    P("Gegenstand", [
+      [v(s.gx, HOCH + 0.5), "middle"],
+      [mitte(v(s.gx + 0.8, s.bis + 0.8)), "start"],
+      [mitte(v(s.gx - 0.8, s.bis + 0.8)), "end"],
     ]);
     if (zeigt(p, "bereiche")) {
       const b = bereiche(s);
@@ -555,7 +692,7 @@ function nebel(p: BoxProps): Zeichnung {
   s.marken.forEach((m) => teile.push(kreis(m, 0.42, "leer")));
   // die Namen und Buchstaben suchen sich zuerst einen freien Platz, die Tröpfchen weichen ihnen aus
   const P = (name: string, kand: Kand[]) => setze(teile, 12, 0.5, name, kand);
-  P("Wand", [
+  P("Schirm", [
     [v(s.wandX - 0.6, 11.2), "end"],
     [v(s.wandX - 0.6, 9.9), "end"],
   ]);

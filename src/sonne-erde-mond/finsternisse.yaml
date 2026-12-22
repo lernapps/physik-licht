@@ -11,20 +11,20 @@ blocks:
         text: |
           Nach dieser Seite kannst du Sonnenfinsternis und Mondfinsternis erklären.
 
-          Du kennst Neumond und Vollmond ([Mondphasen](/sonne-erde-mond/mondphasen/)). Bei Neumond steht der Mond zwischen Sonne und Erde. Trotzdem gibt es nicht jeden Monat eine Sonnenfinsternis. Das obere Bild zeigt Sonne, Mond und Erde von oben, das untere von der Seite. Wähle Neumond und schiebe den Regler „Monate später“ Schritt für Schritt weiter. Achte auf den Mond im unteren Bild und auf den Satz darunter. Wiederhole das mit Vollmond.
+          Bei Neumond steht der Mond zwischen Sonne und Erde ([Mondphasen](/sonne-erde-mond/mondphasen/)). Trotzdem gibt es nicht jeden Monat eine Sonnenfinsternis. Das obere Bild zeigt Sonne, Mond und Erde von oben: Bei Neumond und Vollmond stehen sie dort immer in einer Reihe. Das untere Bild zeigt sie von der Seite. Der helle **Finsternis-Streifen** um die Erdbahnebene zeigt, wo der Mond liegen muss, damit ein Schatten trifft. Wähle unter „Stellung des Monds“ Neumond und schiebe den Regler „Monate später“ Schritt für Schritt weiter. Achte auf das untere Bild und den Satz darunter. Wiederhole das mit Vollmond.
       - type: vue-component
         id: finsternis-ausprobieren
         component: Mondbahn
         props:
-          name: Sonne, Mond und Erde von oben und von der Seite. Der Mond steht bei Neumond oder Vollmond. In der Seitenansicht liegt der Mond je nach Monat über, unter oder in der Linie von Sonne und Erde.
+          name: Sonne, Mond und Erde von oben und von der Seite. Der Mond steht bei Neumond oder Vollmond. In der Seitenansicht liegt der Mond je nach Monat über, unter oder im Finsternis-Streifen um die Erdbahnebene.
           ansicht: finsternis
           winkel: 0
           monate: 0
           stellbar: [stellung, monate]
           zeigen: [ergebnis]
         nojs: |
-          Die Mondbahn ist etwa 5° gegen die Erdbahnebene geneigt. Bei Neumond oder Vollmond stehen Sonne, Mond und Erde von oben in einer Reihe, aber von der Seite liegt der Mond meist über oder unter der Linie von Sonne und Erde.
-          Im Monat 0 liegt der Mond bei Neumond genau in der Linie: Sonnenfinsternis. Danach liegt er bei Neumond 1 bis 5 Monate später zu hoch oder zu tief. Nach 6 und nach 12 Monaten liegt er bei Neumond wieder in der Linie. Bei Vollmond gibt es eine Mondfinsternis nach 0, 5 und 11 Monaten.
+          Die Mondbahn ist etwa 5° gegen die Erdbahnebene geneigt. Bei Neumond oder Vollmond stehen Sonne, Mond und Erde von oben in einer Reihe, aber von der Seite liegt der Mond meist über oder unter der Erdbahnebene. Nur wenn er höchstens 1,5° darüber oder darunter steht (im Finsternis-Streifen), gibt es eine Finsternis. Ganz in den Kernschatten der Erde taucht der Vollmond nur bis etwa 1°; darüber streift er nur den Halbschatten und wird kaum dunkler.
+          Im Monat 0 liegt der Mond bei Neumond im Streifen: Sonnenfinsternis. 1 bis 5 Monate später liegt er bei Neumond darüber oder darunter. Nach 6 und nach 12 Monaten liegt er bei Neumond wieder im Streifen. Bei Vollmond gibt es eine Mondfinsternis nach 0, 5 und 11 Monaten.
   - type: section
     id: erklaerung
     title: Warum es Finsternisse gibt
@@ -33,45 +33,51 @@ blocks:
         text: |
           Bei einer **Sonnenfinsternis** steht der Mond bei Neumond zwischen Sonne und Erde. Sein Schatten fällt auf die Erde. Bei einer **Mondfinsternis** steht die Erde bei Vollmond zwischen Sonne und Mond. Der Mond läuft durch den Schatten der Erde.
 
-          Dazu müssen die drei auch in der Höhe in einer Linie stehen. Die Erde läuft in der **Erdbahnebene** um die Sonne. Die Mondbahn liegt etwa **5°** schief dazu. Darum liegt der Mond meist darüber oder darunter, und sein Schatten geht an der Erde vorbei. Nur in der Nähe der Stellen, an denen die schiefe Mondbahn durch die Erdbahnebene geht, liegt er in der Linie. Das passiert nur in zwei Zeiten im Jahr, im Abstand von etwa einem halben Jahr.
-      - type: definition
-        term: Finsternis
-        explanation: Ein Himmelskörper liegt im Schatten eines anderen. Sonne, Mond und Erde stehen dabei in einer Linie, von oben und von der Seite.
+          Die Erde läuft in der **Erdbahnebene** um die Sonne. Die Mondbahn liegt etwa **5°** schief dazu. Darum liegt der Mond meist darüber oder darunter, und der Schatten geht vorbei.
       - type: note
         title: Merke
         blocks:
           - type: text
             text: |
-              Sonnenfinsternis nur bei **Neumond**, Mondfinsternis nur bei **Vollmond**. Aber nicht bei jedem: Der Mond muss auch in der Höhe in der Linie liegen.
+              Sonnenfinsternis nur bei **Neumond**, Mondfinsternis nur bei **Vollmond**. Und nur, wenn der Mond dabei höchstens **1,5°** über oder unter der Erdbahnebene steht.
+      - type: text
+        text: |
+          Die Stellen, an denen die Mondbahn durch die Erdbahnebene geht, zeigen nur etwa **alle 6 Monate** zur Sonne. Nur dann gibt es Finsternisse. In jeder dieser **Finsternis-Zeiten** gibt es mindestens eine Sonnenfinsternis, meist auch eine Mondfinsternis zwei Wochen davor oder danach.
+
+          Ein Beispiel: Heute ist eine Sonnenfinsternis. Die nächste Finsternis-Zeit kommt nach 6 Monaten, die übernächste nach 12. In den nächsten 12 Monaten gibt es also mindestens zwei weitere Sonnenfinsternisse.
   - type: section
     id: ort
     title: Wo man die Finsternis sieht
     blocks:
       - type: text
         text: |
-          Der Mondschatten hat zwei Teile. Im **Kernschatten** verdeckt der Mond die Sonne ganz. Er ist sehr klein und wandert als schmaler Streifen über die Erde. Im größeren **Halbschatten** verdeckt der Mond nur einen Teil der Sonne. Verschiebe „Du“ und lies unter dem Bild ab, was du siehst.
+          Stell dir vor, du bist mitten am Tag draußen. Plötzlich wird es für ein paar Minuten fast so dunkel wie in der Nacht: eine Sonnenfinsternis.
+
+          Das Bild zeigt die Erde von der Sonne aus. Im dunklen **Kernschatten** des Monds verdeckt der Mond die Sonne ganz. Im hellgrauen **Halbschatten** verdeckt er sie nur zum Teil. Der gepunktete Kreis „danach“ zeigt, wo der Kernschatten ein paar Minuten später liegt: Er wandert geradeaus als schmaler Streifen über die Erde. Nur auf diesem Weg wird es ganz dunkel. Verschiebe „Du“ mit den Reglern „Dein Ort: nach links oder rechts“ und „Dein Ort: nach unten oder oben“.
       - type: vue-component
         id: sonnenort-ausprobieren
         component: Mondschatten
         props:
-          name: Die Erdscheibe von der Sonne aus gesehen. Ein kleiner Kernschatten liegt in der Mitte eines größeren Halbschattens.
+          name: Die Erdscheibe von der Sonne aus gesehen. Ein kleiner Kernschatten liegt in der Mitte eines größeren Halbschattens, daneben gepunktet sein Ort danach.
           ansicht: sonne
-          schattenX: 14
-          schattenY: -10
+          schattenX: -24
+          schattenY: -14
+          danachX: 6
+          danachY: -6
           stellbar: true
-          duX: 40
-          duY: 20
+          duX: 34
+          duY: 34
           ergebnis: true
         nojs: |
-          Die Erde von der Sonne aus gesehen. In einem kleinen Bereich liegt der Kernschatten des Monds. Dort ist die Sonne ganz verdeckt. Um ihn liegt der Halbschatten, etwa halb so breit wie die Erde. Dort ist die Sonne nur zum Teil verdeckt. Überall sonst auf der Tagseite sieht man keine Finsternis.
+          Die Erde von der Sonne aus gesehen. In einem kleinen Bereich liegt der Kernschatten des Monds. Dort ist die Sonne ganz verdeckt. Um ihn liegt der Halbschatten, etwa halb so breit wie die Erde. Dort ist die Sonne nur zum Teil verdeckt. Der Kernschatten wandert geradeaus nach rechts über die Erde, als schmaler Streifen. Überall sonst auf der Tagseite sieht man keine Finsternis.
       - type: text
         text: |
-          Eine Mondfinsternis sieht man dagegen von der ganzen Nachtseite der Erde, auf der der Mond über dem Horizont steht. Bewege „Du“ um die Erde.
+          Eine Mondfinsternis sieht man dagegen von der ganzen **Nachtseite** der Erde, der Seite weg von der Sonne: Dort steht der Mond über dem Horizont. Bewege „Du“ mit dem Regler „Dein Ort am Rand der Erde“ um die Erde.
       - type: vue-component
         id: mondort-ausprobieren
         component: Mondschatten
         props:
-          name: Die Erde von oben. Rechts hinter der Erde liegt der Mond im Erdschatten. Die Nachtseite der Erde ist schraffiert.
+          name: Die Erde von oben. Links die Sonne, rechts hinter der Erde der Mond im Erdschatten. Die Nachtseite der Erde ist dunkel.
           ansicht: mond
           stellbar: true
           duX: 0
@@ -87,14 +93,14 @@ blocks:
         component: MondAufgabe
         props:
           art: finsternis
-          frage: Sonne, Mond und Erde stehen von oben in einer Reihe. Welche Aussage passt zur Seitenansicht?
+          frage: Die Zeichnung zeigt vier Stellungen von der Seite, mit der Höhe des Monds über oder unter der Erdbahnebene. Was gibt es bei jeder Stellung? Wähle für jede eine Antwort.
         examples:
           accepted:
-            - { answer: tief, seed: 1 }
-            - { answer: tief, seed: 2 }
+            - { answer: "S-M-K-K", seed: 1 }
+            - { answer: "K-S-K-K", seed: 2 }
           rejected:
-            - { answer: sonne, seed: 1 }
-            - { answer: hoch, seed: 2 }
+            - { answer: "M-S-K-K", seed: 1 }
+            - { answer: "S-S-S-M", seed: 2 }
       - type: single-choice
         id: jeder-neumond
         text: "Mia sagt: „Bei jedem Neumond gibt es eine Sonnenfinsternis.“ Was stimmt?"
@@ -115,19 +121,35 @@ blocks:
         links:
           - title: Sonnenfinsternis (Wikipedia)
             url: "https://de.wikipedia.org/wiki/Sonnenfinsternis"
+      - type: generated
+        id: finsternisse-zaehlen
+        given:
+          e: { pick: 1, from: { data: mond-finsterniszeiten } }
+        task:
+          text: "Heute gibt es eine Sonnenfinsternis. Wie viele weitere Sonnenfinsternisse gibt es in den nächsten {{e.monate}} Monaten mindestens? Gib eine ganze Zahl an."
+        answer: { value: "e.anzahl", compare: { number: { format: integer } } }
+        mistakes:
+          - value: "e.monate"
+            message: Du hast bei jedem Neumond eine Sonnenfinsternis gezählt. Der Mond liegt aber meist über oder unter der Erdbahnebene.
+          - value: "2 * e.monate"
+            message: Du hast jeden Neumond und jeden Vollmond gezählt. Gefragt sind nur Sonnenfinsternisse, und nur in den Finsternis-Zeiten.
+        hint: Wie oft kommt eine Finsternis-Zeit? Zähle, wie viele davon in die Monate passen.
+        steps:
+          - "Etwa alle 6 Monate kommt eine Finsternis-Zeit, in jeder mindestens eine Sonnenfinsternis. Zähle, wie oft 6 Monate ganz in die {{e.monate}} Monate passen."
+          - "Das sind {{answer}} weitere Sonnenfinsternisse."
       - type: vue-component
         id: sonnenort-finden
         component: MondAufgabe
         props:
           art: sonnenort
-          frage: Bei einer Sonnenfinsternis liegt der Schatten des Monds auf der Erde.
+          frage: Der Schatten des Monds wandert von seinem Ort jetzt über „danach“ geradeaus weiter. An welchen Orten verdeckt der Mond ab jetzt die Sonne ganz? Kreuze alle an.
         examples:
           accepted:
-            - { answer: D, seed: 1 }
-            - { answer: A, seed: 2 }
+            - { answer: "C", seed: 1 }
+            - { answer: "A,D", seed: 2 }
           rejected:
-            - { answer: A, seed: 1 }
-            - { answer: B, seed: 2 }
+            - { answer: "A,C,D", seed: 1 }
+            - { answer: "A,B,D", seed: 2 }
       - type: multiple-choice
         id: mondfinsternis-aussagen
         text: Welche Aussagen über eine Mondfinsternis stimmen?
@@ -153,14 +175,14 @@ blocks:
         component: MondAufgabe
         props:
           art: mondort
-          frage: Bei einer Mondfinsternis liegt der Mond im Schatten der Erde.
+          frage: Der Mond steht ganz im Schatten der Erde. Die Nachtseite ist nicht eingezeichnet. Von wie vielen der vier Orte aus siehst du die Mondfinsternis?
         examples:
           accepted:
-            - { answer: 3, seed: 1 }
-            - { answer: 2, seed: 2 }
+            - { answer: 2, seed: 1 }
+            - { answer: 0, seed: 2 }
           rejected:
-            - { answer: 4, seed: 1 }
-            - { answer: 3, seed: 2 }
+            - { answer: 1, seed: 1 }
+            - { answer: 1, seed: 2 }
       - type: single-choice
         id: vollmond-ohne-finsternis
         text: In einer Nacht ist Vollmond, aber der Mond bleibt hell. Was ist der Grund?

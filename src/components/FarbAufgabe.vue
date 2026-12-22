@@ -4,7 +4,7 @@
 // Nach „Prüfen“ läuft das Licht in Echtzeit von der Lampe zum Ende, und das Ergebnis bleibt stehen.
 import { computed, ref, useId, watch } from "vue";
 import Farbbox from "./Farbbox.vue";
-import { generate } from "./FarbAufgabe.ts";
+import { generate, params } from "./FarbAufgabe.ts";
 import type { Answer } from "./FarbAufgabe.ts";
 
 const props = defineProps<{
@@ -21,16 +21,17 @@ const emit = defineEmits<{ answer: [Answer | undefined] }>();
 
 const gruppe = useId();
 const task = computed(() => generate(props.seed, props));
+/** Die Angaben der Zeichnung als Text für Bildschirmleser: dieselben Namen und Lagen, die Sehende ablesen, ohne Lösung. */
+const angaben = computed(() => String(params(task.value, props, "de")["angaben"] ?? ""));
 // nur gesetzte Felder an die Farbbox geben (optionale Props nehmen kein `undefined`)
 const boxProps = computed(() => {
-  const { koerper, koerperName, koerperDurch, sendet, ...rest } = task.value.szene;
+  const { koerper, koerperName, sendet, ...rest } = task.value.szene;
   return {
     ...rest,
     // fragt die Aufgabe nach dem gedrehten Prisma, zeigt die Zeichnung es erst nach „Prüfen“ so
     ...(props.checked && task.value.spitzeNach !== undefined && { spitze: task.value.spitzeNach }),
     ...(koerper !== undefined && { koerper }),
     ...(koerperName !== undefined && { koerperName }),
-    ...(koerperDurch !== undefined && { koerperDurch }),
     ...(sendet !== undefined && { sendet }),
   };
 });
@@ -57,10 +58,12 @@ const auswahl = (a: string) => {
   <div class="farb-aufgabe">
     <p>{{ frage }}</p>
     <p v-if="task.zusatz" class="zusatz">{{ task.zusatz }}</p>
+    <p class="nur-vorlesen">{{ angaben }}</p>
     <Farbbox
       v-bind="boxProps"
       :verdeckt="!checked"
       :verschluckt="art === 'anteil'"
+      :namen="task.namen"
       :ohne-knopf="true"
       :abspielen="abspielen"
     />
@@ -81,6 +84,15 @@ const auswahl = (a: string) => {
 }
 .farb-aufgabe p {
   margin: 0;
+}
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .zusatz {
   font-weight: 700;

@@ -1,110 +1,165 @@
 # Dinge für „Lichtquelle oder beleuchteter Körper?“. Die Namen verraten die Antwort nicht (kein „leuchtet“, kein „im Licht von …“).
+# q: 1 für Lichtquelle, 0 für beleuchteten Körper (zum Zählen). h: 1, wenn es hell wirkt (für den naiven Löser).
 # hell: wirkt auf den ersten Blick hell oder leuchtend. Der naive Löser rät „hell = Lichtquelle“. Grenzfälle: Mond, Spiegel, Reflektor.
 - name: die Sonne
   art: Lichtquelle
+  q: 1
   hell: true
+  h: 1
   grund: Die Sonne erzeugt ihr Licht selbst.
 - name: einen Blitz am Himmel
   art: Lichtquelle
+  q: 1
   hell: true
+  h: 1
   grund: Der Blitz erzeugt sein Licht selbst.
 - name: das Display eines Handys, das gerade klingelt
   art: Lichtquelle
+  q: 1
   hell: true
+  h: 1
   grund: Das Display erzeugt sein Licht selbst.
 - name: ein Glühwürmchen
   art: Lichtquelle
+  q: 1
   hell: false
+  h: 0
   grund: Das Glühwürmchen erzeugt sein Licht selbst, auch wenn es schwach ist.
 - name: Holzkohle, die im Grill glimmt
   art: Lichtquelle
+  q: 1
   hell: false
+  h: 0
   grund: Die glühende Kohle sendet selbst Licht aus.
 - name: eine Herdplatte, die rot glüht
   art: Lichtquelle
+  q: 1
   hell: false
+  h: 0
   grund: Die heiße Platte sendet selbst Licht aus, auch wenn es nur schwach rot ist.
 - name: eine rote Diode am Ladegerät
   art: Lichtquelle
+  q: 1
   hell: false
+  h: 0
   grund: Die Diode erzeugt ihr Licht selbst.
 - name: einen Stern am Nachthimmel
   art: Lichtquelle
+  q: 1
   hell: false
+  h: 0
   grund: Ein Stern erzeugt sein Licht selbst. Er ist nur sehr weit weg.
 - name: einen Anglerfisch in der Tiefsee
   art: Lichtquelle
+  q: 1
   hell: false
+  h: 0
   grund: Der Fisch erzeugt Licht an seiner Angel selbst. Es ist nur sehr schwach.
 - name: den glühenden Draht in einer Glühbirne
   art: Lichtquelle
+  q: 1
   hell: false
+  h: 0
   grund: Der heiße Draht sendet selbst Licht aus.
 - name: eine Wunderkerze
   art: Lichtquelle
+  q: 1
   hell: false
+  h: 0
   grund: Die Funken der Wunderkerze erzeugen ihr Licht selbst.
 - name: das Feuer eines Lagerfeuers
   art: Lichtquelle
+  q: 1
   hell: false
+  h: 0
   grund: Die Flammen erzeugen ihr Licht selbst.
 - name: ein Polarlicht
   art: Lichtquelle
+  q: 1
   hell: false
+  h: 0
   grund: Das Polarlicht erzeugt sein Licht selbst, hoch in der Luft.
 - name: den Mond
   art: beleuchteter Körper
+  q: 0
   hell: true
+  h: 1
   grund: Der Mond wirft das Licht der Sonne zurück.
 - name: einen Spiegel
   art: beleuchteter Körper
+  q: 0
   hell: true
+  h: 1
   grund: Der Spiegel wirft Licht zurück. Er erzeugt keins.
 - name: den Reflektor am Fahrrad
   art: beleuchteter Körper
+  q: 0
   hell: true
+  h: 1
   grund: Der Reflektor wirft Licht zurück. Er erzeugt keins.
 - name: ein Katzenauge am Straßenrand
   art: beleuchteter Körper
+  q: 0
   hell: true
+  h: 1
   grund: Das Katzenauge wirft das Licht der Scheinwerfer zurück. Es erzeugt keins.
 - name: den Planeten Venus
   art: beleuchteter Körper
+  q: 0
   hell: true
+  h: 1
   grund: Die Venus wirft das Licht der Sonne zurück.
 - name: den Planeten Mars
   art: beleuchteter Körper
+  q: 0
   hell: true
+  h: 1
   grund: Der Mars wirft das Licht der Sonne zurück.
 - name: frisch gefallenen Schnee
   art: beleuchteter Körper
+  q: 0
   hell: true
+  h: 1
   grund: Der Schnee wirft das Licht der Sonne zurück.
 - name: einen Diamanten
   art: beleuchteter Körper
+  q: 0
   hell: true
+  h: 1
   grund: Der Diamant wirft Licht zurück. Er erzeugt keins.
 - name: eine weiße Wolke
   art: beleuchteter Körper
+  q: 0
   hell: true
+  h: 1
   grund: Die Wolke wirft das Licht der Sonne zurück.
 - name: ein Verkehrsschild
   art: beleuchteter Körper
+  q: 0
   hell: true
+  h: 1
   grund: Das Schild wirft Licht zurück. Es erzeugt keins.
 - name: eine glänzende Christbaumkugel
   art: beleuchteter Körper
+  q: 0
   hell: true
+  h: 1
   grund: Die Kugel wirft Licht zurück. Sie erzeugt keins.
 - name: einen Tautropfen auf einem Blatt
   art: beleuchteter Körper
+  q: 0
   hell: true
+  h: 1
   grund: Der Tropfen lenkt Licht um und wirft Licht zurück. Er erzeugt keins.
 - name: die Erde, vom Weltraum aus gesehen
   art: beleuchteter Körper
+  q: 0
   hell: true
+  h: 1
   grund: Die Erde wirft das Licht der Sonne zurück.
 - name: eine weiße Hauswand
   art: beleuchteter Körper
+  q: 0
   hell: true
+  h: 1
   grund: Die Wand wirft Licht zurück. Sie erzeugt keins.

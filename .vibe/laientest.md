@@ -66,3 +66,76 @@ Bleibt (Modellvereinfachungen und Umfang): das reduzierte Auge mit 24 mm Länge 
 ## Nicht geprüft
 
 Safari und Firefox, Bildschirmleser und Tastaturbedienung von Hand, Lehrplan und Schulbuch eines Bundeslands.
+
+## Runde 2 der Überarbeitung (Issue #2, Branch `runde-2`)
+
+Prüfer: frische Sub-Agenten ohne Kenntnis der Absicht und der Lösungen, nur Browser (Brief der Vorlage `lernapps-learner-check`). Erst die Übung ohne die Seite (5 Aufgabennummern je Übung), dann die Seite lesen.
+
+### Kapitel 1, Musterseite `geradlinige-lichtausbreitung` (Laie Klasse 5, 360 und 1280 px)
+
+Ohne die Seite im ersten Versuch richtig (vor den Korrekturen):
+
+| Übung | Richtig | Weg | Entscheidung |
+|---|---|---|---|
+| `fleck-marke` (ferner Schirm hinter der Bruchstelle) | 0 von 5 | Lineal über die Bruchstelle | bleibt; nach dem Lesen 5 von 5 |
+| `fleck-hoehe` (Lampe einstellen, Umkehraufgabe) | 1 von 5 | Lineal, einmal geraten | bleibt; nach dem Lesen 5 von 5 |
+| `loecher-ausrichten` | 5 von 5 | Lineal von der Lampe durch Loch 1 bis Blende 2 (Blende 2 stand vor der Bruchstelle) | behoben: Blende 2 und 3 stehen jetzt beide hinter der Bruchstelle |
+| `lampe-hoeher` | 1 von 1 | Alltag („Taschenlampe zeigt nach unten“), Option mit „Gerade“ | ersetzt: Vorhersage „Blende näher an die Lampe“, Optionen gleich gebaut |
+| `toms-zeichnung` | 1 von 1 | Abzählen der Zahlen im Text | ersetzt: Fehler finden mit der Bruchstelle (Lineal über die Lücke), keine Zahlen |
+
+Weitere Funde, behoben: Lineal-Häkchen ohne Wirkung (entfernt), Fächerlinien unerklärt, Einstieg zeigt das Ergebnis vor der Vorhersage (jetzt erst „Was glaubst du?“), Beispiel der Bruchstelle stand schon eingestellt (startet jetzt anders), „≈“ statt „//“, Höhen zwischen Gitterlinien zu schätzen (Höhen von Lampe, Löchern, Marken und Ziel stehen jetzt an der Zeichnung, Orte hinter der Bruchstelle unter der Bank), Skalenzahlen stießen an die Bruchstriche und „cm“, „Fleck“ lag auf einer Marke, Legende brach um („Deine Antwort“), Rückmeldungen sprachen vom Lineal, obwohl keins benutzt wurde, „Verhältnis“ und „Merkregel“ (jetzt „Regel im Kasten „Merke““), Namen fehlten nach falscher Antwort.
+
+Nicht übernommen: Schrift in den Zeichnungen „8–9 px“ (gemessen: Textkasten 14 px bei 360 px, Schriftgröße etwa 11,4 px); „Worum geht es?“ nennt die ganze App (Text der Vorlage); grauer „Prüfen“-Knopf nach Fehler (Vorlage).
+
+### Fachprüfung Kapitel 1 (Musterseite)
+
+Rechnungen, Strahlen über die Bruchstelle und Lösungen nachgemessen: stimmen. Behoben: Loch zu groß (ein ganzes Bündel traf mehrere Marken; jetzt winziges Loch, Lampe als Punkt, im Text als Modell benannt), „Strahl“ gegen „Lichtbündel“ klargestellt, „das Licht fällt“ ersetzt durch „die Höhe nimmt ab“ / „läuft schräg nach unten“, Lösungen der Marken folgten einem Fünfertakt (jetzt gemischt), Reihenfolge der Übung von leicht zu schwer, Wikipedia-Links für Klasse 5 entfernt. Bleibt: Die Merkregel ist eine proportionale Zuordnung; alle Zahlen gehen glatt auf (Vielfache), die Rechnung bleibt in Klasse 5 und 6 machbar.
+
+### Kapitel 2 bis 5 (je ein fremder Laientest nach der Überarbeitung, vor den Korrekturen)
+
+Je Kapitel ein frischer Sub-Agent (Klasse 7 bzw. 8), erst die Übung ohne die Seite (5 Nummern je Übung), dann die Seite.
+
+| Kapitel | Ohne die Seite im ersten Versuch gelöst | Wichtigste weitere Funde |
+|---|---|---|
+| 2 Sonne, Erde, Mond | `marke-stellen` 5/5 (Tag-/Nachthälfte der Erde zeigt die Sonne), `phase-nach-tagen` 5/5 (Reihenfolge stand in den Optionen, mit 30 Tagen gezählt), `finsternis-erkennen` 5/5 (Zeichnung lesen), `mondort-zaehlen` 5/5 (Alltag: Mond nachts), `sonnenort-finden` 4/5; Einzelfragen zum Erdschatten, Halbmond links, jeder Neumond, Mondfinsternis | Vorlesetext von `mondort-zaehlen` gespiegelt (Bildschirmleser bekamen eine andere Lösung); Optionen von `finsternis-erkennen` bei 360 px ineinander; Beschriftungen überlappen oder sind abgeschnitten; „Dreiviertel“ in zwei Bedeutungen; „Echtzeit“ ohne Ablauf |
+| 3 Spiegel und Brechung | `tim-fehler` (Ausschließen), `winkel-ablesen` 3/5 (Geometrie), `messreihe-pruefen` 3/5 | Zahl mit Gradzeichen galt als leer; Rückmeldungen passten nicht (unvollständig als falsche Regel, „genau umgekehrt“, „senkrecht“); Alpha unerklärt; Beschriftungen an falschem Spiegel; Grenzfall 42° |
+| 4 Linsen und Auge | `bildpunkt-lage` 4/5 (F ablesen), `brille-waehlen` 4/5 (Wortbedeutung Sammel/Zerstreuung), Frage Jan | Nach FALSCHER Antwort zeigten `weg-hinter-linse` und `halbe-linse` die Lösung; Rückmeldungen nannten den falschen Teil; Konstruktion ohne Zeichenwerkzeug auf ein halbes Kästchen genau; Strahlen aus dem Bild, Ziffern übereinander |
+| 5 Farben | `vorgang-zuordnen` 5/5 (Wortgefühl und Zeilen „lässt durch/wirft zurück“), `filterkette` 5/5 (Malkasten-Mischen ist hier wie Filter), Einzelfragen durch Ausschließen | Gedrehtes Prisma vor „Prüfen“ ungedreht gezeichnet; zwei falsche Rückmeldungen (Gelb, Grün fehlt); Zeile „wirft zurück“ zeigt Körperfarbe statt Ergebnis; Auswahlfeld 1280 px abgeschnitten |
+
+Gemessen statt geschätzt: Die Prüfer meldeten 7–9 px Schrift in den Zeichnungen. Gemessen bei 360 px (berechnete Schriftgröße mal Maßstab des SVG): auf allen Seiten mindestens 11 px, einzig „Sonne“ auf `finsternisse` 10,2 px (wird behoben).
+
+Behoben sofort (Kapitel 3, von mir): Gradzeichen, Minuszeichen U+2212 und „+“ in der Zahleingabe; Rückmeldungen zu unvollständiger Auswahl, „genau umgekehrt“ entfernt, „lenkt um 90°“; Alpha erklärt; „Bei welchem Strahl gibt es Totalreflexion?“. Die übrigen Funde gehen an die Kapitel-Agenten zurück; Ergebnis und bewusste Reste stehen unten.
+
+### Nach den Korrekturen: was bewusst bleibt (je Aufgabe begründet)
+
+| Aufgabe | Rest | Grund |
+|---|---|---|
+| Kap. 1 `lampe-hoeher`, `toms-zeichnung` u. a. Einzelfragen | Nachdenken über Geraden führt ans Ziel | Gerade Ausbreitung ist der Baustein; die Optionen sind Fehlvorstellungen der Stufe, die Bruchstelle braucht die Merke-Regel |
+| Kap. 2 `marke-stellen`, `scheibe-vorhersagen` | 64 statt 67 Aufgaben; Neu- und Vollmond aus dem Alltag | 8 Phasen × 8 Sonnenrichtungen; rechts hell und gegen den Uhrzeigersinn braucht die Seite (naiver Löser „gespiegelt“ 73 % falsch) |
+| Kap. 2 `mondort-zaehlen` | „Mond sieht man nachts“ hilft | Der Gedanke der Seite selbst; die Aufgabe prüft die Fehlvorstellung „schmaler Streifen wie bei der Sonnenfinsternis“, die Nachtseite ist nicht gezeichnet |
+| Kap. 3 `tim-fehler` | Wer nur „Einfallswinkel = Ausfallswinkel“ kennt, rät 50 % | Vier gleich gebaute Winkelpaare; zwischen den zwei gleichen entscheidet nur „vom Lot“ |
+| Kap. 3 `winkel-ablesen`, Fall „Winkel zwischen den Strahlen“ | Halbieren trifft | Nur wer vom Lot misst; wer von der Fläche misst, bekommt eine eigene Rückmeldung |
+| Kap. 3 Grenzwinkel Diamant | in der Tabelle 25° statt 24° | Modell n = 2,4 gibt 24,6°; „ab dem Grenzwinkel“ soll in Zeichnung und Tabelle gleich gelten (Literatur: etwa 24,4°) |
+| Kap. 4 `brille-waehlen`, Frage Jan | Wortbedeutung Sammel/Zerstreuung hilft teilweise | Die Lage des Bildpunkts liest man nur über F gegen Netzhaut ab; naive Löser ≥ 70 % falsch |
+| Kap. 4 `bildhoehe` | 43 verschiedene Zeichnungen (67 Aufgaben über die Höhenauswahl) | Kästchengitter: g und f ganz oder halb, Bild im Bild |
+| Kap. 5 `prisma-reihenfolge` 8, `spektrumfilter` 20, `vorgang-zuordnen` 26, `koerper-im-licht` 48, `karte-im-spektrum` 34 verschiedene Aufgaben | unter 67 | Modell mit drei Stellen (Grün immer in der Mitte), vier Lampen, zwei Lagen; mehr Fälle bringen Regenbogen- oder Wortgefühl-Löser über 30 % |
+| Kap. 5 Prisma | „immer umgekehrt zum Regenbogen“ trifft oft | Folgt daraus, dass „Rot oben“ höchstens 30 % treffen darf; der Gedanke der Seite (Ablenkung zur Basis) entscheidet über die Lage |
+| Generierte Zahlenfelder (`tage-bis-phase`, `baum-netzhaut`) | Einheit rutscht bei 360 px unter das Feld | Layout der Vorlage (`generated`, `unit`), an den Orchestrator gemeldet |
+| Textmenge | Hinweise „über 350 Wörter“ auf mehreren Seiten | Geschichte, Bedienung und durchgerechnetes Beispiel sind verlangt; nur Hinweis |
+
+Nicht mehr geprüft: ein zweiter fremder Laientest nach diesen Korrekturen (Vorgabe: höchstens einer je Kapitel). Die Korrekturen sind durch Tests (naive Löser, feste Antwort, Pools, Vorlesetext gegen Zeichnung) und Bildschirmfotos bei 360 px abgesichert.
+
+### Fachprüfung Kapitel 2 bis 5 (ein frischer Sub-Agent, je Übung mindestens 6 Aufgaben nachgerechnet)
+
+Breit geprüft (Nr. 1–40 bzw. 1–60): `schattengroesse`, `brechungswinkel-vergleich`, `weg-an-der-grenze`, `total-ja-nein`, `faser-hoechstwinkel`, `bildhoehe`, `schirm-vorhersagen`. Ergebnis: **keine falsche Lösung**. Tabellenwerte der Grenzwinkel (49°, 42°, 24°) und die genauen Werte (48,6°, 41,8°, 24,4°) geben in keiner Aufgabe verschiedene Antworten; Diamant steht wieder mit 24° in der Tabelle (Modell n = 2,42).
+
+Behoben:
+- Vorlesetext von `linse-nachstellen` nannte den Startwert falsch (5,5 statt 9 Kästchen).
+- Mondfinsternis bei 1,2° über der Ebene: Der Vollmond streift dort nur den Halbschatten. Bei Vollmond liegen die Höhen „in der Linie“ jetzt bis 1°, die Seite sagt das in einem Satz.
+- Mehrdeutige Rundung bei `schirm-vorhersagen` (z. B. b = 4,29: 4 und 4,5 beide vertretbar) und `linse-nachstellen`: nur Fälle, deren genauer Wert höchstens 0,15 Kästchen neben der Reglerstellung liegt.
+- `finsternisse-zaehlen`: keine Vielfachen von 6 Monaten mehr (dort war „etwa alle 6 Monate“ mehrdeutig); Antworten 0 bis 4, keine über 30 %.
+- Rückmeldungen, die die Lösung verrieten (`lot-senkrecht` D, `tim-fehler` B und C, `diamant-funkelt` C, `regenbogen-prisma` D, `stab-im-wasser` C, `muenze-im-becher` A): nennen jetzt den Gedanken, nicht die Gegenantwort.
+- `modell-grenze`: zwei Optionen gehörten zum Modell der drei Anteile; jetzt reine Strahlenfragen.
+- „Reflexion wie ein Spiegel“ für farbige Körper und „eine Malfarbe verschluckt nur“ präzisiert.
+
+Anteil der Übungen über das Wiederholen hinaus: je Seite 6/7 bis 8/8. Bleibt: Das Auge rechnet im Modell mit 24 mm Bildweite (Linse vorne), echte Netzhautbilder sind kleiner; die Seite nennt es Modell.

@@ -9,11 +9,19 @@ const render = async (props: Record<string, unknown>) => {
   return renderToString(createSSRApp(Mondscheibe, props));
 };
 
-test("die Scheibe beschreibt sich für Bildschirmleser und rendert ohne Farbe", async () => {
+test("die Scheibe beschreibt sich mit den Wörtern der Tabelle, ohne Prozent und ohne eigene Farbe", async () => {
   const html = await render({ winkel: 90, groesse: 80 });
-  expect(html).toContain("rechts hell");
-  expect(html).toContain("50 Prozent");
+  expect(html).toContain("halb, rechts hell");
+  expect(html).not.toContain("Prozent");
   expect(html).not.toMatch(/#[0-9a-f]{3,6}/i);
+  expect(await render({ winkel: 45, groesse: 80 })).toContain("schmal, rechts hell");
+  expect(await render({ winkel: 225, groesse: 80 })).toContain("fast voll, links hell");
+});
+
+test("die dunkle Hälfte ist dunkel gefüllt, nicht schraffiert", async () => {
+  const html = await render({ winkel: 90, groesse: 80 });
+  expect(html).toContain('class="dunkel"');
+  expect(html).not.toContain("pattern");
 });
 
 test("Neumond ist ganz dunkel, Vollmond ganz hell, letztes Viertel links hell", async () => {

@@ -18,6 +18,7 @@ const dateien = import.meta.glob(["./naiv/*.ts", "!./naiv/_*.ts", "!./naiv/typ.t
 const NAIV: Record<string, Naiv> = Object.assign({}, ...Object.values(dateien));
 
 const SCHWELLE = 0.7;
+const SCHWELLE_FEST = 0.3;
 const SEEDS = Array.from({ length: 67 }, (_, i) => i + 1);
 
 // @ts-expect-error -- vp check kennt import.meta.glob nicht; Vite ersetzt den Aufruf beim Testlauf
@@ -71,5 +72,34 @@ for (const block of alle) {
       if (naiv(werte) !== richtig) falsch++;
     }
     expect(falsch / SEEDS.length).toBeGreaterThanOrEqual(SCHWELLE);
+  });
+}
+
+// Runde 2: keine feste Antwort und nicht „die größte Zahl der Aufgabe“ trifft bei mehr als 30 % der Seeds
+for (const block of alle) {
+  test(`${String(block.id)}: keine feste Antwort und nicht die größte Zahl trifft mehr als 30 %`, () => {
+    const aufgaben = SEEDS.map((seed) => {
+      const task = generate(
+        block as unknown as Parameters<typeof generate>[0],
+        seed,
+        daten as unknown as Parameters<typeof generate>[2],
+      );
+      const werte = einfach(task.values) as Record<string, Wert>;
+      // die Zahlen, die im Aufgabentext stehen (Platzhalter eingesetzt)
+      const text = String((block.task as { text: string }).text).replace(/\{\{([\w.]+)\}\}/g, (_, pfad: string) => {
+        let w: unknown = werte;
+        for (const teil of pfad.split(".")) w = (w as Record<string, unknown> | undefined)?.[teil];
+        return String(w);
+      });
+      const zahlen = (text.match(/-?\d+(?:[.,]\d+)?/g) ?? []).map((z) => Number(z.replace(",", ".")));
+      return { richtig: JSON.stringify(einfach(task.answer)), zahlen };
+    });
+    const zaehle = new Map<string, number>();
+    for (const a of aufgaben) zaehle.set(a.richtig, (zaehle.get(a.richtig) ?? 0) + 1);
+    expect(Math.max(...zaehle.values()) / SEEDS.length).toBeLessThanOrEqual(SCHWELLE_FEST);
+    const groesste = aufgaben.filter(
+      (a) => a.zahlen.length > 0 && JSON.stringify(Math.max(...a.zahlen)) === a.richtig,
+    ).length;
+    expect(groesste / SEEDS.length).toBeLessThanOrEqual(SCHWELLE_FEST);
   });
 }

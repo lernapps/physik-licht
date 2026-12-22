@@ -6,6 +6,7 @@ import {
   generate,
   mistakes,
   naiv,
+  naivAlle,
   params,
   reason,
   show,
@@ -13,11 +14,12 @@ import {
   template,
   wrong,
 } from "./SchattenAufgabe.ts";
-import type { Art } from "./SchattenAufgabe.ts";
+import type { Answer, Art } from "./SchattenAufgabe.ts";
+import { besteKonstante, trifft, verschieden } from "./NaivPruefung.ts";
 import { breiten, klasse, schattenSzene, siehtBall } from "./Schatten.ts";
 import { RAND_OBEN, SCHRIFT, textRect, zeichne } from "./SchattenZeichnung.ts";
 
-const ARTEN: Art[] = ["fleck", "ausrichten", "weg", "augen", "punkte", "aenderung", "blickpunkte", "nebel"];
+const ARTEN: Art[] = ["fleck", "lampe", "ausrichten", "weg", "augen", "punkte", "aenderung", "blickpunkte", "nebel"];
 const seeds = Array.from({ length: 67 }, (_, i) => i + 1);
 const props = (art: Art) => ({ art, frage: "Frage?" });
 
@@ -197,7 +199,8 @@ test("aenderung: alle sechs Änderungen kommen vor, die Lösung folgt aus den Br
         schirmX: task.danach.nachSchirmX ?? box.schirmX ?? 20,
       }),
     );
-    expect(task.richtig).toBe(`${nach.kern < vor.kern ? "k" : "g"}${nach.halb < vor.halb ? "k" : "g"}`);
+    const kern = Math.abs(nach.kern - vor.kern) < 1e-6 ? "n" : nach.kern < vor.kern ? "k" : "g";
+    expect(task.richtig).toBe(`${kern}${nach.halb < vor.halb ? "k" : "g"}`);
   }
   expect(faelle.size).toBe(6);
 });
@@ -271,4 +274,41 @@ test("nebel: keine Marke deckt eine andere zu", () => {
 
 test("ausrichten: der Regler startet bei 6 cm, das ist nie die Lösung", () => {
   for (const seed of seeds) expect(generate(seed, props("ausrichten")).richtig).not.toBe(6);
+});
+
+// Runde 2: mehrere naive Löser, keine konstante Antwort, nicht „die größte Zahl“, genug verschiedene Aufgaben
+const RUNDE2: Art[] = ["fleck", "lampe", "ausrichten", "weg", "aenderung"];
+for (const art of RUNDE2) {
+  const aufgaben = seeds.map((seed) => generate(seed, props(art)));
+  test(`${art}: jeder naive Löser liegt bei mindestens 70 % falsch`, () => {
+    const anzahl = naivAlle(aufgaben[0]!).length;
+    for (let i = 0; i < anzahl; i++)
+      expect(
+        trifft(aufgaben, check, (t) => naivAlle(t)[i]),
+        `Löser ${i}`,
+      ).toBeLessThanOrEqual(0.3);
+  });
+  test(`${art}: keine feste Antwort und nicht die größte Zahl trifft mehr als 30 %`, () => {
+    expect(besteKonstante(aufgaben, check, solution)).toBeLessThanOrEqual(0.3);
+    const groesste = (t: (typeof aufgaben)[number]): Answer =>
+      t.eingabe === "wahl"
+        ? (t.optionen[t.optionen.length - 1]?.wert ?? "A")
+        : Math.max(
+            ...[
+              t.boxen[0]?.lochY,
+              t.boxen[0]?.loch3Y,
+              t.boxen[0]?.zielY,
+              art === "ausrichten" ? t.boxen[0]?.lampeY : 0,
+            ].filter((x): x is number => x !== undefined),
+          );
+    expect(trifft(aufgaben, check, groesste)).toBeLessThanOrEqual(0.3);
+  });
+  test(`${art}: mindestens 67 verschiedene Aufgaben`, () => {
+    expect(verschieden(aufgaben, (t) => [t.boxen, t.danach, t.lage])).toBe(67);
+  });
+}
+
+test("lampe und ausrichten: der Regler startet nie auf der Lösung", () => {
+  for (const art of ["lampe", "ausrichten"] as Art[])
+    for (const seed of seeds) expect(generate(seed, props(art)).richtig).not.toBe(6);
 });

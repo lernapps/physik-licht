@@ -1,7 +1,9 @@
-# Die sechs Filter der Farbbox: welche Anteile (1: wird durchgelassen, 0: nicht) ein Filter durchlässt.
-- { name: Rotfilter, text: "nur Rot", r: 1, g: 0, b: 0 }
-- { name: Grünfilter, text: "nur Grün", r: 0, g: 1, b: 0 }
-- { name: Blaufilter, text: "nur Blau", r: 0, g: 0, b: 1 }
-- { name: Gelbfilter, text: "Rot und Grün", r: 1, g: 1, b: 0 }
-- { name: Türkisfilter, text: "Grün und Blau", r: 0, g: 1, b: 1 }
-- { name: Magentafilter, text: "Rot und Blau", r: 1, g: 0, b: 1 }
+# Die Filter der Farbbox: welche Anteile (1: wird durchgelassen, 0: nicht) ein Filter durchlässt; die klare Scheibe lässt alle durch.
+# farbe: wie der Filter heißt, wenn die Aufgabe nur die Farbe nennt (Tabelle „Farben aus Anteilen“ auf der Seite).
+- { name: Rotfilter, farbe: rot, text: "nur Rot", r: 1, g: 0, b: 0 }
+- { name: Grünfilter, farbe: grün, text: "nur Grün", r: 0, g: 1, b: 0 }
+- { name: Blaufilter, farbe: blau, text: "nur Blau", r: 0, g: 0, b: 1 }
+- { name: Gelbfilter, farbe: gelb, text: "Rot und Grün", r: 1, g: 1, b: 0 }
+- { name: Türkisfilter, farbe: türkis, text: "Grün und Blau", r: 0, g: 1, b: 1 }
+- { name: Magentafilter, farbe: magenta, text: "Rot und Blau", r: 1, g: 0, b: 1 }
+- { name: klare Scheibe, farbe: klar, text: "Rot, Grün und Blau", r: 1, g: 1, b: 1 }

@@ -68,7 +68,7 @@ export const lesen = (text: string): number => Number(text.trim().replace(",", "
 // Gesetze
 
 /** Brechzahlen der Stoffe (gerundet, für die Klassenstufe). */
-export const STOFF = { luft: 1, wasser: 1.33, glas: 1.5, diamant: 2.4 } as const;
+export const STOFF = { luft: 1, wasser: 1.33, glas: 1.5, diamant: 2.42 } as const;
 export type Stoff = keyof typeof STOFF;
 export const STOFFNAME: Record<Stoff, string> = { luft: "Luft", wasser: "Wasser", glas: "Glas", diamant: "Diamant" };
 

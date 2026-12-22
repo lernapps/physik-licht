@@ -2,13 +2,11 @@
 // Die Lichtbox: eine Anzeige zum Ausprobieren. Draufsicht auf ein Brett mit Raster, eine Lampe mit Strahl und je nach
 // `art` ein Spiegel, eine Grenzfläche oder ein Glasblock, oder eine Glasfaser. Was Lernende ändern dürfen, steht in
 // `stellbar`. Die Strahlen kommen aus `verfolge` (Licht.ts), dieselbe Rechnung, mit der die Aufgaben prüfen.
-import { computed, ref } from "vue";
+import { computed, ref, useId } from "vue";
 import LichtZeichnung from "./LichtZeichnung.vue";
 import { STOFFNAME, zahl } from "./Licht.ts";
 import {
-  BL,
   blockBild,
-  blockRechnung,
   grenzeBild,
   grenzeRechnung,
   leiterBild,
@@ -40,6 +38,8 @@ const props = defineProps<{
   achse?: number;
 }>();
 
+// Eigene ids je Lichtbox: zwei Lichtboxen auf einer Seite teilen kein Feld
+const id = useId();
 const st = (k: "spiegel" | "einfall" | "stoff" | "richtung") => (props.stellbar ?? []).includes(k);
 const lot = ref(props.lot ?? 0);
 const einfall = ref(props.einfall ?? (props.block ? 25 : 40));
@@ -78,7 +78,8 @@ const zeichnung = computed(() => {
       einfall: einfall.value,
       winkel: true,
     });
-  return leiterBild({ stoff: stoff.value, achse: achse.value, aus: "ganz", winkelZahlen: true, lot: true });
+  // der Lichtleiter ist eine Faser aus Glas (so definiert ihn die Seite)
+  return leiterBild({ stoff: "glas", achse: achse.value, aus: "ganz", winkelZahlen: true, lot: true });
 });
 
 const ergebnis = computed(() => {
@@ -90,13 +91,11 @@ const ergebnis = computed(() => {
       Math.abs(r.aus) <= 90
         ? `zeigt auf die Skala bei ${zahl(Math.abs(r.aus), 0)}° ${r.aus < 0 ? "links" : "rechts"}`
         : `läuft schräg nach unten ${r.aus < 0 ? "links" : "rechts"}, an der Skala vorbei`;
-    return `Einfallswinkel ${r.einfall}°, Ausfallswinkel ${r.einfall}°. Der zurückgeworfene Strahl ${wo}.`;
+    // die Wörter Einfalls- und Ausfallswinkel führt erst der Text nach der Lichtbox ein
+    return `Winkel zum Lot: ${r.einfall}° vor dem Spiegel, ${r.einfall}° nach dem Spiegel. Der zurückgeworfene Strahl ${wo}.`;
   }
   if (props.art === "glas" && props.block) {
-    const r = blockRechnung({ stoff: stoff.value, dicke: 5, winkel: einfall.value, vorzeichen: -1, hoehe: 8 });
-    const gerade = 8 - Math.tan((einfall.value * Math.PI) / 180) * (BL.rand - BL.links);
-    const versatz = Math.abs(gerade - (r.punkte[r.punkte.length - 1] as { y: number }).y);
-    return `Der Strahl kommt parallel zum einfallenden Strahl wieder heraus, aber um ${zahl(versatz, 1)} Kästchen verschoben (gepunktet: der Weg ohne Block).`;
+    return "Der Strahl kommt parallel zum einfallenden Strahl wieder heraus, aber zur Seite verschoben (gepunktet: der Weg ohne Block).";
   }
   if (props.art === "glas") {
     const r = grenzeRechnung("luft", stoff.value, innen.value ? "unten" : "oben", einfall.value);
@@ -107,7 +106,7 @@ const ergebnis = computed(() => {
       return "Einfallswinkel 0°, Brechungswinkel 0°. Der Strahl trifft senkrecht auf die Grenze und knickt nicht ab.";
     return `Einfallswinkel ${Math.round(einfall.value)}°, Brechungswinkel ${brech}°. Der Strahl wird ${brech < einfall.value ? "zum Lot hin" : "vom Lot weg"} gebrochen.`;
   }
-  const r = leiterRechnung({ stoff: stoff.value, achse: achse.value });
+  const r = leiterRechnung({ stoff: "glas", achse: achse.value });
   return r.bleibt
     ? `Winkel zum Lot an der Wand: ${r.einfall}°. Der Strahl wird ganz zurückgeworfen und bleibt in der Faser.`
     : `Winkel zum Lot an der Wand: ${r.einfall}°. Der Strahl tritt aus der Faser aus.`;
@@ -116,7 +115,7 @@ const ergebnis = computed(() => {
 const einfallBereich = computed(() => (props.block ? { min: 10, max: 35 } : { min: 0, max: 85 }));
 /** Die Knöpfe − und + neben den Reglern: ein Schritt von 1°, innerhalb der Grenzen des Reglers. */
 function schritt(was: "lot" | "einfall" | "achse", d: number): void {
-  const grenzen = { lot: [-40, 40], einfall: [einfallBereich.value.min, einfallBereich.value.max], achse: [10, 80] }[
+  const grenzen = { lot: [-25, 25], einfall: [einfallBereich.value.min, einfallBereich.value.max], achse: [10, 80] }[
     was
   ];
   const ziel = { lot, einfall, achse }[was];
@@ -130,25 +129,31 @@ function schritt(was: "lot" | "einfall" | "achse", d: number): void {
     <p class="ergebnis" aria-live="polite">{{ ergebnis }}</p>
     <div class="regler">
       <div v-if="st('spiegel') && art === 'spiegel'" class="reihe">
-        <label for="lb-spiegel"
-          >Spiegel drehen: Lot <b>{{ lot }}</b
-          >°</label
+        <label :for="`${id}-spiegel`"
+          >Spiegel drehen:
+          <b>{{
+            lot === 0
+              ? "nicht gedreht"
+              : `${Math.abs(lot)}° ${lot < 0 ? "gegen den Uhrzeigersinn" : "im Uhrzeigersinn"}`
+          }}</b></label
         >
         <div class="stell">
-          <button type="button" aria-label="Spiegel nach links drehen" @click="schritt('lot', -1)">−</button>
-          <input id="lb-spiegel" v-model.number="lot" type="range" min="-40" max="40" step="1" />
-          <button type="button" aria-label="Spiegel nach rechts drehen" @click="schritt('lot', 1)">+</button>
+          <button type="button" aria-label="Spiegel gegen den Uhrzeigersinn drehen" @click="schritt('lot', -1)">
+            −
+          </button>
+          <input :id="`${id}-spiegel`" v-model.number="lot" type="range" min="-25" max="25" step="1" />
+          <button type="button" aria-label="Spiegel im Uhrzeigersinn drehen" @click="schritt('lot', 1)">+</button>
         </div>
       </div>
       <div v-if="st('einfall') && art === 'glas'" class="reihe">
-        <label for="lb-einfall"
+        <label :for="`${id}-einfall`"
           >Einfallswinkel: <b>{{ einfall }}</b
           >°</label
         >
         <div class="stell">
           <button type="button" aria-label="Einfallswinkel kleiner" @click="schritt('einfall', -1)">−</button>
           <input
-            id="lb-einfall"
+            :id="`${id}-einfall`"
             v-model.number="einfall"
             type="range"
             :min="einfallBereich.min"
@@ -159,17 +164,17 @@ function schritt(was: "lot" | "einfall" | "achse", d: number): void {
         </div>
       </div>
       <div v-if="st('einfall') && art === 'lichtleiter'" class="reihe">
-        <label for="lb-achse"
+        <label :for="`${id}-achse`"
           >Winkel zur Achse: <b>{{ achse }}</b
           >°</label
         >
         <div class="stell">
           <button type="button" aria-label="Winkel kleiner" @click="schritt('achse', -1)">−</button>
-          <input id="lb-achse" v-model.number="achse" type="range" min="10" max="80" step="1" />
+          <input :id="`${id}-achse`" v-model.number="achse" type="range" min="10" max="80" step="1" />
           <button type="button" aria-label="Winkel größer" @click="schritt('achse', 1)">+</button>
         </div>
       </div>
-      <label v-if="st('stoff') && art !== 'spiegel'" class="auswahl">
+      <label v-if="st('stoff') && art === 'glas'" class="auswahl">
         <span>Stoff</span>
         <select v-model="stoff">
           <option value="wasser">Wasser</option>

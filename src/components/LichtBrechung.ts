@@ -1,10 +1,18 @@
-// Aufgaben zur Brechung: den Weg an einer Grenzfläche wählen und den Weg durch einen Glasblock. Die Szene steht in
-// `task.daten`; Zeichnung und Prüfung rechnen mit `grenzeRechnung`, `blockRechnung` und `verfolge`.
-import { STOFF, STOFFNAME, brechungswinkel, mische, wahl, zufall } from "./Licht.ts";
+// Aufgaben zur Brechung: den Weg durch drei Stoffe wählen und den Weg durch einen Glasblock. Die Szene steht in
+// `task.daten`; Zeichnung und Prüfung rechnen mit `schichtRechnung`, `blockRechnung` und `verfolge`.
+import { STOFFNAME, mische, zufall } from "./Licht.ts";
 import type { Stoff } from "./Licht.ts";
-import { blockBild, blockRechnung, blockWege, grenzeRechnung, wegeBild } from "./LichtZeichnung.ts";
-import type { BlockWeg, WegWahl } from "./LichtZeichnung.ts";
-import { BUCHSTABEN } from "./LichtTypen.ts";
+import {
+  SCHICHT_WEGE,
+  blockBild,
+  blockRechnung,
+  blockWege,
+  schichtBild,
+  schichtBrauchbar,
+  schichtRechnung,
+} from "./LichtZeichnung.ts";
+import type { BlockWeg, SchichtWeg } from "./LichtZeichnung.ts";
+import { BUCHSTABEN, einmal, nimm, reihum } from "./LichtTypen.ts";
 import type { ArtDef, Task } from "./LichtTypen.ts";
 
 const text = (task: Task, k: string): string => String(task.daten[k]);
@@ -12,91 +20,97 @@ const num = (task: Task, k: string): number => Number(task.daten[k]);
 const stoff = (task: Task, k: string): Stoff => text(task, k) as Stoff;
 
 // ---------------------------------------------------------------------------------------------------------------
-// 1. Den Weg des Strahls an einer Grenzfläche wählen: gerade, zum Lot hin, vom Lot weg, wie am Spiegel
+// 1. Der Weg durch drei Stoffe: an jeder der zwei Grenzen zum Lot hin oder vom Lot weg. Vier Wege zur Wahl; welcher
+// stimmt, folgt aus der Reihenfolge der Stoffe auf der Seite (Luft, Wasser, Glas, Diamant).
 
-interface Uebergang {
-  oben: Stoff;
-  unten: Stoff;
-  von: "oben" | "unten";
+const STOFFE: Stoff[] = ["luft", "wasser", "glas", "diamant"];
+/** Der Platz der richtigen Antwort: je 20 Aufgaben fünfmal A, B, C und D, in gemischter Folge. */
+const PLAETZE = einmal(() => mische(zufall(5), [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]));
+const WINKEL = Array.from({ length: 45 }, (_, i) => 12 + i);
+interface SchichtFall {
+  stoffe: [Stoff, Stoff, Stoff];
+  einfall: number;
+  reihenfolge: SchichtWeg[];
 }
-const UEBERGAENGE: Uebergang[] = [
-  { oben: "luft", unten: "glas", von: "oben" },
-  { oben: "luft", unten: "wasser", von: "oben" },
-  { oben: "luft", unten: "glas", von: "unten" },
-  { oben: "luft", unten: "wasser", von: "unten" },
-  { oben: "wasser", unten: "glas", von: "oben" },
-  { oben: "wasser", unten: "glas", von: "unten" },
-  { oben: "luft", unten: "diamant", von: "oben" },
-];
-const WINKEL = [15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70];
-const WEG_ARTEN: WegWahl["art"][] = ["gerade", "zum-lot", "vom-lot", "spiegel"];
-
-/** Die Winkel, bei denen die Wege gut zu unterscheiden sind und der Strahl nicht total zurückgeworfen wird. */
-function brauchbar(u: Uebergang, e: number): boolean {
-  const n1 = STOFF[u.von === "oben" ? u.oben : u.unten];
-  const n2 = STOFF[u.von === "oben" ? u.unten : u.oben];
-  const r = brechungswinkel(e, n1, n2);
-  return r !== null && Math.abs(e - r) >= 9 && e <= 70;
-}
+const schichtListe = einmal(() => {
+  const liste: Omit<SchichtFall, "reihenfolge">[] = [];
+  for (const a of STOFFE)
+    for (const b of STOFFE)
+      for (const c of STOFFE) {
+        if (a === b || b === c || a === c) continue;
+        const stoffe: [Stoff, Stoff, Stoff] = [a, b, c];
+        for (const einfall of WINKEL) if (schichtBrauchbar(stoffe, einfall)) liste.push({ stoffe, einfall });
+      }
+  // reihum nach der Art des richtigen Wegs; der richtige Weg steht reihum auf A bis D (in gemischter Folge)
+  return reihum(liste, (f) => schichtRechnung(f.stoffe, f.einfall).richtig, 83).map((f, i): SchichtFall => {
+    const richtig = schichtRechnung(f.stoffe, f.einfall).richtig;
+    const andere = mische(
+      zufall(1000 + i),
+      SCHICHT_WEGE.filter((w) => w !== richtig),
+    );
+    const platz = PLAETZE()[i % PLAETZE().length] as number;
+    return { ...f, reihenfolge: [...andere.slice(0, platz), richtig, ...andere.slice(platz)] };
+  });
+});
+const wegVon = (task: Task, a: string): SchichtWeg | undefined =>
+  text(task, "reihenfolge").split(",")[BUCHSTABEN.indexOf(a)] as SchichtWeg | undefined;
+const buchstabeVon = (task: Task, w: SchichtWeg): string =>
+  BUCHSTABEN[text(task, "reihenfolge").split(",").indexOf(w)] as string;
+const stoffeVon = (task: Task): [Stoff, Stoff, Stoff] => [stoff(task, "s0"), stoff(task, "s1"), stoff(task, "s2")];
 
 const waehlen: ArtDef = {
+  fest: true,
   erzeuge(seed) {
-    const next = zufall(seed);
-    const u = UEBERGAENGE[(seed - 1) % UEBERGAENGE.length] as Uebergang;
-    const e = wahl(
-      next,
-      WINKEL.filter((w) => brauchbar(u, w)),
-    );
-    const reihenfolge = mische(next, WEG_ARTEN);
-    const r = grenzeRechnung(u.oben, u.unten, u.von, e);
-    const richtigArt: WegWahl["art"] = (r.brech ?? e) < e ? "zum-lot" : "vom-lot";
-    const von = u.von === "oben" ? u.oben : u.unten;
-    const nach = u.von === "oben" ? u.unten : u.oben;
+    const f = nimm(schichtListe(), seed);
+    const r = schichtRechnung(f.stoffe, f.einfall);
+    const [a, b, c] = f.stoffe;
     return {
       art: "weg-waehlen",
-      frage: `Ein Strahl geht von ${STOFFNAME[von]} in ${STOFFNAME[nach]} über. Welcher Weg zeigt, wie das Licht weiterläuft?`,
+      frage:
+        "Ein Strahl geht durch drei Stoffe. An jeder Grenze knickt er. Welcher Weg A bis D zeigt, wie das Licht weiterläuft?",
       eingabe: "wahl",
-      optionen: reihenfolge.map((_, i) => ({ wert: BUCHSTABEN[i] as string, text: `Weg ${BUCHSTABEN[i]}` })),
-      richtig: BUCHSTABEN[reihenfolge.indexOf(richtigArt)] as string,
+      optionen: f.reihenfolge.map((_, i) => ({ wert: BUCHSTABEN[i] as string, text: `Weg ${BUCHSTABEN[i]}` })),
+      richtig: BUCHSTABEN[f.reihenfolge.indexOf(r.richtig)] as string,
       einheit: "",
-      daten: { oben: u.oben, unten: u.unten, von: u.von, einfall: e, reihenfolge: reihenfolge.join(","), richtigArt },
-      fall: `${von}-${nach}`,
+      daten: { s0: a, s1: b, s2: c, einfall: f.einfall, reihenfolge: f.reihenfolge.join(",") },
+      fall: r.richtig,
     };
   },
   pruefe: (task, answer) => answer === task.richtig,
   grund(task, answer) {
-    const art = text(task, "reihenfolge").split(",")[BUCHSTABEN.indexOf(String(answer))];
-    switch (art) {
-      case "gerade":
-        return "Der Strahl läuft nur gerade weiter, wenn er senkrecht auftrifft oder im selben Stoff bleibt. Hier wechselt der Stoff, und der Strahl knickt an der Grenze ab.";
-      case "spiegel":
-        return "Dieser Weg bleibt im ersten Stoff: so läuft ein zurückgeworfener Strahl (Reflexion). Gesucht ist der Weg des Lichts, das in den zweiten Stoff übergeht.";
-      default:
-        return "Der Strahl knickt hier in die falsche Richtung. Prüfe, aus welchem Stoff er kommt und in welchen er geht: Welcher der beiden bricht das Licht stärker (siehe die Reihenfolge auf der Seite)? Danach legst du fest, ob der Strahl zum Lot hin oder vom Lot weg knickt.";
-    }
+    const w = wegVon(task, String(answer));
+    const richtig = wegVon(task, String(task.richtig)) as SchichtWeg;
+    if (w === undefined) return "Wähle einen Weg A bis D.";
+    const [s0, s1, s2] = stoffeVon(task).map((x) => STOFFNAME[x]);
+    const [w1, w2] = w.split("-");
+    const [r1, r2] = richtig.split("-");
+    const grenze = w1 !== r1 ? `von ${s0} zu ${s1}` : `von ${s1} zu ${s2}`;
+    const beide = w1 !== r1 && w2 !== r2;
+    return `${beide ? "An beiden Grenzen" : `An der Grenze ${grenze}`} knickt dein Weg falsch herum. Prüfe an jeder Grenze, welcher der beiden Stoffe das Licht stärker bricht (Reihenfolge im Abschnitt „Der Strahl knickt an der Grenze“). In den Stoff, der stärker bricht, knickt der Strahl zum Lot hin.`;
   },
-  naiv: (task) => BUCHSTABEN[text(task, "reihenfolge").split(",").indexOf("gerade")] as string,
+  // „Licht knickt in einem Stoff immer zum Lot hin“; „wie beim Block: erst hin, dann zurück“; „immer vom Lot weg“
+  naiv: (task) => buchstabeVon(task, "zum-zum"),
+  naivAlle: (task) => [buchstabeVon(task, "zum-zum"), buchstabeVon(task, "zum-vom"), buchstabeVon(task, "vom-vom")],
   falsch: (task) => (task.richtig === "A" ? "B" : "A"),
   bild(task, answer, ms) {
-    const reihenfolge = text(task, "reihenfolge").split(",") as WegWahl["art"][];
     const richtig = ms !== undefined && answer === task.richtig;
-    return wegeBild({
-      oben: stoff(task, "oben"),
-      unten: stoff(task, "unten"),
-      von: text(task, "von") as "oben" | "unten",
+    return schichtBild({
+      stoffe: stoffeVon(task),
       einfall: num(task, "einfall"),
-      reihenfolge,
-      richtig: richtig ? { art: text(task, "richtigArt") as WegWahl["art"], ms: ms as number } : undefined,
+      reihenfolge: text(task, "reihenfolge").split(",") as SchichtWeg[],
+      richtig: richtig ? (ms as number) : undefined,
       gewaehlt: typeof answer === "string" ? answer : undefined,
     });
   },
-  angaben: (task) =>
-    `Der Strahl kommt unter ${num(task, "einfall")}° zum Lot aus ${STOFFNAME[text(task, "von") === "oben" ? stoff(task, "oben") : stoff(task, "unten")]}.`,
-  beschreibung: (task) =>
-    `Eine Grenzfläche zwischen ${STOFFNAME[stoff(task, "oben")]} (oben) und ${STOFFNAME[stoff(task, "unten")]} (unten) mit dem Lot als gestrichelter Senkrechter. Eine Lampe sendet einen Strahl auf die Grenze. Vier mögliche Wege sind mit A bis D beschriftet.`,
+  angaben: (task) => {
+    const [s0, s1, s2] = stoffeVon(task).map((x) => STOFFNAME[x]);
+    return `Oben ${s0}, in der Mitte ${s1}, unten ${s2}. Der Strahl kommt aus ${s0} und trifft die erste Grenze unter ${num(task, "einfall")}° zum Lot.`;
+  },
+  beschreibung: () =>
+    "Drei Schichten aus durchsichtigen Stoffen übereinander, ihre Namen stehen links. Eine Lampe sendet einen Strahl schräg auf die erste Grenze, das Lot ist gestrichelt. Ab der ersten Grenze teilt sich der Weg in vier mögliche Wege, die an ihren Enden A bis D heißen.",
   about: {
-    task: "Ein Strahl trifft auf die Grenze zweier Stoffe (Luft, Wasser, Glas, Diamant). Vier Wege A bis D sind gezeichnet: gerade weiter, zum Lot hin, vom Lot weg, wie am Spiegel. Das Kind wählt den Weg; danach läuft der Strahl in Echtzeit.",
-    mistake: "„Licht geht gerade weiter“: der Strahl knickt an der Grenze nicht ab.",
+    task: "Ein Strahl geht durch drei Schichten aus Luft, Wasser, Glas oder Diamant. Vier Wege A bis D sind gezeichnet: an jeder der zwei Grenzen zum Lot hin oder vom Lot weg. Das Kind wählt den Weg; danach läuft der Strahl in Echtzeit.",
+    mistake: "„Licht knickt in einem Stoff immer zum Lot hin“, an beiden Grenzen.",
   },
 };
 
@@ -110,30 +124,33 @@ function blockBrauchbar(p: Parameters<typeof blockWege>[0]): boolean {
   const wege = blockWege(p);
   const lampe = blockRechnung(p).lampe;
   const ys = BLOCK_WEGE.flatMap((w) => wege[w].map((q) => q.y));
-  if (![lampe.y, ...ys].every((y) => y > 0.9 && y < 11.1)) return false;
+  if (![lampe.y, ...ys].every((y) => y > 0.6 && y < 11.4)) return false;
   const enden = BLOCK_WEGE.map((w) => (wege[w][wege[w].length - 1] as { y: number }).y).sort((a, b) => a - b);
   return enden.every((y, i) => i === 0 || y - (enden[i - 1] as number) >= 0.7);
 }
 
+type BlockFall = Parameters<typeof blockWege>[0] & { reihenfolge: BlockWeg[] };
+const blockListe = einmal(() => {
+  const liste: Parameters<typeof blockWege>[0][] = [];
+  for (const stoff of ["glas", "wasser"] as Stoff[])
+    for (const dicke of [3, 4, 5, 6])
+      for (const winkel of [15, 18, 20, 22, 25, 28, 30, 32, 35])
+        for (const vorzeichen of [1, -1] as (1 | -1)[])
+          for (let hoehe = 1.5; hoehe <= 10.5; hoehe += 0.5) {
+            const q = { stoff, dicke, winkel, vorzeichen, hoehe };
+            if (blockBrauchbar(q)) liste.push(q);
+          }
+  return reihum(liste, (f) => `${f.stoff}-${f.winkel}`, 89).map((f, i): BlockFall => {
+    const andere = mische(zufall(2000 + i), BLOCK_WEGE.slice(1));
+    const platz = PLAETZE()[i % PLAETZE().length] as number;
+    return { ...f, reihenfolge: [...andere.slice(0, platz), "richtig", ...andere.slice(platz)] };
+  });
+});
+
 const block: ArtDef = {
   fest: true,
   erzeuge(seed) {
-    const next = zufall(seed);
-    let p = { stoff: "glas" as Stoff, dicke: 5, winkel: 25, vorzeichen: -1 as 1 | -1, hoehe: 6 };
-    for (let i = 0; i < 80; i++) {
-      const q = {
-        stoff: wahl(next, ["glas", "wasser", "glas"] as Stoff[]),
-        dicke: wahl(next, [4, 5, 6]),
-        winkel: wahl(next, [25, 30, 35, 40]),
-        vorzeichen: wahl(next, [1, -1] as (1 | -1)[]),
-        hoehe: wahl(next, [3, 4, 5, 6, 7, 8, 9]),
-      };
-      if (blockBrauchbar(q)) {
-        p = q;
-        break;
-      }
-    }
-    const reihenfolge = mische(next, BLOCK_WEGE);
+    const { reihenfolge, ...p } = nimm(blockListe(), seed);
     return {
       art: "glasblock",
       frage: "Ein Strahl trifft schräg auf einen Block. Welcher Weg zeigt den Strahl durch den Block und danach?",
@@ -158,6 +175,11 @@ const block: ArtDef = {
     }
   },
   naiv: (task) => BUCHSTABEN[text(task, "reihenfolge").split(",").indexOf("ohne")] as string,
+  // „gerade durch“; „knickt nur beim Eintritt“; „knickt beim Eintritt vom Lot weg“
+  naivAlle: (task) =>
+    (["ohne", "nicht-parallel", "falsch-innen"] as BlockWeg[]).map(
+      (w) => BUCHSTABEN[text(task, "reihenfolge").split(",").indexOf(w)] as string,
+    ),
   falsch: (task) => (task.richtig === "A" ? "B" : "A"),
   bild(task, answer, ms) {
     const reihenfolge = text(task, "reihenfolge").split(",") as BlockWeg[];
