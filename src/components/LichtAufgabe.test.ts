@@ -102,7 +102,7 @@ test("spiegel-dreht: der Strahl dreht sich doppelt so weit wie der Spiegel", () 
 
 test("ausfall: alle drei Fälle kommen vor, die Zahl im Bild ist nie die Lösung, die Frage nennt keine Begriffe", () => {
   const fälle = new Set(seeds.map((s) => generate(s, props("ausfall")).fall));
-  expect(fälle).toEqual(new Set(["flaeche", "zwischen", "halb"]));
+  expect(fälle).toEqual(new Set(["flaeche", "flaecheAus", "halb"]));
   for (const seed of seeds) {
     const task = generate(seed, props("ausfall"));
     expect(task.daten["gegeben"]).not.toBe(task.richtig);
@@ -154,6 +154,8 @@ test("spiegelkette: die Marke ist 6 plus die doppelte Drehung des zweiten Spiege
 // Runde 2: mehrere naive Löser, keine feste Antwort und nicht „die größte Zahl“, genug verschiedene Aufgaben
 const groessteZahl = (t: Task): Answer | undefined => {
   if (t.eingabe === "wahl" || t.eingabe === "mehrfach") return t.optionen[t.optionen.length - 1]?.wert;
+  // bei „ausfall“ steht im Bild nur die eingezeichnete Zahl; der Einfallswinkel `e` ist verdeckt
+  if (t.art === "ausfall") return Number(t.daten["gegeben"]);
   const zahlen = Object.values(t.daten).filter((x): x is number => typeof x === "number");
   return Math.max(...zahlen);
 };

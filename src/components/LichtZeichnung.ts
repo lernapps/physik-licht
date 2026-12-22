@@ -212,7 +212,8 @@ export function spiegelRechnung(lot: number, lampe: number): SpiegelRechnung {
     aus: trifft ? winkelVomLot(r) : 0,
     einfall: Math.round(Math.abs(lampe - lot)),
     richtung: r,
-    punkte: trifft ? [v(0, 0), mal(r, SP.skala / Z)] : [v(0, 0)],
+    // der Strahl endet auf den Strichen der Skala, nicht davor
+    punkte: trifft ? [v(0, 0), mal(r, (SP.skala + 4) / Z)] : [v(0, 0)],
   };
 }
 
@@ -248,11 +249,13 @@ export interface SpiegelParam {
   marke?: number | undefined;
   ring?: number;
   /** Ein eingezeichneter Winkel mit Zahl: zwischen Strahl und Spiegelfläche, Strahl und Lot oder den beiden Strahlen. */
-  markiere?: { art: "flaeche" | "einfall" | "zwischen"; text: string };
+  markiere?: { art: "flaeche" | "flaecheAus" | "einfall" | "zwischen"; text: string };
   /** Das Lot auch neben dem Spiegel von vorher zeigen. */
   lotZeigen?: boolean;
   /** Am Ziel steht seine Gradzahl. */
   zielZahl?: boolean;
+  /** Die Drehung gegen den Spiegel von vorher mit Richtung als Text. */
+  drehText?: boolean;
 }
 
 /** Winkel der Marke Nummer n (1 bis 17), vom Lot. */
@@ -293,20 +296,19 @@ export function spiegelBild(p: SpiegelParam): Zeichnung {
   // früherer Spiegel und früherer Strahl
   if (p.alt !== undefined) {
     teile.push(spiegelLinie(p.alt, "alt"));
-    // die Legende der gestrichelten Linie: am äußeren Ende des früheren Spiegels
-    const alt = spiegelRechnung(p.alt, p.lampe).elemente[0] as Extract<Element, { art: "spiegel" }>;
-    const ende = ab(alt.b.x >= 0 ? alt.b : alt.a);
-    teile.push(wort(ende.x + (ende.x >= o.x ? 6 : -6), ende.y + 14, "vorher", ende.x >= o.x ? "start" : "end"));
+    // die Legende der gepunkteten Linien: oben rechts, frei von Spiegel und Strahlen
+    teile.push(wort(BREITE - 6, 16, "gepunktet: vorher", "end"));
     const ra = spiegelRechnung(p.alt, p.lampe);
     if (ra.trifft) teile.push(strecke(o, ab(ra.punkte[1] as V), "alt"));
     const a1 = p.alt + 90;
     const a2 = p.lot + 90;
     if (a1 !== a2) {
       teile.push({ t: "pfad", d: bogen(o, 40, a1, a2), stil: "duenn" });
-      // mit der Lot-Beschriftung steht die Drehung schon da (der frühere Spiegel stand bei 0°)
-      if (!p.lotZahl) {
-        const q = aufKreis(o, 54, (a1 + a2) / 2);
-        teile.push(wort(q.x, q.y + 4, `${zahl(Math.abs(p.lot - p.alt), 0)}°`));
+      // die Drehung mit Richtung steht unten links, nicht auf den Spiegellinien
+      if (p.drehText) {
+        const d = p.lot - p.alt;
+        const richtung = d > 0 ? "im Uhrzeigersinn" : "gegen den Uhrzeigersinn";
+        teile.push(wort(6, SP.hoehe - 8, `Drehung: ${zahl(Math.abs(d), 0)}° ${richtung}`, "start", true));
       }
     }
   }
@@ -355,16 +357,18 @@ export function spiegelBild(p: SpiegelParam): Zeichnung {
   }
   if (p.skala === "nummer") teile.push(wort(6, 16, "Von Marke zu Marke: 10°", "start"));
   if (p.markiere !== undefined && r.trifft) {
-    const von =
-      p.markiere.art === "flaeche"
-        ? p.lampe < p.lot
-          ? p.lot - 90
-          : p.lot + 90
-        : p.markiere.art === "einfall"
-          ? p.lot
-          : p.lampe;
-    const nach = p.markiere.art === "zwischen" ? r.aus : p.lampe;
-    teile.push(...winkelzeichen(o, p.markiere.art === "zwischen" ? 58 : 40, von, nach, p.markiere.text));
+    const art = p.markiere.art;
+    const seiteVon = (w: number): number => (w < p.lot ? p.lot - 90 : p.lot + 90);
+    if (art === "zwischen") {
+      // die Zahl steht neben dem Lot, nicht auf ihm
+      teile.push({ t: "pfad", d: bogen(o, 58, p.lampe, r.aus), stil: "duenn" });
+      const q = aufKreis(o, 66, p.lot + 4);
+      teile.push(wort(q.x, q.y, p.markiere.text, "start"));
+    } else {
+      const von = art === "flaeche" ? seiteVon(p.lampe) : art === "flaecheAus" ? seiteVon(r.aus) : p.lot;
+      const nach = art === "flaecheAus" ? r.aus : p.lampe;
+      teile.push(...winkelzeichen(o, 40, von, nach, p.markiere.text));
+    }
   }
   // Winkel
   if (p.winkel) {
@@ -588,7 +592,7 @@ export function faecherBild(p: FaecherParam): Zeichnung {
     const r = grenzeRechnung("luft", p.stoff, "unten", w);
     // die Lampe jedes Strahls trägt seinen Buchstaben; nahe Strahlen stehen abwechselnd auf zwei Kreisen
     const rang = [...p.winkel].sort((a, b) => a - b).indexOf(w);
-    const aussen = ab(mal(lotRichtung(180 + w), rang % 2 === 0 ? 4.4 : 5.5));
+    const aussen = ab(mal(lotRichtung(180 + w), rang % 2 === 0 ? 3.8 : 5.8));
     teile.push(strecke(aussen, o, "strahl"));
     const ring = p.gewaehlt?.includes(buchstabe) ?? false;
     teile.push({ t: "kreis", x: f(aussen.x), y: f(aussen.y), r: 8, stil: ring ? "marke" : "ring" });
@@ -691,7 +695,8 @@ export function blockBild(p: BlockBildParam): Zeichnung {
   const x1 = BL.links * Z;
   teile.push({ t: "rechteck", x: x1, y: 8, b: p.dicke * Z, h: BL.hoehe - 16, stil: stoffStil(p.stoff) });
   teile.push(wort(x1 + (p.dicke * Z) / 2, 24, STOFFNAME[p.stoff], "middle", true));
-  teile.push(strecke(ab(v(BL.rand, 0)), ab(v(BL.rand, 12)), "skala"));
+  // die Linie rechts, an der die vier Wege enden, gibt es nur in der Aufgabe
+  if (p.wege !== undefined) teile.push(strecke(ab(v(BL.rand, 0)), ab(v(BL.rand, 12)), "skala"));
   const lampeBild = ab(r.lampe);
   const eintritt = ab(r.punkte[1] as V);
   teile.push(strecke(lampeBild, eintritt, "strahl"), ...lampeZeichen(lampeBild));
@@ -795,7 +800,8 @@ export function ketteRechnung(p: KetteParam): KetteRechnung {
     ],
     vorher: spiegelStueck(m2, basis, 1.7),
     lampe,
-    punkte: [lampe, m1, m2, plus(m2, mal(r, KE.radius / Z))],
+    // der Strahl endet auf den Strichen des Bogens
+    punkte: [lampe, m1, m2, plus(m2, mal(r, (KE.radius + 3) / Z))],
     gueltig: reihenfolge && weg.punkte.length === 4 && marke >= 1 && marke <= KETTE_MARKEN,
     marke,
   };
@@ -829,12 +835,16 @@ export function ketteBild(p: KetteBildParam): Zeichnung {
   const a1 = p.aufwaerts ? 45 : -45;
   const w1 = 90 - a1;
   const w2 = 90 - (a1 + p.drehung);
-  teile.push(...winkelzeichen(mitte, 32, w1, w2, `${Math.abs(p.drehung)}°`));
+  // der Bogen der Drehung; Zahl und Richtung stehen als Satz am Rand, nicht auf den Spiegeln
+  teile.push({ t: "pfad", d: bogen(mitte, 32, w1, w2), stil: "duenn" });
+  const richtung = p.drehung > 0 ? "gegen den Uhrzeigersinn" : "im Uhrzeigersinn";
+  teile.push(wort(6, p.aufwaerts ? 32 : KE.hoehe - 24, `Drehung: ${Math.abs(p.drehung)}° ${richtung}`, "start", true));
   r.spiegel.forEach((m, i) => {
     teile.push(strecke(ab(m.a), ab(m.b), "flaeche"));
     // der Name links vom Spiegel, auf der Seite ohne Strahl
     const q = ab(m.mitte);
-    if (i === 0) teile.push(wort(q.x - 10, q.y + (p.aufwaerts ? -14 : 26), "Spiegel 1", "end", true));
+    // Spiegel 1: auf der Seite, die von Spiegel 2 weg zeigt, links neben dem Strahl der Lampe
+    if (i === 0) teile.push(wort(q.x - 24, q.y + (p.aufwaerts ? 26 : -14), "Spiegel 1", "end", true));
     else teile.push(wort(q.x - 10, q.y + (p.aufwaerts ? -26 : 34), "Spiegel 2", "end", true));
   });
   const lampeBild = ab(r.lampe);
@@ -850,7 +860,8 @@ export function ketteBild(p: KetteBildParam): Zeichnung {
     const q = aufKreis(mitte, KE.radius, 90 - ketteMarkenWinkel(p.gewaehlt));
     teile.push({ t: "kreis", x: f(q.x), y: f(q.y), r: 5, stil: "marke" });
   }
-  teile.push(wort(6, KE.hoehe - 8, "gepunktet: Spiegel 2 und Strahl vorher", "start"));
+  // Legende und Drehung oben, wenn Spiegel 1 unten steht, sonst unten: nie auf der Höhe von Spiegel 1
+  teile.push(wort(6, p.aufwaerts ? 16 : KE.hoehe - 8, "gepunktet: Spiegel 2 und Strahl vorher", "start"));
   return { hoehe: KE.hoehe, teile };
 }
 
@@ -916,7 +927,7 @@ export function leiterBild(p: LeiterParam): Zeichnung {
     strecke(v(LL.x1 * Z, LL.mitteY - Z), v(LL.x1 * Z, LL.mitteY + Z), "duenn"),
   );
   teile.push(strecke(v(x, LL.mitteY), v(LL.x1 * Z, LL.mitteY), "achse"));
-  teile.push(wort(LL.x1 * Z - 4, LL.mitteY + Z + 16, "Achse: strichpunktiert", "end"));
+  teile.push(wort(LL.x1 * Z - 4, LL.mitteY + Z + 34, "Achse: strichpunktiert", "end"));
   teile.push(wort(160, 16, LEITERNAME[p.stoff], "middle", true));
   const aus = p.aus ?? "ganz";
   if (aus !== "nein") {
@@ -935,11 +946,11 @@ export function leiterBild(p: LeiterParam): Zeichnung {
     teile.push(wort(q.x + 5, oben ? q.y - 17 : q.y + 29, "Lot", "start"));
   }
   if (p.winkelZahlen) {
-    // der Bogen am Anfang des Strahls; die Zahl steht auf der Seite der Achse, auf der der Strahl nicht läuft
+    // der Bogen am Anfang des Strahls; die Zahl steht unter der Faser, nicht auf der Achse
     const s = p.vorzeichen ?? 1;
     const m = ab(v(LL.x0, 0));
     teile.push({ t: "pfad", d: bogen(m, 26, 90, 90 - s * p.achse), stil: "duenn" });
-    teile.push(wort(m.x + 34, m.y + s * 11 + 4, `${p.achse}°`, "start"));
+    teile.push(wort(m.x, LL.mitteY + Z + 16, `Winkel zur Achse: ${p.achse}°`, "start"));
   }
   return { hoehe: LL.hoehe, teile };
 }

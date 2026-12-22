@@ -96,7 +96,7 @@ const wertText = computed(() => {
   if (typeof antwort.value !== "number") return "noch nichts eingestellt";
   const n = antwort.value;
   if (task.value.art === "spiegel-drehen")
-    return n === 0 ? "nicht gedreht" : `${Math.abs(n)}° ${n < 0 ? "links" : "rechts"}`;
+    return n === 0 ? "nicht gedreht" : `${Math.abs(n)}° ${n < 0 ? "gegen den Uhrzeigersinn" : "im Uhrzeigersinn"}`;
   return `${n}${regler.value.einheit}`;
 });
 

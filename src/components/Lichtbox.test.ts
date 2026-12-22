@@ -12,7 +12,7 @@ const render = async (props: Record<string, unknown>) => {
 test("Spiegel: Regler, Lot mit Zahl und die Winkel des Strahls", async () => {
   const html = await render({ name: "Spiegel", art: "spiegel", lot: 0, lampe: -30, stellbar: ["spiegel"] });
   expect(html).toContain("Spiegel drehen");
-  expect(html).toContain("Einfallswinkel 30°, Ausfallswinkel 30°");
+  expect(html).toContain("Winkel zum Lot: 30° vor dem Spiegel, 30° nach dem Spiegel");
   expect(html).toContain("Lot gerade");
   expect(html).toContain("zeigt auf die Skala bei 30° rechts");
 });
