@@ -199,7 +199,7 @@ Nr. | angaben | Lösung | F4
   - ✓ Unten, denn Rot wird am wenigsten zur Basis abgelenkt. – Bei Spitze unten liegt die Basis oben. Alle Anteile gehen nach oben, Rot am wenigsten. Es liegt am weitesten unten.
   - ✗ Oben, denn Rot liegt immer oben, so wie im Regenbogen. – Im Regenbogen liegt Rot oben. Das ist keine Regel für das Prisma. Beim Prisma entscheidet, wohin es ablenkt.
   - ✗ Oben, denn Rot wird am stärksten zur Basis abgelenkt. – Rot wird am wenigsten abgelenkt. Blau wird am stärksten abgelenkt.
-  - ✗ Unten, denn Rot wird am stärksten zur Basis abgelenkt. – Wer am stärksten zur Basis abgelenkt wird, liegt am weitesten oben. Das ist Blau, nicht Rot.
+  - ✗ Unten, denn Rot wird am stärksten zur Basis abgelenkt. – Prüfe, welcher Anteil am stärksten zur Basis abgelenkt wird und wo die Basis bei diesem Prisma liegt.
 - Lösung: Unten, denn Rot wird am wenigsten zur Basis abgelenkt.
 - Erklärung: Das Prisma lenkt zur Basis hin ab, am wenigsten den roten Anteil. Steht die Spitze unten, liegt Rot darum unten.
 - Link: [../?via=tutor#regenbogen-prisma](../?via=tutor#regenbogen-prisma)
@@ -396,9 +396,9 @@ Nr. | angaben | Lösung | F6
 - Aufgabe: Welche Frage beantwortet das Strahlenmodell nicht?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Welche Farbe hat ein roter Körper im grünen Licht? – Der rote Körper wirft nur Rot zurück. Das folgt aus den Anteilen, dafür reicht das Modell.
+  - ✗ Wohin läuft ein Strahl, der schräg auf einen Spiegel trifft? – Das sagt das Reflexionsgesetz für Strahlen. Dafür reicht das Modell.
   - ✓ Warum wird Blau im Glas stärker gebrochen als Rot? – Das Modell nimmt die Brechzahl je Anteil als gegeben hin. Den Grund sagt das Strahlenmodell nicht; es braucht eine Größe, die die Farben unterscheidet.
-  - ✗ Welche Farbe zeigt der Schirm hinter zwei Filtern? – Das zeigt, was durch beide Filter geht. Dafür reicht das Modell.
+  - ✗ Knickt ein Strahl beim Eintritt ins Wasser zum Lot hin? – Das sagt die Regel der Brechung für Strahlen. Dafür reicht das Modell.
   - ✗ Wo liegt der Schatten hinter einem Gegenstand? – Das zeigen Strahlen, die am Gegenstand vorbeilaufen. Dafür reicht das Modell.
 - Lösung: Warum wird Blau im Glas stärker gebrochen als Rot?
 - Erklärung: Das Strahlenmodell sagt, wie Licht läuft, aber nicht, warum Farben verschieden gebrochen werden.

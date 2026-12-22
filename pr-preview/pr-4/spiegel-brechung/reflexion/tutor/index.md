@@ -91,8 +91,8 @@ Stell dir einen Escape-Raum vor: Ein Laserstrahl soll über Spiegel ins Ziel, da
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✗ Einfallswinkel 30°, Ausfallswinkel 30°, denn beide zählen von der Fläche. – Tim hat die 30° zwischen Strahl und Spiegelfläche gemessen. Einfalls- und Ausfallswinkel zählen aber vom Lot.
-  - ✗ Einfallswinkel 30°, Ausfallswinkel 60°, denn nur der zweite zählt vom Lot. – Beide Winkel zählen vom selben Lot. Darum sind sie beim glatten Spiegel gleich groß.
-  - ✗ Einfallswinkel 60°, Ausfallswinkel 30°, denn nur der erste zählt vom Lot. – Beide Winkel zählen vom selben Lot. Darum sind sie beim glatten Spiegel gleich groß.
+  - ✗ Einfallswinkel 30°, Ausfallswinkel 60°, denn nur der zweite zählt vom Lot. – Prüfe, von welcher Linie aus der Einfallswinkel zählt und von welcher der Ausfallswinkel.
+  - ✗ Einfallswinkel 60°, Ausfallswinkel 30°, denn nur der erste zählt vom Lot. – Prüfe, von welcher Linie aus der Einfallswinkel zählt und von welcher der Ausfallswinkel.
   - ✓ Einfallswinkel 60°, Ausfallswinkel 60°, denn beide zählen vom Lot. – Das Lot steht senkrecht auf der Fläche. Vom Lot aus sind es 90° − 30° = 60°, für beide Strahlen.
 - Lösung: Einfallswinkel 60°, Ausfallswinkel 60°, denn beide zählen vom Lot.
 - Erklärung: Einfalls- und Ausfallswinkel zählen immer zum Lot. Aus dem Winkel zur Spiegelfläche folgt der Winkel zum Lot.
@@ -312,7 +312,7 @@ Nr. | angaben | Lösung | F1
   - ✗ Zur Seite, denn senkrechte Strahlen werden am Spiegel abgelenkt. – Zur Seite geht ein Strahl nur, wenn er schräg zum Lot auftrifft. Hier ist der Winkel zum Lot 0°.
   - ✗ Durch den Spiegel hindurch, denn er trifft dort das Lot genau. – Das Lot ist nur eine Hilfslinie. Der Spiegel wirft das Licht zurück.
   - ✓ Zurück zur Lampe, denn Einfalls- und Ausfallswinkel sind 0°. – Der Einfallswinkel ist 0°, also ist auch der Ausfallswinkel 0°. Der Strahl läuft auf dem Lot zurück.
-  - ✗ Zurück zur Lampe, denn der Spiegel dreht jeden Strahl einmal um. – Der Weg stimmt, die Begründung nicht. Der Spiegel dreht nicht jeden Strahl um, jeder Strahl folgt dem Reflexionsgesetz.
+  - ✗ Zurück zur Lampe, denn der Spiegel dreht jeden Strahl einmal um. – Der Spiegel dreht nicht jeden Strahl um. Ein schräger Strahl läuft auf der anderen Seite des Lots weiter; jeder Strahl folgt dem Reflexionsgesetz.
 - Lösung: Zurück zur Lampe, denn Einfalls- und Ausfallswinkel sind 0°.
 - Erklärung: Bei senkrechtem Einfall sind Einfalls- und Ausfallswinkel 0°. Der Strahl läuft auf demselben Weg zurück.
 - Link: [../?via=tutor#lot-senkrecht](../?via=tutor#lot-senkrecht)

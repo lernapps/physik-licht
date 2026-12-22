@@ -59,13 +59,13 @@ Zur Frage vom Anfang: Das Kleid ist weiß und bleibt weiß. Es wirft jeden Antei
 
 - **Transmission**: Das Licht geht durch den Gegenstand hindurch. Ein Filter lässt nur die Anteile seiner Farbe durch, ein klarer Filter alle.
 
-- **Reflexion**: Der Gegenstand wirft das Licht zurück, wie ein Spiegel. Ein farbiger Körper wirft nur die Anteile seiner Farbe zurück.
+- **Reflexion**: Der Gegenstand wirft das Licht zurück. Ein glatter Spiegel wirft es in eine Richtung, eine matte Fläche in viele Richtungen (Streuung). Ein farbiger Körper wirft nur die Anteile seiner Farbe zurück.
 
 - **Absorption**: Der Gegenstand verschluckt das Licht und wird dabei warm. Was ankommt und weder durchgeht noch zurückkommt, wird verschluckt.
 
 - **Emission**: Der Gegenstand sendet selbst Licht, auch wenn keines auf ihn fällt, wie eine Kerze oder ein Leuchtschild über dem Notausgang.
 
-Licht mit mehreren Anteilen sehen wir als eigene Farbe. Gelb ist Rot und Grün: Schau mit einer Lupe auf eine gelbe Stelle am Bildschirm, dann siehst du rote und grüne Leuchtpunkte. Im Malkasten ist Gelb dagegen eine Grundfarbe, denn eine Malfarbe sendet kein Licht, sie verschluckt nur.
+Licht mit mehreren Anteilen sehen wir als eigene Farbe. Gelb ist Rot und Grün: Schau mit einer Lupe auf eine gelbe Stelle am Bildschirm, dann siehst du rote und grüne Leuchtpunkte. Im Malkasten ist Gelb dagegen eine Grundfarbe, denn eine Malfarbe sendet kein Licht: Sie verschluckt einen Teil des Lichts und wirft den Rest zurück.
 
 Farben aus Anteilen:
 - Farbe | Anteile

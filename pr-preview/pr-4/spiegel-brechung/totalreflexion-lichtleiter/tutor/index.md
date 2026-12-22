@@ -543,7 +543,7 @@ Nr. | angaben | Lösung | F9
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✗ Er sendet selbst Licht aus, darum glänzt er im Dunkeln mehr als Glas. – Ein Diamant ist keine Lichtquelle. Er wirft nur Licht zurück, das auf ihn fällt.
   - ✗ Er ist härter als Glas, darum wirft seine Oberfläche mehr Licht zurück. – Wie hart ein Stein ist, ändert den Weg des Lichts im Stein nicht. Wichtig ist, wie stark er das Licht bricht.
-  - ✗ Sein Grenzwinkel ist groß, darum tritt das Licht gleich wieder aus. – Der Grenzwinkel von Diamant ist mit 24° kleiner als der von Glas mit 42°, nicht größer.
+  - ✗ Sein Grenzwinkel ist groß, darum tritt das Licht gleich wieder aus. – Vergleiche in der Tabelle den Grenzwinkel von Diamant mit dem von Glas.
   - ✓ Sein Grenzwinkel ist klein, darum wirft der Stein viel Licht zurück. – Beim Diamant genügen schon kleine Winkel für Totalreflexion. Das Licht läuft oft im Stein hin und her und tritt an wenigen Stellen aus.
 - Lösung: Sein Grenzwinkel ist klein, darum wirft der Stein viel Licht zurück.
 - Erklärung: Diamant bricht das Licht sehr stark und hat darum einen kleinen Grenzwinkel. Im geschliffenen Stein wird das Licht oft total zurückgeworfen und tritt gebündelt aus.

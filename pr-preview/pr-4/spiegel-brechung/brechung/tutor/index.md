@@ -302,7 +302,7 @@ Nr. | e.von | e.nach | e.a1 | e.b1 | e.a2 | e.b2 | e.a3 | e.b3 | e.a4 | e.b4 | e
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✗ Vom Lot weg, denn das Licht verlässt dabei das Wasser. – Wohin der Strahl knickt, hängt nicht davon ab, ob er Wasser verlässt. Es zählt, ob der neue Stoff stärker oder schwächer bricht.
   - ✓ Zum Lot hin, denn Diamant bricht stärker als Wasser. – In der Reihenfolge Luft, Wasser, Glas, Diamant steht Diamant hinter Wasser. In den Stoff, der stärker bricht, knickt der Strahl zum Lot hin.
-  - ✗ Vom Lot weg, denn Diamant bricht schwächer als Wasser. – Diamant bricht das Licht am stärksten von allen Stoffen auf dieser Seite, auch stärker als Wasser.
+  - ✗ Vom Lot weg, denn Diamant bricht schwächer als Wasser. – Prüfe in der Reihenfolge der Stoffe auf dieser Seite, wo Diamant und wo Wasser steht.
   - ✗ Geradeaus, denn beide Stoffe sind durchsichtig. – Auch zwischen zwei durchsichtigen Stoffen knickt der Strahl, wenn sie das Licht verschieden stark brechen.
 - Lösung: Zum Lot hin, denn Diamant bricht stärker als Wasser.
 - Erklärung: Diamant bricht das Licht stärker als Wasser. Beim Übergang in den Stoff mit der stärkeren Brechung knickt der Strahl zum Lot hin, der Brechungswinkel ist kleiner.
@@ -403,7 +403,7 @@ Nr. | angaben | Lösung | F6
 - Aufgabe: Eine Münze liegt in einem Becken unter einer dicken Glasplatte, darüber steht Wasser. Ihr Licht geht aus dem Glas ins Wasser, unter 30° zum Lot. Wie läuft es im Wasser weiter?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Unter weniger als 30° zum Lot, denn Wasser bricht stärker als Glas. – Es ist umgekehrt. In der Reihenfolge Luft, Wasser, Glas, Diamant bricht Glas stärker als Wasser.
+  - ✗ Unter weniger als 30° zum Lot, denn Wasser bricht stärker als Glas. – Prüfe in der Reihenfolge Luft, Wasser, Glas, Diamant, welcher der beiden Stoffe das Licht stärker bricht.
   - ✗ Unter weniger als 30° zum Lot, denn ins Wasser knickt Licht zum Lot hin. – Zum Lot hin knickt Licht, wenn es aus der Luft ins Wasser geht. Hier kommt es aus dem Glas, und Glas bricht stärker als Wasser.
   - ✗ Unter genau 30° zum Lot, denn beide Stoffe sind durchsichtig. – Glas und Wasser brechen das Licht verschieden stark. Darum knickt der Strahl an der Grenze.
   - ✓ Unter mehr als 30° zum Lot, denn Wasser bricht schwächer als Glas. – Der Strahl geht in den Stoff, der schwächer bricht. Er knickt vom Lot weg, der Brechungswinkel ist größer als 30°.
