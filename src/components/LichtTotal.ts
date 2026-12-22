@@ -1,6 +1,6 @@
 // Aufgaben zur Totalreflexion: welche Strahlen im Stoff werden total zurückgeworfen, welche Strahlen bleiben im
 // Lichtleiter, derselbe Strahl in drei Stoffen. Die Szene steht in `task.daten`; Zeichnung und Prüfung rechnen mit `grenzeRechnung`,
-// `leiterRechnung` und `verfolge`. Die Grenzwinkel stehen als gerundete Werte auf der Seite (Glas 42°, Wasser 49°, Diamant 25°).
+// `leiterRechnung` und `verfolge`. Die Grenzwinkel stehen als gerundete Werte auf der Seite (Glas 42°, Wasser 49°, Diamant 24°).
 import { STOFFNAME, mische, wahl, zufall } from "./Licht.ts";
 import type { Stoff } from "./Licht.ts";
 import { LEITERNAME, dreiBild, faecherBild, faserBild, faserTreffer, grenzeRechnung } from "./LichtZeichnung.ts";
@@ -8,7 +8,7 @@ import { BUCHSTABEN, einmal, nimm, reihum } from "./LichtTypen.ts";
 import type { Answer, ArtDef, Task } from "./LichtTypen.ts";
 
 /** Die Grenzwinkel gegen Luft, so gerundet, wie die Seite sie nennt. */
-export const GRENZ: Record<"glas" | "wasser" | "diamant", number> = { glas: 42, wasser: 49, diamant: 25 };
+export const GRENZ: Record<"glas" | "wasser" | "diamant", number> = { glas: 42, wasser: 49, diamant: 24 };
 
 const text = (task: Task, k: string): string => String(task.daten[k]);
 const num = (task: Task, k: string): number => Number(task.daten[k]);

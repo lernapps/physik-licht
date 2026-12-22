@@ -35,12 +35,12 @@ blocks:
         term: Totalreflexion
         explanation: Trifft ein Strahl im Stoff unter einem Winkel zum Lot auf die Grenze zur Luft, der so groß wie der Grenzwinkel ist oder größer, wird er ganz zurückgeworfen. Das gibt es nur auf dem Weg in einen Stoff, der schwächer bricht.
       - type: table
-        caption: Grenzwinkel gegen Luft (gerundet)
+        caption: Grenzwinkel gegen Luft (gerundet; bei Diamant liegt er genau bei 24,4°, bei 24° tritt noch ein ganz flacher Strahl aus)
         header: ["Stoff", "Grenzwinkel"]
         rows:
           - ["Wasser", "49°"]
           - ["Glas", "42°"]
-          - ["Diamant", "25°"]
+          - ["Diamant", "24°"]
       - type: text
         text: |
           Ein **Lichtleiter** ist eine dünne Faser aus Glas. Die strichpunktierte Linie in der Mitte ist die **Achse** der Faser. Das Lot (gestrichelt) steht senkrecht auf der Wand. Ein Strahl, der flach zur Achse läuft, trifft die Wand unter einem großen Winkel zum Lot. Er wird total zurückgeworfen und läuft im Zickzack bis zum Ende. Dort tritt er aus. Der Winkel zum Lot ist 90° minus der Winkel zur Achse. Der „Strahl“ ist dabei ein Bild für den Weg des Lichts. Stelle den Winkel zur Achse mit dem Regler ein.
@@ -166,7 +166,7 @@ blocks:
             info: Wie hart ein Stein ist, ändert den Weg des Lichts im Stein nicht. Wichtig ist, wie stark er das Licht bricht.
           - text: Sein Grenzwinkel ist groß, darum tritt das Licht gleich wieder aus.
             correct: false
-            info: Der Grenzwinkel von Diamant ist mit 25° kleiner als der von Glas mit 42°, nicht größer.
+            info: Der Grenzwinkel von Diamant ist mit 24° kleiner als der von Glas mit 42°, nicht größer.
           - text: Sein Grenzwinkel ist klein, darum wirft der Stein viel Licht zurück.
             correct: true
             info: Beim Diamant genügen schon kleine Winkel für Totalreflexion. Das Licht läuft oft im Stein hin und her und tritt an wenigen Stellen aus.
