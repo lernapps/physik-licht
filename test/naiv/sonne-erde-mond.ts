@@ -20,5 +20,7 @@ const naiv: Record<string, Naiv> = {
     const e = w["e"] as { start: string; tage: number };
     return PHASEN[(PHASEN.indexOf(e.start) + Math.round(e.tage / 3.5)) % 8] as string;
   },
+  // „Eine Finsternis gibt es einmal im Jahr“: ganze Jahre in den Monaten
+  "finsternisse-zaehlen": (w) => Math.floor(Number((w["e"] as { monate: number }).monate) / 12),
 };
 export default naiv;

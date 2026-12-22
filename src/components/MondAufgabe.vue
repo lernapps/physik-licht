@@ -1,15 +1,16 @@
 <script setup lang="ts">
-// Aufgaben zur Mondbahn. Die Logik steht in MondAufgabe.ts. Die Komponente ist nur die Eingabe der Aufgabe: sie zeigt die
-// Zeichnung und sendet die Antwort mit `answer`; „Prüfen“, die Rückmeldung und „Neue Aufgabe“ kommen vom Explainer.
-// Bei „marke“ läuft der Mond nach „Prüfen“ in Echtzeit auf die Marke der Lernenden, und das Bild von der Erde aus steht
-// daneben. Die Lösung steht dabei nicht in der Zeichnung.
+// Aufgaben zur Mondbahn und zu Finsternissen. Die Logik steht in MondAufgabe.ts. Die Komponente ist nur die Eingabe der
+// Aufgabe: sie zeigt die Zeichnung und sendet die Antwort mit `answer`; „Prüfen“, die Rückmeldung und „Neue Aufgabe“
+// kommen vom Explainer. Nach „Prüfen“ läuft bei „marke“ der Mond in Echtzeit auf die gewählte Marke. Erst nach einer
+// richtigen Antwort zeigt die Zeichnung die Lösung (Finsternis-Streifen, Weg des Kernschattens, Nachtseite). Die Eingabe
+// bleibt offen: Nach einer falschen Antwort geht ein zweiter Versuch.
 import { computed, ref, useId, watch } from "vue";
 import Mondbahn from "./Mondbahn.vue";
 import Mondscheibe from "./Mondscheibe.vue";
 import Mondschatten from "./Mondschatten.vue";
-import { generate, markeVonNummer, nummerVon } from "./MondAufgabe.ts";
-import type { Answer } from "./MondAufgabe.ts";
-import { MARKEN, markenWinkel } from "./Mond.ts";
+import { BUCHSTABEN, WAHL_TEXT, check, generate, params, winkelVonNummer } from "./MondAufgabe.ts";
+import type { Answer, FinsternisWahl } from "./MondAufgabe.ts";
+import { GRENZE, MARKEN } from "./Mond.ts";
 
 const props = defineProps<{
   /** Die Art der Aufgabe. */
@@ -25,48 +26,90 @@ const emit = defineEmits<{ answer: [Answer | undefined] }>();
 
 const gruppe = useId();
 const task = computed(() => generate(props.seed, props));
+/** Die Angaben der Zeichnung als Text für Bildschirmleser: dieselben Werte, die Sehende ablesen. */
+const angaben = computed(() => String(params(task.value, props, "de")["angaben"] ?? ""));
 const wahl = ref<Answer | undefined>(undefined);
+const menge = ref<string[]>([]);
+const je = ref<(FinsternisWahl | undefined)[]>([undefined, undefined, undefined, undefined]);
 const abspielen = ref(0);
+
+function zuruecksetzen(): void {
+  wahl.value = undefined;
+  menge.value = [];
+  je.value = [undefined, undefined, undefined, undefined];
+  abspielen.value = 0;
+  emit("answer", undefined);
+}
+watch(() => props.seed, zuruecksetzen);
+
+const antwort = computed<Answer | undefined>(() => {
+  switch (task.value.eingabe) {
+    case "je":
+      return je.value.every((x) => x !== undefined) ? je.value.join("-") : undefined;
+    case "mehrfach":
+      return menge.value.length === 0
+        ? undefined
+        : menge.value.includes("keine")
+          ? "keine"
+          : [...menge.value].sort().join(",");
+    default:
+      return wahl.value;
+  }
+});
+const loest = computed(() => props.checked && antwort.value !== undefined && check(task.value, antwort.value));
 watch(
   () => props.checked,
   (ja) => {
-    if (ja) abspielen.value += 1;
+    if (ja && props.art === "marke" && wahl.value !== undefined) abspielen.value += 1;
   },
 );
+const sende = () => emit("answer", antwort.value);
 const auswahl = (a: Answer) => {
   wahl.value = a;
-  emit("answer", a);
+  sende();
 };
+function haken(w: string, an: boolean): void {
+  const rest = menge.value.filter((x) => x !== w && x !== "keine");
+  menge.value = an ? (w === "keine" ? ["keine"] : [...rest, w]) : rest;
+  sende();
+}
+function setzeJe(i: number, k: FinsternisWahl): void {
+  je.value = je.value.map((x, j) => (j === i ? k : x));
+  sende();
+}
 
-/** Die Stellung, die die Marke der Lernenden bedeutet. */
-const wahlWinkel = computed(() => {
-  const n = typeof wahl.value === "number" ? wahl.value : 1;
-  return props.art === "marke" ? markenWinkel(markeVonNummer(task.value, n)) : 0;
-});
+/** Bei „marke“: die Stellung der gewählten Marke; der Mond erscheint erst nach „Prüfen“. */
+const gewaehlteNummer = computed(() => (typeof wahl.value === "number" ? wahl.value : undefined));
+const bahnWinkel = computed(() =>
+  props.art === "marke" ? winkelVonNummer(task.value.sonne, gewaehlteNummer.value ?? 1) : task.value.winkel,
+);
 const mondDa = computed(() => props.art !== "marke" || (props.checked && wahl.value !== undefined));
-const marken = computed(() => Array.from({ length: MARKEN }, (_, i) => i + 1));
-const gewaehlt = computed(() =>
-  props.art === "marke" && typeof wahl.value === "number" ? Math.round(wahlWinkel.value / 45) % MARKEN : undefined,
+const marken = Array.from({ length: MARKEN }, (_, i) => i + 1);
+const klick = (i: number) => auswahl(i + 1);
+
+// Finsternis: vier Streifen, je 64 hoch; 1° sind 5 Bildpunkte nach oben
+const STREIFEN_H = 64;
+const GRAD = 5;
+const streifen = computed(() =>
+  task.value.stellungen.map((st, i) => {
+    const y0 = i * STREIFEN_H;
+    const sy = y0 + 32;
+    const mx = st.lage === "neu" ? 118 : 290;
+    const my = sy - st.hoehe * GRAD;
+    const text = `Mond ${st.hoehe === 0 ? "in der Ebene" : `${String(Math.abs(st.hoehe)).replace(".", ",")}° ${st.hoehe > 0 ? "darüber" : "darunter"}`}`;
+    // der Text steht auf der anderen Seite der Erdbahnebene als der Mond; beim Vollmond bündig am rechten Rand
+    const tx = st.lage === "neu" ? mx : 346;
+    const anker = st.lage === "neu" ? "middle" : "end";
+    return { ...st, y0, sy, mx, my, text, tx, anker, ty: st.hoehe > 0 ? sy + 24 : sy - 12 };
+  }),
 );
-const klick = (i: number) => auswahl(nummerVon(task.value, markenWinkel(i)));
-const bahnWinkel = computed(() => (props.art === "marke" ? wahlWinkel.value : task.value.winkel));
-const bahnZeigen = computed(() =>
-  props.art === "marke"
-    ? props.checked && wahl.value !== undefined
-      ? (["marken", "scheibe"] as const)
-      : (["marken"] as const)
-    : props.art === "tage"
-      ? (["marken", "scheibe"] as const)
-      : props.art === "scheibe"
-        ? (["marken"] as const)
-        : ([] as const),
-);
+const WAHLEN: FinsternisWahl[] = ["S", "M", "K"];
 </script>
 
 <template>
   <div class="mond-aufgabe">
     <p>{{ frage }}</p>
-    <p v-if="task.zusatz">{{ task.zusatz }}</p>
+    <p class="nur-vorlesen">{{ angaben }}</p>
 
     <figure v-if="art === 'marke'" class="ziel">
       <Mondscheibe :winkel="task.winkel" :groesse="96" />
@@ -75,40 +118,61 @@ const bahnZeigen = computed(() =>
 
     <Mondbahn
       v-if="art === 'marke' || art === 'scheibe' || art === 'tage'"
-      name="Die Mondbahn von oben: Sonne links, Erde in der Mitte, acht Marken auf der Bahn"
+      name="Die Mondbahn von oben: die Sonne auf einer Seite, die Erde in der Mitte, acht Marken mit Nummern auf der Bahn"
       ansicht="phasen"
       :winkel="bahnWinkel"
-      :zeigen="[...bahnZeigen]"
-      :marken-namen="art === 'marke' ? task.markenNamen : []"
+      :sonne="task.sonne"
+      :zeigen="art === 'tage' ? ['marken', 'scheibe'] : ['marken']"
       :ohne-mond="!mondDa"
       :etikett="task.etikett"
-      :waehlbar="art === 'marke' && !checked"
-      :gewaehlt="gewaehlt ?? -1"
-      @marke="klick"
+      :waehlbar="art === 'marke'"
+      :gewaehlt="art === 'marke' && gewaehlteNummer !== undefined ? gewaehlteNummer - 1 : -1"
       :abspielen="abspielen"
-      :scheiben-text="art === 'tage' ? 'Der Mond heute' : 'Dein Mond von der Erde aus'"
       :ohne-knopf="true"
+      @marke="klick"
     />
-    <Mondbahn
+    <svg
       v-else-if="art === 'finsternis'"
-      name="Sonne, Mond und Erde in einer Reihe, darunter die Seitenansicht der geneigten Mondbahn"
-      ansicht="finsternis"
-      :winkel="task.winkel"
-      :monate="task.monate"
-      :ohne-knopf="true"
-    />
+      :viewBox="`0 0 350 ${4 * STREIFEN_H}`"
+      role="img"
+      aria-label="Vier Stellungen A bis D von der Seite: Sonne, Erde und Mond mit der Erdbahnebene"
+      class="bild"
+    >
+      <g v-for="st in streifen" :key="st.name">
+        <line v-if="st.y0 > 0" x1="0" :x2="350" :y1="st.y0" :y2="st.y0" class="trenner" />
+        <rect v-if="loest" x="44" :y="st.sy - GRENZE * GRAD" width="300" :height="2 * GRENZE * GRAD" class="streifen" />
+        <line x1="44" x2="344" :y1="st.sy" :y2="st.sy" class="ebene" />
+        <text x="2" :y="st.sy + 6" class="name">{{ st.name }}</text>
+        <circle cx="28" :cy="st.sy" r="9" class="hell" />
+        <text x="28" :y="st.sy + 24" text-anchor="middle" class="klein">Sonne</text>
+        <circle cx="198" :cy="st.sy" r="10" class="dunkel" />
+        <path :d="`M198 ${st.sy - 10}A10 10 0 0 0 198 ${st.sy + 10}Z`" class="hell" />
+        <text x="198" :y="st.sy + 24" text-anchor="middle" class="klein">Erde</text>
+        <circle :cx="st.mx" :cy="st.my" r="7" class="dunkel" />
+        <path :d="`M${st.mx} ${st.my - 7}A7 7 0 0 0 ${st.mx} ${st.my + 7}Z`" class="hell" />
+        <text :x="st.tx" :y="st.ty" :text-anchor="st.anker" class="klein">{{ st.text }}</text>
+      </g>
+    </svg>
+    <p v-if="art === 'finsternis'" class="hinweis">
+      Strichpunktiert: die Erdbahnebene. Nach oben und unten ist alles fünfmal so weit gezeichnet wie in Wirklichkeit.
+    </p>
     <Mondschatten
       v-else-if="art === 'sonnenort'"
-      name="Die Erdscheibe von der Sonne aus gesehen, mit Kernschatten und Halbschatten des Monds und vier Orten"
+      name="Die Erdscheibe von der Sonne aus gesehen, mit Kernschatten und Halbschatten des Monds, dem Ort des Kernschattens danach und vier Orten"
       ansicht="sonne"
       :schatten-x="task.schatten.x"
       :schatten-y="task.schatten.y"
+      :danach-x="task.danach.x"
+      :danach-y="task.danach.y"
+      :weg="loest"
       :orte="task.punkte"
     />
     <Mondschatten
-      v-else
-      name="Die Erde von oben mit vier Orten am Rand, der Mond im Erdschatten"
+      v-else-if="art === 'mondort'"
+      name="Die Erde von oben mit vier Orten am Rand, die Sonne auf einer Seite, der Mond auf der anderen"
       ansicht="mond"
+      :sonne="task.sonne"
+      :ohne-nacht="!loest"
       :orte="task.punkte"
     />
 
@@ -126,27 +190,58 @@ const bahnZeigen = computed(() =>
         <Mondscheibe :winkel="o.winkel" :groesse="72" />
       </label>
     </fieldset>
-    <fieldset v-else-if="task.eingabe === 'zahl'" class="wahl reihe">
+    <div v-else-if="task.eingabe === 'je'" class="je">
+      <fieldset v-for="(b, i) in BUCHSTABEN" :key="b" class="wahl reihe">
+        <legend>Stellung {{ b }}</legend>
+        <label v-for="k in WAHLEN" :key="k">
+          <input type="radio" :name="gruppe + b" :checked="je[i] === k" @change="setzeJe(i, k)" />
+          <span>{{ WAHL_TEXT[k] }}</span>
+        </label>
+      </fieldset>
+    </div>
+    <fieldset v-else-if="task.eingabe === 'mehrfach'" class="wahl reihe">
+      <legend>Wo wird es ganz dunkel?</legend>
+      <label v-for="o in task.optionen" :key="o.wert">
+        <input
+          type="checkbox"
+          :checked="menge.includes(o.wert)"
+          @change="haken(o.wert, ($event.target as HTMLInputElement).checked)"
+        />
+        <span>{{ o.text }}</span>
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          :checked="menge.includes('keine')"
+          @change="haken('keine', ($event.target as HTMLInputElement).checked)"
+        />
+        <span>an keinem Ort</span>
+      </label>
+    </fieldset>
+    <fieldset v-else class="wahl reihe">
       <legend>Die Zahl der Orte</legend>
       <label v-for="n in 5" :key="n">
         <input type="radio" :name="gruppe" :checked="wahl === n - 1" @change="auswahl(n - 1)" />
         <span>{{ n - 1 }}</span>
       </label>
     </fieldset>
-    <fieldset v-else class="wahl">
-      <legend>Deine Antwort</legend>
-      <label v-for="o in task.optionen" :key="o.wert">
-        <input type="radio" :name="gruppe" :checked="wahl === o.wert" @change="auswahl(o.wert)" />
-        <span>{{ o.text }}</span>
-      </label>
-    </fieldset>
   </div>
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .mond-aufgabe {
   display: grid;
   gap: 0.75rem;
+  color: var(--page-text);
 }
 .mond-aufgabe p {
   margin: 0;
@@ -156,6 +251,60 @@ const bahnZeigen = computed(() =>
   display: flex;
   align-items: center;
   gap: 0.75rem;
+}
+.bild {
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  border: 1px solid var(--page-border);
+  border-radius: 0.25rem;
+  background: var(--page-surface);
+  color: var(--page-text);
+}
+.trenner {
+  stroke: var(--page-border);
+  stroke-width: 1;
+}
+.ebene {
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-dasharray: 10 3 2 3;
+}
+.streifen {
+  fill: currentColor;
+  fill-opacity: 0.16;
+}
+.hell {
+  fill: var(--page-surface);
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.dunkel {
+  fill: currentColor;
+  fill-opacity: 0.75;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.klein {
+  font-size: 12px;
+  fill: currentColor;
+  paint-order: stroke;
+  stroke: var(--page-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.name {
+  font-size: 16px;
+  font-weight: 700;
+  fill: currentColor;
+}
+.hinweis {
+  font-size: 0.875rem;
+  color: var(--page-muted);
+}
+.je {
+  display: grid;
+  gap: 0.5rem;
 }
 .wahl {
   display: grid;

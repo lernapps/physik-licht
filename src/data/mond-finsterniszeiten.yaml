@@ -1,0 +1,47 @@
+# Heute ist eine Sonnenfinsternis. In den nächsten `monate` Monaten gibt es mindestens `anzahl` weitere:
+# eine Finsternis-Zeit etwa alle 6 Monate, in jeder mindestens eine Sonnenfinsternis (Seite finsternisse).
+# Die Reihenfolge ist so gewählt, dass über die Seeds 1–67 jede Anzahl etwa gleich oft vorkommt.
+- monate: 21
+  anzahl: 3
+- monate: 4
+  anzahl: 0
+- monate: 17
+  anzahl: 2
+- monate: 3
+  anzahl: 0
+- monate: 18
+  anzahl: 3
+- monate: 10
+  anzahl: 1
+- monate: 5
+  anzahl: 0
+- monate: 19
+  anzahl: 3
+- monate: 1
+  anzahl: 0
+- monate: 15
+  anzahl: 2
+- monate: 7
+  anzahl: 1
+- monate: 13
+  anzahl: 2
+- monate: 11
+  anzahl: 1
+- monate: 12
+  anzahl: 2
+- monate: 9
+  anzahl: 1
+- monate: 22
+  anzahl: 3
+- monate: 2
+  anzahl: 0
+- monate: 14
+  anzahl: 2
+- monate: 8
+  anzahl: 1
+- monate: 6
+  anzahl: 1
+- monate: 16
+  anzahl: 2
+- monate: 20
+  anzahl: 3
