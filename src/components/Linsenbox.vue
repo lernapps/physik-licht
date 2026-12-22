@@ -206,16 +206,31 @@ function ende(p: readonly V[]): { spitze: string; nx: number; ny: number } | nul
   const f = (z: number) => z.toFixed(1);
   const spitze = `M${f(X - 7 * ux - 4 * uy)} ${f(Y - 7 * uy + 4 * ux)} L${f(X)} ${f(Y)} L${f(X - 7 * ux + 4 * uy)} ${f(Y - 7 * uy - 4 * ux)}`;
   // der Name steht links neben der Laufrichtung, ein Stück vor der Spitze
-  const nx = Math.min(W - 8, Math.max(8, X - 12 * ux + 10 * uy));
-  const ny = Math.min(HM - 30, Math.max(14, Y - 12 * uy - 10 * ux + 4));
+  const nx = Math.min(W - 8, Math.max(8, X - 20 * ux + 10 * uy));
+  const ny = Math.min(HM - 30, Math.max(14, Y - 20 * uy - 10 * ux + 4));
   return { spitze, nx, ny };
 }
-const sichtLinien = computed(() =>
-  alleLinien.value.map((l) => {
+const sichtLinien = computed(() => {
+  const liste = alleLinien.value.map((l) => {
     const p = l.animiert ? kuerze(l.punkte, lage.value.weg) : l.punkte;
     return { stil: l.stil, name: l.name, d: pfad(p), ende: ende(p) };
-  }),
-);
+  });
+  // Namen, die sich decken würden, rücken auseinander (eine Zeile Abstand)
+  const namen = liste
+    .map((l) => l.ende)
+    .filter((e): e is NonNullable<typeof e> => e !== null && liste.some((l) => l.ende === e && l.name))
+    .sort((a, b) => a.ny - b.ny);
+  for (let i = 1; i < namen.length; i++)
+    for (let j = 0; j < i; j++) {
+      const a = namen[j]!;
+      const b = namen[i]!;
+      if (Math.abs(a.nx - b.nx) < 14 && b.ny - a.ny < 14) {
+        if (a.ny - 14 >= 14) a.ny -= 14;
+        else b.ny = a.ny + 14;
+      }
+    }
+  return liste;
+});
 const ticks = computed(() =>
   Array.from({ length: Math.floor(X_RECHTS - xl.value) + 1 }, (_, i) => Math.ceil(xl.value) + i),
 );
@@ -355,7 +370,7 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
         <line v-for="t in raster" :key="'ry' + t" :x1="sx(xl)" :y1="sy(t)" :x2="sx(X_RECHTS)" :y2="sy(t)" />
       </g>
       <line :x1="sx(xl)" :y1="sy(0)" :x2="sx(X_RECHTS)" :y2="sy(0)" class="achse" />
-      <text :x="W - 4" :y="sy(0) - 4" text-anchor="end" class="klein halo">Achse</text>
+      <text x="10" :y="istAuge ? sy(-2.8) : sy(0) + 16" class="klein halo">Achse</text>
       <g>
         <line
           v-for="t in ticks"
@@ -454,7 +469,7 @@ const BRILLEN: ["keine" | "sammel" | "zerstreu", string][] = [
         <!-- Gegenstand -->
         <template v-if="!istAuge || Number.isFinite(auge.g)">
           <path :d="pfeil(-(istAuge ? auge.g : gW), 0, istAuge ? auge.quelleY : H)" class="gegenstand" />
-          <text v-if="!istAuge && zg('hoehe')" :x="sx(-gW) - 6" :y="sy(H / 2) + 5" text-anchor="end" class="klein halo">
+          <text v-if="!istAuge && zg('hoehe')" :x="Math.max(4, sx(-gW) - 4)" :y="sy(H) - 6" class="klein halo">
             G = {{ zahl(H) }}
           </text>
           <rect

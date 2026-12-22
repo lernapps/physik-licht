@@ -9,13 +9,13 @@ blocks:
     blocks:
       - type: text
         text: |
-          Nach dieser Seite kannst du das Bild einer Sammellinse mit Strahlen zeichnen und sagen, wo der Schirm stehen muss.
+          Nach dieser Seite kannst du das Bild einer Sammellinse mit Strahlen zeichnen.
 
-          Stell dir vor, du hältst in deinem Zimmer eine Lupe zwischen das helle Fenster und die Wand. Du schiebst sie langsam hin und her. Plötzlich ist das Fenster scharf an der Wand zu sehen, klein und auf dem Kopf!
+          Stell dir vor, du hältst eine Lupe zwischen das helle Fenster und die Wand. Du schiebst sie hin und her. Plötzlich ist das Fenster scharf an der Wand, klein und auf dem Kopf!
 
-          Die Lupe ist eine **Sammellinse**: Glas, das in der Mitte dicker ist als am Rand. Wie Glas das Licht lenkt, weißt du von der [Brechung](/spiegel-brechung/brechung/). In der Zeichnung ist die Linse ein Doppelpfeil auf der strichpunktierten **Achse**. Strahlen, die parallel zur Achse kommen, laufen hinter der Linse durch den **Brennpunkt F**. Sein Abstand zur Linse ist die **Brennweite f**. Alle Abstände zählst du in Kästchen von der Linse aus.
+          Die Lupe ist eine **Sammellinse**, in der Mitte dicker als am Rand ([Brechung](/spiegel-brechung/brechung/)). Unten ist sie ein Doppelpfeil auf der strichpunktierten **Achse**. Parallele Strahlen laufen hinter ihr durch den **Brennpunkt F**. Sein Abstand zur Linse ist die **Brennweite f**, in Kästchen.
 
-          Links steht ein Pfeil als Gegenstand, sein Abstand zur Linse ist die **Gegenstandsweite g**. Rechts steht der Schirm (die Wand). Darunter siehst du das Bild auf dem Schirm von vorn. Schiebe den Schirm mit dem Regler „Schirm“, bis das Bild scharf ist. Dann ist sein Abstand zur Linse die **Bildweite b**. Rücke danach den Gegenstand mit dem Regler „Gegenstandsweite g“ näher heran und suche das Bild neu.
+          Links steht ein Pfeil im Abstand **Gegenstandsweite g**, rechts der Schirm. Darunter siehst du das Bild auf dem Schirm. Schiebe den Regler „Schirm“, bis das Bild scharf ist: Dann ist der Abstand die **Bildweite b**. Rücke danach mit „Gegenstandsweite g“ den Pfeil näher.
       - type: vue-component
         id: schirm-suchen
         component: Linsenbox
@@ -35,13 +35,13 @@ blocks:
     blocks:
       - type: text
         text: |
-          Von der Spitze des Pfeils gehen viele Strahlen aus. Drei **Hilfsstrahlen** haben einen festen Weg:
+          Drei **Hilfsstrahlen** von der Pfeilspitze haben einen festen Weg:
 
-          - **Parallelstrahl (1):** Er kommt parallel zur Achse und läuft hinter der Linse durch den rechten Brennpunkt.
-          - **Mittelpunktstrahl (2):** Er geht durch die Mitte der Linse ohne Knick.
-          - **Brennpunktstrahl (3):** Er geht durch den linken Brennpunkt und läuft hinter der Linse parallel zur Achse.
+          - **Parallelstrahl (1):** kommt parallel zur Achse, läuft dann durch den rechten F.
+          - **Mittelpunktstrahl (2):** geht ohne Knick durch die Mitte.
+          - **Brennpunktstrahl (3):** geht durch den linken F, läuft dann parallel zur Achse.
 
-          Wo sich die Strahlen wieder treffen, liegt die Spitze des Bildes. Zwei Hilfsstrahlen genügen. Der Punkt 2F liegt doppelt so weit von der Linse entfernt wie F. In der Zeichnung steht die Nummer am Ende jedes Strahls.
+          Wo sie sich treffen, liegt die Spitze des Bildes. Zwei genügen. 2F ist doppelt so weit weg wie F.
       - type: vue-component
         id: hilfsstrahlen-zeigen
         component: Linsenbox
@@ -65,12 +65,12 @@ blocks:
           - ["näher als F", "kein Bild auf dem Schirm", "nirgends scharf"]
       - type: text
         text: |
-          Der Mittelpunktstrahl bildet vor und hinter der Linse zwei gleich geformte Dreiecke. Darum verhalten sich Bildgröße $B$ und Gegenstandsgröße $G$ wie Bildweite $b$ und Gegenstandsweite $g$. Die Weiten zählst du von der Linse aus.
+          Der Mittelpunktstrahl bildet zwei gleich geformte Dreiecke. Darum verhalten sich Bildgröße $B$ und Gegenstandsgröße $G$ wie $b$ und $g$.
       - type: formula
         formula: '\frac{B}{G} = \frac{b}{g}'
       - type: text
         text: |
-          Ein Beispiel mit der Zeichnung oben: Stelle mit dem Regler „Gegenstandsweite g“ den Pfeil auf 4,5 Kästchen. Der Pfeil ist G = 1,5 Kästchen hoch. Parallel- und Mittelpunktstrahl kreuzen sich b = 9 Kästchen hinter der Linse. Das ist doppelt so weit wie g, also ist das Bild doppelt so hoch: $B = 1{,}5 \cdot \frac{9}{4{,}5} = 3$ Kästchen, unter der Achse. Zähle es in der Zeichnung nach.
+          Beispiel: Stelle oben „Gegenstandsweite g“ auf 4,5. Der Pfeil ist 1,5 Kästchen hoch. Die Strahlen kreuzen sich bei b = 9, doppelt so weit wie g. Also: $B = 1{,}5 \cdot \frac{9}{4{,}5} = 3$ Kästchen. Zähle nach.
       - type: note
         title: Merke
         blocks:
@@ -81,7 +81,7 @@ blocks:
     title: Linse abdecken
     blocks:
       - type: text
-        text: Decke die obere Hälfte der Linse ab und sieh dir das Bild an. Decke dann die untere Hälfte ab.
+        text: Wähle bei „Linse abdecken“ die obere, dann die untere Hälfte.
       - type: vue-component
         id: linse-abdecken
         component: Linsenbox
@@ -96,14 +96,14 @@ blocks:
         nojs: |
           Ohne Deckel ist das Bild auf dem Schirm scharf und hell. Mit einer abgedeckten Hälfte der Linse bleibt das Bild ganz und scharf, aber es ist halb so hell.
       - type: text
-        text: Von jedem Punkt des Gegenstands gehen viele Strahlen durch die ganze Linse. Mit der halben Linse kommen weniger Strahlen an. Das Bild bleibt ganz, wird aber dunkler. Deckst du dagegen einen Teil des Gegenstands ab, fehlt dieser Teil auch im Bild. Denk daran, dass das Bild auf dem Kopf steht.
+        text: Von jedem Punkt gehen Strahlen durch die ganze Linse. Mit halber Linse bleibt das Bild ganz, wird aber dunkler. Deckst du einen Teil des Gegenstands ab, fehlt er im Bild, das auf dem Kopf steht.
   - type: section
     id: uebung
     title: Übung
     blocks:
       - type: text
         text: |
-          Stell dir vor, du baust eine einfache Kamera: vorn eine Sammellinse, hinten ein Schirm. Damit sie scharf stellen kann, musst du wissen, wie die Strahlen hinter der Linse laufen. So antwortest du in den nächsten Aufgaben: Lies F, 2F und die Kästchen in der Zeichnung ab. Wähle deine Antwort oder stelle den Regler ein und drücke „Prüfen“. Dann läuft das Licht durch die Linse.
+          Stell dir vor, deine selbst gebaute Kamera soll scharf stellen. Dafür musst du wissen, wie die Strahlen laufen. So antwortest du: Lies F, 2F und die Kästchen ab. Wähle eine Antwort oder stelle den Regler ein und drücke „Prüfen“.
       - type: vue-component
         id: weg-hinter-linse
         component: LinsenAufgabe

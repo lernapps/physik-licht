@@ -3,6 +3,7 @@ import {
   ARTEN,
   about,
   anzeigen,
+  brilleZu,
   check,
   describe,
   generate,
@@ -137,6 +138,8 @@ test("schirm: der Schirm bei b ist scharf, an jeder anderen Stelle des Reglers u
     expect(a.schirm).toBe(1);
     expect(a.zeigen).not.toContain("strahlen");
     expect(anzeigen(t, 4, true)[0]!.schirm).toBe(4);
+    // nach falscher Antwort keine Strahlen: der zweite Versuch bleibt eine Aufgabe
+    expect(anzeigen(t, a.f, true)[0]!.zeigen).not.toContain("strahlen");
   }
 });
 
@@ -206,10 +209,20 @@ test("bildpunkt: die Antwort je Auge ist die Lage nach der Rechnung der Anzeige"
 test("brille: die richtige Brille macht jedes Auge scharf, die falsche nicht", () => {
   for (const t of alle("brille")) {
     const bild = (antwort: string) =>
-      anzeigen(t, antwort, true).map((a) =>
-        augenBild({ L: a.L!, fe: a.f, g: Infinity, brille: a.brille ?? 0, quelleY: 0 }),
+      t.vorher.map((a, i) =>
+        augenBild({
+          L: a.L!,
+          fe: a.f,
+          g: Infinity,
+          brille: brilleZu(Number(t.daten[`fb${i + 1}`]), antwort.split(",")[i]),
+          quelleY: 0,
+        }),
       );
     expect(bild(t.richtig as string).every((b) => b.scharf)).toBe(true);
+    // die Anzeige nach richtiger Antwort zeigt diese Brillen
+    expect(anzeigen(t, t.richtig, true).map((a) => a.brille ?? 0)).toEqual(
+      t.vorher.map((_, i) => brilleZu(Number(t.daten[`fb${i + 1}`]), String(t.richtig).split(",")[i])),
+    );
     const r = String(t.richtig).split(",");
     for (const w of ["sammel", "zerstreu", "keine"])
       if (w !== r[0]) expect(bild([w, r[1]].join(","))[0]!.scharf).toBe(false);

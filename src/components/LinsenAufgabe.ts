@@ -798,11 +798,11 @@ const teileVon = (a: Answer | undefined): string[] => (typeof a === "string" ? a
 
 /**
  * Die Zeichnungen, wie sie gerade zu sehen sind: vor „Prüfen“ mit dem gestellten Regler, danach mit der Antwort der
- * Lernenden. Bei der Bildhöhe erscheinen Strahlen und Bild nur nach einer richtigen Antwort; sonst bleiben die Hilfen
- * für den zweiten Versuch.
+ * Lernenden. Strahlen und Bild erscheinen nur nach einer richtigen Antwort; nach einer falschen bleibt die Zeichnung, wie
+ * sie war (mit den Hilfen), damit der zweite Versuch noch etwas zu denken lässt.
  */
 export function anzeigen(task: Task, answer: Answer | undefined, geprueft: boolean): Anzeige[] {
-  const nach = geprueft && !(task.art === "bildhoehe" && (answer === undefined || !check(task, answer)));
+  const nach = geprueft && answer !== undefined && check(task, answer);
   const boxen = nach ? task.nachher : task.vorher;
   return boxen.map((a, i) => {
     if (task.art === "schirm" && typeof answer === "number") return { ...a, schirm: answer };
