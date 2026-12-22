@@ -90,3 +90,18 @@ Nicht übernommen: Schrift in den Zeichnungen „8–9 px“ (gemessen: Textkast
 ### Fachprüfung Kapitel 1 (Musterseite)
 
 Rechnungen, Strahlen über die Bruchstelle und Lösungen nachgemessen: stimmen. Behoben: Loch zu groß (ein ganzes Bündel traf mehrere Marken; jetzt winziges Loch, Lampe als Punkt, im Text als Modell benannt), „Strahl“ gegen „Lichtbündel“ klargestellt, „das Licht fällt“ ersetzt durch „die Höhe nimmt ab“ / „läuft schräg nach unten“, Lösungen der Marken folgten einem Fünfertakt (jetzt gemischt), Reihenfolge der Übung von leicht zu schwer, Wikipedia-Links für Klasse 5 entfernt. Bleibt: Die Merkregel ist eine proportionale Zuordnung; alle Zahlen gehen glatt auf (Vielfache), die Rechnung bleibt in Klasse 5 und 6 machbar.
+
+### Kapitel 2 bis 5 (je ein fremder Laientest nach der Überarbeitung, vor den Korrekturen)
+
+Je Kapitel ein frischer Sub-Agent (Klasse 7 bzw. 8), erst die Übung ohne die Seite (5 Nummern je Übung), dann die Seite.
+
+| Kapitel | Ohne die Seite im ersten Versuch gelöst | Wichtigste weitere Funde |
+|---|---|---|
+| 2 Sonne, Erde, Mond | `marke-stellen` 5/5 (Tag-/Nachthälfte der Erde zeigt die Sonne), `phase-nach-tagen` 5/5 (Reihenfolge stand in den Optionen, mit 30 Tagen gezählt), `finsternis-erkennen` 5/5 (Zeichnung lesen), `mondort-zaehlen` 5/5 (Alltag: Mond nachts), `sonnenort-finden` 4/5; Einzelfragen zum Erdschatten, Halbmond links, jeder Neumond, Mondfinsternis | Vorlesetext von `mondort-zaehlen` gespiegelt (Bildschirmleser bekamen eine andere Lösung); Optionen von `finsternis-erkennen` bei 360 px ineinander; Beschriftungen überlappen oder sind abgeschnitten; „Dreiviertel“ in zwei Bedeutungen; „Echtzeit“ ohne Ablauf |
+| 3 Spiegel und Brechung | `tim-fehler` (Ausschließen), `winkel-ablesen` 3/5 (Geometrie), `messreihe-pruefen` 3/5 | Zahl mit Gradzeichen galt als leer; Rückmeldungen passten nicht (unvollständig als falsche Regel, „genau umgekehrt“, „senkrecht“); Alpha unerklärt; Beschriftungen an falschem Spiegel; Grenzfall 42° |
+| 4 Linsen und Auge | `bildpunkt-lage` 4/5 (F ablesen), `brille-waehlen` 4/5 (Wortbedeutung Sammel/Zerstreuung), Frage Jan | Nach FALSCHER Antwort zeigten `weg-hinter-linse` und `halbe-linse` die Lösung; Rückmeldungen nannten den falschen Teil; Konstruktion ohne Zeichenwerkzeug auf ein halbes Kästchen genau; Strahlen aus dem Bild, Ziffern übereinander |
+| 5 Farben | `vorgang-zuordnen` 5/5 (Wortgefühl und Zeilen „lässt durch/wirft zurück“), `filterkette` 5/5 (Malkasten-Mischen ist hier wie Filter), Einzelfragen durch Ausschließen | Gedrehtes Prisma vor „Prüfen“ ungedreht gezeichnet; zwei falsche Rückmeldungen (Gelb, Grün fehlt); Zeile „wirft zurück“ zeigt Körperfarbe statt Ergebnis; Auswahlfeld 1280 px abgeschnitten |
+
+Gemessen statt geschätzt: Die Prüfer meldeten 7–9 px Schrift in den Zeichnungen. Gemessen bei 360 px (berechnete Schriftgröße mal Maßstab des SVG): auf allen Seiten mindestens 11 px, einzig „Sonne“ auf `finsternisse` 10,2 px (wird behoben).
+
+Behoben sofort (Kapitel 3, von mir): Gradzeichen, Minuszeichen U+2212 und „+“ in der Zahleingabe; Rückmeldungen zu unvollständiger Auswahl, „genau umgekehrt“ entfernt, „lenkt um 90°“; Alpha erklärt; „Bei welchem Strahl gibt es Totalreflexion?“. Die übrigen Funde gehen an die Kapitel-Agenten zurück; Ergebnis und bewusste Reste stehen unten.
