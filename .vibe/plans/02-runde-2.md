@@ -202,7 +202,7 @@ Musterseite: alter Link `?loch-drei=5&fleck-hoehe=999` und gespeicherter Stand m
 
 - [x] (skipped: Die App hat keine Selbsteinschätzung (Entscheidung Version 1); Runde 2 lässt sie laut Umfang draußen) If pages or exercises changed, load skill `lernapps-explainer-self-assessment` and update the self-assessment
       as it says. Commit.
-- [ ] Load skill `lernapps-github`. Push the branch, open the preview pull request and see its checks to green, as it
+- [x] Load skill `lernapps-github`. Push the branch, open the preview pull request and see its checks to green, as it
       says.
 - [ ] **Checkpoint:** publish. Show what the increment adds and the preview link. Ask whether it may go online. Stop
       and wait for the yes.
