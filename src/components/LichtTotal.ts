@@ -267,104 +267,101 @@ const leiter: ArtDef = {
 };
 
 // ---------------------------------------------------------------------------------------------------------------
-// 3. Derselbe Strahl in Wasser, Glas und Diamant: wo wird er total zurückgeworfen? Möglich sind nur vier Antworten:
-// in keinem Stoff, nur im Diamant, im Glas und im Diamant, in allen drei.
+// 3. Je ein Strahl in Wasser, Glas und Diamant, jeder mit seinem eigenen Winkel zum Lot: in welchen Stoffen wird er
+// total zurückgeworfen? Die Winkel liegen nahe an den Grenzwinkeln der Tabelle; „ab 45°“ oder „42° für alle“ treffen nicht.
 
-type Klasse = "keiner" | "diamant" | "glas-diamant" | "alle";
-const KLASSE_TEXT: Record<Klasse, string> = {
-  keiner: "Totalreflexion in keinem Stoff",
-  diamant: "Totalreflexion nur im Diamant",
-  "glas-diamant": "Totalreflexion im Glas und im Diamant",
-  alle: "Totalreflexion in allen drei Stoffen",
+const DREI: Stoff[] = ["wasser", "glas", "diamant"];
+/** Winkel zum Lot je Stoff: unter dem Grenzwinkel (tritt aus) und darüber (total). */
+const DREI_WINKEL: Record<"wasser" | "glas" | "diamant", number[]> = {
+  wasser: [40, 44, 46, 47, 48, 52, 56, 60],
+  glas: [34, 38, 40, 43, 44, 46, 50],
+  diamant: [16, 20, 22, 27, 30, 33, 36, 40],
 };
-const KLASSEN: Klasse[] = ["keiner", "diamant", "glas-diamant", "alle"];
-/** Winkel zum Lot je Klasse, keiner knapp am Grenzwinkel (Wasser 49°, Glas 42°, Diamant 24°). */
-const KLASSE_WINKEL: Record<Klasse, number[]> = {
-  keiner: [8, 12, 16, 20],
-  diamant: [28, 30, 32, 34, 36, 38, 40],
-  "glas-diamant": [43, 44, 45, 46, 47, 48],
-  alle: [52, 56, 60, 64],
-};
-/** Wie oft jede Klasse vorkommt (je 20 Aufgaben): „nur Diamant“ und die Fälle über und unter allen Grenzwinkeln seltener. */
-const KLASSE_FOLGE = "GDGGDGGAKDGAKDGKADGD";
-const KLASSE_VON: Record<string, Klasse> = { G: "glas-diamant", D: "diamant", A: "alle", K: "keiner" };
-const REIHEN: Stoff[][] = [
-  ["glas", "wasser", "diamant"],
-  ["diamant", "glas", "wasser"],
-  ["wasser", "diamant", "glas"],
-  ["glas", "diamant", "wasser"],
-  ["wasser", "glas", "diamant"],
-  ["diamant", "wasser", "glas"],
+interface DreiFall {
+  reihe: Stoff[];
+  winkel: Record<string, number>;
+  richtig: string;
+}
+const DREI_NAIV = (w: Record<string, number>): string[] => [
+  // „Diamant funkelt“: nur im Diamant
+  "diamant",
+  // „ab 45° wird alles zurückgeworfen“, für jeden Stoff
+  DREI.filter((x) => (w[x] as number) > 45)
+    .sort()
+    .join(","),
+  // „der Grenzwinkel von Glas (42°) gilt für jeden Stoff“
+  DREI.filter((x) => (w[x] as number) > 42)
+    .sort()
+    .join(","),
 ];
-/** Der Platz der richtigen Antwort: je 20 Aufgaben fünfmal A, B, C und D, in gemischter Folge. */
-const PLATZ = einmal(() => mische(zufall(7), [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]));
-const klasseVon = (e: number): Klasse =>
-  total("wasser", e) ? "alle" : total("glas", e) ? "glas-diamant" : total("diamant", e) ? "diamant" : "keiner";
+const dreiListe = einmal(() => {
+  const liste: DreiFall[] = [];
+  const reihen: Stoff[][] = [
+    ["glas", "wasser", "diamant"],
+    ["diamant", "glas", "wasser"],
+    ["wasser", "diamant", "glas"],
+  ];
+  for (const ww of DREI_WINKEL.wasser)
+    for (const wg of DREI_WINKEL.glas)
+      for (const wd of DREI_WINKEL.diamant) {
+        const winkel: Record<string, number> = { wasser: ww, glas: wg, diamant: wd };
+        const richtig = DREI.filter((x) => total(x, winkel[x] as number))
+          .sort()
+          .join(",");
+        // mindestens ein Stoff wirft zurück (eine leere Auswahl gibt es nicht), und keine Alltagsregel trifft
+        if (richtig === "" || DREI_NAIV(winkel).includes(richtig)) continue;
+        for (const reihe of reihen) liste.push({ reihe, winkel, richtig });
+      }
+  return reihum(liste, (f) => f.richtig, 31);
+});
 
 const vergleich: ArtDef = {
   fest: true,
   erzeuge(seed) {
-    const klasse = KLASSE_VON[KLASSE_FOLGE[(seed - 1) % KLASSE_FOLGE.length] as string] as Klasse;
-    // die wievielte Aufgabe dieser Klasse: Winkel und Reihenfolge der Stoffe wechseln von Mal zu Mal
-    const k = Array.from(
-      { length: seed },
-      (_, i) => KLASSE_VON[KLASSE_FOLGE[i % KLASSE_FOLGE.length] as string],
-    ).filter((x) => x === klasse).length;
-    const winkel = KLASSE_WINKEL[klasse];
-    const e = winkel[(k - 1) % winkel.length] as number;
-    // die Reihenfolge der Stoffe wechselt erst, wenn alle Winkel der Klasse einmal dran waren
-    const stoffe = REIHEN[Math.floor((k - 1) / winkel.length) % REIHEN.length] as Stoff[];
-    // die richtige Antwort steht reihum auf A, B, C, D; die anderen in fester Folge dahinter
-    const platz = PLATZ()[(seed - 1) % 20] as number;
-    const andere = KLASSEN.filter((x) => x !== klasse);
-    const folge = [...andere.slice(0, platz), klasse, ...andere.slice(platz)];
+    const f = nimm(dreiListe(), seed);
+    const daten: Record<string, number | string> = { stoffe: f.reihe.join(",") };
+    for (const x of DREI) daten[x] = f.winkel[x] as number;
     return {
       art: "stoffvergleich",
       frage:
-        "Derselbe Strahl trifft in drei Stoffen von innen auf die Grenze zur Luft, immer unter demselben Winkel zum Lot. Wo wird er total zurückgeworfen?",
-      eingabe: "wahl",
-      optionen: folge.map((x, i) => ({ wert: BUCHSTABEN[i] as string, text: KLASSE_TEXT[x] })),
-      richtig: BUCHSTABEN[platz] as string,
+        "In drei Stoffen trifft je ein Strahl von innen auf die Grenze zur Luft. Der Winkel zum Lot steht an jedem Strahl. In welchen Stoffen wird der Strahl total zurückgeworfen?",
+      eingabe: "mehrfach",
+      legende: "Deine Antwort: Totalreflexion in diesen Stoffen",
+      optionen: DREI.map((x) => ({ wert: x, text: STOFFNAME[x] })),
+      richtig: f.richtig,
       einheit: "",
-      daten: { e, stoffe: stoffe.join(","), folge: folge.join(",") },
-      fall: klasse,
+      daten,
+      fall: f.richtig,
     };
   },
-  pruefe: (task, answer) => answer === task.richtig,
-  grund(task, answer) {
-    const k = klasseAus(task, String(answer));
-    if (k === "diamant" && klasseVon(num(task, "e")) !== "diamant")
-      return "Du hast nur auf den Stoff geschaut, der das Licht am stärksten bricht. Ob es zur Totalreflexion kommt, hängt auch vom Winkel ab. Vergleiche ihn mit dem Grenzwinkel jedes Stoffs.";
-    return "Vergleiche den Winkel zum Lot mit dem Grenzwinkel jedes Stoffs einzeln (Tabelle „Grenzwinkel gegen Luft“). Totalreflexion gibt es nur, wenn der Winkel größer ist als der Grenzwinkel.";
+  pruefe: (task, answer) => menge(answer).join(",") === menge(task.richtig).join(","),
+  grund(_task, answer) {
+    const a = menge(answer).join(",");
+    if (a === "diamant")
+      return "Du hast nur auf den Stoff geschaut, der das Licht am stärksten bricht. Ob es zur Totalreflexion kommt, hängt auch vom Winkel ab. Vergleiche jeden Winkel mit dem Grenzwinkel seines Stoffs.";
+    return "Vergleiche den Winkel zum Lot in jedem Stoff mit dem Grenzwinkel dieses Stoffs (Tabelle „Grenzwinkel gegen Luft“). Totalreflexion gibt es nur, wenn der Winkel größer ist als der Grenzwinkel.";
   },
-  // „Diamant funkelt“: nur im Diamant
-  naiv: (task) => platzVon(task, "diamant"),
-  // dazu „ab 45° überall, sonst nirgends“ und „der Grenzwinkel von Glas (42°) gilt für jeden Stoff“
-  naivAlle: (task) => {
-    const e = num(task, "e");
-    return [
-      vergleich.naiv(task),
-      platzVon(task, e > 45 ? "alle" : "keiner"),
-      platzVon(task, e > 42 ? "alle" : "keiner"),
-    ];
-  },
-  falsch: (task) => (task.richtig === "A" ? "B" : "A"),
+  naiv: () => "diamant",
+  naivAlle: (task) => DREI_NAIV(Object.fromEntries(DREI.map((x) => [x, num(task, x)]))),
+  falsch: (task) => (task.richtig === "diamant" ? "glas" : "diamant"),
   bild(task, answer, ms) {
-    const richtig = ms !== undefined && answer === task.richtig;
-    return dreiBild(text(task, "stoffe").split(",") as Stoff[], num(task, "e"), richtig ? (ms as number) : "nein");
+    const richtig = ms !== undefined && answer !== undefined && this.pruefe(task, answer);
+    const reihe = text(task, "stoffe").split(",") as Stoff[];
+    return dreiBild(
+      reihe,
+      reihe.map((x) => num(task, x)),
+      richtig ? (ms as number) : "nein",
+    );
   },
   angaben: (task) =>
-    `Von oben nach unten: ${(text(task, "stoffe").split(",") as Stoff[]).map((x) => STOFFNAME[x]).join(", ")}. Der Strahl trifft jedes Mal unter ${num(task, "e")}° zum Lot auf die Grenze zur Luft.`,
+    `Von oben nach unten: ${(text(task, "stoffe").split(",") as Stoff[]).map((x) => `${STOFFNAME[x]}, Strahl unter ${num(task, x)}° zum Lot`).join("; ")}.`,
   beschreibung: () =>
-    "Drei kleine Bilder übereinander, je ein durchsichtiger Stoff unten und Luft oben. In jedem trifft ein Strahl unter demselben Winkel zum Lot auf die Grenze, der Winkel steht daran. Die Namen der Stoffe stehen links unten.",
+    "Drei kleine Bilder übereinander, je ein durchsichtiger Stoff unten und Luft oben. In jedem trifft ein Strahl unter seinem eigenen Winkel zum Lot auf die Grenze, der Winkel steht daran. Die Namen der Stoffe stehen links unten.",
   about: {
-    task: "Derselbe Strahl trifft in Wasser, Glas und Diamant (in wechselnder Reihenfolge übereinander) von innen auf die Grenze zur Luft; der Winkel zum Lot steht an der Zeichnung. Das Kind wählt, in welchen Stoffen er total zurückgeworfen wird (keiner, nur Diamant, Glas und Diamant, alle drei); danach laufen die Strahlen in Echtzeit.",
+    task: "In Wasser, Glas und Diamant (in wechselnder Reihenfolge übereinander) trifft je ein Strahl von innen auf die Grenze zur Luft; jeder Winkel zum Lot steht an der Zeichnung. Das Kind kreuzt an, in welchen Stoffen der Strahl total zurückgeworfen wird; danach laufen die Strahlen in Echtzeit.",
     mistake: "Nur der Stoff, der das Licht am stärksten bricht („Diamant funkelt“), wirft den Strahl zurück.",
   },
 };
-const klasseAus = (task: Task, b: string): Klasse | undefined =>
-  text(task, "folge").split(",")[BUCHSTABEN.indexOf(b)] as Klasse | undefined;
-const platzVon = (task: Task, k: Klasse): string => BUCHSTABEN[text(task, "folge").split(",").indexOf(k)] as string;
 
 export const TOTAL: Record<"total-strahlen" | "lichtleiter" | "stoffvergleich", ArtDef> = {
   "total-strahlen": strahlen,

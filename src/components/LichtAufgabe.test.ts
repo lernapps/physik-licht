@@ -136,10 +136,12 @@ test("lichtleiter: ein Strahl bleibt, wenn 90° minus Winkel zur Achse größer 
   }
 });
 
-test("stoffvergleich: alle vier Antworten kommen vor, die richtige steht an wechselnden Plätzen", () => {
+test("stoffvergleich: mindestens vier Antworten, keine bei mehr als 30 % der Aufgaben", () => {
   const aufgaben = seeds.map((s) => generate(s, props("stoffvergleich")));
-  expect(new Set(aufgaben.map((t) => t.fall))).toEqual(new Set(["keiner", "diamant", "glas-diamant", "alle"]));
-  expect(new Set(aufgaben.map((t) => t.richtig))).toEqual(new Set(["A", "B", "C", "D"]));
+  const zahl = new Map<string, number>();
+  for (const t of aufgaben) zahl.set(String(t.richtig), (zahl.get(String(t.richtig)) ?? 0) + 1);
+  expect(zahl.size).toBeGreaterThanOrEqual(4);
+  expect(Math.max(...zahl.values()) / aufgaben.length).toBeLessThanOrEqual(0.3);
 });
 
 test("spiegelkette: die Marke ist 6 plus die doppelte Drehung des zweiten Spiegels durch 10", () => {

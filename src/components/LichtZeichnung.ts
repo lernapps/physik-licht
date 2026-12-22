@@ -1082,11 +1082,16 @@ const BUCHSTABE = (i: number): string => String.fromCharCode(65 + i);
 
 export const GD = { mitte: v(160, 46), hoehe: 128, lampe: 3.6, ende: 2.1, lot: 42 } as const;
 
-export function dreiBild(stoffe: readonly Stoff[], einfall: number, aus: "ganz" | "nein" | number): Zeichnung {
+export function dreiBild(
+  stoffe: readonly Stoff[],
+  einfall: number | readonly number[],
+  aus: "ganz" | "nein" | number,
+): Zeichnung {
+  const w = (i: number): number => (typeof einfall === "number" ? einfall : (einfall[i] as number));
   return {
     hoehe: stoffe.length * (GD.hoehe + 6) - 6,
     teile: stoffe.flatMap((s, i) =>
-      grenzeTeile({ oben: "luft", unten: s, von: "unten", einfall, aus, winkel: true }, GD, i * (GD.hoehe + 6)),
+      grenzeTeile({ oben: "luft", unten: s, von: "unten", einfall: w(i), aus, winkel: true }, GD, i * (GD.hoehe + 6)),
     ),
   };
 }

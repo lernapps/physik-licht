@@ -125,11 +125,11 @@ blocks:
           art: stoffvergleich
         examples:
           accepted:
-            - { answer: B, seed: 1 }
-            - { answer: D, seed: 3 }
+            - { answer: "diamant,wasser", seed: 1 }
+            - { answer: "wasser,diamant", seed: 3 }
           rejected:
-            - { answer: C, seed: 1 }
-            - { answer: B, seed: 3 }
+            - { answer: diamant, seed: 1 }
+            - { answer: glas, seed: 3 }
       - type: single-choice
         id: lena-45
         text: "Ein Strahl im Wasser trifft unter 47° zum Lot auf die Luft. Lena sagt: Ab 45° wird immer alles zurückgeworfen, also Totalreflexion. Was stimmt?"
